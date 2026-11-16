@@ -1,0 +1,3 @@
+20 instance × ['D', 'Z'] -> 40 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/equiv_seq/results.jsonl
+[1/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[2/40] Z    Move Method              lvl=rm off=False al=False  $0.000

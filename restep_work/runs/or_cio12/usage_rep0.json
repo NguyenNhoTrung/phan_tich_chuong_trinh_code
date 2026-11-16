@@ -1,0 +1,11 @@
+{
+ "calls": 20,
+ "cached": 16,
+ "prompt_tokens": 156974,
+ "completion_tokens": 17521,
+ "usd": 0.0341,
+ "seconds": 143.6,
+ "served_models": [
+  "openai/gpt-4o-mini-2024-07-18"
+ ]
+}

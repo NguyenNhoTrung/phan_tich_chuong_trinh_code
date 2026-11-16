@@ -1,0 +1,24 @@
+<section id="contract">
+<div class="head">
+  <p class="eyebrow">RQ1 · Giao ước đầu ra</p>
+  <h2>Giao ước không biểu diễn được quyết định của developer</h2>
+</div>
+<div style="display:flex; gap:56px; align-items:center;">
+  <div style="flex:1;">
+    <div class="stat" style="background:#F6E7E8; border-color:#E6C9CB;">
+      <p class="num rust">75%</p>
+      <p class="cap" style="font-size:26px;">bài Move (<b>308 / 410</b>) developer chuyển method sang kiểu nằm <b>trong cùng file</b></p>
+    </div>
+    <p class="body" style="margin-top:32px; font-size:26px;">Giao ước <b>static-delegate</b> cấm file đích trùng file nguồn — nên không phương pháp nào làm đúng ý developer được.</p>
+  </div>
+  <div style="flex:1;">
+    <div class="pts">
+      <div class="pt"><span class="k">→</span><p class="t">Oracle vẫn chấm <b>"thành công"</b> cho lời giải chuyển method sang bất kỳ lớp nào ở file khác.</p></div>
+      <div class="pt"><span class="k">→</span><p class="t">Lớp đích thật của developer chỉ nằm trong tập ứng viên hợp lệ ở <b>67 / 431</b> bài.</p></div>
+      <div class="pt"><span class="k">→</span><p class="t">Hệ quả: với 75% bài Move, <b style="color:var(--rust);">Aligned Success = 0</b> với mọi phương pháp.</p></div>
+    </div>
+  </div>
+</div>
+<div class="footer"><span>Giao ước đầu ra là một phần của oracle</span><span class="pg"></span></div>
+<aside>Phát hiện quan trọng: 75% bài Move, developer chuyển method sang một lớp trong cùng file. Nhưng giao ước static-delegate của benchmark cấm file đích trùng file nguồn. Vì vậy không ai làm đúng ý developer được, mà oracle vẫn chấm thành công nếu chuyển đi đâu đó ở file khác. Đây là lý do metric thưởng cho việc "lách" giao ước.</aside>
+</section>

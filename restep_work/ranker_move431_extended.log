@@ -1,0 +1,434 @@
+checkstyle     rank=None /19   engine(dev)=ok
+checkstyle     rank=None /18   engine(dev)=ok
+checkstyle     rank=None /18   engine(dev)=ok
+checkstyle     rank=None /32   engine(dev)=inaccessible_field_write
+checkstyle     rank=None /60   engine(dev)=ok
+checkstyle     rank=None /12   engine(dev)=ok
+checkstyle     rank=None /58   engine(dev)=ok
+checkstyle     rank=None /56   engine(dev)=ok
+checkstyle     rank=None /54   engine(dev)=ok
+checkstyle     rank=None /20   engine(dev)=ok
+commons-io     rank=2    /19   engine(dev)=ok
+commons-io     rank=None /45   engine(dev)=ok
+commons-io     rank=2    /57   engine(dev)=ok
+commons-io     rank=2    /60   engine(dev)=inaccessible_method
+commons-io     rank=2    /57   engine(dev)=ok
+commons-io     rank=1    /47   engine(dev)=ok
+commons-io     rank=1    /47   engine(dev)=ok
+commons-io     rank=1    /47   engine(dev)=ok
+commons-io     rank=None /45   engine(dev)=ok
+commons-io     rank=1    /56   engine(dev)=ok
+commons-io     rank=1    /49   engine(dev)=ok
+commons-io     rank=1    /49   engine(dev)=ok
+pmd            rank=1    /8    engine(dev)=ok
+pmd            rank=9    /15   engine(dev)=ok
+pmd            rank=None /190  engine(dev)=ok
+pmd            rank=3    /16   engine(dev)=ok
+pmd            rank=None /28   engine(dev)=ok
+pmd            rank=None /20   engine(dev)=ok
+pmd            rank=1    /7    engine(dev)=inaccessible_method
+pmd            rank=1    /7    engine(dev)=inaccessible_method
+pmd            rank=None /213  engine(dev)=ok
+pmd            rank=4    /9    engine(dev)=ok
+pmd            rank=1    /12   engine(dev)=ok
+pmd            rank=None /6    engine(dev)=ok
+pmd            rank=1    /10   engine(dev)=inaccessible_method
+pmd            rank=1    /9    engine(dev)=inaccessible_method
+pmd            rank=1    /9    engine(dev)=inaccessible_method
+pmd            rank=1    /8    engine(dev)=ok
+pmd            rank=1    /8    engine(dev)=ok
+pmd            rank=None /11   engine(dev)=ok
+pmd            rank=None /11   engine(dev)=ok
+pmd            rank=4    /197  engine(dev)=ok
+pmd            rank=26   /192  engine(dev)=inaccessible_field_write
+pmd            rank=3    /8    engine(dev)=ok
+pmd            rank=1    /1    engine(dev)=ok
+pmd            rank=2    /8    engine(dev)=ok
+pmd            rank=None /11   engine(dev)=ok
+pmd            rank=1    /1    engine(dev)=ok
+pmd            rank=1    /1    engine(dev)=ok
+pmd            rank=1    /1    engine(dev)=ok
+pmd            rank=1    /2    engine(dev)=ok
+pmd            rank=1    /1    engine(dev)=constructor
+pmd            rank=2    /9    engine(dev)=ok
+pmd            rank=1    /13   engine(dev)=target type not found
+junit4         rank=None /12   engine(dev)=target type not found
+junit4         rank=None /17   engine(dev)=target type not found
+junit4         rank=None /17   engine(dev)=target type not found
+junit4         rank=None /18   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /92   engine(dev)=target type not found
+junit5         rank=None /92   engine(dev)=target type not found
+junit5         rank=None /92   engine(dev)=target type not found
+junit5         rank=None /92   engine(dev)=target type not found
+junit5         rank=None /94   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /92   engine(dev)=target type not found
+junit5         rank=None /23   engine(dev)=target type not found
+junit5         rank=None /4    engine(dev)=target type not found
+junit5         rank=None /4    engine(dev)=target type not found
+junit5         rank=None /4    engine(dev)=target type not found
+junit5         rank=None /4    engine(dev)=target type not found
+junit5         rank=None /4    engine(dev)=target type not found
+junit5         rank=None /92   engine(dev)=target type not found
+junit5         rank=None /95   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /24   engine(dev)=target type not found
+junit5         rank=None /24   engine(dev)=target type not found
+junit5         rank=None /25   engine(dev)=target type not found
+junit5         rank=None /24   engine(dev)=target type not found
+junit5         rank=None /24   engine(dev)=target type not found
+junit5         rank=None /24   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /92   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /20   engine(dev)=target type not found
+junit5         rank=None /92   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /93   engine(dev)=target type not found
+junit5         rank=None /24   engine(dev)=target type not found
+junit5         rank=None /24   engine(dev)=target type not found
+junit5         rank=None /23   engine(dev)=target type not found
+junit5         rank=None /23   engine(dev)=target type not found
+junit5         rank=None /20   engine(dev)=target type not found
+junit5         rank=None /20   engine(dev)=target type not found
+junit5         rank=None /20   engine(dev)=target type not found
+junit5         rank=None /20   engine(dev)=target type not found
+junit5         rank=None /19   engine(dev)=target type not found
+junit5         rank=None /26   engine(dev)=target_is_annotation
+junit5         rank=None /26   engine(dev)=target_is_annotation
+junit5         rank=None /26   engine(dev)=constructor
+junit5         rank=None /4    engine(dev)=target type not found
+junit5         rank=None /4    engine(dev)=target type not found
+hibernate-search rank=None /1    engine(dev)=target type not found
+hibernate-search rank=None /4    engine(dev)=ok
+hibernate-search rank=6    /6    engine(dev)=ok
+hibernate-search rank=1    /3    engine(dev)=ok
+hibernate-search rank=None /1    engine(dev)=constructor
+hibernate-search rank=None /25   engine(dev)=target type not found
+hibernate-search rank=1    /1    engine(dev)=target type not found
+hibernate-search rank=2    /5    engine(dev)=ok
+hibernate-search rank=None /2    engine(dev)=ok
+hibernate-search rank=None /2    engine(dev)=ok
+hibernate-search rank=7    /10   engine(dev)=ok
+hibernate-search rank=11   /24   engine(dev)=ok
+hibernate-search rank=11   /24   engine(dev)=ok
+hibernate-search rank=None /9    engine(dev)=cannot parse source method
+hibernate-search rank=None /2    engine(dev)=ok
+hibernate-search rank=None /22   engine(dev)=target type not found
+javaparser     rank=11   /12   engine(dev)=ok
+javaparser     rank=7    /12   engine(dev)=ok
+javaparser     rank=7    /12   engine(dev)=ok
+javaparser     rank=None /1    engine(dev)=uses_super
+javaparser     rank=10   /30   engine(dev)=ok
+javaparser     rank=None /10   engine(dev)=target type not found
+javaparser     rank=None /10   engine(dev)=target type not found
+javaparser     rank=None /10   engine(dev)=target type not found
+javaparser     rank=None /10   engine(dev)=target type not found
+javaparser     rank=None /18   engine(dev)=ok
+gson           rank=3    /67   engine(dev)=ok
+gson           rank=3    /63   engine(dev)=ok
+gson           rank=3    /63   engine(dev)=ok
+gson           rank=3    /63   engine(dev)=ok
+gson           rank=3    /63   engine(dev)=ok
+gson           rank=3    /63   engine(dev)=ok
+gson           rank=4    /63   engine(dev)=ok
+guava          rank=25   /33   engine(dev)=ok
+guava          rank=34   /37   engine(dev)=ok
+guava          rank=3    /200  engine(dev)=ok
+guava          rank=4    /188  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=4    /188  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=4    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=3    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=2    /187  engine(dev)=ok
+guava          rank=4    /196  engine(dev)=ok
+guava          rank=3    /195  engine(dev)=ok
+guava          rank=3    /195  engine(dev)=ok
+guava          rank=3    /182  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=3    /183  engine(dev)=ok
+guava          rank=3    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=3    /182  engine(dev)=ok
+guava          rank=2    /182  engine(dev)=ok
+guava          rank=3    /182  engine(dev)=ok
+guava          rank=3    /182  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=2    /182  engine(dev)=ok
+guava          rank=2    /182  engine(dev)=ok
+guava          rank=2    /182  engine(dev)=ok
+guava          rank=2    /182  engine(dev)=ok
+guava          rank=2    /182  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=3    /182  engine(dev)=ok
+guava          rank=5    /183  engine(dev)=anonymous_class_with_self
+guava          rank=2    /182  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=3    /182  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=4    /183  engine(dev)=ok
+guava          rank=3    /182  engine(dev)=ok
+guava          rank=2    /176  engine(dev)=ok
+guava          rank=2    /176  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=2    /164  engine(dev)=ok
+guava          rank=1    /165  engine(dev)=ok
+guava          rank=2    /164  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=2    /164  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=2    /164  engine(dev)=ok
+guava          rank=1    /163  engine(dev)=ok
+guava          rank=2    /164  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=2    /164  engine(dev)=ok
+guava          rank=2    /164  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=1    /163  engine(dev)=ok
+guava          rank=1    /163  engine(dev)=ok
+guava          rank=1    /163  engine(dev)=ok
+guava          rank=1    /163  engine(dev)=ok
+guava          rank=1    /163  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=4    /166  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=2    /164  engine(dev)=ok
+guava          rank=2    /179  engine(dev)=ok
+guava          rank=2    /179  engine(dev)=ok
+guava          rank=2    /179  engine(dev)=ok
+guava          rank=5    /181  engine(dev)=ok
+guava          rank=1    /165  engine(dev)=ok
+guava          rank=1    /165  engine(dev)=ok
+guava          rank=1    /165  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=1    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=3    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=2    /165  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=1    /165  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=anonymous_class_with_self
+guava          rank=1    /164  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=1    /165  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=3    /166  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=2    /166  engine(dev)=ok
+guava          rank=1    /165  engine(dev)=ok
+guava          rank=4    /83   engine(dev)=ok
+guava          rank=4    /83   engine(dev)=anonymous_class_with_self
+guava          rank=3    /83   engine(dev)=anonymous_class_with_self
+guava          rank=4    /83   engine(dev)=ok
+guava          rank=4    /83   engine(dev)=anonymous_class_with_self
+guava          rank=4    /83   engine(dev)=anonymous_class_with_self
+guava          rank=4    /83   engine(dev)=anonymous_class_with_self
+guava          rank=4    /83   engine(dev)=anonymous_class_with_self
+guava          rank=4    /83   engine(dev)=anonymous_class_with_self
+guava          rank=3    /83   engine(dev)=ok
+guava          rank=4    /79   engine(dev)=name_clash_in_target
+guava          rank=4    /79   engine(dev)=name_clash_in_target
+guava          rank=4    /79   engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=2    /159  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /158  engine(dev)=ok
+guava          rank=1    /153  engine(dev)=ok
+guava          rank=1    /153  engine(dev)=ok
+guava          rank=1    /153  engine(dev)=ok
+guava          rank=1    /153  engine(dev)=ok
+guava          rank=1    /152  engine(dev)=ok
+guava          rank=1    /154  engine(dev)=ok
+guava          rank=2    /154  engine(dev)=ok
+guava          rank=2    /154  engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=6    /18   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=2    /37   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=3    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=3    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=1    /38   engine(dev)=ok
+guava          rank=3    /82   engine(dev)=ok
+guava          rank=74   /101  engine(dev)=target type not found
+shardingsphere-elasticjob rank=None /0    engine(dev)=ok
+shenyu         rank=1    /1    engine(dev)=ok
+shenyu         rank=None /9    engine(dev)=target type not found
+shenyu         rank=None /9    engine(dev)=target type not found
+shenyu         rank=None /9    engine(dev)=target type not found
+shenyu         rank=None /9    engine(dev)=target type not found
+shenyu         rank=None /9    engine(dev)=target type not found
+
+Recall@k (bộ xếp hạng, không LLM): R@1=0.20, R@10=0.70, R@3=0.58, R@5=0.66
+Engine trên lớp đích của developer (precondition, P3): {'ok': 311, 'inaccessible_field_write': 2, 'inaccessible_method': 6, 'constructor': 3, 'target type not found': 94, 'target_is_annotation': 2, 'cannot parse source method': 1, 'uses_super': 1, 'anonymous_class_with_self': 9, 'name_clash_in_target': 2}

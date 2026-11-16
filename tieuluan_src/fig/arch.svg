@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="532.8pt" height="187.2pt" viewBox="0 0 532.8 187.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-16T15:43:19.825435</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 187.2 
+L 532.8 187.2 
+L 532.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 21.402646 127.4688 
+L 91.165565 127.4688 
+Q 96.497762 127.4688 96.497762 121.0176 
+L 96.497762 55.4304 
+Q 96.497762 48.9792 91.165565 48.9792 
+L 21.402646 48.9792 
+Q 16.070449 48.9792 16.070449 55.4304 
+L 16.070449 121.0176 
+Q 16.070449 127.4688 21.402646 127.4688 
+z
+" clip-path="url(#p8967395755)" style="fill: #f0efec; stroke: #52514e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 108.050857 127.4688 
+L 177.813776 127.4688 
+Q 183.145973 127.4688 183.145973 121.0176 
+L 183.145973 55.4304 
+Q 183.145973 48.9792 177.813776 48.9792 
+L 108.050857 48.9792 
+Q 102.71866 48.9792 102.71866 55.4304 
+L 102.71866 121.0176 
+Q 102.71866 127.4688 108.050857 127.4688 
+z
+" clip-path="url(#p8967395755)" style="fill: #f0efec; stroke: #52514e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 194.699068 127.4688 
+L 264.461987 127.4688 
+Q 269.794184 127.4688 269.794184 121.0176 
+L 269.794184 55.4304 
+Q 269.794184 48.9792 264.461987 48.9792 
+L 194.699068 48.9792 
+Q 189.366871 48.9792 189.366871 55.4304 
+L 189.366871 121.0176 
+Q 189.366871 127.4688 194.699068 127.4688 
+z
+" clip-path="url(#p8967395755)" style="fill: #cde2fb; stroke: #52514e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 281.347279 127.4688 
+L 351.110198 127.4688 
+Q 356.442395 127.4688 356.442395 121.0176 
+L 356.442395 55.4304 
+Q 356.442395 48.9792 351.110198 48.9792 
+L 281.347279 48.9792 
+Q 276.015082 48.9792 276.015082 55.4304 
+L 276.015082 121.0176 
+Q 276.015082 127.4688 281.347279 127.4688 
+z
+" clip-path="url(#p8967395755)" style="fill: #cde2fb; stroke: #52514e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 367.99549 127.4688 
+L 437.758409 127.4688 
+Q 443.090606 127.4688 443.090606 121.0176 
+L 443.090606 55.4304 
+Q 443.090606 48.9792 437.758409 48.9792 
+L 367.99549 48.9792 
+Q 362.663293 48.9792 362.663293 55.4304 
+L 362.663293 121.0176 
+Q 362.663293 127.4688 367.99549 127.4688 
+z
+" clip-path="url(#p8967395755)" style="fill: #f0efec; stroke: #52514e; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(40.458441 80.370914)">Instance</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(36.428363 90.450748)">(mã trước,</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(25.557543 100.613707)">loại refactoring)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(116.343449 80.294098)">Sinh ứng viên</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(115.058723 90.360572)">+ precondition</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(121.786652 100.713531)">+ xếp hạng</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(198.181543 80.571676)">LLM quyết định</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(198.443535 90.63815)">(JSON: ranking,</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(207.423262 100.704625)">new_name)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(287.206981 80.571676)">Engine tất định</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(301.649207 90.63815)">thực thi</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(285.63577 100.704625)">(static-delegate)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(373.859645 80.431402)">Thang kiểm tra</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(372.940075 90.784361)">parse→cấu trúc</text>
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif'" transform="translate(366.945426 100.850836)">→RM→build+test</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 97.165155 88.224 
+Q 99.608066 88.224 100.597533 88.224 
+" style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 95.797533 85.824 
+L 100.597533 88.224 
+L 95.797533 90.624 
+" style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 183.813366 88.224 
+Q 186.256277 88.224 187.245744 88.224 
+" style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 182.445744 85.824 
+L 187.245744 88.224 
+L 182.445744 90.624 
+" style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 270.461577 88.224 
+Q 272.904488 88.224 273.893955 88.224 
+" style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 269.093955 85.824 
+L 273.893955 88.224 
+L 269.093955 90.624 
+" style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 357.109788 88.224 
+Q 359.552699 88.224 360.542166 88.224 
+" style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 355.742166 85.824 
+L 360.542166 88.224 
+L 355.742166 90.624 
+" style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 402.197637 129.429847 
+Q 317.340834 170.981661 233.789388 130.070218 
+" style="fill: none; stroke: #eb6834; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 237.04489 134.336564 
+L 233.789388 130.070218 
+L 239.155766 130.025625 
+" style="fill: none; stroke: #eb6834; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #52514e" x="317.339613" y="167.7888" transform="rotate(-0 317.339613 167.7888)">trượt → thử ứng viên kế tiếp (≤ 3 lần xác minh); engine không áp dụng được → dự phòng mã LLM</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8967395755">
+   <rect x="12.96" y="12.96" width="444.3498" height="161.28"/>
+  </clipPath>
+ </defs>
+</svg>

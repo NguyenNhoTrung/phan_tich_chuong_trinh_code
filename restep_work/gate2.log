@@ -1,0 +1,177 @@
+== Lượt 1: original A,Acand,B,C,D,Z (trần $2)
+Giới hạn chi phí: $2.0
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1200 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+[1/1200] D    Move Method              lvl=- off=None al=None  $0.000
+[2/1200] Z    Move Method              lvl=- off=None al=None  $0.000
+[3/1200] D    Move Method              lvl=struct off=False al=True  $0.000
+[4/1200] A    Move Method              lvl=struct off=False al=False  $0.002
+[5/1200] Acand Move Method              lvl=struct off=False al=False  $0.006
+[6/1200] Acand Move Method              lvl=- off=None al=None  $0.011
+[7/1200] A    Move Method              lvl=- off=None al=None  $0.024
+[8/1200] B    Move Method              lvl=struct off=False al=True  $0.024
+[9/1200] A    Move Method              lvl=struct off=False al=False  $0.024
+[10/1200] A    Move Method              lvl=struct off=False al=False  $0.027
+[11/1200] Acand Move Method              lvl=struct off=False al=False  $0.027
+[12/1200] C    Move Method              lvl=struct off=False al=False  $0.027
+[13/1200] B    Move Method              lvl=- off=None al=None  $0.028
+[14/1200] C    Move Method              lvl=struct off=False al=True  $0.028
+[15/1200] B    Move Method              lvl=struct off=False al=False  $0.032
+[16/1200] A    Move Method              lvl=parse off=None al=False  $0.033
+[17/1200] Acand Move Method              lvl=struct off=False al=False  $0.033
+[18/1200] Acand Move Method              lvl=struct off=False al=True  $0.035
+[19/1200] D    Move Method              lvl=rm off=False al=True  $0.035
+[20/1200] Z    Move Method              lvl=rm off=False al=False  $0.035
+[21/1200] C    Move Method              lvl=rm off=False al=False  $0.035
+[22/1200] Acand Move Method              lvl=rm off=False al=False  $0.035
+[23/1200] A    Move Method              lvl=parse off=None al=False  $0.037
+[24/1200] B    Move Method              lvl=rm off=False al=True  $0.041
+[25/1200] C    Move Method              lvl=build off=True al=False  $0.041
+[26/1200] D    Move Method              lvl=build off=True al=True  $0.041
+[27/1200] Z    Move Method              lvl=build off=True al=False  $0.041
+[28/1200] A    Move Method              lvl=struct off=False al=False  $0.045
+[29/1200] Acand Move Method              lvl=struct off=False al=True  $0.047
+[30/1200] B    Move Method              lvl=struct off=False al=True  $0.047
+[31/1200] D    Move Method              lvl=struct off=False al=True  $0.047
+[32/1200] A    Move Method              lvl=- off=None al=None  $0.049
+[33/1200] C    Move Method              lvl=struct off=False al=True  $0.051
+[34/1200] Acand Move Method              lvl=struct off=False al=True  $0.054
+[35/1200] B    Move Method              lvl=struct off=False al=True  $0.054
+[36/1200] D    Move Method              lvl=struct off=False al=True  $0.054
+[37/1200] Z    Move Method              lvl=build off=True al=False  $0.054
+[38/1200] A    Move Method              lvl=- off=None al=None  $0.056
+[39/1200] C    Move Method              lvl=struct off=False al=True  $0.059
+[40/1200] D    Move Method              lvl=rm off=False al=True  $0.060
+== Lượt 1: original A,Acand,B,C,D,Z (trần còn lại $1.9492, đã tiêu $0.0508)
+Giới hạn chi phí: $1.9492
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1160 việc mới (đã có 40). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+[1/1160] Acand Extract Method           no candidates for type  $0.000
+[2/1160] Acand Extract Method           no candidates for type  $0.000
+[3/1160] A    Move Method              lvl=parse off=None al=False  $0.001
+[4/1160] Acand Extract Method           no candidates for type  $0.001
+[5/1160] A    Move Method              lvl=parse off=None al=False  $0.005
+[6/1160] Acand Extract Method           no candidates for type  $0.005
+[7/1160] A    Move Method              lvl=parse off=None al=False  $0.006
+[8/1160] A    Move Method              lvl=- off=None al=None  $0.016
+[9/1160] Acand Extract Method           no candidates for type  $0.016
+[10/1160] Acand Move Method              lvl=- off=None al=None  $0.018
+[11/1160] A    Extract Method           lvl=struct off=False al=True  $0.021
+[12/1160] Acand Move Method              lvl=struct off=False al=False  $0.021
+[13/1160] Acand Move Method              lvl=struct off=False al=False  $0.021
+[14/1160] B    Move Method              lvl=parse off=None al=False  $0.026
+[15/1160] Acand Move Method              lvl=struct off=False al=False  $0.026
+[16/1160] A    Move Method              lvl=struct off=False al=False  $0.029
+[17/1160] B    Extract Method           lvl=struct off=False al=False  $0.034
+[18/1160] B    Extract Method           lvl=rm off=False al=True  $0.034
+[19/1160] B    Move Method              lvl=- off=None al=None  $0.035
+[20/1160] A    Extract Method           lvl=rm off=False al=False  $0.037
+[21/1160] B    Move Method              lvl=parse off=None al=False  $0.038
+[22/1160] B    Move Method              lvl=rm off=False al=True  $0.038
+[23/1160] A    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.038
+[24/1160] Acand Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.038
+[25/1160] B    Extract Method           lvl=struct off=False al=False  $0.039
+[26/1160] B    Extract Method           lvl=struct off=False al=False  $0.041
+[27/1160] Acand Move Method              lvl=struct off=False al=True  $0.041
+[28/1160] B    Extract Method           lvl=rm off=False al=True  $0.042
+[29/1160] C    Move Method              lvl=struct off=False al=False  $0.045
+[30/1160] B    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.045
+== Lượt 1: original A,Acand,B,C,D,Z (trần còn lại $1.904, đã tiêu $0.096)
+Giới hạn chi phí: $1.904
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1133 việc mới (đã có 67). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+[1/1133] D    Move Method              lvl=- off=None al=None  $0.000
+[2/1133] D    Move Method              lvl=parse off=None al=False  $0.000
+[3/1133] Z    Extract Method           no engine for type  $0.000
+[4/1133] D    Extract Method           no engine for type  $0.000
+[5/1133] D    Extract Method           no engine for type  $0.000
+[6/1133] D    Extract Method           no engine for type  $0.000
+[7/1133] Z    Extract Method           no engine for type  $0.000
+[8/1133] D    Extract Method           no engine for type  $0.000
+[9/1133] D    Extract Method           no engine for type  $0.000
+[10/1133] A    Move Method              lvl=parse off=None al=False  $0.006
+[11/1133] D    Move Method              lvl=build off=True al=True  $0.006
+[12/1133] C    Extract Method           lvl=struct off=False al=True  $0.006
+[13/1133] B    Move Method              lvl=struct off=False al=True  $0.010
+[14/1133] C    Extract Method           lvl=rm off=False al=False  $0.010
+[15/1133] D    Move Method              lvl=rm off=False al=True  $0.010
+[16/1133] Z    Extract Method           no engine for type  $0.010
+[17/1133] A    Move Method              lvl=rm off=False al=False  $0.010
+[18/1133] Z    Move Method              lvl=rm off=False al=True  $0.010
+[19/1133] C    Move Method              lvl=struct off=False al=True  $0.010
+[20/1133] Z    Move Method              lvl=rm off=False al=False  $0.013
+[21/1133] C    Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/mockito/cb777a24342  $0.014
+[22/1133] Z    Extract Method           no engine for type  $0.014
+[23/1133] Z    Move Method              lvl=- off=None al=None  $0.014
+[24/1133] Z    Move Method              lvl=build off=True al=False  $0.014
+[25/1133] Z    Extract Method           no engine for type  $0.014
+[26/1133] A    Move Method              lvl=rm off=False al=True  $0.014
+[27/1133] A    Extract Method           lvl=struct off=False al=False  $0.016
+[28/1133] C    Move Method              lvl=rm off=False al=False  $0.016
+[29/1133] Acand Move Method              lvl=- off=None al=None  $0.016
+[30/1133] D    Move Method              lvl=struct off=False al=True  $0.016
+[31/1133] B    Move Method              lvl=parse off=None al=False  $0.020
+[32/1133] D    Move Method              lvl=rm off=False al=True  $0.020
+[33/1133] A    Move Method              lvl=parse off=None al=False  $0.022
+[34/1133] Acand Extract Method           no candidates for type  $0.022
+[35/1133] Acand Extract Method           no candidates for type  $0.022
+[36/1133] Acand Extract Method           no candidates for type  $0.022
+[37/1133] C    Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/jadx/dd0006f9156002  $0.022
+[38/1133] Acand Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.023
+[39/1133] Acand Inline Method            no candidates for type  $0.023
+[40/1133] C    Extract Method           lvl=rm off=False al=False  $0.023
+[41/1133] A    Extract Method           lvl=rm off=False al=False  $0.023
+[42/1133] D    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.023
+[43/1133] A    Extract Method           lvl=rm off=False al=False  $0.023
+[44/1133] D    Move Method              INFRA INFRA: resources: OutOfMemoryError: unable to create native thread [log: build_l  $0.023
+[45/1133] A    Inline Method            lvl=rm off=False al=None  $0.023
+[46/1133] A    Extract Method           INFRA INFRA: resources: OutOfMemoryError: unable to create native thread [log: build_l  $0.023
+[47/1133] Acand Extract Method           no candidates for type  $0.023
+[48/1133] C    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.027
+[49/1133] C    Move Method              CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/junit5/_rm/1', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.027
+[50/1133] C    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.028
+[51/1133] Acand Move Method              lvl=struct off=False al=False  $0.028
+[52/1133] C    Move Method              lvl=rm off=False al=True  $0.028
+[53/1133] Acand Extract Method           no candidates for type  $0.028
+[54/1133] B    Move Method              lvl=rm off=False al=True  $0.028
+[55/1133] Z    Move Method              lvl=- off=None al=None  $0.028
+[56/1133] B    Move Method              lvl=rm off=False al=True  $0.029
+[57/1133] B    Extract Method           lvl=struct off=False al=False  $0.031
+[58/1133] D    Move Method              lvl=- off=None al=None  $0.032
+[59/1133] B    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.035
+[60/1133] C    Move Method              lvl=rm off=False al=False  $0.035
+[61/1133] Z    Move Method              lvl=rm off=False al=False  $0.037
+[62/1133] B    Extract Method           lvl=struct off=False al=False  $0.037
+[63/1133] B    Extract Method           lvl=struct off=False al=False  $0.040
+[64/1133] B    Extract Method           lvl=struct off=False al=False  $0.040
+[65/1133] C    Extract Method           lvl=struct off=False al=False  $0.044
+[66/1133] A    Move Method              lvl=struct off=False al=True  $0.044
+[67/1133] Acand Extract And Move Method  no candidates for type  $0.044
+[68/1133] Acand Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.045
+[69/1133] B    Extract Method           lvl=struct off=False al=False  $0.045
+[70/1133] C    Inline Method            lvl=rm off=False al=None  $0.045
+[71/1133] D    Move Method              lvl=struct off=False al=True  $0.047
+[72/1133] A    Move Method              lvl=rm off=False al=True  $0.047
+[73/1133] Acand Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/817a31a1404e  $0.047
+[74/1133] A    Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/mockito/cb777a24342  $0.047
+[75/1133] Acand Move Method              lvl=struct off=False al=True  $0.047
+[76/1133] B    Inline Method            lvl=rm off=False al=None  $0.047
+[77/1133] Acand Move Method              lvl=rm off=False al=True  $0.047
+[78/1133] D    Extract Method           no engine for type  $0.047
+[79/1133] D    Extract Method           no engine for type  $0.047
+[80/1133] D    Extract Method           no engine for type  $0.047
+[81/1133] Z    Move Method              lvl=rm off=False al=False  $0.048
+[82/1133] C    Extract Method           lvl=rm off=False al=False  $0.048
+[83/1133] D    Inline Method            no engine for type  $0.048
+[84/1133] A    Move Method              lvl=rm off=False al=True  $0.048
+[85/1133] C    Extract Method           lvl=rm off=False al=False  $0.050
+[86/1133] Z    Move Method              lvl=- off=None al=None  $0.050
+[87/1133] A    Move Method              lvl=- off=None al=None  $0.053
+[88/1133] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/b6866aaf8a0a  $0.058
+[89/1133] Acand Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.058
+[90/1133] D    Extract Method           no engine for type  $0.058
+[91/1133] B    Move Method              lvl=struct off=False al=True  $0.058
+[92/1133] Z    Extract Method           no engine for type  $0.058
+[93/1133] Z    Extract Method           no engine for type  $0.058
+[94/1133] Z    Extract Method           no engine for type  $0.058
+[95/1133] D    Move Method              lvl=build off=True al=True  $0.058
+[96/1133] D    Extract Method           no engine for type  $0.058
+[97/1133] Z    Inline Method            no engine for type  $0.058
+[98/1133] C    Move Method              INFRA INFRA: resources: OutOfMemoryError: unable to create native thread [log: build_l  $0.058

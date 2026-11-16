@@ -1,0 +1,22 @@
+<section id="swap">
+<div class="head">
+  <p class="eyebrow">RQ2 · Thiết kế hoán đổi</p>
+  <h2>Đổi người quyết định × người thực thi</h2>
+</div>
+<table style="font-size:27px;">
+  <thead>
+    <tr><th style="width:12%;">Nhánh</th><th style="width:28%;">Ai quyết định</th><th style="width:26%;">Ai thực thi</th><th>Vai trò</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="hi"><b>A</b></td><td>LLM</td><td>LLM</td><td>Simple prompt của paper</td></tr>
+    <tr><td>B</td><td>Developer</td><td>LLM</td><td>Quyết định đúng, LLM viết mã?</td></tr>
+    <tr style="background:var(--paper-2);"><td class="hi"><b>C</b></td><td><b>LLM</b></td><td><b>Engine</b></td><td class="hi"><b>ReStep</b></td></tr>
+    <tr><td>D</td><td>Developer</td><td>Engine</td><td>Trần engine (chẩn đoán)</td></tr>
+    <tr><td>Z</td><td>Heuristic (top-1)</td><td>Engine</td><td>Baseline không dùng LLM</td></tr>
+    <tr><td>CFL</td><td>LLM</td><td>LLM + phản hồi compiler</td><td>Baseline vòng lặp (≤ 3 vòng)</td></tr>
+  </tbody>
+</table>
+<p class="small" style="margin-top:32px;">B và D dùng đáp án của developer nên <b>chỉ để chẩn đoán</b>, không phải phương pháp cạnh tranh.</p>
+<div class="footer"><span>7 nhánh trên cùng instance</span><span class="pg"></span></div>
+<aside>Thiết kế cốt lõi: tách vai trò quyết định và thực thi. A là simple prompt gốc. C là ReStep: LLM quyết định, engine thực thi. B và D đưa đáp án developer vào để chẩn đoán trần. Z là heuristic không LLM. CFL là vòng lặp phản hồi compiler. So sánh chéo các nhánh này cho biết nút thắt nằm ở đâu.</aside>
+</section>

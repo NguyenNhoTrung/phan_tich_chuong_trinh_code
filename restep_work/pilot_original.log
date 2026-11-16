@@ -1,0 +1,38 @@
+Giới hạn chi phí: $19.482
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1600 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+[1/1600] Acand Extract Method           no candidates for type  $0.000
+[2/1600] Acand Extract Method           no candidates for type  $0.000
+[3/1600] Acand Extract Method           no candidates for type  $0.000
+[4/1600] Acand Extract Method           no candidates for type  $0.000
+[5/1600] Acand Extract Method           no candidates for type  $0.000
+[6/1600] A    Move Method              lvl=- off=False al=None  $0.000
+[7/1600] A    Move Method              lvl=parse off=False al=False  $0.000
+[8/1600] B    Move Method              lvl=parse off=False al=False  $0.000
+[9/1600] A    Move Method              lvl=parse off=False al=False  $0.000
+[10/1600] A    Move Method              lvl=struct off=False al=False  $0.000
+[11/1600] A    Move Method              lvl=parse off=False al=False  $0.001
+[12/1600] Acand Move Method              lvl=struct off=False al=False  $0.001
+[13/1600] Acand Move Method              lvl=- off=False al=None  $0.003
+[14/1600] B    Move Method              lvl=parse off=False al=False  $0.003
+[15/1600] Acand Move Method              lvl=struct off=False al=False  $0.003
+[16/1600] A    Move Method              lvl=struct off=False al=False  $0.003
+[17/1600] A    Extract Method           lvl=struct off=False al=True  $0.003
+[18/1600] Acand Move Method              lvl=struct off=False al=False  $0.003
+[19/1600] B    Move Method              lvl=rm off=False al=True  $0.003
+[20/1600] A    Move Method              lvl=rm off=False al=True  $0.003
+[21/1600] B    Extract Method           lvl=rm off=False al=True  $0.003
+[22/1600] B    Extract Method           lvl=struct off=False al=False  $0.003
+[23/1600] B    Move Method              lvl=struct off=False al=False  $0.003
+[24/1600] A    Move Method              lvl=rm off=False al=False  $0.003
+[25/1600] B    Move Method              lvl=rm off=False al=True  $0.003
+[26/1600] Acand Move Method              lvl=struct off=False al=False  $0.003
+[27/1600] B    Move Method              lvl=- off=False al=None  $0.006
+[28/1600] A    Extract Method           lvl=rm off=False al=False  $0.008
+[29/1600] B    Extract Method           lvl=struct off=False al=False  $0.008
+[30/1600] A    Extract Method           lvl=rm off=False al=False  $0.008
+[31/1600] C    Extract Method           lvl=struct off=False al=True  $0.013
+[32/1600] C    Move Method              lvl=struct off=False al=False  $0.013
+[33/1600] B    Extract Method           lvl=struct off=False al=False  $0.013
+[34/1600] B    Move Method              lvl=struct off=False al=True  $0.013
+[35/1600] A    Move Method              lvl=struct off=False al=False  $0.013
+[36/1600] D    Move Method              lvl=- off=False al=None  $0.013

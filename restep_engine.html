@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ReStep Engine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single-column explainer with code panels */
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d2e;
+  --surface2: #242740;
+  --border: #2e3251;
+  --fg: #e2e4f0;
+  --fg-muted: #8890b0;
+  --accent: #6c8ef7;
+  --accent-soft: rgba(108,142,247,0.12);
+  --green: #4ade80;
+  --green-soft: rgba(74,222,128,0.12);
+  --red: #f87171;
+  --red-soft: rgba(248,113,113,0.12);
+  --yellow: #fbbf24;
+  --yellow-soft: rgba(251,191,36,0.1);
+  --code-bg: #0a0d16;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f8f9ff;
+    --surface: #ffffff;
+    --surface2: #eef0f8;
+    --border: #d4d8f0;
+    --fg: #1a1d2e;
+    --fg-muted: #666a90;
+    --accent: #3d5ed4;
+    --accent-soft: rgba(61,94,212,0.08);
+    --green: #15803d;
+    --green-soft: rgba(21,128,61,0.08);
+    --red: #dc2626;
+    --red-soft: rgba(220,38,38,0.08);
+    --yellow: #b45309;
+    --yellow-soft: rgba(180,83,9,0.08);
+    --code-bg: #f0f2fc;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f8f9ff;
+  --surface: #ffffff;
+  --surface2: #eef0f8;
+  --border: #d4d8f0;
+  --fg: #1a1d2e;
+  --fg-muted: #666a90;
+  --accent: #3d5ed4;
+  --accent-soft: rgba(61,94,212,0.08);
+  --green: #15803d;
+  --green-soft: rgba(21,128,61,0.08);
+  --red: #dc2626;
+  --red-soft: rgba(220,38,38,0.08);
+  --yellow: #b45309;
+  --yellow-soft: rgba(180,83,9,0.08);
+  --code-bg: #f0f2fc;
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left,0px));
+  padding-right: max(16px, env(safe-area-inset-right,0px));
+  padding-block: 32px;
+}
+.container { max-width: 860px; margin: 0 auto; }
+h1 { font-size: clamp(1.5rem,3vw,2.1rem); font-weight: 700; margin: 0 0 4px; letter-spacing:-0.02em; color: var(--fg); }
+.subtitle { color: var(--fg-muted); font-size: 0.95rem; margin: 0 0 36px; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 36px 0 12px; color: var(--accent); letter-spacing: 0.01em; text-transform: uppercase; font-size: 0.75rem; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.82em; background: var(--surface2); padding: 1px 5px; border-radius: 3px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.flow {
+  display: flex; flex-wrap: wrap; gap: 0; align-items: stretch;
+  margin: 20px 0;
+}
+.flow-step {
+  flex: 1; min-width: 120px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  position: relative;
+  text-align: center;
+}
+.flow-step + .flow-step { margin-left: 6px; }
+.flow-step .step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+.flow-step .step-title { font-weight: 600; font-size: 0.85rem; color: var(--fg); }
+.flow-step .step-desc { font-size: 0.75rem; color: var(--fg-muted); margin-top: 4px; }
+.arrow { align-self: center; color: var(--fg-muted); font-size: 1.1rem; padding: 0 2px; flex-shrink: 0; }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 600; font-family: 'JetBrains Mono',monospace;
+  vertical-align: middle; margin-left: 6px;
+}
+.badge-green { background: var(--green-soft); color: var(--green); }
+.badge-red { background: var(--red-soft); color: var(--red); }
+.badge-yellow { background: var(--yellow-soft); color: var(--yellow); }
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
+
+pre {
+  margin: 0;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--fg);
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:620px){ .two-col{grid-template-columns:1fr;} .flow{flex-direction:column;} .flow-step+.flow-step{margin-left:0;margin-top:6px;} }
+.label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--fg-muted); margin-bottom:6px; }
+.result-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
+.result-row:last-child{border:none}
+.arm-name { font-family:'JetBrains Mono',monospace; font-weight:600; font-size:0.82rem; min-width:60px; }
+.level-bar { display:flex; gap:4px; flex:1; }
+.lv { padding:3px 8px; border-radius:4px; font-size:0.72rem; font-family:'JetBrains Mono',monospace; font-weight:600; }
+.lv-pass { background:var(--green-soft); color:var(--green); }
+.lv-fail { background:var(--red-soft); color:var(--red); }
+.lv-skip { background:var(--surface2); color:var(--fg-muted); }
+.msg { font-size:0.78rem; color:var(--fg-muted); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.section-divider { border:none; border-top:1px solid var(--border); margin:36px 0; }
+.note { background:var(--accent-soft); border-left:3px solid var(--accent); padding:10px 14px; border-radius:0 6px 6px 0; font-size:0.88rem; margin:12px 0; }
+.phase-block { border-left:3px solid var(--border); padding-left:16px; margin:12px 0; }
+.phase-block.active { border-color: var(--accent); }
+.inline-code-block { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:12px 16px; font-family:'JetBrains Mono',monospace; font-size:0.78rem; line-height:1.6; color:var(--fg); overflow-x:auto; margin:8px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>ReStep Engine — SD-Move</h1>
+<p class="subtitle">Phân tích cơ chế engine và sample thành công từ benchmark guava</p>
+
+<!-- ===== 1. TỔNG QUAN ===== -->
+<h2>Tổng quan kiến trúc</h2>
+<p>ReStep (nhánh <strong>C</strong>) kết hợp <em>LLM quyết định đích</em> và <em>engine tất định thực thi</em>. Engine áp dụng giao ước <strong>static-delegate (SD)</strong>: method chuyển đến lớp đích thành <code>public static</code>, thân gốc thay bằng delegate gọi sang.</p>
+
+<div class="flow">
+  <div class="flow-step">
+    <span class="step-num">STEP 1</span>
+    <div class="step-title">Enumerate</div>
+    <div class="step-desc">Liệt kê & xếp hạng lớp đích (scoring + heuristic)</div>
+  </div>
+  <div class="arrow">›</div>
+  <div class="flow-step">
+    <span class="step-num">STEP 2</span>
+    <div class="step-title">LLM Decide</div>
+    <div class="step-desc">LLM chọn thứ tự từ danh sách ứng viên khả thi</div>
+  </div>
+  <div class="arrow">›</div>
+  <div class="flow-step">
+    <span class="step-num">STEP 3</span>
+    <div class="step-title">sd_move()</div>
+    <div class="step-desc">Engine sinh mã tất định, không dùng LLM</div>
+  </div>
+  <div class="arrow">›</div>
+  <div class="flow-step">
+    <span class="step-num">STEP 4</span>
+    <div class="step-title">Verify</div>
+    <div class="step-desc">L0→L1→L2→L3: parse, struct, RM, build</div>
+  </div>
+</div>
+
+<div class="note">
+  Nhánh <strong>Z</strong> (không dùng LLM) = chỉ bước 1 + 3 + 4 với heuristic ranker. Đây là nhánh <strong>thành công</strong> trong sample dưới đây.
+</div>
+
+<!-- ===== 2. SAMPLE THÀNH CÔNG ===== -->
+<hr class="section-divider">
+<h2>Sample thành công</h2>
+
+<div class="card">
+  <div class="label">Instance</div>
+  <code style="font-size:0.8rem">guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_144_156__235_247</code>
+  <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap">
+    <span class="badge badge-accent">Move Method</span>
+    <span class="badge badge-green">official = true</span>
+    <span class="badge badge-accent">arm = Z</span>
+    <span class="badge badge-yellow">R@1 = 1 / 38 ứng viên</span>
+  </div>
+</div>
+
+<h3>Kết quả theo từng nhánh</h3>
+<div class="card" style="padding:12px 20px">
+  <div class="result-row">
+    <div class="arm-name">Z <span class="badge badge-green">✓</span></div>
+    <div class="level-bar">
+      <span class="lv lv-pass">parse</span><span class="lv lv-pass">struct</span><span class="lv lv-pass">rm</span><span class="lv lv-pass">build</span>
+    </div>
+    <div class="msg">Heuristic ranker + engine, 0 LLM call, 85s build (cached)</div>
+  </div>
+  <div class="result-row">
+    <div class="arm-name">A</div>
+    <div class="level-bar">
+      <span class="lv lv-pass">parse</span><span class="lv lv-pass">struct</span><span class="lv lv-pass">rm</span><span class="lv lv-pass">build</span>
+    </div>
+    <div class="msg">LLM tự sinh, build cached — may mắn chọn đúng file (không aligned)</div>
+  </div>
+  <div class="result-row">
+    <div class="arm-name">C</div>
+    <div class="level-bar">
+      <span class="lv lv-pass">parse</span><span class="lv lv-pass">struct</span><span class="lv lv-fail">rm</span><span class="lv lv-skip">—</span>
+    </div>
+    <div class="msg">Engine chạy 3 ứng viên, cả 3 không qua RM (inherited_member_guess)</div>
+  </div>
+  <div class="result-row">
+    <div class="arm-name">D</div>
+    <div class="level-bar">
+      <span class="lv lv-pass">parse</span><span class="lv lv-pass">struct</span><span class="lv lv-fail">rm</span><span class="lv lv-skip">—</span>
+    </div>
+    <div class="msg">Engine + quyết định dev → RM không nhận ra (cùng vấn đề)</div>
+  </div>
+  <div class="result-row">
+    <div class="arm-name">B/Acand</div>
+    <div class="level-bar">
+      <span class="lv lv-pass">parse</span><span class="lv lv-pass">struct</span><span class="lv lv-fail">rm</span><span class="lv lv-skip">—</span>
+    </div>
+    <div class="msg">LLM tự sinh, chọn sai file hoặc sai tham số</div>
+  </div>
+</div>
+
+<!-- ===== 3. ĐẦU RA CỦA ENGINE ===== -->
+<hr class="section-divider">
+<h2>Đầu ra engine — 3 trường theo giao ước prompt</h2>
+
+<p><strong>Method gốc</strong> (<code>removeEdge_orderMismatch</code> trong <code>AbstractDirectedGraphTest</code>) dùng <code>assume()</code>, <code>putEdge()</code>... là thành viên instance được kế thừa. Engine phát hiện qua <code>inherited_member_guess</code> và truyền <code>self</code>.</p>
+
+<div class="label" style="margin-top:16px">Khối 1 — target_file_path</div>
+<div class="inline-code-block">android/guava-tests/test/com/google/common/graph/ConfigurableSimpleUndirectedGraphTest.java</div>
+
+<div class="label" style="margin-top:14px">Khối 2 — moved_code (đặt vào lớp đích)</div>
+<pre>public static void removeEdge_orderMismatch(
+        com.google.common.graph.AbstractDirectedGraphTest self) {
+    // "this" → "self"; thành viên instance thành self.xxx
+    assume().that(self.graphIsMutable()).isTrue();
+
+    self.putEdge(N1, N2);
+    EndpointPair&lt;Integer&gt; endpoints = EndpointPair.unordered(N1, N2);
+    try {
+        self.graphAsMutableGraph.removeEdge(endpoints);
+        fail("Expected IllegalArgumentException: " + ENDPOINTS_MISMATCH);
+    } catch (IllegalArgumentException e) {
+        assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    }
+}</pre>
+
+<div class="label" style="margin-top:14px">Khối 3 — refactored_code (delegate ở lớp nguồn)</div>
+<pre>@Test
+public void removeEdge_orderMismatch() {
+    // thân cũ → gọi FQN để khỏi sửa import
+    com.google.common.graph.ConfigurableSimpleUndirectedGraphTest
+        .removeEdge_orderMismatch(this);
+}</pre>
+
+<div class="label" style="margin-top:14px">extra_target_imports (engine tự suy)</div>
+<pre>import static com.google.common.graph.GraphConstants.ENDPOINTS_MISMATCH;
+import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.TruthJUnit.assume;
+import static org.junit.Assert.fail;</pre>
+
+<!-- ===== 4. GIẢI PHẪU sd_move() ===== -->
+<hr class="section-divider">
+<h2>Giải phẫu hàm <code>sd_move()</code> — engine.py</h2>
+
+<div class="phase-block active">
+  <h3>Pha 1 — Tiền điều kiện phía nguồn</h3>
+  <p>Từ chối constructor, method <code>abstract</code>, dùng <code>super</code>, method interface không có <code>static/default</code>, <code>synchronized</code> (ghi flag), <code>@Override</code> (ghi flag nhưng vẫn tiếp).</p>
+</div>
+
+<div class="phase-block active">
+  <h3>Pha 2 — Tiền điều kiện phía đích</h3>
+  <p>File đích phải tồn tại; kiểu nhận phải tìm được trong file; không được là <code>@interface</code>; không được có method cùng tên &amp; arity xung đột; không được là chính lớp nguồn; không được move từ <code>main</code> sang <code>test</code>.</p>
+</div>
+
+<div class="phase-block active">
+  <h3>Pha 3 — Phân tích tham chiếu (trái tim engine)</h3>
+  <p>Duyệt <code>unqualified_refs(m)</code> — mọi định danh không có qualifier trong thân method. Với mỗi ref:</p>
+  <ul style="margin:8px 0; padding-left:20px; color:var(--fg-muted)">
+    <li style="margin-bottom:4px"><strong style="color:var(--fg)">Static member của A</strong> → prefix <code>A.</code></li>
+    <li style="margin-bottom:4px"><strong style="color:var(--fg)">Instance member của A, có thể truy cập từ B</strong> → thêm <code>self.</code>, đặt <code>needs_self=True</code></li>
+    <li style="margin-bottom:4px"><strong style="color:var(--fg)">Private field, chỉ đọc</strong> → nâng thành tham số bổ sung (<code>lifted[]</code>)</li>
+    <li style="margin-bottom:4px"><strong style="color:var(--fg)">Private helper method</strong> → truyền method reference qua functional interface (<code>lifted_fns[]</code>)</li>
+    <li style="margin-bottom:4px"><strong style="color:var(--fg)">Thành viên kế thừa (class extends)</strong> → <code>inherited_member_guess</code>, tiếp tục</li>
+    <li style="margin-bottom:4px"><strong style="color:var(--fg)">Inaccessible &amp; write</strong> → từ chối với lý do cụ thể</li>
+  </ul>
+  <p>Dùng <code>this</code>-literal → scan thêm, từ chối nếu là <code>this(...)</code> (gọi constructor khác).</p>
+</div>
+
+<div class="phase-block active">
+  <h3>Pha 4 — Dựng mã đầu ra</h3>
+  <div class="two-col">
+    <div>
+      <div class="label">moved_code — method mới tại B</div>
+      <div class="inline-code-block" style="font-size:0.75rem">public static [TypeParams] RetType name(
+  [A self,]       // nếu needs_self
+  ...params,      // tham số gốc (non-varargs trước)
+  [FieldType f,]  // lifted fields
+  [FI fn,]        // lifted helpers
+  [T... va]       // varargs sau cùng
+) { ...body đã rewrite... }</div>
+    </div>
+    <div>
+      <div class="label">refactored_code — delegate tại A</div>
+      <div class="inline-code-block" style="font-size:0.75rem">@OriginalAnnotations
+RetType name(params) {
+  [return] pkg.B.name(
+    [this,] ...args, [fields,] [refs]
+  );
+  // dùng FQN để không sửa import A
+}</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 5. THANG KIỂM TRA ===== -->
+<hr class="section-divider">
+<h2>Thang kiểm tra harness.py — 4 tầng</h2>
+
+<div class="card" style="padding:14px 20px">
+  <div class="result-row">
+    <div class="arm-name" style="min-width:40px">L0</div>
+    <div style="min-width:70px; font-weight:600; font-size:0.85rem">parse</div>
+    <div class="msg" style="color:var(--fg); white-space:normal">Tách 3 khối <code>####</code>, kiểm tra <code>public static</code>, tên method có trong delegate</div>
+    <div><span class="badge badge-green">~0s</span></div>
+  </div>
+  <div class="result-row">
+    <div class="arm-name" style="min-width:40px">L1</div>
+    <div style="min-width:70px; font-weight:600; font-size:0.85rem">struct</div>
+    <div class="msg" style="color:var(--fg); white-space:normal">File đích tồn tại, dấu ngoặc cân bằng, không move main→test</div>
+    <div><span class="badge badge-green">~0s</span></div>
+  </div>
+  <div class="result-row">
+    <div class="arm-name" style="min-width:40px">L2</div>
+    <div style="min-width:70px; font-weight:600; font-size:0.85rem">rm</div>
+    <div class="msg" style="color:var(--fg); white-space:normal">RefactoringMiner <code>-spr</code> / <code>-scr</code> nhận đúng loại refactoring</div>
+    <div><span class="badge badge-yellow">5–30s</span></div>
+  </div>
+  <div class="result-row">
+    <div class="arm-name" style="min-width:40px">L3</div>
+    <div style="min-width:70px; font-weight:600; font-size:0.85rem">build</div>
+    <div class="msg" style="color:var(--fg); white-space:normal">Compile + chạy test qua (<code>compileCommand</code> từ benchmark); cache theo SHA256 của patch</div>
+    <div><span class="badge badge-red">~phút</span></div>
+  </div>
+</div>
+<p style="font-size:0.85rem; color:var(--fg-muted)">Cổng chính thức = L2 ∧ L3. Thất bại ở L0/L1/L2 đã được tính là <code>official=false</code>, không phải "chưa biết".</p>
+
+<!-- ===== 6. XẾP HẠNG ỨNG VIÊN ===== -->
+<hr class="section-divider">
+<h2>Bộ xếp hạng ứng viên — engine.py <code>enumerate_candidates()</code></h2>
+
+<div class="two-col">
+  <div class="card" style="margin-bottom:0">
+    <div class="label">Tín hiệu được tính điểm</div>
+    <table style="width:100%; border-collapse:collapse; font-size:0.82rem">
+      <tr style="color:var(--fg-muted); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em">
+        <td style="padding:4px 0">Tín hiệu</td><td style="padding:4px 0; text-align:right">Trọng số</td>
+      </tr>
+      <tr><td style="padding:3px 0">Nhắc tới trong body</td><td style="text-align:right; font-family:monospace">1.0</td></tr>
+      <tr><td>Là kiểu tham số</td><td style="text-align:right; font-family:monospace">2.0</td></tr>
+      <tr><td>Là kiểu field dùng</td><td style="text-align:right; font-family:monospace">1.5</td></tr>
+      <tr><td>Là lớp được gọi (invoked)</td><td style="text-align:right; font-family:monospace">2.5</td></tr>
+      <tr><td>Cùng package</td><td style="text-align:right; font-family:monospace">0.7</td></tr>
+      <tr><td>Là kiểu trả về</td><td style="text-align:right; font-family:monospace">0.8</td></tr>
+      <tr><td>Là superclass</td><td style="text-align:right; font-family:monospace">2.0</td></tr>
+      <tr><td>Là subclass</td><td style="text-align:right; font-family:monospace">1.5</td></tr>
+      <tr><td>Test của lớp được nhắc</td><td style="text-align:right; font-family:monospace">3.0</td></tr>
+    </table>
+  </div>
+  <div class="card" style="margin-bottom:0">
+    <div class="label">Tại sao Z xếp đúng R@1 cho sample này</div>
+    <p style="font-size:0.85rem; margin:0"><code>removeEdge_orderMismatch</code> dùng <code>putEdge(N1,N2)</code>, <code>graphAsMutableGraph</code>... — các tên đó xuất hiện trong file undirected test <em>nhiều nhất</em> trong cùng package. Score cộng "body_mentions" (N1,N2,putEdge) + "same_package" đủ để vượt 37 ứng viên còn lại.</p>
+    <div style="margin-top:10px; padding:8px 10px; background:var(--green-soft); border-radius:6px; font-size:0.82rem; color:var(--green)">
+      Rank 1 / 38 ứng viên → engine thử ngay → build pass ✓
+    </div>
+  </div>
+</div>
+
+<!-- ===== 7. VÌ SAO C THẤT BẠI ===== -->
+<hr class="section-divider">
+<h2>Vì sao nhánh C thất bại với instance này?</h2>
+
+<div class="card">
+  <p><strong>C</strong> gọi engine với 3 ứng viên theo thứ tự LLM chọn. Cả 3 đều nhận flag <code>inherited_member_guess</code>: method dùng <code>assume()</code>, <code>putEdge()</code>... không tìm thấy trong <code>members</code> của lớp nguồn vì chúng được <em>kế thừa</em> (lớp nguồn <code>extends</code>). Engine tiếp tục và sinh mã, nhưng RefactoringMiner từ chối vì pattern không khớp với giao ước nó nhận diện.</p>
+  <p>Nhánh Z lại thành công vì dùng <strong>file đích khác</strong> (<code>UndirectedGraphTest</code> thay vì <code>DirectedGraphTest</code>) — cũng qua engine với cùng flag, nhưng RM chấp nhận pattern di chuyển sang lớp <em>undirected</em>. Đây là tình huống mà heuristic ranker chọn đúng còn LLM lại chọn sai.</p>
+</div>
+
+</div><!-- /.container -->
+</body>
+</html>

@@ -1,0 +1,27 @@
+<section id="restep">
+<div class="head">
+  <p class="eyebrow">ReStep · Cơ chế</p>
+  <h2>LLM chỉ quyết định — engine tất định thực thi</h2>
+</div>
+<div style="display:flex; gap:24px; align-items:stretch; margin-top:12px;">
+  <div class="card" style="flex:1; border-top-color:var(--teal);">
+    <p class="pill">1 · Ứng viên</p>
+    <p>Lớp trong kiểu tham số, field, kiểu truy cập, cùng package. Lọc bằng <b>precondition</b> của engine.</p>
+  </div>
+  <div class="card" style="flex:1; border-top-color:var(--teal);">
+    <p class="pill">2 · LLM quyết định</p>
+    <p>Chọn trong tập ứng viên đã kiểm tra, trả về JSON: <b>ranking</b> + new_name. ~1 lời gọi.</p>
+  </div>
+  <div class="card" style="flex:1; border-top-color:var(--teal);">
+    <p class="pill">3 · Engine thực thi</p>
+    <p>Sao chép method sang lớp đích <b>public static</b>, viết lại this/self, thêm import, thay bằng delegate.</p>
+  </div>
+  <div class="card" style="flex:1; border-top-color:var(--teal);">
+    <p class="pill">4 · Kiểm theo bước</p>
+    <p>parse → cấu trúc → RefactoringMiner → build + test. Dự phòng về đầu ra LLM khi engine bó tay.</p>
+  </div>
+</div>
+<p class="body" style="margin-top:44px; max-width:1580px;">Đường đi trên 1.099 bài: <b style="color:var(--teal);">engine 346</b> · dự phòng 85 · chưa có engine cho loại đó (Extract, Inline) 668.</p>
+<div class="footer"><span>Engine static-delegate · kiểm tra theo thang</span><span class="pg"></span></div>
+<aside>ReStep bốn bước: dựng tập ứng viên đã qua precondition; LLM chỉ xếp hạng trong tập đó bằng một lời gọi; engine tất định thực thi biến đổi static-delegate; rồi kiểm tra theo thang parse đến build+test. Khi engine không áp dụng được, hoặc với Extract/Inline chưa có engine, ReStep dùng đầu ra LLM qua cùng thang kiểm tra.</aside>
+</section>

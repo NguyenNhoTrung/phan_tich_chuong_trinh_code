@@ -1,0 +1,64 @@
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract And Move Method  ours=None  pub=False moved/extracted method must be public static
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=None  pub=False target file equals source file
+Move Method              ours=False pub=False RM did not detect Move Method
+Move Method              ours=True  pub=True  RM detected Move Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=None  pub=False target file equals source file
+Move And Rename Method   ours=False pub=False RM did not detect Move And Rename Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=None  pub=False target file equals source file
+Move Method              ours=None  pub=False target file equals source file
+Move Method              ours=False pub=False RM did not detect Move Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=None  pub=False target file does not exist
+Move And Inline Method   ours=None  pub=False type Move And Inline Method not supported by official harness (always fails)
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Inline Method            ours=True  pub=True  RM detected Inline Method
+Extract Method           ours=False pub=False RM did not detect Extract Method
+Extract Method           ours=False pub=False RM did not detect Extract Method
+Extract And Move Method  ours=None  pub=False invalid target path: public class TypeUtils {
+    public static JTypeMirror unbox(JPrimiti
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=True  pub=True  RM detected Move Method
+Inline Method            ours=True  pub=True  RM detected Inline Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract Method           ours=False pub=False RM did not detect Extract Method
+Extract Method           ours=None  pub=True  unbalanced braces in src/test/java/org/apache/commons/io/IOUtilsTest.java
+Extract Method           ours=True  pub=False RM detected Extract Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=False pub=False RM did not detect Move Method
+Move Method              ours=None  pub=False target file equals source file
+Inline Method            ours=False pub=False RM did not detect Inline Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=True  pub=True  RM detected Move Method
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Inline Method            ours=True  pub=True  RM detected Inline Method
+Extract And Move Method  ours=None  pub=False target file does not exist
+Move Method              ours=None  pub=False target file does not exist
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=None  pub=False target file does not exist
+Move Method              ours=None  pub=False target file does not exist
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract Method           ours=False pub=False RM did not detect Extract Method
+Extract And Move Method  ours=None  pub=False target file does not exist
+Inline Method            ours=True  pub=True  RM detected Inline Method
+Inline Method            ours=True  pub=True  RM detected Inline Method
+Move Method              ours=True  pub=True  RM detected Move Method
+Move Method              ours=True  pub=True  RM detected Move Method
+Inline Method            ours=True  pub=True  RM detected Inline Method
+Extract And Move Method  ours=True  pub=True  RM detected Extract And Move Method
+Move And Inline Method   ours=None  pub=False type Move And Inline Method not supported by official harness (always fails)
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Move Method              ours=None  pub=False target file does not exist
+Extract Method           ours=True  pub=True  RM detected Extract Method
+Extract Method           ours=False pub=False RM did not detect Extract Method
+
+Khớp RM: 58/60; ours+/pub- = 1, ours-/pub+ = 1
+Chi tiết: /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/audit_harness.jsonl. Lệch ours-/pub+ cao => harness này chặt hơn bản gốc; phải giải thích trước khi so.

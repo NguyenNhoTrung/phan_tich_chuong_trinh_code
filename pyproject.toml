@@ -1,0 +1,24 @@
+[project]
+name = "restep-pilot"
+version = "0.1.0"
+description = "ReStep pilot: LLM refactoring trên SWE-Refactor (gọi LLM qua OpenRouter)"
+requires-python = ">=3.10"
+dependencies = [
+    "scipy>=1.11",
+]
+
+[project.scripts]
+restep = "restep_pilot.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["restep_pilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["restep_pilot/tests"]

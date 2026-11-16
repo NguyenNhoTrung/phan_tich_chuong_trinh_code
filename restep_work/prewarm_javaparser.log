@@ -1,0 +1,23 @@
+1 project, 38 cặp (commit, JDK); đã xong 17
+[1/21] javaparser 5edf7f789a JDK17 OK 109.4s
+[2/21] javaparser b51475acfe JDK17 OK 120.7s
+[3/21] javaparser b29da5219d JDK17 OK 123.7s
+[4/21] javaparser b79893b578 JDK17 OK 124.2s
+[5/21] javaparser e762b5fa3c JDK17 OK 124.9s
+[6/21] javaparser 02410715ba JDK17 OK 125.1s
+[7/21] javaparser 83b79641a2 JDK17 OK 126.5s
+[8/21] javaparser 3daaa9d9f7 JDK17 OK 127.6s
+[9/21] javaparser 49b57b16d7 JDK17 OK 131.7s
+[10/21] javaparser 31b27173d6 JDK17 OK 134.1s
+[11/21] javaparser 454cc57596 JDK17 OK 135.5s
+[12/21] javaparser 74aca9e35b JDK17 OK 135.5s
+[13/21] javaparser dd2b34227b JDK17 OK 136.9s
+[14/21] javaparser 06eb6207be JDK17 OK 137.3s
+[15/21] javaparser 7c374da8e9 JDK17 OK 137.9s
+[16/21] javaparser e62d2a6de9 JDK17 OK 138.8s
+[17/21] javaparser a4e041df0b JDK17 OK 194.2s
+[18/21] javaparser 378978de5b JDK17 OK 266.8s
+[19/21] javaparser b4453a6986 JDK1.8 OK 313.7s
+[20/21] javaparser 11ed01dee1 JDK1.8 OK 367.0s
+[21/21] javaparser 0e3dcbe915 JDK17 OK 407.7s
+== 21 OK, 0 FAIL

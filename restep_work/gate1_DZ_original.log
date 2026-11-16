@@ -1,0 +1,223 @@
+431 instance × ['D', 'Z'] -> 862 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+[1/862] D    Move Method              lvl=- off=None al=None  $0.000
+[2/862] Z    Move Method              lvl=- off=None al=None  $0.000
+[3/862] D    Move Method              lvl=struct off=False al=True  $0.000
+[4/862] D    Move Method              lvl=- off=None al=None  $0.000
+[5/862] Z    Move Method              lvl=- off=None al=None  $0.000
+[6/862] D    Move Method              lvl=struct off=False al=True  $0.000
+[7/862] Z    Move Method              lvl=rm off=False al=False  $0.000
+[8/862] Z    Move Method              lvl=rm off=False al=False  $0.000
+[9/862] Z    Move Method              lvl=rm off=False al=False  $0.000
+[10/862] Z    Move And Rename Method   lvl=- off=None al=None  $0.000
+431 instance × ['D', 'Z'] -> 852 việc mới (đã có 10). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+[1/852] D    Move Method              lvl=- off=None al=None  $0.000
+[2/852] D    Move Method              lvl=- off=None al=None  $0.000
+[3/852] D    Move Method              lvl=- off=None al=None  $0.000
+[4/852] D    Move Method              lvl=- off=None al=None  $0.000
+[5/852] Z    Move Method              lvl=- off=None al=None  $0.000
+[6/852] D    Move And Rename Method   lvl=parse off=None al=True  $0.000
+[7/852] D    Move Method              lvl=struct off=False al=True  $0.000
+[8/852] D    Move Method              lvl=- off=None al=None  $0.000
+[9/852] D    Move Method              lvl=parse off=None al=False  $0.000
+[10/852] Z    Move Method              lvl=- off=None al=None  $0.000
+[11/852] Z    Move Method              lvl=- off=None al=None  $0.000
+[12/852] D    Move Method              lvl=rm off=False al=True  $0.000
+[13/852] Z    Move And Rename Method   lvl=- off=None al=None  $0.000
+[14/852] Z    Move And Rename Method   lvl=- off=None al=None  $0.000
+[15/852] Z    Move Method              lvl=rm off=False al=False  $0.000
+[16/852] D    Move Method              lvl=rm off=False al=True  $0.000
+[17/852] D    Move Method              lvl=rm off=False al=True  $0.000
+[18/852] Z    Move Method              lvl=rm off=False al=False  $0.000
+[19/852] D    Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
+[20/852] D    Move Method              lvl=parse off=None al=True  $0.000
+[21/852] D    Move Method              lvl=- off=None al=None  $0.000
+[22/852] D    Move Method              lvl=build off=True al=True  $0.000
+[23/852] Z    Move Method              lvl=build off=True al=False  $0.000
+[24/852] D    Move Method              lvl=build off=True al=True  $0.000
+[25/852] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/9800b2293492  $0.000
+[26/852] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/0c4a7f321f71  $0.000
+[27/852] D    Move Method              lvl=rm off=False al=True  $0.000
+[28/852] D    Move Method              lvl=- off=None al=None  $0.000
+[29/852] D    Move Method              lvl=parse off=None al=False  $0.000
+[30/852] D    Move Method              INFRA INFRA: network: Could not transfer artifact [log: build_logs/pmd/782194f622584ce  $0.000
+[31/852] Z    Move Method              lvl=build off=True al=False  $0.000
+[32/852] D    Move Method              lvl=build off=True al=True  $0.000
+[33/852] Z    Move Method              INFRA INFRA: network: Could not transfer artifact [log: build_logs/pmd/782194f622584ce  $0.000
+431 instance × ['D', 'Z'] -> 824 việc mới (đã có 38). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+[1/824] D    Move Method              lvl=- off=None al=None  $0.000
+[2/824] D    Move Method              lvl=parse off=None al=False  $0.000
+[3/824] D    Move Method              lvl=- off=None al=None  $0.000
+[4/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[5/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[6/824] Z    Move Method              lvl=- off=None al=None  $0.000
+[7/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[8/824] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/0c4a7f321f71  $0.000
+[9/824] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/25c0c0b440c9  $0.000
+[10/824] Z    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.000
+[11/824] D    Move Method              lvl=parse off=None al=True  $0.000
+[12/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[13/824] D    Move Method              lvl=- off=None al=None  $0.000
+[14/824] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/2dbc7478ade9  $0.000
+[15/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[16/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[17/824] Z    Move Method              lvl=rm off=False al=True  $0.000
+[18/824] D    Move Method              lvl=- off=None al=None  $0.000
+[19/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[20/824] Z    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.000
+[21/824] D    Move Method              lvl=- off=None al=None  $0.000
+[22/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[23/824] D    Move Method              INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/she  $0.000
+[24/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[25/824] Z    Move Method              INFRA INFRA: resources: OutOfMemoryError: unable to create native thread [log: build_l  $0.000
+[26/824] D    Move Method              CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/checkstyle/_rm/1', 'checkout', '--quiet', '-f', '--detach', 'cc90b04b02f963571ae4697857db838ac27efb84']' returned non-zero exit status 128.  $0.000
+[27/824] Z    Move Method              INFRA RM error: 188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:52  $0.000
+[28/824] D    Move Method              INFRA RM error:   $0.000
+[29/824] D    Move Method              lvl=parse off=None al=True  $0.000
+[30/824] Z    Move Method              INFRA RM error:   $0.000
+[31/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[32/824] D    Move And Rename Method   lvl=- off=None al=None  $0.000
+[33/824] Z    Move Method              INFRA RM error:   $0.000
+[34/824] D    Move Method              lvl=- off=None al=None  $0.000
+[35/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[36/824] D    Move Method              lvl=- off=None al=None  $0.000
+[37/824] Z    Move Method              INFRA RM error:   $0.000
+[38/824] Z    Move Method              INFRA RM error:   $0.000
+[39/824] D    Move Method              lvl=- off=None al=None  $0.000
+[40/824] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/22ad021941a1  $0.000
+[41/824] Z    Move And Rename Method   lvl=- off=None al=None  $0.000
+[42/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[43/824] D    Move Method              lvl=build off=True al=True  $0.000
+[44/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[45/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[46/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[47/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[48/824] D    Move Method              lvl=parse off=None al=True  $0.000
+[49/824] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/0fc544560ff7  $0.000
+[50/824] D    Move And Rename Method   lvl=- off=None al=None  $0.000
+[51/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[52/824] D    Move Method              lvl=- off=None al=None  $0.000
+[53/824] Z    Move Method              lvl=rm off=False al=True  $0.000
+[54/824] D    Move Method              lvl=- off=None al=None  $0.000
+[55/824] D    Move Method              INFRA INFRA: resources: OutOfMemoryError: Java heap space [log: build_logs/pmd/782194f  $0.000
+[56/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[57/824] D    Move Method              lvl=- off=None al=None  $0.000
+[58/824] D    Move Method              lvl=rm off=False al=True  $0.000
+[59/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[60/824] Z    Move Method              lvl=build off=True al=False  $0.000
+[61/824] Z    Move And Rename Method   lvl=- off=None al=None  $0.000
+[62/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+[63/824] Z    Move Method              INFRA INFRA: network: Could not transfer artifact [log: build_logs/pmd/782194f622584ce  $0.000
+[64/824] D    Move Method              lvl=parse off=None al=True  $0.000
+[65/824] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/4c2e9e6106c5  $0.000
+[66/824] D    Move Method              lvl=- off=None al=None  $0.000
+[67/824] Z    Move Method              lvl=rm off=False al=False  $0.000
+431 instance × ['D', 'Z'] -> 776 việc mới (đã có 86). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+[1/776] D    Move Method              lvl=rm off=False al=True  $0.000
+[2/776] Z    Move Method              lvl=rm off=False al=False  $0.000
+[3/776] Z    Move Method              lvl=rm off=False al=False  $0.000
+[4/776] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/7eb4832d1e5e  $0.000
+431 instance × ['D', 'Z'] -> 772 việc mới (đã có 90). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+[1/772] Z    Move Method              lvl=rm off=False al=True  $0.000
+[2/772] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/815b3ddece3c  $0.000
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/__main__.py", line 3, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/cli.py", line 642, in main
+    args.fn(args)
+    ~~~~~~~^^^^^^
+  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/cli.py", line 213, in cmd_run
+    for k, fu in enumerate(as_completed(futs), 1):
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 243, in as_completed
+    waiter.event.wait(wait_timeout)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 660, in wait
+    signaled = self._cond.wait(timeout)
+  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 359, in wait
+    waiter.acquire()
+    ~~~~~~~~~~~~~~^^
+KeyboardInterrupt
+431 instance × ['D', 'Z'] -> 56 việc mới (đã có 806). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+[1/56] D    Move Method              lvl=rm off=False al=True  $0.000
+[2/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[3/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[4/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[5/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[6/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[7/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[8/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[9/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[10/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[11/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[12/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/815b3ddece3c9a2e.lo  $0.000
+[13/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/27500b3181e03647.lo  $0.000
+[14/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/b6866aaf8a0adcc9.lo  $0.000
+[15/56] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/guava/981aad9f  $0.000
+[16/56] D    Move Method              lvl=rm off=False al=True  $0.000
+[17/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[18/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[19/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/7b7612943c270297.lo  $0.000
+[20/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[21/56] D    Move Method              lvl=rm off=False al=True  $0.000
+[22/56] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/pmd/9f02aabf6c  $0.000
+[23/56] Z    Move Method              lvl=rm off=False al=True  $0.000
+[24/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/ca1c748397baf2fb.lo  $0.000
+[25/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[26/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[27/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[28/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[29/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[30/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/bb476b944ccbbad6.lo  $0.000
+[31/56] D    Move Method              lvl=rm off=False al=True  $0.000
+[32/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[33/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[34/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[35/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[36/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[37/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[38/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/1c54fcf3116fea50.lo  $0.000
+[39/56] D    Move Method              lvl=rm off=False al=True  $0.000
+[40/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[41/56] D    Move Method              lvl=parse off=False al=True  $0.000
+[42/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[43/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[44/56] D    Move And Rename Method   lvl=rm off=False al=True  $0.000
+[45/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/90b23550c7069c77.lo  $0.000
+[46/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/963e45d61d29ebeb.lo  $0.000
+[47/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[48/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[49/56] D    Move And Rename Method   lvl=rm off=False al=True  $0.000
+[50/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[51/56] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/eee44fbce6356981.lo  $0.000
+[52/56] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/guava/85c84f22  $0.000
+[53/56] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/guava/2025c03e  $0.000
+[54/56] Z    Move Method              lvl=build off=True al=False  $0.000
+[55/56] Z    Move Method              lvl=rm off=False al=False  $0.000
+[56/56] D    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b16e0882c  $0.000
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
+431 instance × ['D', 'Z'] -> 13 việc mới (đã có 849). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+[1/13] Z    Move Method              lvl=rm off=False al=True  $0.000
+[2/13] Z    Move Method              lvl=build off=True al=False  $0.000
+[3/13] Z    Move Method              lvl=build off=True al=False  $0.000
+[4/13] Z    Move Method              lvl=build off=True al=False  $0.000
+[5/13] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/963e4  $0.000
+[6/13] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/b6866aa  $0.000
+[7/13] Z    Move Method              lvl=rm off=False al=False  $0.000
+[8/13] Z    Move Method              lvl=rm off=False al=False  $0.000
+[9/13] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/90b23  $0.000
+[10/13] D    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b16e0882c  $0.000
+431 instance × ['D', 'Z'] -> 3 việc mới (đã có 859). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+[1/3] Z    Move Method              lvl=rm off=False al=False  $0.000
+[2/3] Z    Move Method              lvl=rm off=False al=False  $0.000
+[3/3] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.000
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
+431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
+431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
+431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

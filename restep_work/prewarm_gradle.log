@@ -1,0 +1,27 @@
+4 project, 62 cặp (commit, JDK); đã xong 1
+[1/61] jadx 099acfca1d JDK17 OK 225.7s
+[2/61] hibernate-orm 7f72696fff JDK11 FAIL 328.6s
+[3/61] hibernate-orm 252bae18a1 JDK21 FAIL 328.9s
+[4/61] mockito fb48e093c0 JDK17 FAIL 329.0s
+[5/61] hibernate-orm 79480ab490 JDK21 FAIL 329.0s
+[6/61] hibernate-orm 4cce83a779 JDK11 FAIL 344.3s
+[7/61] hibernate-orm a91e46a682 JDK11 FAIL 348.6s
+[8/61] hibernate-orm d4740a9bc8 JDK21 FAIL 355.5s
+[9/61] hibernate-orm 175fe0e44d JDK11 FAIL 358.7s
+[10/61] hibernate-orm e33bcfcf81 JDK21 FAIL 361.4s
+[11/61] hibernate-orm 2214c50383 JDK21 FAIL 362.3s
+[12/61] hibernate-orm 33b2e36035 JDK21 FAIL 364.9s
+[13/61] hibernate-orm b1fcfdc54e JDK21 FAIL 365.1s
+[14/61] hibernate-orm 4a447ac819 JDK21 FAIL 369.0s
+[15/61] hibernate-orm 55702e458b JDK11 FAIL 372.9s
+[16/61] hibernate-orm d39ba13ee4 JDK21 FAIL 376.0s
+[17/61] hibernate-orm 062afdb6cd JDK11 FAIL 409.0s
+[18/61] hibernate-orm 4bd164222f JDK17 FAIL 110.5s
+[19/61] hibernate-orm 8ca2481df1 JDK21 FAIL 138.4s
+[20/61] hibernate-orm e4cba2c8d8 JDK21 FAIL 148.7s
+[21/61] hibernate-orm 6be5d52eb8 JDK21 FAIL 143.7s
+[22/61] hibernate-orm 9f9eeb795b JDK21 FAIL 150.4s
+[23/61] hibernate-orm 9442f4da19 JDK21 FAIL 153.4s
+[24/61] hibernate-orm 49886d1fd5 JDK21 FAIL 153.3s
+[25/61] hibernate-orm f5e1d1cd73 JDK21 FAIL 202.4s
+[26/61] hibernate-orm 437b59a57d JDK21 FAIL 532.6s

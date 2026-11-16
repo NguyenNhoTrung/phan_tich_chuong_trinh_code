@@ -1,0 +1,77 @@
+[2026-11-15 17:39 UTC] BẮT ĐẦU. T0=1794764341. Máy: 192 nhân. Ngân sách trần: full 150, extended 80, mỗi rep 40 USD
+backend: openrouter
+  OPENROUTER_BASE_URL = https://openrouter.ai/api/v1
+  model gửi lên = openai/gpt-4o-mini-2024-07-18
+  OPENROUTER_API_KEY = (có, 73 ký tự)
+reply: OK!
+model thực tế do API trả về: ['openai/gpt-4o-mini-2024-07-18']
+=> ĐÚNG gpt-4o-mini.
+[2026-11-15 17:39 UTC] full_original: vòng 1
+[2026-11-15 17:39 UTC] full_extended: vòng 1
+[2026-11-15 17:53 UTC] BẮT ĐẦU. Trần cứng $20; đã tiêu từ T0: $0.518
+backend: openrouter
+  OPENROUTER_BASE_URL = https://openrouter.ai/api/v1
+  model gửi lên = openai/gpt-4o-mini-2024-07-18
+  OPENROUTER_API_KEY = (có, 73 ký tự)
+reply: OK!
+model thực tế do API trả về: ['openai/gpt-4o-mini-2024-07-18']
+=> ĐÚNG gpt-4o-mini.
+[2026-11-15 17:53 UTC] build trước: làm lại các cặp lỗi
+[2026-11-15 17:53 UTC] pilot_original vòng 1 (ngân sách còn $19.482)
+[2026-11-15 17:54 UTC] BẮT ĐẦU. Trần cứng $20; đã tiêu từ T0: $0.53
+backend: openrouter
+  OPENROUTER_BASE_URL = https://openrouter.ai/api/v1
+  model gửi lên = openai/gpt-4o-mini-2024-07-18
+  OPENROUTER_API_KEY = (có, 73 ký tự)
+reply: OK!
+model thực tế do API trả về: ['openai/gpt-4o-mini-2024-07-18']
+=> ĐÚNG gpt-4o-mini.
+[2026-11-15 17:54 UTC] build trước: làm lại các cặp lỗi
+[2026-11-15 17:54 UTC] full_original vòng 1 (ngân sách còn $19.47)
+[2026-11-15 17:56 UTC] SUMMARY cập nhật (đã tiêu $0.546)
+[2026-11-15 18:26 UTC] SUMMARY cập nhật (đã tiêu $0.97)
+[2026-11-15 18:56 UTC] SUMMARY cập nhật (đã tiêu $1.33)
+[2026-11-15 19:27 UTC] SUMMARY cập nhật (đã tiêu $1.716)
+[2026-11-15 19:57 UTC] SUMMARY cập nhật (đã tiêu $2.123)
+[2026-11-15 20:27 UTC] SUMMARY cập nhật (đã tiêu $2.541)
+[2026-11-15 20:57 UTC] SUMMARY cập nhật (đã tiêu $2.955)
+[2026-11-15 21:27 UTC] SUMMARY cập nhật (đã tiêu $3.508)
+[2026-11-15 21:57 UTC] SUMMARY cập nhật (đã tiêu $4.321)
+[2026-11-15 22:27 UTC] SUMMARY cập nhật (đã tiêu $5.612)
+[2026-11-16 02:48 UTC] BẮT ĐẦU. Trần cứng $20; đã tiêu từ T0: $8.071
+backend: openrouter
+  OPENROUTER_BASE_URL = https://openrouter.ai/api/v1
+  model gửi lên = openai/gpt-4o-mini-2024-07-18
+  OPENROUTER_API_KEY = (có, 73 ký tự)
+reply: OK!
+model thực tế do API trả về: ['openai/gpt-4o-mini-2024-07-18']
+=> ĐÚNG gpt-4o-mini.
+[2026-11-16 02:48 UTC] build trước: làm lại các cặp lỗi
+[2026-11-16 02:48 UTC] full_original vòng 1 (ngân sách còn $11.929)
+[2026-11-16 03:16 UTC] BẮT ĐẦU. Trần cứng $20; đã tiêu từ T0: $8.093
+backend: openrouter
+  OPENROUTER_BASE_URL = https://openrouter.ai/api/v1
+  model gửi lên = openai/gpt-4o-mini-2024-07-18
+  OPENROUTER_API_KEY = (có, 73 ký tự)
+reply: OK!
+model thực tế do API trả về: ['openai/gpt-4o-mini-2024-07-18']
+=> ĐÚNG gpt-4o-mini.
+[2026-11-16 03:16 UTC] build trước: làm lại các cặp lỗi
+[2026-11-16 03:16 UTC] full_original vòng 1 (ngân sách còn $11.907)
+[2026-11-16 03:31 UTC] [paper] chờ run_overnight (tmux restep) xong...
+[2026-11-16 03:46 UTC] SUMMARY cập nhật (đã tiêu $8.093)
+[2026-11-16 04:00 UTC] BẮT ĐẦU. Trần cứng $20; đã tiêu từ T0: $8.093
+backend: openrouter
+  OPENROUTER_BASE_URL = https://openrouter.ai/api/v1
+  model gửi lên = openai/gpt-4o-mini-2024-07-18
+  OPENROUTER_API_KEY = (có, 73 ký tự)
+reply: OK!
+model thực tế do API trả về: ['openai/gpt-4o-mini-2024-07-18']
+=> ĐÚNG gpt-4o-mini.
+[2026-11-16 04:00 UTC] build trước: làm lại các cặp lỗi
+[2026-11-16 04:00 UTC] full_original vòng 1 (ngân sách còn $11.907)
+[2026-11-16 04:31 UTC] SUMMARY cập nhật (đã tiêu $8.178)
+[2026-11-16 05:02 UTC] SUMMARY cập nhật (đã tiêu $8.418)
+[2026-11-16 05:32 UTC] SUMMARY cập nhật (đã tiêu $8.52)
+[2026-11-16 06:02 UTC] SUMMARY cập nhật (đã tiêu $8.52)
+[2026-11-16 06:33 UTC] SUMMARY cập nhật (đã tiêu $8.52)

@@ -1,0 +1,36 @@
+Loại khỏi so sánh vì lỗi hạ tầng sau 3 lần thử: {'A': 2, 'C': 3}
+== Run full_extended, metric = official, rep 0
+
+arm      Move And Renam      Move Method            ALL
+A          2/20  (0.10)    71/409 (0.17)   73/429 [0.14,0.21]
+C          3/20  (0.15)   209/408 (0.51)  212/428 [0.45,0.54]
+Apub       1/17  (0.06)    42/204 (0.21)   43/221 [0.15,0.25]
+
+arm        Move cùng file     Move khác file
+A                 61/316             12/113 
+C                186/315             26/113 
+Apub               0/107             43/114 
+
+== Ghép cặp (chỉ instance có cả hai nhánh)
+    C vs A     n= 427  base=  73 new= 212  +152/-13  Δ=+0.326  p=0.0000  P(Δ>0)=1.000
+
+== Dự phóng lên Full (A>C), N phủ = 431
+base ≈ 71, new ≈ 212, Δ ≈ +140 [+119, +161] instance; P(Δ>0) = 1.000
+Tầng chưa có mẫu (không dự phóng): ['Extract And Move Method | -', 'Extract Method | -', 'Inline Method | -', 'Move And Inline Method | -']
+
+== Quyết định tuần tự (lần nhìn 1/4, Δ tối thiểu có ý nghĩa 0.05): GO  (p=0.0000, ngưỡng α_k=0.0001, P(Δ đủ lớn)=1.000)
+Tỷ lệ bất đồng quan sát 0.39; để thấy Δ=0.33 cần ≈ 27 cặp.
+
+C: route {'engine': 360, 'fallback': 71}; lớp developer nằm trong tập ứng viên khả thi: 279/431
+
+Usage usage_rep0.json: {
+ "calls": 0,
+ "cached": 5,
+ "prompt_tokens": 6033,
+ "completion_tokens": 861,
+ "usd": 0.0014,
+ "usd_real": 0.0,
+ "seconds": 0.0,
+ "served_models": []
+}
+LLM calls/instance: A=1.00, C=1.12

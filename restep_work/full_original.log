@@ -1,0 +1,954 @@
+Giới hạn chi phí: $150.0
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 8792 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+[1/8792] Acand Inline Method            no candidates for type  $0.001
+[2/8792] D    Extract Method           no engine for type  $0.001
+[3/8792] Acand Extract Method           no candidates for type  $0.001
+[4/8792] Acand Inline Method            no candidates for type  $0.001
+[5/8792] D    Extract Method           no engine for type  $0.001
+[6/8792] D    Extract And Move Method  no engine for type  $0.001
+[7/8792] D    Extract Method           no engine for type  $0.001
+[8/8792] Acand Extract Method           no candidates for type  $0.001
+[9/8792] D    Inline Method            no engine for type  $0.001
+[10/8792] D    Move Method              lvl=- off=False al=None  $0.001
+[11/8792] D    Extract Method           no engine for type  $0.001
+[12/8792] Acand Extract Method           no candidates for type  $0.001
+[13/8792] D    Inline Method            no engine for type  $0.001
+[14/8792] Acand Extract Method           no candidates for type  $0.001
+[15/8792] Acand Extract Method           no candidates for type  $0.001
+[16/8792] D    Move Method              lvl=- off=False al=None  $0.001
+[17/8792] Acand Extract And Move Method  no candidates for type  $0.001
+[18/8792] Acand Extract Method           no candidates for type  $0.001
+[19/8792] Acand Extract Method           no candidates for type  $0.001
+[20/8792] Acand Extract Method           no candidates for type  $0.001
+[21/8792] D    Extract Method           no engine for type  $0.001
+[22/8792] Acand Extract Method           no candidates for type  $0.001
+[23/8792] D    Extract Method           no engine for type  $0.001
+[24/8792] D    Extract Method           no engine for type  $0.001
+[25/8792] Acand Extract Method           no candidates for type  $0.001
+[26/8792] D    Extract Method           no engine for type  $0.001
+[27/8792] D    Extract Method           no engine for type  $0.001
+[28/8792] D    Extract Method           no engine for type  $0.001
+[29/8792] Z    Extract Method           no engine for type  $0.001
+[30/8792] Z    Inline Method            no engine for type  $0.001
+[31/8792] Z    Extract Method           no engine for type  $0.001
+[32/8792] Z    Extract And Move Method  no engine for type  $0.001
+[33/8792] Z    Extract Method           no engine for type  $0.001
+[34/8792] Z    Extract Method           no engine for type  $0.001
+[35/8792] Z    Inline Method            no engine for type  $0.001
+[36/8792] Z    Extract Method           no engine for type  $0.001
+[37/8792] Z    Extract Method           no engine for type  $0.001
+[38/8792] Z    Extract Method           no engine for type  $0.001
+[39/8792] Z    Extract Method           no engine for type  $0.001
+[40/8792] Z    Extract Method           no engine for type  $0.001
+[41/8792] Z    Extract Method           no engine for type  $0.001
+[42/8792] Z    Move Method              lvl=- off=False al=None  $0.001
+[43/8792] Acand Move Method              lvl=rm off=False al=True  $0.001
+[44/8792] A    Move Method              lvl=rm off=False al=True  $0.002
+[45/8792] C    Move Method              lvl=rm off=False al=True  $0.002
+[46/8792] D    Move Method              lvl=rm off=False al=True  $0.003
+[47/8792] B    Extract Method           lvl=struct off=False al=False  $0.005
+[48/8792] B    Extract Method           lvl=struct off=False al=False  $0.008
+[49/8792] B    Move Method              lvl=parse off=False al=False  $0.021
+[50/8792] A    Move Method              lvl=parse off=False al=False  $0.039
+[51/8792] B    Extract Method           lvl=struct off=False al=False  $0.044
+[52/8792] B    Extract Method           lvl=struct off=False al=True  $0.044
+[53/8792] CFL  Move Method              lvl=rm off=False al=True  $0.048
+[54/8792] B    Extract Method           lvl=struct off=False al=False  $0.048
+[55/8792] A    Extract Method           lvl=struct off=False al=False  $0.048
+[56/8792] C    Extract Method           lvl=struct off=False al=False  $0.052
+[57/8792] B    Move Method              lvl=struct off=False al=True  $0.052
+[58/8792] A    Extract Method           lvl=struct off=False al=False  $0.052
+[59/8792] C    Extract Method           lvl=struct off=False al=False  $0.052
+[60/8792] A    Move Method              lvl=struct off=False al=True  $0.052
+[61/8792] Acand Move Method              lvl=struct off=False al=False  $0.056
+[62/8792] B    Extract Method           lvl=struct off=False al=False  $0.056
+[63/8792] Acand Move Method              lvl=struct off=False al=False  $0.056
+[64/8792] B    Extract Method           lvl=struct off=False al=False  $0.056
+[65/8792] B    Extract And Move Method  lvl=- off=False al=None  $0.108
+[66/8792] BoN  Move Method              lvl=parse off=False al=False  $0.108
+[67/8792] CFL  Move Method              lvl=parse off=False al=False  $0.112
+[68/8792] A    Move Method              lvl=parse off=False al=False  $0.142
+[69/8792] CFL  Move Method              lvl=struct off=False al=True  $0.150
+[70/8792] BoN  Move Method              lvl=struct off=False al=True  $0.150
+[71/8792] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/0c4a7f321f71  $0.150
+[72/8792] A    Extract Method           lvl=rm off=False al=False  $0.152
+[73/8792] CFL  Extract Method           lvl=rm off=False al=False  $0.152
+[74/8792] BoN  Extract Method           lvl=rm off=False al=False  $0.152
+[75/8792] C    Extract Method           lvl=rm off=False al=False  $0.153
+[76/8792] BoN  Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/mockito/a6b8d98ac2d  $0.172
+[77/8792] A    Move And Inline Method   lvl=- off=False al=None  $0.176
+[78/8792] A    Extract Method           lvl=struct off=False al=False  $0.176
+[79/8792] A    Extract Method           lvl=struct off=False al=False  $0.176
+[80/8792] A    Extract Method           lvl=rm off=False al=False  $0.178
+[81/8792] A    Move Method              lvl=rm off=False al=True  $0.178
+[82/8792] C    Extract Method           lvl=rm off=False al=False  $0.178
+[83/8792] A    Inline Method            lvl=build off=True al=None  $0.178
+[84/8792] Acand Inline Method            no candidates for type  $0.178
+[85/8792] Acand Inline Method            no candidates for type  $0.178
+[86/8792] A    Extract And Move Method  lvl=rm off=False al=False  $0.178
+[87/8792] Acand Extract Method           no candidates for type  $0.178
+[88/8792] Acand Extract And Move Method  no candidates for type  $0.178
+[89/8792] Acand Move And Inline Method   no candidates for type  $0.178
+[90/8792] Acand Extract Method           no candidates for type  $0.178
+[91/8792] Acand Extract And Move Method  no candidates for type  $0.178
+[92/8792] Acand Extract Method           no candidates for type  $0.178
+[93/8792] Acand Extract Method           no candidates for type  $0.178
+[94/8792] Acand Extract Method           no candidates for type  $0.178
+[95/8792] Acand Extract Method           no candidates for type  $0.178
+[96/8792] Acand Extract Method           no candidates for type  $0.178
+[97/8792] Acand Extract Method           no candidates for type  $0.178
+[98/8792] Acand Extract Method           no candidates for type  $0.178
+[99/8792] Acand Extract Method           no candidates for type  $0.178
+[100/8792] Acand Extract Method           no candidates for type  $0.178
+[101/8792] Acand Extract Method           no candidates for type  $0.178
+[102/8792] Acand Move Method              lvl=- off=False al=None  $0.181
+[103/8792] B    Move Method              lvl=rm off=False al=True  $0.183
+[104/8792] BoN  Extract Method           lvl=rm off=False al=False  $0.183
+[105/8792] B    Move Method              lvl=parse off=False al=False  $0.187
+[106/8792] A    Extract And Move Method  lvl=rm off=False al=False  $0.192
+[107/8792] C    Extract Method           lvl=rm off=False al=False  $0.192
+[108/8792] B    Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.192
+[109/8792] B    Extract And Move Method  lvl=- off=False al=None  $0.209
+[110/8792] B    Extract Method           lvl=struct off=False al=False  $0.209
+[111/8792] A    Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/hibernate-orm/accaa  $0.209
+[112/8792] A    Extract Method           lvl=rm off=False al=False  $0.209
+[113/8792] C    Extract And Move Method  lvl=rm off=False al=False  $0.209
+[114/8792] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.213
+[115/8792] B    Extract Method           lvl=struct off=False al=False  $0.213
+[116/8792] B    Extract Method           lvl=struct off=False al=False  $0.214
+[117/8792] A    Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/mockito/cb777a24342  $0.214
+[118/8792] Acand Move Method              lvl=rm off=False al=True  $0.214
+[119/8792] CFL  Move Method              lvl=rm off=False al=True  $0.214
+[120/8792] B    Move And Inline Method   lvl=- off=False al=None  $0.217
+[121/8792] B    Extract Method           lvl=struct off=False al=False  $0.217
+[122/8792] B    Extract Method           lvl=struct off=False al=False  $0.217
+[123/8792] A    Extract Method           lvl=rm off=False al=True  $0.217
+[124/8792] BoN  Move Method              lvl=rm off=False al=True  $0.217
+[125/8792] C    Move And Inline Method   lvl=- off=False al=None  $0.217
+[126/8792] B    Extract Method           lvl=struct off=False al=False  $0.218
+[127/8792] B    Inline Method            lvl=rm off=False al=None  $0.218
+[128/8792] BoN  Extract And Move Method  lvl=rm off=False al=False  $0.218
+[129/8792] CFL  Inline Method            lvl=build off=True al=None  $0.218
+[130/8792] B    Extract Method           lvl=struct off=False al=False  $0.218
+[131/8792] C    Extract Method           lvl=rm off=False al=False  $0.218
+[132/8792] C    Inline Method            lvl=build off=True al=None  $0.218
+[133/8792] B    Extract Method           lvl=struct off=False al=False  $0.218
+[134/8792] CFL  Extract Method           lvl=rm off=False al=False  $0.218
+[135/8792] A    Extract And Move Method  lvl=rm off=False al=False  $0.218
+[136/8792] C    Extract And Move Method  lvl=rm off=False al=False  $0.218
+[137/8792] C    Extract Method           lvl=struct off=False al=False  $0.218
+[138/8792] D    Inline Method            no engine for type  $0.218
+[139/8792] D    Inline Method            no engine for type  $0.218
+[140/8792] D    Move Method              lvl=- off=False al=None  $0.218
+[141/8792] D    Extract Method           no engine for type  $0.218
+[142/8792] D    Extract And Move Method  no engine for type  $0.218
+[143/8792] D    Move And Inline Method   no engine for type  $0.218
+[144/8792] D    Extract Method           no engine for type  $0.218
+[145/8792] D    Extract And Move Method  no engine for type  $0.218
+[146/8792] D    Extract Method           no engine for type  $0.218
+[147/8792] D    Extract Method           no engine for type  $0.218
+[148/8792] D    Extract Method           no engine for type  $0.218
+[149/8792] D    Extract Method           no engine for type  $0.218
+[150/8792] D    Extract Method           no engine for type  $0.218
+[151/8792] D    Extract Method           no engine for type  $0.218
+[152/8792] D    Extract Method           no engine for type  $0.218
+[153/8792] D    Extract Method           no engine for type  $0.218
+[154/8792] D    Extract Method           no engine for type  $0.218
+[155/8792] D    Extract Method           no engine for type  $0.218
+[156/8792] Z    Inline Method            no engine for type  $0.218
+[157/8792] Z    Inline Method            no engine for type  $0.218
+[158/8792] C    Extract Method           lvl=struct off=False al=False  $0.218
+[159/8792] Z    Extract Method           no engine for type  $0.218
+[160/8792] Z    Extract And Move Method  no engine for type  $0.218
+[161/8792] Z    Move And Inline Method   no engine for type  $0.218
+[162/8792] Z    Extract Method           no engine for type  $0.218
+[163/8792] Z    Extract And Move Method  no engine for type  $0.218
+[164/8792] Z    Extract Method           no engine for type  $0.218
+[165/8792] Z    Extract Method           no engine for type  $0.218
+[166/8792] Z    Extract Method           no engine for type  $0.218
+[167/8792] Z    Extract Method           no engine for type  $0.218
+[168/8792] Z    Extract Method           no engine for type  $0.218
+[169/8792] Z    Extract Method           no engine for type  $0.218
+[170/8792] Z    Extract Method           no engine for type  $0.218
+[171/8792] Z    Extract Method           no engine for type  $0.218
+[172/8792] Z    Extract Method           no engine for type  $0.218
+[173/8792] Z    Extract Method           no engine for type  $0.218
+[174/8792] BoN  Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.218
+[175/8792] C    Extract Method           lvl=rm off=False al=True  $0.218
+[176/8792] CFL  Extract Method           lvl=rm off=False al=False  $0.218
+[177/8792] BoN  Inline Method            lvl=build off=True al=None  $0.222
+[178/8792] A    Extract Method           lvl=rm off=False al=True  $0.222
+[179/8792] CFL  Move Method              lvl=parse off=False al=False  $0.226
+[180/8792] CFL  Extract Method           lvl=rm off=False al=False  $0.226
+[181/8792] C    Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/mockito/cb777a24342  $0.226
+[182/8792] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.226
+[183/8792] C    Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/hibernate-orm/ac996  $0.226
+[184/8792] A    Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/hibernate-orm/47df4  $0.226
+[185/8792] BoN  Extract Method           lvl=rm off=False al=False  $0.226
+[186/8792] C    Move Method              lvl=rm off=False al=False  $0.232
+[187/8792] CFL  Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/mockito/1d55bd70794  $0.232
+[188/8792] CFL  Extract Method           lvl=rm off=False al=True  $0.232
+[189/8792] A    Extract Method           lvl=build off=True al=False  $0.232
+[190/8792] CFL  Extract Method           lvl=build off=True al=False  $0.232
+[191/8792] CFL  Extract Method           lvl=rm off=False al=True  $0.232
+[192/8792] B    Extract Method           lvl=rm off=False al=True  $0.233
+[193/8792] CFL  Move And Inline Method   lvl=- off=False al=None  $0.238
+[194/8792] BoN  Extract Method           INFRA INFRA: network: Could not resolve all files [log: build_logs/hibernate-orm/69e8f  $0.238
+[195/8792] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.238
+[196/8792] C    Extract Method           lvl=build off=True al=False  $0.238
+[197/8792] C    Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.238
+[198/8792] BoN  Move Method              lvl=parse off=False al=False  $0.238
+[199/8792] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/7eb4832d1e5e  $0.238
+[200/8792] D    Move Method              INFRA INFRA: network: Could not transfer artifact [log: build_logs/pmd/782194f622584ce  $0.238
+[201/8792] C    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/7eb4832d1e5e  $0.238
+[202/8792] C    Extract Method           lvl=rm off=False al=True  $0.238
+[203/8792] BoN  Extract And Move Method  lvl=parse off=False al=False  $0.238
+[204/8792] B    Inline Method            INFRA INFRA: resources: OutOfMemoryError: Java heap space [log: build_logs/pmd/a208be6  $0.238
+[205/8792] C    Inline Method            INFRA INFRA: network: Could not transfer artifact [log: build_logs/checkstyle/acbc0743  $0.238
+[206/8792] B    Inline Method            INFRA INFRA: network: Could not transfer artifact [log: build_logs/checkstyle/acbc0743  $0.238
+[207/8792] A    Extract Method           INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.238
+[208/8792] C    Move Method              INFRA INFRA: network: Could not transfer artifact [log: build_logs/pmd/782194f622584ce  $0.238
+[209/8792] BoN  Extract Method           lvl=build off=True al=False  $0.238
+Giới hạn chi phí: $19.47
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 7693 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+[1/7693] Acand Extract Method           no candidates for type  $0.000
+[2/7693] Acand Inline Method            no candidates for type  $0.000
+[3/7693] Acand Extract Method           no candidates for type  $0.000
+[4/7693] Acand Extract Method           no candidates for type  $0.000
+[5/7693] Acand Extract Method           no candidates for type  $0.000
+[6/7693] Acand Inline Method            no candidates for type  $0.000
+[7/7693] Acand Extract Method           no candidates for type  $0.000
+[8/7693] B    Move Method              lvl=- off=False al=None  $0.000
+[9/7693] Acand Extract Method           no candidates for type  $0.000
+[10/7693] Acand Extract And Move Method  no candidates for type  $0.000
+[11/7693] Acand Extract Method           no candidates for type  $0.000
+[12/7693] Acand Extract Method           no candidates for type  $0.000
+[13/7693] Acand Extract Method           no candidates for type  $0.000
+[14/7693] Acand Extract Method           no candidates for type  $0.000
+[15/7693] B    Extract And Move Method  lvl=- off=False al=None  $0.000
+[16/7693] A    Move Method              lvl=parse off=False al=False  $0.000
+[17/7693] B    Move Method              lvl=parse off=False al=False  $0.002
+[18/7693] A    Extract Method           lvl=rm off=False al=False  $0.002
+[19/7693] B    Extract Method           lvl=struct off=False al=False  $0.002
+[20/7693] B    Inline Method            lvl=rm off=False al=None  $0.006
+[21/7693] B    Extract Method           lvl=struct off=False al=False  $0.006
+[22/7693] A    Extract Method           lvl=struct off=False al=False  $0.006
+[23/7693] A    Move Method              lvl=rm off=False al=True  $0.006
+[24/7693] B    Extract Method           lvl=struct off=False al=True  $0.007
+[25/7693] A    Inline Method            lvl=build off=True al=None  $0.007
+[26/7693] B    Extract Method           lvl=struct off=False al=False  $0.009
+[27/7693] A    Extract Method           lvl=rm off=False al=False  $0.009
+[28/7693] B    Extract Method           lvl=struct off=False al=False  $0.009
+[29/7693] Acand Move Method              lvl=rm off=False al=True  $0.009
+[30/7693] B    Move Method              lvl=rm off=False al=True  $0.009
+[31/7693] B    Extract Method           lvl=struct off=False al=False  $0.009
+[32/7693] A    Move Method              lvl=struct off=False al=True  $0.011
+[33/7693] C    Extract Method           lvl=rm off=False al=False  $0.011
+[34/7693] B    Extract Method           lvl=struct off=False al=False  $0.011
+[35/7693] B    Extract Method           lvl=struct off=False al=False  $0.011
+[36/7693] D    Move Method              lvl=- off=False al=None  $0.011
+[37/7693] D    Extract Method           no engine for type  $0.011
+[38/7693] D    Inline Method            no engine for type  $0.011
+[39/7693] D    Move Method              lvl=- off=False al=None  $0.011
+[40/7693] D    Extract Method           no engine for type  $0.011
+[41/7693] D    Extract And Move Method  no engine for type  $0.011
+[42/7693] D    Extract Method           no engine for type  $0.011
+[43/7693] D    Extract Method           no engine for type  $0.011
+[44/7693] D    Extract Method           no engine for type  $0.011
+[45/7693] D    Extract Method           no engine for type  $0.011
+[46/7693] D    Inline Method            no engine for type  $0.011
+[47/7693] D    Extract Method           no engine for type  $0.011
+[48/7693] D    Extract Method           no engine for type  $0.011
+[49/7693] D    Extract Method           no engine for type  $0.011
+[50/7693] B    Extract Method           lvl=struct off=False al=False  $0.011
+[51/7693] D    Extract Method           no engine for type  $0.011
+[52/7693] A    Extract Method           lvl=struct off=False al=False  $0.011
+[53/7693] Acand Move Method              lvl=struct off=False al=False  $0.011
+[54/7693] C    Extract Method           lvl=struct off=False al=False  $0.011
+[55/7693] Z    Extract Method           no engine for type  $0.011
+[56/7693] Z    Inline Method            no engine for type  $0.011
+[57/7693] C    Extract Method           lvl=struct off=False al=False  $0.011
+[58/7693] Z    Extract Method           no engine for type  $0.011
+[59/7693] Z    Extract And Move Method  no engine for type  $0.011
+[60/7693] Z    Extract Method           no engine for type  $0.011
+[61/7693] Z    Extract Method           no engine for type  $0.011
+[62/7693] Z    Extract Method           no engine for type  $0.011
+[63/7693] Z    Extract Method           no engine for type  $0.011
+[64/7693] Z    Inline Method            no engine for type  $0.011
+[65/7693] Z    Extract Method           no engine for type  $0.011
+[66/7693] Z    Extract Method           no engine for type  $0.011
+[67/7693] Z    Extract Method           no engine for type  $0.011
+[68/7693] B    Move Method              lvl=struct off=False al=True  $0.011
+[69/7693] Z    Extract Method           no engine for type  $0.011
+[70/7693] A    Extract And Move Method  lvl=rm off=False al=False  $0.011
+[71/7693] Z    Move Method              lvl=- off=False al=None  $0.011
+[72/7693] C    Inline Method            lvl=build off=True al=None  $0.011
+[73/7693] CFL  Move Method              lvl=parse off=False al=False  $0.011
+[74/7693] Acand Move Method              lvl=struct off=False al=False  $0.011
+[75/7693] C    Extract And Move Method  lvl=rm off=False al=False  $0.011
+[76/7693] D    Move Method              lvl=rm off=False al=True  $0.011
+[77/7693] C    Extract Method           lvl=rm off=False al=False  $0.011
+[78/7693] C    Move Method              lvl=rm off=False al=False  $0.013
+[79/7693] CFL  Move Method              lvl=rm off=False al=True  $0.013
+[80/7693] CFL  Extract Method           lvl=rm off=False al=False  $0.013
+[81/7693] Z    Move Method              lvl=rm off=False al=False  $0.013
+[82/7693] A    Extract Method           lvl=rm off=False al=False  $0.015
+[83/7693] CFL  Extract Method           lvl=rm off=False al=False  $0.015
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/__main__.py", line 3, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/cli.py", line 642, in main
+    args.fn(args)
+    ~~~~~~~^^^^^^
+  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/cli.py", line 213, in cmd_run
+    for k, fu in enumerate(as_completed(futs), 1):
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 243, in as_completed
+    waiter.event.wait(wait_timeout)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 660, in wait
+    signaled = self._cond.wait(timeout)
+  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 359, in wait
+    waiter.acquire()
+    ~~~~~~~~~~~~~~^^
+KeyboardInterrupt
+Giới hạn chi phí: $11.929
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 447 việc mới (đã có 7246). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+[1/447] C    Extract Method           lvl=build off=True al=False  $0.000
+[2/447] A    Extract Method           lvl=rm off=False al=False  $0.000
+[3/447] C    Extract Method           lvl=rm off=False al=False  $0.000
+[4/447] Acand Move Method              lvl=parse off=False al=True  $0.000
+[5/447] A    Extract Method           lvl=build off=True al=False  $0.000
+[6/447] A    Move Method              lvl=rm off=False al=True  $0.000
+[7/447] B    Inline Method            lvl=rm off=False al=None  $0.000
+[8/447] C    Extract Method           lvl=rm off=False al=False  $0.000
+[9/447] A    Extract Method           lvl=rm off=False al=False  $0.000
+[10/447] C    Extract Method           lvl=rm off=False al=False  $0.000
+[11/447] C    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[12/447] CFL  Extract Method           lvl=rm off=False al=False  $0.001
+[13/447] CFL  Inline Method            lvl=build off=True al=None  $0.001
+[14/447] CFL  Extract Method           lvl=rm off=False al=False  $0.001
+[15/447] A    Extract Method           lvl=rm off=False al=False  $0.001
+[16/447] CFL  Extract Method           lvl=build off=True al=False  $0.001
+[17/447] A    Extract And Move Method  lvl=rm off=False al=False  $0.001
+[18/447] CFL  Move Method              lvl=struct off=False al=True  $0.001
+[19/447] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.001
+[20/447] C    Move Method              lvl=rm off=False al=False  $0.001
+[21/447] CFL  Extract Method           lvl=build off=True al=False  $0.001
+[22/447] A    Extract Method           lvl=rm off=False al=False  $0.001
+[23/447] C    Extract Method           lvl=rm off=False al=False  $0.001
+[24/447] Z    Move Method              lvl=rm off=False al=False  $0.001
+[25/447] A    Extract Method           lvl=rm off=False al=False  $0.001
+[26/447] A    Extract Method           lvl=build off=True al=False  $0.001
+[27/447] A    Extract Method           lvl=rm off=False al=True  $0.001
+[28/447] C    Extract Method           lvl=rm off=False al=False  $0.001
+[29/447] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.001
+[30/447] CFL  Extract Method           lvl=rm off=False al=False  $0.001
+[31/447] A    Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.001
+[32/447] CFL  Move And Rename Method   lvl=rm off=False al=False  $0.001
+[33/447] A    Extract And Move Method  INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.001
+[34/447] C    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/sha  $0.001
+[35/447] A    Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/pmd/438c2d980d  $0.001
+[36/447] C    Extract And Move Method  CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/shenyu/4', 'checkout', '--quiet', '-f', '--detach', '85c25094d61bfa2787472cf0a4163fa90bf7c6d8']' returned non-zero exit status 128.  $0.001
+[37/447] C    Move And Rename Method   BlockingIOError: [Errno 11] Resource temporarily unavailable  $0.001
+[38/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shardingsphere  $0.001
+[39/447] C    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/she  $0.001
+[40/447] C    Extract Method           lvl=rm off=False al=True  $0.001
+[41/447] B    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/b669341  $0.001
+[42/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/gson/46ad279f6  $0.001
+[43/447] A    Extract Method           lvl=rm off=False al=False  $0.001
+[44/447] B    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/jav  $0.001
+[45/447] B    Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/pmd/92ee58b818  $0.001
+[46/447] A    Extract Method           lvl=rm off=False al=False  $0.001
+[47/447] C    Extract Method           lvl=rm off=False al=False  $0.001
+[48/447] C    Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.001
+[49/447] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[50/447] CFL  Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/pmd/438c2d980d  $0.004
+[51/447] CFL  Move And Rename Method   lvl=rm off=False al=False  $0.004
+[52/447] A    Extract Method           lvl=rm off=False al=False  $0.004
+[53/447] B    Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/8ead3814a951  $0.004
+[54/447] B    Extract Method           INFRA RM error:   $0.004
+[55/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/gson/d657c8478  $0.004
+[56/447] CFL  Extract And Move Method  INFRA RM error:   $0.004
+[57/447] A    Extract Method           BlockingIOError: [Errno 11] Resource temporarily unavailable  $0.004
+[58/447] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/22ad021  $0.004
+[59/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/gson/46ad279f6  $0.004
+[60/447] CFL  Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.004
+[61/447] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[62/447] C    Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/pmd/438c2d980d  $0.004
+[63/447] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.004
+[64/447] C    Extract Method           lvl=rm off=False al=False  $0.004
+[65/447] A    Extract And Move Method  lvl=rm off=False al=False  $0.004
+[66/447] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[67/447] C    Extract Method           INFRA RM error: /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/data/S  $0.004
+[68/447] CFL  Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/guava/1ea9ef35  $0.004
+[69/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/6c7f4c51c  $0.004
+[70/447] C    Extract Method           lvl=rm off=False al=False  $0.004
+[71/447] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[72/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/mockito/cb777a  $0.004
+[73/447] A    Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.004
+[74/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/commons-io/bae  $0.004
+[75/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/36c0fe947  $0.004
+[76/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/ed114afb9  $0.004
+[77/447] A    Extract Method           lvl=rm off=False al=False  $0.004
+[78/447] CFL  Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/11abda7  $0.004
+[79/447] CFL  Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/guava/4d22bbad  $0.004
+[80/447] Acand Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/06cb560  $0.004
+[81/447] A    Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/mockito/a4eed8  $0.004
+[82/447] CFL  Move Method              lvl=build off=True al=False  $0.004
+[83/447] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[84/447] A    Extract Method           lvl=rm off=False al=False  $0.004
+[85/447] Z    Move Method              lvl=rm off=False al=False  $0.004
+[86/447] CFL  Extract Method           lvl=build off=True al=False  $0.004
+[87/447] C    Extract Method           lvl=rm off=False al=True  $0.004
+[88/447] B    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/pmd  $0.004
+[89/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/2637007  $0.007
+[90/447] CFL  Extract And Move Method  INFRA RM error:   $0.007
+[91/447] B    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/javaparser/_rm/0', 'checkout', '--quiet', '-f', '--detach', '79bdad98f95b2f16735cf2474a2ff2b06a0f643c']' returned non-zero exit status 128.  $0.007
+[92/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/ed114afb9  $0.007
+[93/447] CFL  Extract Method           lvl=rm off=False al=False  $0.007
+[94/447] CFL  Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.007
+[95/447] CFL  Extract Method           lvl=build off=True al=True  $0.007
+[96/447] C    Move Method              INFRA RM error:   $0.007
+[97/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/hibernate-orm/  $0.007
+[98/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/gson/7ec1a6a36  $0.007
+[99/447] C    Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/mockito/a4eed8  $0.007
+[100/447] Acand Move Method              lvl=struct off=False al=False  $0.007
+[101/447] CFL  Extract Method           lvl=rm off=False al=False  $0.007
+[102/447] CFL  Extract Method           lvl=rm off=False al=False  $0.007
+[103/447] B    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/mockito/4b1746  $0.007
+[104/447] C    Extract Method           lvl=build off=True al=False  $0.007
+[105/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/36c0fe947  $0.007
+[106/447] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/22ad021  $0.007
+[107/447] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/9800b22  $0.007
+[108/447] A    Extract Method           lvl=rm off=False al=False  $0.007
+[109/447] B    Extract Method           lvl=rm off=False al=True  $0.007
+[110/447] A    Move And Rename Method   lvl=rm off=False al=False  $0.007
+[111/447] Z    Move Method              lvl=rm off=False al=False  $0.007
+[112/447] C    Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/6b30ebaa3be5  $0.007
+[113/447] B    Extract Method           lvl=struct off=False al=False  $0.007
+[114/447] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/d533e  $0.007
+[115/447] CFL  Extract Method           lvl=rm off=False al=False  $0.007
+[116/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/hibernate-orm/  $0.007
+[117/447] B    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.007
+[118/447] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/7a3227e  $0.007
+[119/447] C    Extract Method           lvl=rm off=False al=False  $0.007
+[120/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/36c0fe947  $0.007
+[121/447] B    Extract Method           lvl=rm off=False al=True  $0.007
+[122/447] B    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/she  $0.007
+[123/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/pmd/50ce31b6d8  $0.007
+[124/447] B    Move And Rename Method   lvl=rm off=False al=True  $0.007
+[125/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/36c0fe947  $0.007
+[126/447] A    Extract And Move Method  lvl=rm off=False al=False  $0.007
+[127/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/hibernate-orm/  $0.007
+[128/447] CFL  Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.007
+[129/447] B    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/5623082ea  $0.011
+[130/447] C    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/com  $0.011
+[131/447] CFL  Move Method              lvl=rm off=False al=False  $0.011
+[132/447] CFL  Extract Method           lvl=rm off=False al=False  $0.011
+[133/447] C    Move And Rename Method   lvl=rm off=False al=False  $0.011
+[134/447] A    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/com  $0.011
+[135/447] A    Move Method              lvl=rm off=False al=True  $0.011
+[136/447] CFL  Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/pmd/1bd88bf7d3  $0.011
+[137/447] B    Extract And Move Method  lvl=rm off=False al=False  $0.011
+[138/447] B    Extract Method           lvl=rm off=False al=False  $0.011
+[139/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/gson/47d778ede  $0.011
+[140/447] Z    Move Method              lvl=rm off=False al=False  $0.011
+[141/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/36c0fe947  $0.011
+[142/447] CFL  Extract And Move Method  INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/38904  $0.011
+[143/447] Acand Move And Rename Method   INFRA INFRA: resources: unable to create native thread [log: build_logs/hibernate-sear  $0.011
+[144/447] A    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/4416f  $0.011
+[145/447] C    Extract And Move Method  lvl=rm off=False al=False  $0.011
+[146/447] CFL  Extract Method           INFRA INFRA: fork_crash: ExecutionException Error occurred in starting fork [log: buil  $0.011
+[147/447] Acand Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/9adf219  $0.011
+[148/447] C    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/4416f  $0.015
+[149/447] C    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/baead  $0.015
+[150/447] C    Extract Method           lvl=rm off=False al=True  $0.016
+[151/447] CFL  Extract Method           lvl=rm off=False al=False  $0.016
+[152/447] CFL  Extract Method           lvl=rm off=False al=True  $0.016
+[153/447] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.018
+[154/447] C    Extract And Move Method  INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/38904  $0.018
+[155/447] C    Move Method              lvl=rm off=False al=False  $0.018
+[156/447] A    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/baead  $0.018
+[157/447] B    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/6b185  $0.018
+[158/447] A    Extract And Move Method  INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/38904  $0.018
+[159/447] C    Extract Method           lvl=rm off=False al=True  $0.018
+[160/447] A    Extract And Move Method  INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/she  $0.018
+[161/447] B    Extract And Move Method  INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/che  $0.018
+[162/447] B    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/7fd64  $0.019
+[163/447] CFL  Extract And Move Method  lvl=parse off=False al=False  $0.020
+[164/447] B    Extract And Move Method  lvl=rm off=False al=False  $0.020
+[165/447] A    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/3db32  $0.020
+[166/447] CFL  Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/bfa4a51f6dd8  $0.020
+[167/447] CFL  Extract And Move Method  INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.020
+[168/447] B    Move And Rename Method   INFRA INFRA: resources: unable to create native thread [log: build_logs/hibernate-sear  $0.020
+[169/447] C    Extract And Move Method  INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.020
+[170/447] CFL  Extract Method           lvl=rm off=False al=True  $0.020
+[171/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/cf90ca428  $0.020
+[172/447] B    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/81721fa  $0.020
+[173/447] A    Extract Method           INFRA RM error:   $0.020
+[174/447] B    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/hibernate-search/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7d4c513d724a3bf14636b6dd43ee434bbe24d2ac']' returned non-zero exit status 128.  $0.020
+[175/447] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/b6866aa  $0.020
+[176/447] CFL  Extract Method           lvl=rm off=False al=False  $0.020
+[177/447] Acand Move Method              CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/junit5/_rm/0', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.020
+[178/447] B    Extract And Move Method  INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/che  $0.020
+[179/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/gson/b1ceef9d6  $0.021
+[180/447] C    Move Method              lvl=rm off=False al=False  $0.021
+[181/447] A    Extract Method           lvl=build off=True al=False  $0.021
+[182/447] C    Move Method              lvl=rm off=False al=False  $0.021
+[183/447] A    Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/ca87f723cf1a  $0.021
+[184/447] C    Move Method              lvl=rm off=False al=False  $0.021
+[185/447] C    Extract Method           INFRA INFRA: fork_crash: ExecutionException Error occurred in starting fork [log: buil  $0.021
+[186/447] A    Move Method              lvl=rm off=False al=True  $0.021
+[187/447] C    Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/ca87f723cf1a  $0.021
+[188/447] CFL  Extract Method           lvl=build off=True al=True  $0.021
+[189/447] Acand Move Method              lvl=rm off=False al=True  $0.021
+[190/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/986a829  $0.021
+[191/447] Z    Move Method              lvl=rm off=False al=False  $0.021
+[192/447] A    Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/0386a7c10728  $0.021
+[193/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/986a829  $0.021
+[194/447] CFL  Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/3db32  $0.021
+[195/447] C    Move And Rename Method   INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.021
+[196/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/0bc6f0820  $0.021
+[197/447] B    Move Method              lvl=rm off=False al=True  $0.021
+[198/447] C    Move Method              lvl=rm off=False al=False  $0.021
+[199/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/0bc6f0820  $0.021
+[200/447] A    Extract Method           INFRA INFRA: fork_crash: ExecutionException Error occurred in starting fork [log: buil  $0.021
+[201/447] C    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/0ef07  $0.021
+[202/447] B    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/commons-io/7af  $0.021
+[203/447] C    Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/0386a7c10728  $0.021
+[204/447] D    Move And Rename Method   INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.021
+[205/447] A    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 136556 tokens (132460 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.021
+[206/447] Z    Move Method              lvl=rm off=False al=False  $0.021
+[207/447] C    Move Method              lvl=rm off=False al=True  $0.021
+[208/447] B    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/0b76d693f  $0.021
+[209/447] CFL  Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/0386a7c10728  $0.021
+[210/447] CFL  Move Method              lvl=rm off=False al=True  $0.021
+[211/447] B    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 136612 tokens (132516 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.021
+[212/447] CFL  Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/0ef07  $0.021
+[213/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/0bc6f0820  $0.021
+[214/447] C    Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.021
+[215/447] CFL  Extract Method           BlockingIOError: [Errno 11] Resource temporarily unavailable  $0.022
+[216/447] A    Inline Method            BlockingIOError: [Errno 11] Resource temporarily unavailable  $0.022
+[217/447] C    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 136556 tokens (132460 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
+[218/447] CFL  Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/0210b  $0.022
+[219/447] A    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/she  $0.022
+[220/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/0bc6f0820  $0.022
+[221/447] C    Move Method              lvl=rm off=False al=False  $0.022
+[222/447] B    Inline Method            lvl=rm off=False al=None  $0.022
+[223/447] C    Extract Method           INFRA INFRA: fork_crash: ExecutionException Error occurred in starting fork [log: buil  $0.022
+[224/447] CFL  Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 136556 tokens (132460 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
+[225/447] B    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/commons-io/070  $0.022
+[226/447] Z    Move Method              lvl=rm off=False al=False  $0.022
+[227/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/0bc6f0820  $0.022
+[228/447] C    Inline Method            lvl=rm off=False al=None  $0.022
+[229/447] B    Extract Method           INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/hibernate-orm/6b26e949d918  $0.022
+[230/447] Z    Move Method              lvl=rm off=False al=False  $0.022
+[231/447] A    Extract Method           INFRA INFRA: fork_crash: ExecutionException There was an error in the fork [log: build  $0.022
+[232/447] A    Move Method              lvl=rm off=False al=True  $0.022
+[233/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/0bc6f0820  $0.022
+[234/447] CFL  Inline Method            lvl=rm off=False al=None  $0.022
+[235/447] A    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 134567 tokens (130471 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
+[236/447] C    Move Method              INFRA RM error:   $0.022
+[237/447] C    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/jadx/_rm/0', 'checkout', '--quiet', '-f', '--detach', 'f213082da5a83e22ed96cc4a813d038c7b172f19']' returned non-zero exit status 128.  $0.022
+[238/447] A    Inline Method            CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/shenyu/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7fbe0813ca8a3de33ff0e3ce000e055db102c0af']' returned non-zero exit status 128.  $0.022
+[239/447] C    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/6773b  $0.022
+[240/447] C    Move And Rename Method   lvl=rm off=False al=False  $0.022
+[241/447] B    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 134617 tokens (130521 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
+[242/447] Z    Move Method              CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/junit5/_rm/0', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.022
+[243/447] CFL  Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/jadx/_rm/0', 'checkout', '--quiet', '-f', '--detach', 'f213082da5a83e22ed96cc4a813d038c7b172f19']' returned non-zero exit status 128.  $0.022
+[244/447] B    Inline Method            CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/shenyu/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7fbe0813ca8a3de33ff0e3ce000e055db102c0af']' returned non-zero exit status 128.  $0.022
+[245/447] A    Extract Method           INFRA RM error: /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/data/S  $0.022
+[246/447] CFL  Move And Rename Method   CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/hibernate-search/_rm/0', 'checkout', '--quiet', '-f', '--detach', '55e5d4a58361d560440b58de937fa19a71a34f72']' returned non-zero exit status 128.  $0.022
+[247/447] C    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 134567 tokens (130471 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
+[248/447] C    Move Method              lvl=rm off=False al=False  $0.022
+[249/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/cf90ca428  $0.022
+[250/447] C    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/4cf20  $0.022
+[251/447] CFL  Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 134567 tokens (130471 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
+[252/447] CFL  Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/4cf20  $0.022
+Giới hạn chi phí: $11.907
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 339 việc mới (đã có 7354). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+[1/339] B    Extract Method           lvl=struct off=False al=False  $0.000
+[2/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[3/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[4/339] C    Move Method              lvl=build off=True al=False  $0.000
+[5/339] A    Extract Method           INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
+[6/339] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[7/339] A    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[8/339] C    Move Method              INFRA INFRA: network: UnknownHostException [log: build_logs/junit5/2120d719890de6c4.lo  $0.000
+[9/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[10/339] A    Extract Method           lvl=build off=True al=True  $0.000
+[11/339] C    Extract Method           lvl=build off=True al=False  $0.000
+[12/339] B    Extract Method           lvl=build off=True al=True  $0.000
+[13/339] B    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[14/339] CFL  Move Method              lvl=build off=True al=False  $0.000
+[15/339] C    Move And Rename Method   lvl=rm off=False al=False  $0.000
+[16/339] C    Extract Method           lvl=rm off=False al=False  $0.000
+[17/339] C    Extract Method           lvl=rm off=False al=False  $0.000
+[18/339] C    Extract Method           INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
+[19/339] C    Extract Method           lvl=build off=True al=True  $0.000
+[20/339] C    Move Method              INFRA INFRA: network: UnknownHostException [log: build_logs/junit5/d8a912af4cf7be35.lo  $0.000
+[21/339] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[22/339] C    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[23/339] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[24/339] B    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[25/339] A    Extract Method           INFRA INFRA: network: Connection timed out [log: build_logs/shenyu/151e3a72a9c71753.lo  $0.000
+[26/339] B    Extract Method           INFRA INFRA: network: Connection timed out [log: build_logs/shenyu/b669341f1e2b84da.lo  $0.000
+[27/339] Acand Move And Rename Method   lvl=build off=True al=False  $0.000
+[28/339] A    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[29/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[30/339] B    Extract Method           lvl=build off=True al=False  $0.000
+[31/339] B    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[32/339] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[33/339] CFL  Move Method              lvl=build off=True al=False  $0.000
+[34/339] CFL  Extract Method           lvl=build off=True al=True  $0.000
+[35/339] B    Extract Method           lvl=build off=True al=True  $0.000
+[36/339] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[37/339] A    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[38/339] CFL  Extract Method           INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
+[39/339] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[40/339] B    Extract Method           lvl=build off=True al=False  $0.000
+[41/339] C    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[42/339] C    Extract Method           INFRA INFRA: network: Connection timed out [log: build_logs/shenyu/151e3a72a9c71753.lo  $0.000
+[43/339] B    Move And Rename Method   lvl=build off=True al=True  $0.000
+[44/339] A    Extract Method           lvl=build off=True al=True  $0.000
+[45/339] B    Move Method              lvl=rm off=False al=True  $0.000
+[46/339] C    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[47/339] B    Extract Method           lvl=rm off=False al=False  $0.000
+[48/339] Acand Move Method              lvl=rm off=False al=False  $0.000
+[49/339] CFL  Extract Method           INFRA INFRA: network: Connection timed out [log: build_logs/shenyu/151e3a72a9c71753.lo  $0.000
+[50/339] A    Extract Method           lvl=build off=True al=True  $0.000
+[51/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[52/339] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[53/339] C    Extract Method           lvl=build off=True al=True  $0.000
+[54/339] C    Extract Method           lvl=rm off=False al=False  $0.000
+[55/339] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[56/339] B    Extract Method           lvl=build off=True al=False  $0.000
+[57/339] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[58/339] Z    Move Method              lvl=rm off=False al=False  $0.000
+[59/339] Acand Move Method              lvl=rm off=False al=False  $0.000
+[60/339] C    Extract Method           lvl=build off=True al=True  $0.000
+[61/339] A    Extract And Move Method  INFRA INFRA: network: UnknownHostException [log: build_logs/shenyu/11abda75dbd42094.lo  $0.000
+[62/339] A    Extract Method           lvl=build off=True al=True  $0.000
+[63/339] B    Extract Method           lvl=rm off=False al=False  $0.000
+[64/339] C    Move Method              lvl=rm off=False al=False  $0.000
+[65/339] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[66/339] C    Extract And Move Method  INFRA INFRA: network: UnknownHostException [log: build_logs/shenyu/11abda75dbd42094.lo  $0.000
+[67/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[68/339] B    Extract Method           lvl=rm off=False al=True  $0.000
+[69/339] CFL  Extract Method           lvl=build off=True al=True  $0.000
+[70/339] B    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b4255e7a4  $0.000
+[71/339] C    Extract Method           lvl=build off=True al=True  $0.000
+[72/339] C    Extract Method           lvl=rm off=False al=False  $0.000
+[73/339] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[74/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[75/339] CFL  Extract And Move Method  INFRA INFRA: network: UnknownHostException [log: build_logs/shenyu/11abda75dbd42094.lo  $0.000
+[76/339] C    Extract Method           lvl=rm off=False al=False  $0.000
+[77/339] A    Extract Method           lvl=build off=True al=False  $0.000
+[78/339] Z    Move Method              lvl=rm off=False al=False  $0.000
+[79/339] CFL  Extract Method           lvl=build off=True al=True  $0.000
+[80/339] A    Inline Method            lvl=rm off=False al=None  $0.000
+[81/339] C    Extract Method           lvl=build off=True al=False  $0.000
+[82/339] C    Extract Method           lvl=rm off=False al=False  $0.000
+[83/339] Acand Move Method              INFRA INFRA: network: UnknownHostException [log: build_logs/junit5/ea735c0b278fd48f.lo  $0.000
+[84/339] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[85/339] A    Extract Method           lvl=build off=True al=False  $0.000
+[86/339] A    Extract Method           INFRA INFRA: network: UnknownHostException [log: build_logs/shenyu/2637007ad3d78a8b.lo  $0.000
+[87/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[88/339] A    Extract Method           lvl=build off=True al=True  $0.000
+[89/339] CFL  Extract Method           lvl=build off=True al=False  $0.000
+[90/339] Z    Move Method              lvl=rm off=False al=False  $0.000
+[91/339] C    Extract Method           lvl=build off=True al=False  $0.000
+[92/339] A    Extract Method           lvl=rm off=False al=False  $0.000
+[93/339] CFL  Extract Method           lvl=build off=True al=False  $0.000
+[94/339] C    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/4b040fbad  $0.000
+[95/339] C    Extract Method           lvl=build off=True al=True  $0.000
+[96/339] C    Extract Method           INFRA INFRA: network: UnknownHostException [log: build_logs/shenyu/2637007ad3d78a8b.lo  $0.000
+[97/339] B    Extract Method           INFRA INFRA: network: UnknownHostException [log: build_logs/shenyu/0262c988ab4c5003.lo  $0.000
+Giới hạn chi phí: $11.907
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 250 việc mới (đã có 7443). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+[1/250] C    Extract Method           lvl=rm off=False al=False  $0.000
+[2/250] B    Extract Method           lvl=build off=True al=False  $0.000
+[3/250] A    Extract Method           lvl=rm off=False al=True  $0.000
+[4/250] A    Extract Method           lvl=build off=True al=True  $0.000
+[5/250] C    Extract Method           lvl=build off=True al=True  $0.000
+[6/250] CFL  Extract Method           lvl=build off=True al=True  $0.000
+[7/250] C    Extract Method           lvl=rm off=False al=False  $0.000
+[8/250] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[9/250] A    Extract And Move Method  lvl=parse off=False al=False  $0.028
+[10/250] A    Extract Method           lvl=rm off=False al=False  $0.028
+[11/250] B    Extract Method           lvl=rm off=False al=True  $0.028
+[12/250] C    Extract And Move Method  lvl=parse off=False al=False  $0.028
+[13/250] C    Extract And Move Method  lvl=rm off=False al=False  $0.028
+[14/250] A    Extract And Move Method  lvl=rm off=False al=False  $0.028
+[15/250] C    Extract Method           lvl=rm off=False al=False  $0.028
+[16/250] C    Move Method              lvl=rm off=False al=False  $0.028
+[17/250] CFL  Extract And Move Method  lvl=struct off=False al=False  $0.058
+[18/250] Acand Move Method              lvl=rm off=False al=False  $0.058
+[19/250] C    Extract And Move Method  lvl=rm off=False al=False  $0.058
+[20/250] CFL  Extract Method           lvl=rm off=False al=False  $0.058
+[21/250] B    Extract Method           lvl=build off=True al=True  $0.058
+[22/250] B    Extract Method           lvl=rm off=False al=False  $0.058
+[23/250] A    Extract Method           lvl=rm off=False al=False  $0.058
+[24/250] A    Extract Method           lvl=rm off=False al=False  $0.058
+[25/250] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.058
+[26/250] CFL  Extract Method           lvl=rm off=False al=False  $0.058
+[27/250] C    Extract Method           lvl=rm off=False al=False  $0.058
+[28/250] C    Extract Method           lvl=rm off=False al=False  $0.058
+[29/250] Z    Move Method              lvl=rm off=False al=False  $0.058
+[30/250] Z    Move Method              lvl=rm off=False al=False  $0.071
+[31/250] A    Extract Method           lvl=build off=True al=False  $0.071
+[32/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[33/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[34/250] Acand Move Method              lvl=rm off=False al=False  $0.085
+[35/250] C    Move Method              lvl=rm off=False al=False  $0.085
+[36/250] C    Move Method              lvl=rm off=False al=False  $0.085
+[37/250] C    Move Method              lvl=rm off=False al=False  $0.085
+[38/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[39/250] C    Move Method              lvl=rm off=False al=False  $0.085
+[40/250] B    Extract And Move Method  lvl=rm off=False al=False  $0.085
+[41/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[42/250] Acand Move Method              lvl=rm off=False al=False  $0.085
+[43/250] C    Move Method              lvl=rm off=False al=False  $0.085
+[44/250] C    Extract Method           lvl=build off=True al=False  $0.085
+[45/250] A    Extract Method           lvl=rm off=False al=True  $0.085
+[46/250] D    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b16e0882c  $0.085
+[47/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[48/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[49/250] B    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b4255e7a4  $0.085
+[50/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[51/250] CFL  Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/583527de5  $0.085
+[52/250] CFL  Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/8f6308897  $0.085
+[53/250] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/9654914  $0.085
+[54/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[55/250] C    Move Method              lvl=rm off=False al=False  $0.085
+[56/250] CFL  Extract Method           lvl=rm off=False al=True  $0.085
+[57/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[58/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[59/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[60/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[61/250] CFL  Extract Method           lvl=build off=True al=False  $0.085
+[62/250] A    Extract Method           lvl=build off=True al=False  $0.085
+[63/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[64/250] B    Extract Method           lvl=rm off=False al=False  $0.085
+[65/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[66/250] C    Extract Method           lvl=rm off=False al=True  $0.085
+[67/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[68/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[69/250] B    Extract And Move Method  INFRA INFRA: network: Connection refused [log: build_logs/shenyu/46de6fc2db744528.log]  $0.085
+[70/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[71/250] A    Extract Method           lvl=build off=True al=False  $0.085
+[72/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[73/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[74/250] C    Move Method              lvl=rm off=False al=False  $0.085
+[75/250] B    Extract Method           lvl=rm off=False al=True  $0.085
+[76/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[77/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[78/250] A    Extract And Move Method  lvl=rm off=False al=False  $0.085
+[79/250] B    Extract And Move Method  lvl=rm off=False al=False  $0.085
+[80/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[81/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[82/250] C    Extract And Move Method  lvl=rm off=False al=False  $0.085
+[83/250] A    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/6773b  $0.085
+[84/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[85/250] B    Extract Method           lvl=rm off=False al=False  $0.085
+[86/250] C    Extract Method           INFRA INFRA: network: Connection refused [log: build_logs/shenyu/0a56d393b925900a.log]  $0.085
+[87/250] A    Extract Method           lvl=build off=True al=False  $0.085
+[88/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[89/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[90/250] A    Extract Method           INFRA INFRA: network: Connection refused [log: build_logs/shenyu/0a56d393b925900a.log]  $0.085
+[91/250] B    Extract Method           lvl=rm off=False al=False  $0.085
+[92/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[93/250] CFL  Extract Method           INFRA INFRA: network: Connection refused [log: build_logs/shenyu/0a56d393b925900a.log]  $0.085
+[94/250] Acand Move Method              lvl=struct off=False al=False  $0.085
+[95/250] Acand Move Method              lvl=rm off=False al=False  $0.085
+[96/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[97/250] A    Extract Method           lvl=rm off=False al=False  $0.085
+[98/250] B    Extract Method           lvl=build off=True al=False  $0.085
+[99/250] C    Extract Method           lvl=rm off=False al=False  $0.085
+[100/250] CFL  Extract Method           lvl=rm off=False al=False  $0.085
+[101/250] C    Extract Method           lvl=build off=True al=False  $0.085
+[102/250] A    Extract Method           lvl=build off=True al=False  $0.085
+[103/250] A    Extract And Move Method  lvl=- off=False al=None  $0.099
+[104/250] A    Extract Method           lvl=build off=True al=False  $0.112
+[105/250] C    Extract And Move Method  lvl=- off=False al=None  $0.112
+[106/250] CFL  Extract Method           lvl=build off=True al=False  $0.112
+[107/250] C    Extract Method           lvl=build off=True al=False  $0.126
+[108/250] CFL  Extract And Move Method  lvl=- off=False al=None  $0.139
+[109/250] C    Extract Method           lvl=build off=True al=False  $0.139
+[110/250] A    Move Method              lvl=rm off=False al=False  $0.139
+[111/250] Acand Move Method              lvl=rm off=False al=False  $0.139
+[112/250] CFL  Extract Method           lvl=build off=True al=False  $0.139
+[113/250] CFL  Move Method              lvl=rm off=False al=False  $0.139
+[114/250] CFL  Extract Method           lvl=build off=True al=False  $0.139
+[115/250] B    Extract And Move Method  lvl=rm off=False al=False  $0.139
+[116/250] CFL  Move Method              lvl=rm off=False al=False  $0.139
+[117/250] A    Extract Method           lvl=rm off=False al=False  $0.139
+[118/250] C    Move Method              lvl=rm off=False al=False  $0.139
+[119/250] C    Move Method              lvl=rm off=False al=False  $0.139
+[120/250] A    Move Method              lvl=rm off=False al=False  $0.139
+[121/250] A    Move And Inline Method   lvl=- off=False al=None  $0.153
+[122/250] C    Move Method              lvl=rm off=False al=False  $0.153
+[123/250] C    Move Method              lvl=rm off=False al=False  $0.153
+[124/250] B    Move And Inline Method   lvl=- off=False al=None  $0.167
+[125/250] C    Move And Inline Method   lvl=- off=False al=None  $0.167
+[126/250] B    Extract Method           lvl=rm off=False al=False  $0.167
+[127/250] A    Extract Method           lvl=rm off=False al=False  $0.180
+[128/250] CFL  Move And Inline Method   lvl=- off=False al=None  $0.193
+[129/250] C    Extract Method           lvl=rm off=False al=False  $0.193
+[130/250] C    Move Method              lvl=rm off=False al=False  $0.193
+[131/250] CFL  Extract Method           lvl=rm off=False al=False  $0.193
+[132/250] B    Inline Method            lvl=rm off=False al=None  $0.193
+[133/250] B    Extract Method           lvl=rm off=False al=True  $0.193
+[134/250] A    Extract Method           lvl=rm off=False al=False  $0.193
+[135/250] A    Extract Method           lvl=rm off=False al=False  $0.193
+[136/250] C    Extract Method           lvl=rm off=False al=False  $0.193
+[137/250] CFL  Extract Method           lvl=rm off=False al=False  $0.193
+[138/250] C    Move Method              lvl=rm off=False al=False  $0.193
+[139/250] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.193
+[140/250] CFL  Move Method              lvl=rm off=False al=False  $0.193
+[141/250] Acand Move Method              lvl=rm off=False al=False  $0.193
+[142/250] B    Extract Method           lvl=build off=True al=False  $0.193
+[143/250] A    Extract And Move Method  lvl=rm off=False al=False  $0.193
+[144/250] Acand Move Method              lvl=rm off=False al=False  $0.193
+[145/250] A    Extract And Move Method  lvl=parse off=False al=False  $0.208
+[146/250] C    Extract And Move Method  lvl=rm off=False al=False  $0.208
+[147/250] C    Extract Method           INFRA INFRA: network: Connection timed out [log: build_logs/shenyu/986a829d157886dd.lo  $0.223
+[148/250] CFL  Move Method              lvl=rm off=False al=False  $0.223
+[149/250] C    Extract And Move Method  lvl=parse off=False al=False  $0.223
+[150/250] B    Extract And Move Method  lvl=rm off=False al=False  $0.223
+[151/250] CFL  Extract And Move Method  lvl=parse off=False al=False  $0.252
+[152/250] C    Move Method              lvl=rm off=False al=False  $0.252
+[153/250] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.252
+[154/250] Z    Move Method              lvl=rm off=False al=False  $0.252
+[155/250] Acand Move Method              lvl=rm off=False al=False  $0.252
+[156/250] A    Extract And Move Method  lvl=- off=False al=None  $0.266
+[157/250] C    Extract And Move Method  lvl=- off=False al=None  $0.266
+[158/250] Acand Move Method              lvl=rm off=False al=False  $0.281
+[159/250] CFL  Extract Method           INFRA INFRA: network: Connection timed out [log: build_logs/shenyu/986a829d157886dd.lo  $0.281
+[160/250] B    Extract And Move Method  lvl=rm off=False al=False  $0.296
+[161/250] CFL  Move Method              lvl=rm off=False al=False  $0.296
+[162/250] CFL  Extract And Move Method  lvl=- off=False al=None  $0.310
+[163/250] A    Extract Method           INFRA INFRA: timeout after 3600s  $0.310
+[164/250] C    Extract Method           INFRA INFRA: timeout after 3600s  $0.310
+[165/250] CFL  Extract Method           INFRA INFRA: timeout after 3600s  $0.310
+[166/250] A    Extract And Move Method  lvl=parse off=False al=False  $0.325
+[167/250] CFL  Extract Method           INFRA INFRA: network: Connection refused [log: build_logs/shenyu/e822d889300297ba.log]  $0.325
+[168/250] C    Extract Method           lvl=rm off=False al=False  $0.339
+[169/250] C    Extract And Move Method  lvl=parse off=False al=False  $0.354
+[170/250] CFL  Extract And Move Method  lvl=parse off=False al=False  $0.383
+[171/250] A    Extract And Move Method  lvl=parse off=False al=False  $0.398
+[172/250] B    Extract And Move Method  lvl=rm off=False al=False  $0.413
+[173/250] C    Extract And Move Method  lvl=parse off=False al=False  $0.413
+[174/250] Z    Move Method              lvl=rm off=False al=False  $0.413
+[175/250] A    Move Method              lvl=rm off=False al=False  $0.413
+[176/250] CFL  Extract And Move Method  lvl=parse off=False al=False  $0.442
+[177/250] B    Extract Method           lvl=rm off=False al=True  $0.442
+[178/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[179/250] B    Inline Method            lvl=rm off=False al=None  $0.442
+[180/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[181/250] C    Inline Method            lvl=rm off=False al=None  $0.442
+[182/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[183/250] C    Move Method              lvl=rm off=False al=False  $0.442
+[184/250] A    Move Method              lvl=rm off=False al=False  $0.442
+[185/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[186/250] CFL  Inline Method            lvl=rm off=False al=None  $0.442
+[187/250] A    Inline Method            lvl=rm off=False al=None  $0.442
+[188/250] Acand Move Method              lvl=rm off=False al=False  $0.442
+[189/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[190/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[191/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[192/250] B    Extract Method           lvl=rm off=False al=False  $0.442
+[193/250] B    Extract And Move Method  lvl=rm off=False al=False  $0.442
+[194/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[195/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[196/250] Acand Move Method              lvl=rm off=False al=False  $0.442
+[197/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[198/250] Acand Move Method              lvl=rm off=False al=False  $0.442
+[199/250] C    Move Method              lvl=rm off=False al=False  $0.442
+[200/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[201/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[202/250] CFL  Move Method              lvl=rm off=False al=False  $0.442
+[203/250] B    Extract And Move Method  lvl=rm off=False al=False  $0.442
+[204/250] Acand Move Method              lvl=rm off=False al=False  $0.442
+[205/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[206/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[207/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[208/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[209/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[210/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[211/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[212/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[213/250] Acand Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/14947  $0.442
+[214/250] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.442
+[215/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[216/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[217/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[218/250] C    Move And Rename Method   lvl=rm off=False al=False  $0.442
+[219/250] Acand Move Method              lvl=rm off=False al=False  $0.442
+[220/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[221/250] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.442
+[222/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[223/250] B    Extract Method           lvl=rm off=False al=True  $0.442
+[224/250] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/f642e  $0.442
+[225/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[226/250] C    Extract Method           lvl=build off=True al=True  $0.442
+[227/250] Acand Move Method              lvl=rm off=False al=False  $0.442
+[228/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[229/250] CFL  Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/88956  $0.442
+[230/250] CFL  Extract Method           lvl=rm off=False al=False  $0.442
+[231/250] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/f642e  $0.442
+[232/250] A    Extract Method           lvl=build off=True al=True  $0.442
+[233/250] CFL  Extract Method           lvl=build off=True al=True  $0.442
+[234/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[235/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[236/250] A    Extract Method           lvl=build off=True al=False  $0.442
+[237/250] CFL  Extract Method           lvl=build off=True al=False  $0.442
+[238/250] CFL  Move Method              lvl=rm off=False al=False  $0.442
+[239/250] C    Extract Method           lvl=rm off=False al=False  $0.442
+[240/250] C    Move Method              lvl=rm off=False al=False  $0.442
+[241/250] Acand Move Method              lvl=rm off=False al=False  $0.442
+[242/250] A    Extract Method           lvl=rm off=False al=False  $0.442
+[243/250] Acand Move Method              lvl=rm off=False al=False  $0.442
+[244/250] C    Extract Method           lvl=build off=True al=False  $0.442
+[245/250] CFL  Move Method              lvl=rm off=False al=False  $0.442
+[246/250] CFL  Move Method              lvl=rm off=False al=False  $0.442
+[247/250] CFL  Move Method              lvl=rm off=False al=False  $0.442
+[248/250] CFL  Move Method              lvl=rm off=False al=False  $0.442
+Giới hạn chi phí: $11.48
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 22 việc mới (đã có 7671). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+[1/22] A    Extract Method           lvl=rm off=False al=False  $0.000
+[2/22] A    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[3/22] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[4/22] CFL  Extract Method           lvl=rm off=False al=False  $0.001
+[5/22] Acand Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/14947  $0.002
+[6/22] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.002
+[7/22] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.002
+[8/22] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/f642e  $0.002
+[9/22] CFL  Extract Method           lvl=rm off=False al=False  $0.002
+[10/22] CFL  Move And Rename Method   lvl=rm off=False al=False  $0.002
+[11/22] C    Move Method              lvl=rm off=False al=False  $0.002
+[12/22] Acand Move Method              lvl=rm off=False al=False  $0.002
+[13/22] CFL  Extract Method           lvl=rm off=False al=False  $0.002
+[14/22] C    Extract Method           lvl=rm off=False al=False  $0.002
+[15/22] A    Extract Method           lvl=rm off=False al=False  $0.002
+[16/22] CFL  Extract Method           lvl=rm off=False al=False  $0.002
+[17/22] CFL  Move Method              lvl=rm off=False al=False  $0.002
+[18/22] B    Extract Method           lvl=rm off=False al=True  $0.002
+[19/22] CFL  Extract Method           lvl=rm off=False al=False  $0.002
+[20/22] CFL  Extract Method           lvl=rm off=False al=False  $0.002
+[21/22] CFL  Move And Rename Method   lvl=rm off=False al=False  $0.002
+[22/22] B    Extract And Move Method  lvl=rm off=False al=False  $0.002
+Usage: {'calls': 2, 'cached': 23, 'prompt_tokens': 100925, 'completion_tokens': 14773, 'usd': 0.024, 'usd_real': 0.002, 'seconds': 15.7, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
+Giới hạn chi phí: $11.472
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 6 việc mới (đã có 7687). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+[1/6] A    Extract Method           lvl=rm off=False al=False  $0.000
+[2/6] C    Extract Method           lvl=rm off=False al=False  $0.000
+[3/6] C    Extract Method           lvl=rm off=False al=False  $0.000
+[4/6] Z    Move Method              lvl=rm off=False al=False  $0.000
+[5/6] A    Extract Method           lvl=rm off=False al=False  $0.000
+[6/6] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.000
+Usage: {'calls': 0, 'cached': 5, 'prompt_tokens': 9171, 'completion_tokens': 2255, 'usd': 0.0027, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

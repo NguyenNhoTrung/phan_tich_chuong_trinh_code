@@ -1,0 +1,28 @@
+<section id="harness">
+<div class="head">
+  <p class="eyebrow">Thiết lập · RQ1</p>
+  <h2>Tái lập đúng cổng mà paper mô tả</h2>
+</div>
+<div style="display:flex; gap:56px; align-items:flex-start;">
+  <div style="flex:1.1;">
+    <div class="pts">
+      <div class="pt"><span class="k">1</span><p class="t">Ghép đầu ra vào repo ở commit <b>trước</b> refactoring.</p></div>
+      <div class="pt"><span class="k">2</span><p class="t"><b>RefactoringMiner</b> phải phát hiện đúng loại thao tác.</p></div>
+      <div class="pt"><span class="k">3</span><p class="t">Chạy <b>compileCommand</b> của benchmark — build + test, đúng JDK.</p></div>
+    </div>
+    <p class="small" style="margin-top:36px; max-width:720px;">Lỗi hạ tầng (mạng, timeout) chạy lại tối đa 3 lần; quá 3 lần thì loại — dưới 1% mỗi nhánh.</p>
+  </div>
+  <div style="flex:1; display:flex; flex-direction:column; gap:24px;">
+    <div class="card" style="border-top-color:var(--teal);">
+      <h3>Cổng strict</h3>
+      <p>build + test đầy đủ, như mô tả mục 3.2 của paper. <b>Là số chính trong bài này.</b></p>
+    </div>
+    <div class="card amber">
+      <h3>Cổng lenient</h3>
+      <p>bỏ test, tắt dần checkstyle/spotless — đúng chuỗi lệnh trong code công bố (<b>-x test</b>).</p>
+    </div>
+  </div>
+</div>
+<div class="footer"><span>Harness tái lập · cổng strict dùng xuyên suốt</span><span class="pg"></span></div>
+<aside>Harness làm đúng ba bước paper mô tả. Có hai cổng: strict (build + test đầy đủ, là số chính) và lenient (bỏ test, tắt style check — chính là chuỗi lệnh trong code Zenodo của paper). Trong slide này mọi kết quả đều dưới cổng strict, đủ 1.099 bài.</aside>
+</section>

@@ -1,0 +1,42 @@
+20 instance × ['D', 'Z'] -> 40 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/equiv_par/results.jsonl
+[1/40] D    Move Method              lvl=struct off=False al=True  $0.000
+[2/40] D    Move Method              lvl=struct off=False al=True  $0.000
+[3/40] D    Move Method              lvl=struct off=False al=True  $0.000
+[4/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[5/40] Z    Move Method              lvl=rm off=False al=False  $0.000
+[6/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[7/40] Z    Move Method              lvl=rm off=False al=False  $0.000
+[8/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[9/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[10/40] Z    Move Method              lvl=rm off=False al=True  $0.000
+[11/40] Z    Move Method              lvl=rm off=False al=False  $0.000
+[12/40] Z    Move Method              lvl=build off=True al=False  $0.000
+[13/40] D    Move Method              lvl=build off=True al=True  $0.000
+[14/40] Z    Move Method              lvl=build off=True al=False  $0.000
+[15/40] Z    Move Method              lvl=build off=True al=False  $0.000
+[16/40] D    Move Method              lvl=- off=None al=None  $0.000
+[17/40] Z    Move Method              lvl=- off=None al=None  $0.000
+[18/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[19/40] Z    Move Method              lvl=rm off=False al=False  $0.000
+[20/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[21/40] Z    Move Method              lvl=rm off=False al=True  $0.000
+[22/40] D    Move Method              lvl=build off=True al=True  $0.000
+[23/40] Z    Move Method              lvl=build off=True al=False  $0.000
+[24/40] Z    Move Method              lvl=build off=True al=False  $0.000
+[25/40] D    Move Method              lvl=build off=True al=True  $0.000
+[26/40] Z    Move Method              lvl=build off=True al=False  $0.000
+[27/40] Z    Move Method              lvl=build off=True al=False  $0.000
+[28/40] D    Move Method              lvl=build off=True al=True  $0.000
+[29/40] Z    Move Method              lvl=build off=True al=True  $0.000
+[30/40] D    Move Method              lvl=build off=True al=True  $0.000
+[31/40] D    Move Method              lvl=build off=True al=True  $0.000
+[32/40] Z    Move Method              lvl=build off=True al=False  $0.000
+[33/40] D    Move Method              lvl=build off=True al=True  $0.000
+[34/40] Z    Move Method              lvl=build off=True al=True  $0.000
+[35/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[36/40] Z    Move Method              lvl=rm off=False al=False  $0.000
+[37/40] D    Move Method              lvl=rm off=False al=True  $0.000
+[38/40] Z    Move Method              lvl=rm off=False al=False  $0.000
+[39/40] D    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.000
+[40/40] Z    Move Method              lvl=rm off=False al=False  $0.000
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'seconds': 0.0, 'served_models': []}

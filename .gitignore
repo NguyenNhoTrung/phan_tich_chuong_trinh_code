@@ -1,0 +1,31 @@
+# ---- Secrets
+.env
+.env.*
+!.env.example
+
+# ---- Python / môi trường
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# ---- OS / rác giải nén
+__MACOSX/
+.DS_Store
+
+# ---- Dataset nặng (tải lại từ nguồn SWE-Refactor)
+SWE-Refactor/
+SWE-Refactor.zip
+data/
+
+# ---- Workspace nặng của restep (repo clone, JDK, build, cache)
+restep_work/repos/
+restep_work/repos_blobless_old/
+restep_work/jdks/
+restep_work/tools/
+restep_work/build_logs/
+restep_work/build_cache/
+restep_work/llm_cache/
+restep_work/*.bak_*

@@ -1,0 +1,94 @@
+P1: 1099 instance, 1099 cần chạy, 3 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1/results.jsonl
+P1: 1099 instance, 1099 cần chạy, 3 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1/results.jsonl
+P1: 1099 instance, 1098 cần chạy, 3 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1/results.jsonl
+P1: 1099 instance, 1093 cần chạy, 3 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1/results.jsonl
+[1/1093] guava::12d2b8eab0a0f34068997cf5ca880fe7092f7eb4_62_71__41_66 rm=True build=3/3 
+[2/1093] pmd::d05148e4bdbd876fd19a6cb6d1b905f667019217_238_245__237_2 rm=True build=0/3 
+P1: 1099 instance, 1080 cần chạy, 3 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1/results.jsonl
+[1/1080] guava::906b36230b1a6a5c17a9013bdf4aa5e7b4151b66_584_592__571 rm=True build=3/3 
+[2/1080] pmd::e4f5d027b2d86f675208d8da53d0bb4b6365ad20_167_190_56_63_ rm=False build=0/3 
+P1: 100 instance, 71 cần chạy, 1 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1/results.jsonl
+[1/71] guava::a0dba15e5e700e12f474cd5fad12f728c8d1107f_410_417__235 rm=True build=1/1 
+[2/71] junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1008_1037__ rm=True build=0/1 
+[3/71] pmd::e2866bebf86e86892860dd0e3a01492797fd8ea6_122_129__136_1 rm=None build=0/1 
+[4/71] hibernate-orm::26e73937756de5781043f120905b71abe9398e5e_38_6 rm=False build=0/0 
+[5/71] checkstyle::bfb3e5f5e416211bc95799426edba4581b442d0d_829_842 rm=False build=0/1 
+[6/71] shenyu::9725874eaa20ec87a3d8beea168f3a9ade9ba76d_100_114_114 rm=False build=0/0 
+[7/71] commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_88_97__ rm=None build=1/1 
+[8/71] mockito::63d1cd405066886c6fb041ecc1ae502fe4b8a782_106_166_16 rm=True build=0/1 
+[9/71] shardingsphere-elasticjob::1bdc817c6a81cd0e0ffffc51aec25ec8d rm=True build=0/0 
+[10/71] junit5::50b28568a20c85473460504f484ac84b0308dc5d_472_478_580 rm=True build=0/1 
+[11/71] pmd::e2866bebf86e86892860dd0e3a01492797fd8ea6_84_98__84_98   rm=None build=0/1 
+[12/71] pmd::dde5b29da8f62bc4b2047bd1c4e5b582289441cc_254_268_266_26 rm=True build=0/1 
+[13/71] pmd::08b19dbcdde5d6258515cf2620a855e7775d46ef_50_60_183_187_ rm=False build=0/1 
+[14/71] commons-lang::c95ee37dffd44b01d2b816e0d943013bc7bd866c_61_70 rm=True build=0/1 
+[15/71] javaparser::9e55bc54539d393e1948c8d4a89b1511ed379fad_34_39__ rm=True build=1/1 
+[16/71] hibernate-search::280cdd4a54bba61ac2dd9e927d0599ae0a263e8b_6 rm=True build=1/1 
+[17/71] junit4::2db63942882d91020b46d7333285e5c94f1d1e52_92_103_242_ rm=True build=1/1 
+[18/71] jadx::d1a3935c9e00d0ab89d58c744830c4ade08a6a6b_13_35_30_47_1 rm=True build=1/1 
+[19/71] zxing::3909ebe2946e6fe7ce0cecf337e408a1546b2fba_695_698_886_ rm=True build=1/1 
+[20/71] hertzbeat::477af0959fb62dc56ab106a279e1876e48b57e94_138_163_ rm=True build=1/1 
+[21/71] guava::ceee251339806a7c06274708c93ae15cd2c2f05c_334_344__179 rm=True build=1/1 
+[22/71] commons-lang::5d146cd06965432812c11ea8a6b458b3d2f56f65_374_4 rm=True build=0/1 
+[23/71] hibernate-orm::ba05533a036e73ac119169392b0da49273dc2e5b_330_ rm=False build=0/0 
+[24/71] checkstyle::bfb3e5f5e416211bc95799426edba4581b442d0d_270_282 rm=False build=0/1 
+[25/71] shenyu::d8c7b57eed6c5ab5880cca8f49920e8b4eb30f8d_48_68_156_1 rm=False build=0/0 
+[26/71] commons-io::b21c2ac4009a31def29055468e05f290b1019bb5_121_130 rm=False build=0/1 
+[27/71] javaparser::baf9003923057506e2518c688bc1e5d09d5052d6_123_140 rm=True build=1/1 
+[28/71] hibernate-search::7340d5e3553f69f655aa71a003f99f5d05abbeec_7 rm=True build=1/1 
+[29/71] mockito::6f4eb023ac76f2d59020f59a5a8e8c602a094235_13_31_33_4 rm=True build=0/1 
+[30/71] junit4::2db63942882d91020b46d7333285e5c94f1d1e52_83_90_242_2 rm=True build=1/1 
+[31/71] guava::bb209490cd2eeced82b4c435083588af04448b95_82_85__80_83 rm=True build=1/1 
+[32/71] junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1201_1226__ rm=True build=0/0 
+[33/71] commons-lang::c95ee37dffd44b01d2b816e0d943013bc7bd866c_515_5 rm=True build=0/1 
+[34/71] hibernate-orm::1fe23ae2edc8ae660d4a9923efb610b383fd0c3d_128_ rm=True build=1/1 
+[35/71] checkstyle::c7ab4222990de0f3035fa2eb1954fbddc7e4cbaf_78_90_1 rm=True build=0/1 
+[36/71] shenyu::b40664d4aa0d0b5e389aecf072d3f25144b80024_113_130_205 rm=True build=0/0 
+[37/71] commons-io::e95c77c48c15243128da550f068b8c25cedefb0f_193_223 rm=True build=1/1 
+[38/71] javaparser::cc159998ac7c83234e2665cbc479f85dcc27f5d0_955_958 rm=True build=1/1 
+[39/71] hibernate-search::daaa9ff20cae0f7751636f16bcaf0cf2512c16a4_1 rm=False build=1/1 
+[40/71] guava::14dd8fe040f5c1d1326bbc2ef7ed22e786444261_675_677__389 rm=True build=1/1 
+[41/71] junit5::50b28568a20c85473460504f484ac84b0308dc5d_546_552_580 rm=True build=0/1 
+[42/71] commons-lang::c95ee37dffd44b01d2b816e0d943013bc7bd866c_150_1 rm=True build=0/1 
+[43/71] hibernate-orm::7b8c403df746e127f38d3f5f3efb45b941c36af2_149_ rm=True build=1/1 
+[44/71] checkstyle::bfb3e5f5e416211bc95799426edba4581b442d0d_101_117 rm=False build=0/1 
+[45/71] guava::5f781850803106eda0d2ef062765409eeeee7753_546_558__465 rm=True build=1/1 
+[46/71] junit5::926e03c7ce9b4a88fce274ca24102f913d747108_121_131__37 rm=True build=0/1 
+[47/71] pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_94_102_ rm=True build=0/1 
+[48/71] commons-lang::c95ee37dffd44b01d2b816e0d943013bc7bd866c_423_4 rm=True build=0/1 
+[49/71] guava::bb209490cd2eeced82b4c435083588af04448b95_107_125__100 rm=True build=1/1 
+[50/71] junit5::e5f9509c2bdb272d08c192919b871097c0a9ce1f_42_111_142_ rm=True build=0/1 
+[51/71] pmd::0fec3640a30bd92e6a2d2a0f31888365edaa36e7_28_31_25_28_28 rm=False build=0/1 
+[52/71] commons-lang::5d146cd06965432812c11ea8a6b458b3d2f56f65_306_3 rm=True build=0/1 
+[53/71] guava::ceee251339806a7c06274708c93ae15cd2c2f05c_734_748__576 rm=True build=1/1 
+[54/71] junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1482_1484__ rm=True build=0/1 
+[55/71] pmd::18f393da3c8dc4aa426b27307baf55c3f700e6f1_473_495_501_50 rm=True build=0/1 
+[56/71] commons-lang::5d146cd06965432812c11ea8a6b458b3d2f56f65_270_2 rm=True build=0/1 
+[57/71] guava::a9c3d3ac68223c83a98022eb88bbcf0f14a66863_464_487__465 rm=True build=1/1 
+[58/71] junit5::926e03c7ce9b4a88fce274ca24102f913d747108_589_592__74 rm=True build=0/1 
+[59/71] pmd::6e937ed1a9f5bc601b3206920c84f395b9875452_61_64__78_81   rm=None build=0/1 
+[60/71] guava::ceee251339806a7c06274708c93ae15cd2c2f05c_394_413__238 rm=True build=1/1 
+[61/71] junit5::12bccfd63ba2cf8d9f593f90c1343835dd56add3_61_62__59_6 rm=True build=0/1 
+[62/71] pmd::ff2f5ef93c1b3150583e9611b2a8fd8159e3aa66_48_50__156_158 rm=True build=0/1 
+[63/71] guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_116_127__206 rm=None build=1/1 
+[64/71] junit5::bd733b57007a4330393ea1de5236f50aca76ca2f_632_641__71 rm=True build=0/1 
+[65/71] guava::5f781850803106eda0d2ef062765409eeeee7753_209_222__128 rm=True build=1/1 
+[66/71] guava::5f781850803106eda0d2ef062765409eeeee7753_594_600__512 rm=True build=1/1 
+[67/71] guava::a0dba15e5e700e12f474cd5fad12f728c8d1107f_401_408__226 rm=True build=1/1 
+[68/71] guava::8689448f815fb62125dba21d80615c60aa96e111_249_256__240 rm=True build=1/1 
+[69/71] guava::8689448f815fb62125dba21d80615c60aa96e111_265_269__256 rm=True build=1/1 
+[70/71] guava::a0dba15e5e700e12f474cd5fad12f728c8d1107f_717_728__542 rm=True build=1/1 
+[71/71] guava::8689448f815fb62125dba21d80615c60aa96e111_136_139__128 rm=True build=1/1 
+
+loại                       dạng          n   bỏ   RM+  RM?  build✓  flaky dev qua cổng
+Extract And Move Method    cùng file    19    0     3    0       1      0            0
+Extract Method             cùng file    33    0    33    0      18      0           18
+Extract Method             khác file     1    0     0    0       0      0            0
+Inline Method              cùng file     9    0     9    0       8      0            8
+Move And Inline Method     cùng file     2    0     0    0       2      0            0
+Move And Rename Method     cùng file     1    0     1    0       0      0            0
+Move And Rename Method     khác file     1    0     1    0       0      0            0
+Move Method                cùng file    27    0    27    0      18      0           18
+Move Method                khác file     7    0     1    6       2      0            0
+
+Mọi chỗ 'dev qua cổng' < n − bỏ là phát hiện về nhiễu/oracle của benchmark (C0). Instance flaky phải được loại hoặc báo cáo riêng cho MỌI nhánh như nhau.

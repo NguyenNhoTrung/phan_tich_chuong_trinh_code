@@ -1,0 +1,64 @@
+Loại khỏi so sánh vì lỗi hạ tầng sau 3 lần thử: {'A': 1, 'C': 4, 'CFL': 1, 'D': 1, 'B': 1, 'Acand': 1, 'Z': 1}
+== Run full_original, metric = official, rep 0
+
+arm      Extract And Mo   Extract Method    Inline Method   Move And Inlin   Move And Renam      Move Method            ALL
+A          3/142 (0.02)    84/440 (0.19)     9/71  (0.13)     0/14  (0.00)     0/21  (0.00)    20/410 (0.05)  116/1098[0.09,0.13]
+Acand      0/0   (0.00)     0/0   (0.00)     0/0   (0.00)     0/0   (0.00)     2/21  (0.10)    76/409 (0.19)   78/430 [0.15,0.22]
+B          3/142 (0.02)    25/441 (0.06)     7/71  (0.10)     0/14  (0.00)     1/20  (0.05)    18/410 (0.04)   54/1098[0.04,0.06]
+C          3/142 (0.02)    86/439 (0.20)     9/71  (0.13)     0/14  (0.00)     4/20  (0.20)   174/409 (0.43)  276/1095[0.23,0.28]
+CFL        3/142 (0.02)    88/440 (0.20)     9/71  (0.13)     0/14  (0.00)     1/21  (0.05)    56/410 (0.14)  157/1098[0.12,0.16]
+D          0/0   (0.00)     0/0   (0.00)     0/0   (0.00)     0/0   (0.00)     5/20  (0.25)    22/410 (0.05)   27/430 [0.04,0.09]
+Z          0/0   (0.00)     0/0   (0.00)     0/0   (0.00)     0/0   (0.00)     0/21  (0.00)   197/409 (0.48)  197/430 [0.41,0.51]
+Apub      33/129 (0.26)   267/441 (0.61)    55/71  (0.77)     0/14  (0.00)     1/17  (0.06)    42/204 (0.21)  398/876 [0.42,0.49]
+
+arm        Move cùng file     Move khác file
+A                 12/317              8/114 
+Acand             62/316             16/114 
+B                  0/317             19/113 
+C                152/316             26/113 
+CFL               47/317             10/114 
+D                  0/317             27/113 
+Z                153/316             44/114 
+Apub               0/107             43/114 
+
+== Ghép cặp (chỉ instance có cả hai nhánh)
+    C vs Acand n= 429  base=  78 new= 178  +116/-16  Δ=+0.233  p=0.0000  P(Δ>0)=1.000
+Acand vs A     n= 430  base=  20 new=  78  +70/-12  Δ=+0.135  p=0.0000  P(Δ>0)=1.000
+    B vs A     n=1097  base= 116 new=  54  +32/-94  Δ=-0.057  p=0.0000  P(Δ>0)=0.000
+    C vs CFL   n=1095  base= 157 new= 276  +136/-17  Δ=+0.109  p=0.0000  P(Δ>0)=1.000
+    C vs Z     n= 429  base= 197 new= 178  +17/-36  Δ=-0.044  p=0.0127  P(Δ>0)=0.005
+    C vs D     n= 429  base=  27 new= 178  +157/-6  Δ=+0.352  p=0.0000  P(Δ>0)=1.000
+    C vs A     n=1095  base= 116 new= 276  +169/-9  Δ=+0.146  p=0.0000  P(Δ>0)=1.000
+Holm: {'A>C': np.float64(0.0), 'D>C': np.float64(0.0), 'CFL>C': np.float64(0.0), 'Acand>C': np.float64(0.0), 'A>Acand': np.float64(0.0), 'A>B': np.float64(0.0), 'Z>C': np.float64(0.0127)}
+
+== Dự phóng lên Full (Acand>C), N phủ = 431
+base ≈ 74, new ≈ 176, Δ ≈ +102 [+81, +122] instance; P(Δ>0) = 1.000
+Tầng chưa có mẫu (không dự phóng): ['Extract And Move Method | -', 'Extract Method | -', 'Inline Method | -', 'Move And Inline Method | -']
+
+== Quyết định tuần tự (lần nhìn 1/4, Δ tối thiểu có ý nghĩa 0.05): GO  (p=0.0000, ngưỡng α_k=0.0001, P(Δ đủ lớn)=1.000)
+Tỷ lệ bất đồng quan sát 0.31; để thấy Δ=0.23 cần ≈ 43 cặp.
+
+== Quy kết hoán đổi (cùng tập instance có đủ nhánh)
+n=429  S(A)=0.047  S(B)=0.044  S(C)=0.415  S(D)=0.063  S(Z)=0.459
+  1−S(B): lỗi thực thi thuần của LLM            +0.956
+  S(C)−S(A): lợi ích engine                     +0.368
+  S(B)−S(A): lợi ích quyết định hoàn hảo        -0.002
+  S(D)−S(C): chi phí quyết định của LLM         -0.352
+  1−S(D): trần engine + nhiễu oracle            +0.937
+  S(C)−S(Z): giá trị LLM so với heuristic       -0.044
+
+C: route {'no_engine': 668, 'engine': 346, 'fallback': 85}; lớp developer nằm trong tập ứng viên khả thi: 67/431
+D: precondition {'name_clash_in_target': 87, 'ok': 315, 'constructor': 3, 'same_class': 3, 'uses_super': 1, 'inaccessible_method': 6, 'inaccessible_field_write': 2, 'cannot parse source method': 1, 'target_is_annotation': 2, 'anonymous_class_with_self': 11}
+Z: precondition {'ok': 431}
+
+Usage usage_rep0.json: {
+ "calls": 0,
+ "cached": 5,
+ "prompt_tokens": 9171,
+ "completion_tokens": 2255,
+ "usd": 0.0027,
+ "usd_real": 0.0,
+ "seconds": 0.0,
+ "served_models": []
+}
+LLM calls/instance: A=1.00, Acand=1.00, B=1.00, C=1.04, CFL=1.96, D=0.00, Z=0.00
