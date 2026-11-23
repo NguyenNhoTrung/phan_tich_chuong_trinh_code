@@ -27,6 +27,7 @@ from . import harness
 from . import metrics
 from . import repo
 from . import sampling
+from . import stopping
 from .llm import LLM
 
 ORDER_FILE = config.WORK / "pilot_order_v2.json"  # v1 (pilot_order.json) lấy mẫu có điều kiện theo kết quả công bố
@@ -116,6 +117,11 @@ def cmd_audit(args):
     out = config.WORK / "audit_harness.jsonl"
     out.write_text("\n".join(json.dumps(r) for r in rows))
     print(f"Chi tiết: {out}. Lệch ours-/pub+ cao => harness này chặt hơn bản gốc; phải giải thích trước khi so.")
+    rate = (agree[(True, True)] + agree[(False, False)]) / n if n else 0.0
+    if rate < args.min_agree:
+        print(f"CỔNG 0 KHÔNG ĐẠT: khớp RM {rate:.1%} < {args.min_agree:.0%}.")
+        sys.exit(1)
+    print(f"Cổng 0 (P4): khớp RM {rate:.1%} >= {args.min_agree:.0%}.")
 
 
 # --------------------------------------------------------------------------- ranker / P3
@@ -171,6 +177,74 @@ def _still_infra(msg: str) -> bool:
     return harness.infra_reason(log) is not None
 
 
+def _is_build_timeout(msg: str) -> bool:
+    return msg.startswith(f"{harness.INFRA_PREFIX}timeout after")
+
+
+def _load_done(lines: list[str], by: dict, args) -> tuple[set, int, set, dict]:
+    """Trả về:
+    done      khóa (iid, arm, rep) không cần chạy nữa
+    n_capped  số khóa lỗi API chạm giới hạn thử lại (S1.4)
+    tried     khóa đã có ít nhất một bản ghi (cho S2.3: chỉ đếm lần chạy đầu)
+    to_real   khóa -> bản ghi INFRA cuối, khi CẢ --max-infra-retries lần thử đều là build quá giờ và bản build
+              tham chiếu (P1 / prewarm) xong trong RESTEP_TIMEOUT_REAL_RATIO × giới hạn (S1.2): ghi thành thất bại thật.
+              Một lần quá giờ đơn lẻ vẫn là INFRA: phát lại trên full_original, 2 bài guava quá giờ (tham chiếu 179 s,
+              236 s) đều build qua ở lần thử sau, tức quá giờ do máy quá tải."""
+    done = set()
+    tried = set()
+    timeouts = collections.Counter()
+    last_infra = {}
+    to_real = {}
+    infra_tries = collections.Counter()
+    error_tries = collections.Counter()
+    n_error_capped = 0
+    for ln in lines:
+        r = json.loads(ln)
+        key = (r["iid"], r["arm"], r.get("rep", 0))
+        tried.add(key)
+        if r.get("infra_error") and not _still_infra(r["infra_error"]):
+            continue  # chấm lại từ log: không còn là lỗi hạ tầng (vd sửa _BENIGN_LINE) -> chạy lại, không tính lượt
+        if r.get("infra_error"):
+            infra_tries[key] += 1
+            timeouts[key] += _is_build_timeout(r["infra_error"])
+            last_infra[key] = r
+            if infra_tries[key] >= args.max_infra_retries:
+                done.add(key)  # đã thử đủ số lần: giữ là thất bại hạ tầng, báo cáo riêng
+                x = by.get(r["iid"])
+                if x is not None and timeouts[key] >= args.max_infra_retries and key not in to_real:
+                    commit = repo.resolve_before_commit(x) if args.compile_only else None
+                    real, ref = stopping.timeout_is_real(r["iid"], x["projectName"], commit, str(x["compileJDK"]),
+                                                         args.compile_only)
+                    if real:
+                        to_real[key] = {**r, "_ref_seconds": ref}
+        elif r.get("error"):
+            # S1.4: lỗi API (mạng, key...) được chạy lại tối đa --max-error-retries lần; HTTP 400 không thử lại.
+            # AuthError không tính lượt: lỗi của cả lượt chạy, không phải của bài này.
+            if str(r["error"]).startswith("AuthError"):
+                continue
+            error_tries[key] += 1
+            if stopping.is_permanent_error(r["error"]) or error_tries[key] >= args.max_error_retries:
+                if key not in done:
+                    n_error_capped += 1
+                done.add(key)
+        else:
+            done.add(key)
+            to_real.pop(key, None)  # đã có bản ghi hợp lệ (vd bản ghi thất bại thật đã được ghi ở lượt trước)
+    return done, n_error_capped, tried, to_real
+
+
+def _timeout_real_record(r: dict, n: int) -> dict:
+    """Bản ghi thất bại thật thay cho chuỗi n lần build quá giờ (S1.2). Giữ nguyên các trường khác để kiểm lại được."""
+    out = {k: v for k, v in r.items() if k not in ("infra_error", "_ref_seconds")}
+    passed = dict(out.get("passed") or {})
+    passed["build"] = False
+    out.update(passed=passed, official=False, aligned_success=False,
+               message=(f"timeout_real: {n} lần build quá {config.BUILD_TIMEOUT_S}s; bản tham chiếu "
+                        f"{r['_ref_seconds']:.0f}s <= {stopping.TIMEOUT_REAL_RATIO} x giới hạn -> thất bại thật (S1.2)"),
+               timeout_real=True)
+    return out
+
+
 def cmd_run(args):
     o = _order(args)
     ids = _ids(args, o)
@@ -179,43 +253,56 @@ def cmd_run(args):
     run_dir = config.RUNS_DIR / args.name
     run_dir.mkdir(parents=True, exist_ok=True)
     res_file = run_dir / "results.jsonl"
-    done = set()
-    infra_tries = collections.Counter()
-    if res_file.exists():
-        for ln in res_file.read_text().splitlines():
-            r = json.loads(ln)
-            key = (r["iid"], r["arm"], r.get("rep", 0))
-            if r.get("infra_error") and not _still_infra(r["infra_error"]):
-                continue  # chấm lại từ log: không còn là lỗi hạ tầng (vd sửa _BENIGN_LINE) -> chạy lại, không tính lượt
-            if r.get("infra_error"):
-                infra_tries[key] += 1
-                if infra_tries[key] >= args.max_infra_retries:
-                    done.add(key)  # đã thử đủ số lần: giữ là thất bại hạ tầng, báo cáo riêng
-            elif not r.get("error"):  # bản ghi lỗi (key sai, mạng...) sẽ được chạy lại
-                done.add(key)
+    done, n_error_capped, tried, to_real = _load_done(
+        res_file.read_text().splitlines() if res_file.exists() else [], by, args)
+    if to_real:
+        with res_file.open("a") as fh:
+            for r in to_real.values():
+                fh.write(json.dumps(_timeout_real_record(r, args.max_infra_retries), default=str) + "\n")
+        print(f"S1.2: {len(to_real)} khóa quá giờ ở cả {args.max_infra_retries} lần thử, bản tham chiếu build nhanh: "
+              "ghi thành thất bại thật")
+    stop = stopping.StopFlag()
+    spent_before = stopping.cache_spent_usd(args.since, args.model) if args.total_usd is not None else 0.0
     llm = LLM(model=args.model, backend=args.backend)
+    guard = stopping.BudgetGuard(lambda: llm.usage.usd_real(args.model), max_usd=args.max_usd,
+                                 total_usd=args.total_usd, spent_before=spent_before, stop=stop)
+    llm.guard = guard
+    breaker = stopping.InfraBreaker(window=args.infra_window, threshold=args.infra_threshold)
+    mguard = stopping.ModelGuard(expect=args.expect_served)
     cfg = arms.RunCfg(level=args.level, inner_level=args.inner_level, k=args.k, budget=args.budget,
                       max_verify=args.max_verify, rep=args.rep, compile_only=args.compile_only,
                       contract=args.contract)
     (run_dir / "config.json").write_text(json.dumps({**vars(args), "ids": ids}, indent=1, default=str))
-    # Xen kẽ giữa các project (round-robin) để mọi project cùng có việc; xếp theo project sẽ dồn mọi luồng vào
-    # vài project và chờ slot worktree.
     per_proj = collections.defaultdict(list)
     for i in ids:
         for a in arm_names:
             if (i, a, args.rep) not in done:
                 per_proj[by[i]["projectName"]].append((i, a))
-    queues = sorted(per_proj.values(), key=len, reverse=True)
-    jobs = [q[k] for k in range(max(map(len, queues), default=0)) for q in queues if k < len(q)]
+    # Thứ tự: xáo trộn theo seed (mặc định) để phần đã chạy luôn là mẫu ngẫu nhiên nếu phải cắt; roundrobin = cách cũ.
+    jobs = stopping.order_jobs(per_proj, args.order, args.order_seed)
     if args.max_usd is not None:
-        print(f"Giới hạn chi phí: ${args.max_usd}")
-    print(f"{len(ids)} instance × {arm_names} -> {len(jobs)} việc mới (đã có {len(done)}). Ghi {res_file}")
+        print(f"Giới hạn chi phí lượt này: ${args.max_usd}")
+    if args.total_usd is not None:
+        print(f"Trần cộng dồn: ${args.total_usd} từ T0={args.since:.0f}; đã tiêu ${spent_before:.3f}")
+    if n_error_capped:
+        print(f"S1.4: {n_error_capped} bản ghi lỗi API đã thử đủ lần (hoặc HTTP 400), không chạy lại")
+    print(f"{len(ids)} instance × {arm_names} -> {len(jobs)} việc mới (đã có {len(done)}), thứ tự {args.order}. "
+          f"Ghi {res_file}")
+    reason0 = guard()
+    if reason0:
+        print(f"DỪNG trước khi bắt đầu: {reason0}")
+        stop.set(reason0)
+        jobs = []
     lock = threading.Lock()
 
     def work(i, a):
+        if stop.reason:
+            return None  # đã quyết định dừng: không bắt đầu việc mới
         x = by[i]
         try:
             r = arms.ARMS[a](x, llm, cfg)
+        except stopping.StopRequested:
+            return None  # dừng giữa chừng (trần chi phí / bộ ngắt): không ghi, việc này chạy lại ở lượt sau
         except Exception as e:  # một instance lỗi không làm hỏng cả lượt
             r = arms._rec(x, a, error=f"{type(e).__name__}: {e}")
         r["rep"] = args.rep
@@ -224,27 +311,38 @@ def cmd_run(args):
                 fh.write(json.dumps(r, default=str) + "\n")
         return r
 
+    n_done = 0
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(work, i, a): (i, a) for i, a in jobs}
         for k, fu in enumerate(as_completed(futs), 1):
             r = fu.result()
+            if r is None:
+                continue
+            n_done += 1
             st = r.get("error") or r.get("skipped") or (f"INFRA {r['infra_error'][:80]}" if r.get("infra_error")
                                                          else f"lvl={r.get('level_reached') or '-'} "
                                                               f"off={r.get('official')} al={r.get('aligned')}")
             print(f"[{k}/{len(jobs)}] {r['arm']:4s} {r['type']:24s} {st}  "
                   f"${llm.usage.usd_real(args.model):.3f}", flush=True)
+            reason = None
             if str(r.get("error", "")).startswith("AuthError"):
-                print("Key OpenRouter bị từ chối / hết credit, dừng. Sửa OPENROUTER_API_KEY trong .env rồi chạy lại cùng lệnh.")
+                reason = ("AuthError: key OpenRouter bị từ chối / hết credit. Sửa OPENROUTER_API_KEY trong .env rồi "
+                          "chạy lại cùng lệnh")
+            first = (r["iid"], r["arm"], args.rep) not in tried  # S2.3 chỉ đếm lần chạy đầu của mỗi khóa
+            reason = reason or (breaker.add(bool(r.get("infra_error"))) if first and not r.get("skipped") else None)
+            reason = reason or mguard.check(set(llm.usage.served_models)) or guard()
+            if reason and stop.set(reason):
+                print(f"DỪNG: {reason}. Các việc chưa bắt đầu bị hủy; việc đang chạy dừng ở lời gọi LLM kế tiếp.",
+                      flush=True)
                 for f2 in futs:
                     f2.cancel()
-                break
-            if args.max_usd is not None and llm.usage.usd_real(args.model) > args.max_usd:
-                print("Vượt giới hạn chi phí, dừng.")
-                for f2 in futs:
-                    f2.cancel()
-                break
-    (run_dir / f"usage_rep{args.rep}.json").write_text(json.dumps(llm.usage.as_dict(args.model), indent=1))
-    print("Usage:", llm.usage.as_dict(args.model))
+    usage = llm.usage.as_dict(args.model)
+    usage.update(stop_reason=stop.reason, records_written=n_done,
+                 spent_since_t0=round(guard.total(), 4) if args.total_usd is not None else None)
+    (run_dir / f"usage_rep{args.rep}.json").write_text(json.dumps(usage, indent=1))
+    print("Usage:", usage)
+    if stop.reason:
+        sys.exit(3)
 
 
 # --------------------------------------------------------------------------- report
@@ -484,11 +582,19 @@ def cmd_p1(args):
     out_dir.mkdir(parents=True, exist_ok=True)
     f = out_dir / "results.jsonl"
     done = set()
+    tries = collections.Counter()
     if f.exists():
         for ln in f.read_text().splitlines():
             r = json.loads(ln)
             if not r.get("all_infra") and not r.get("error"):
                 done.add(r["iid"])
+            else:  # S1.4: bài mà mọi lần build là INFRA hoặc có lỗi được thử lại tối đa --max-retries lần
+                tries[r["iid"]] += 1
+                if tries[r["iid"]] >= args.max_retries:
+                    done.add(r["iid"])
+    if tries:
+        print(f"P1: {sum(1 for i, n in tries.items() if n >= args.max_retries and i in done)} bài đã thử đủ "
+              f"{args.max_retries} lần, không chạy lại")
     # Pilot trước (cần để diễn giải Cổng 2), rồi xen kẽ giữa các project
     pilot = set()
     pf = config.WORK / "pilot_order_v2.json"
@@ -575,7 +681,63 @@ def cmd_compare_runs(args):
                   f"   {args.b}: {sb} {rb.get('message', '')[:120]!r}")
     print(f"\n{args.a} vs {args.b}: {len(common_k)} cặp chung; khớp {same}, khác {diff} "
           f"(bỏ qua cặp có lỗi hạ tầng/skip). Yêu cầu: khác = 0.")
+    if diff:
+        print("CỔNG 0 KHÔNG ĐẠT: tuần tự khác song song.")
+        sys.exit(1)
 
+
+
+# --------------------------------------------------------------------------- gate-check (Cổng 3, Cổng 4)
+
+def cmd_gate_check(args):
+    """Cổng 3: mỗi nhánh bị loại (INFRA / lỗi API) <= --max-excluded; mỗi cặp so sánh chênh tỷ lệ bị loại
+    <= --max-gap. Cổng 4: điều kiện H1 theo mục 1 (Δ > 0 và p sau Holm < --alpha trên --compare).
+    Chỉ đọc results.jsonl, không cần dữ liệu benchmark. Mã thoát 1 nếu Cổng 3 không đạt."""
+    rows = []
+    for name in args.name.split(","):
+        rows += [json.loads(ln) for ln in (config.RUNS_DIR / name / "results.jsonl").read_text().splitlines()]
+    last = stopping.latest(rows)
+    ok = True
+    print(f"== Cổng 3: {args.name}, rep {args.rep}")
+    print(f"{'arm':6s} {'bị loại':>10s} {'tỷ lệ':>7s}")
+    for a, (e, n) in sorted(stopping.exclusion_table(last, args.rep).items()):
+        bad = n and e / n > args.max_excluded
+        ok &= not bad
+        print(f"{a:6s} {e:>4d}/{n:<5d} {(e / n if n else 0):7.2%}{'  > ngưỡng' if bad else ''}")
+    comps = [c for c in args.compare.split(",") if c]
+    print(f"\n{'cặp':12s} {'n':>5s} {'loại base':>10s} {'loại new':>9s} {'chênh':>7s}")
+    for comp in comps:
+        base, new = comp.split(">")
+        gap, eb, en, n = stopping.pair_exclusion_gap(last, base, new, args.rep)
+        bad = gap > args.max_gap
+        ok &= not bad
+        print(f"{comp:12s} {n:5d} {eb:10d} {en:9d} {gap:7.2%}{'  > ngưỡng' if bad else ''}")
+    print(f"Cổng 3: {'ĐẠT' if ok else 'KHÔNG ĐẠT'} (ngưỡng loại {args.max_excluded:.0%}, chênh {args.max_gap:.0%})")
+
+    res = collections.defaultdict(dict)
+    for (iid, arm, rp), r in last.items():
+        if rp == args.rep:
+            res[arm][iid] = r
+    pvals, summ = {}, {}
+    for comp in comps:
+        base, new = comp.split(">")
+        pr = stats.Paired()
+        for i in set(res.get(base, {})) & set(res.get(new, {})):
+            b, n_ = _outcome(res[base][i], args.metric), _outcome(res[new][i], args.metric)
+            if b is not None and n_ is not None:
+                pr.add(b, n_)
+        summ[comp] = pr.summary()
+        pvals[comp] = summ[comp]["p_mcnemar"]
+    if args.h1 and args.h1 in summ:
+        adj = stats.holm(pvals)
+        s = summ[args.h1]
+        go = s["delta"] > 0 and adj[args.h1] < args.alpha
+        print(f"\n== Cổng 4 (H1 = {args.h1}, metric {args.metric}, Holm trên {len(comps)} so sánh)")
+        print(f"n={s['n']} base={s['base']} new={s['new']} +{s['b(new+)']}/-{s['c(new-)']} "
+              f"Δ={s['delta']:+.3f} p={s['p_mcnemar']:.2e} p_Holm={adj[args.h1]:.2e}")
+        print(f"H1 {'không bị bác bỏ -> Cổng 4 được chạy' if go else 'bị bác bỏ -> bỏ Cổng 4'}")
+    if not ok:
+        sys.exit(1)
 
 # --------------------------------------------------------------------------- main
 
@@ -603,6 +765,7 @@ def main(argv=None):
     p = sub.add_parser("audit-harness")
     common(p)
     p.add_argument("--level", default="rm", choices=["struct", "rm"])
+    p.add_argument("--min-agree", type=float, default=0.95, help="Cổng 0: tỷ lệ khớp RM tối thiểu")
     p.set_defaults(fn=cmd_audit)
 
     p = sub.add_parser("ranker")
@@ -625,7 +788,19 @@ def main(argv=None):
     p.add_argument("--model", default=config.DEFAULT_MODEL)
     p.add_argument("--backend", default=config.DEFAULT_BACKEND, choices=["openrouter", "mock"])
     p.add_argument("--workers", type=int, default=4)
-    p.add_argument("--max-usd", type=float, default=None)
+    p.add_argument("--max-usd", type=float, default=None, help="trần chi phí thật của riêng lượt này (S2.2)")
+    p.add_argument("--total-usd", type=float, default=None,
+                   help="trần chi phí cộng dồn từ --since, đọc từ llm_cache, dùng chung với các script (S2.1)")
+    p.add_argument("--since", type=float, default=float(os.getenv("RESTEP_T0", "0")),
+                   help="T0 (epoch giây) cho --total-usd; mặc định biến RESTEP_T0")
+    p.add_argument("--max-error-retries", type=int, default=3, help="S1.4: số lần thử lại bản ghi lỗi API")
+    p.add_argument("--infra-window", type=int, default=200, help="S2.3: số bản ghi gần nhất để tính tỷ lệ INFRA")
+    p.add_argument("--infra-threshold", type=float, default=0.20,
+                   help="S2.3: dừng khi tỷ lệ INFRA (lần chạy đầu) trong cửa sổ vượt ngưỡng này (1 = tắt)")
+    p.add_argument("--expect-served", default=None,
+                   help="S2.4: chuỗi phải có trong tên model API trả về; luôn dừng nếu tên đổi giữa lượt")
+    p.add_argument("--order", default="shuffle", choices=["shuffle", "roundrobin"])
+    p.add_argument("--order-seed", type=int, default=20261113)
     p.set_defaults(fn=cmd_run)
 
     p = sub.add_parser("report")
@@ -647,12 +822,25 @@ def main(argv=None):
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--out", default="p1")
+    p.add_argument("--max-retries", type=int, default=3, help="S1.4: số lần thử bài all_infra / lỗi")
     p.set_defaults(fn=cmd_p1)
 
     p = sub.add_parser("compare-runs", help="hai lượt chạy (vd tuần tự vs song song) có cho cùng kết quả không")
     p.add_argument("--a", required=True)
     p.add_argument("--b", required=True)
     p.set_defaults(fn=cmd_compare_runs)
+
+    p = sub.add_parser("gate-check", help="Cổng 3 (tỷ lệ bị loại theo nhánh/cặp) và điều kiện Cổng 4 (H1)")
+    p.add_argument("--name", required=True, help="một hoặc nhiều lượt, phân tách bằng dấu phẩy; lượt sau ghi đè")
+    p.add_argument("--rep", type=int, default=0)
+    p.add_argument("--compare", default="Acand>C,A>Acand,A>B,CFL>C,Z>C", help="H1..H5 theo mục 1, base>new")
+    p.add_argument("--h1", default="Acand>C")
+    p.add_argument("--metric", default="official",
+                   choices=["official", "rm", "struct", "aligned_success", "rm_aligned"])
+    p.add_argument("--alpha", type=float, default=0.05)
+    p.add_argument("--max-excluded", type=float, default=0.05)
+    p.add_argument("--max-gap", type=float, default=0.02)
+    p.set_defaults(fn=cmd_gate_check)
 
     args = ap.parse_args(argv)
     args.fn(args)
