@@ -57,6 +57,9 @@ class LLM:
         self.max_tokens = max_tokens
         self.cache = cache
         self.usage = Usage()
+        # Hàm không đối số, gọi trước MỖI lời gọi API thật (không gọi khi lấy từ cache). Trả về lý do dừng thì
+        # chat() ném stopping.StopRequested (S2.1, S2.2, và cờ dừng của bộ ngắt INFRA / model).
+        self.guard = None
         config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     def chat(self, messages: list[dict], *, json_mode: bool = False, rep: int = 0, tag: str = "") -> str:
@@ -78,6 +81,11 @@ class LLM:
                 self.usage.completion_tokens += rec.get("completion_tokens", 0)
             return rec["content"]
 
+        if self.guard is not None:
+            reason = self.guard()
+            if reason:
+                from .stopping import StopRequested
+                raise StopRequested(reason)
         t0 = time.time()
         if self.backend == "mock":
             content, pt, ct = _mock_reply(messages, json_mode), 0, 0
