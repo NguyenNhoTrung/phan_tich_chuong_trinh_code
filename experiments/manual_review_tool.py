@@ -43,6 +43,11 @@ class ReviewCase:
     project: str
     body_markdown: str
 
+    @property
+    def key(self) -> str:
+        """Khóa nhãn: tầng + instance. Một instance có thể nằm ở hai tầng (vd disagree_ok và C_win)."""
+        return f"{self.stratum}::{self.instance_id}"
+
 
 def parse_manual_review(md_path: pathlib.Path) -> list[ReviewCase]:
     """Tách các ca đọc tay từ MANUAL_REVIEW.md theo từng tầng (##) và từng ca (###)."""
@@ -180,7 +185,7 @@ def cmd_review(args: argparse.Namespace) -> None:
     for c in cases:
         if args.stratum and c.stratum != args.stratum:
             continue
-        if c.instance_id in existing and not args.overwrite:
+        if c.key in existing and not args.overwrite:
             continue
         print("=" * 72)
         print(f"[{c.index}/{len(cases)}] Tầng: {c.stratum} | ID: {c.instance_id}")
@@ -200,7 +205,8 @@ def cmd_review(args: argparse.Namespace) -> None:
                 label = LABELS[int(ans) - 1]
                 err = input(f"Lớp lỗi {ERROR_CLASSES} (Enter=none): ").strip() or "none"
                 note = input("Ghi chú (Enter=bỏ qua): ").strip()
-                existing[c.instance_id] = {
+                existing[c.key] = {
+                    "instance_id": c.instance_id,
                     "stratum": c.stratum,
                     "label": label,
                     "error_class": err,
@@ -297,7 +303,7 @@ def cmd_score(args: argparse.Namespace) -> None:
         lines.append("|---|---|---|---|")
         for k in discordant:
             lines.append(
-                f"| {ann1[k]['stratum']} | `{k}` | {ann1[k]['label']} | {ann2[k]['label']} |"
+                f"| {ann1[k]['stratum']} | `{ann1[k].get('instance_id', k)}` | {ann1[k]['label']} | {ann2[k]['label']} |"
             )
     else:
         lines.append("Không có ca bất đồng.")
@@ -326,7 +332,7 @@ def cmd_score(args: argparse.Namespace) -> None:
 
 def cmd_export_html(args: argparse.Namespace) -> None:
     cases = parse_manual_review(pathlib.Path(args.input))
-    cases_json = json.dumps([asdict(c) for c in cases], ensure_ascii=False)
+    cases_json = json.dumps([{**asdict(c), "key": c.key} for c in cases], ensure_ascii=False)
     labels_json = json.dumps(list(LABELS), ensure_ascii=False)
     errors_json = json.dumps(list(ERROR_CLASSES), ensure_ascii=False)
 
@@ -379,7 +385,7 @@ def cmd_export_html(args: argparse.Namespace) -> None:
 const CASES = {cases_json};
 const LABELS = {labels_json};
 const ERRORS = {errors_json};
-const STORAGE_KEY = "restep_manual_review_v1";
+const STORAGE_KEY = "restep_manual_review_v2";
 
 let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{{}}");
 
@@ -399,19 +405,19 @@ function save() {{
 }}
 
 function updateProgress() {{
-  const done = CASES.filter(c => state[c.instance_id]?.label).length;
+  const done = CASES.filter(c => state[c.key]?.label).length;
   document.getElementById("progText").textContent = `Đã chấm: ${{done}} / ${{CASES.length}}`;
 }}
 
 function setLabel(id, stratum, label) {{
-  state[id] = state[id] || {{ stratum, error_class: "none", note: "" }};
+  state[id] = state[id] || {{ stratum, instance_id: id.split("::").slice(1).join("::"), error_class: "none", note: "" }};
   state[id].label = label;
   save();
   render();
 }}
 
 function setField(id, stratum, field, val) {{
-  state[id] = state[id] || {{ stratum, label: "", error_class: "none", note: "" }};
+  state[id] = state[id] || {{ stratum, instance_id: id.split("::").slice(1).join("::"), label: "", error_class: "none", note: "" }};
   state[id][field] = val;
   save();
 }}
@@ -421,7 +427,7 @@ function render() {{
   const list = document.getElementById("list");
   list.innerHTML = "";
   CASES.filter(c => f === "ALL" || c.stratum === f).forEach(c => {{
-    const cur = state[c.instance_id] || {{}};
+    const cur = state[c.key] || {{}};
     const card = document.createElement("div");
     card.className = "card" + (cur.label ? " done" : "");
 
@@ -439,12 +445,12 @@ function render() {{
       </div>
       <pre class="body"></pre>
       <div class="annotate-row">
-        ${{LABELS.map(l => `<button class="${{btnClass(l)}}" onclick="setLabel('${{c.instance_id}}','${{c.stratum}}','${{l}}')">${{l}}</button>`).join("")}}
-        <select onchange="setField('${{c.instance_id}}','${{c.stratum}}','error_class',this.value)">
+        ${{LABELS.map(l => `<button class="${{btnClass(l)}}" onclick="setLabel('${{c.key}}','${{c.stratum}}','${{l}}')">${{l}}</button>`).join("")}}
+        <select onchange="setField('${{c.key}}','${{c.stratum}}','error_class',this.value)">
           ${{ERRORS.map(e => `<option value="${{e}}" ${{cur.error_class === e ? "selected" : ""}}>${{e}}</option>`).join("")}}
         </select>
         <input style="flex:1; min-width:200px" placeholder="Ghi chú..." value="${{(cur.note || "").replace(/"/g, "&quot;")}}"
-               onchange="setField('${{c.instance_id}}','${{c.stratum}}','note',this.value)" />
+               onchange="setField('${{c.key}}','${{c.stratum}}','note',this.value)" />
       </div>
     `;
     card.querySelector("pre.body").textContent = c.body_markdown;

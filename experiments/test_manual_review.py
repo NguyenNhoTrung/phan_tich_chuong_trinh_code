@@ -8,10 +8,11 @@ import manual_review_tool as mrt
 
 class TestManualReviewTool(unittest.TestCase):
     def test_parse_real_manual_review_file(self) -> None:
-        md = pathlib.Path("/Users/qc/Downloads/final/MANUAL_REVIEW.md")
+        md = pathlib.Path(__file__).resolve().parent.parent / "final" / "MANUAL_REVIEW.md"
         cases = mrt.parse_manual_review(md)
         self.assertEqual(len(cases), 51)
         strata = {c.stratum for c in cases}
+        self.assertEqual(len({c.key for c in cases}), 51)  # khóa không trùng dù 4 instance nằm ở 2 tầng
         self.assertEqual(
             strata,
             {"disagree_ok", "agree_fail", "C_win", "C_loss", "A_fail_move", "inline_mis"},

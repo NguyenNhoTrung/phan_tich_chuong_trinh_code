@@ -434,6 +434,8 @@ def arm_BoN(x, llm: LLM, cfg: RunCfg) -> dict:
     t0 = time.time()
     p, src = _prompt(x, cfg)
     sampler = LLM(llm.model, llm.backend, temperature=cfg.bon_temperature, seed=None)
+    # Dùng chung bộ đếm và hàm kiểm tra dừng với llm chính: trần chi phí thấy được chi phí của sampler ngay lúc gọi.
+    sampler.usage, sampler.guard = llm.usage, llm.guard
     chosen, chosen_msg, hist = None, "", []
     for i in range(min(cfg.budget, cfg.max_verify)):
         out = sampler.chat([{"role": "user", "content": p}], rep=cfg.rep * 100 + i, tag=f"BoN{i}")
@@ -445,9 +447,6 @@ def arm_BoN(x, llm: LLM, cfg: RunCfg) -> dict:
         if _inner_ok(v, cfg):
             chosen, chosen_msg = f, msg
             break
-    # cộng usage của sampler vào llm chính để báo cáo chi phí chung
-    for k in ("calls", "cached", "prompt_tokens", "completion_tokens"):
-        setattr(llm.usage, k, getattr(llm.usage, k) + getattr(sampler.usage, k))
     return _finish(x, "BoN", chosen, chosen_msg, cfg, t0, len(hist), {"samples": hist, "prompt_source": src},
                    n_verify=len(hist))
 
