@@ -1,0 +1,126 @@
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-orm::57cfbb616164b6cb93fd6bb1b3f8a4a5d4f7d59f_226_295_290_29
+  chấm lại (log build là lỗi hạ tầng): A hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_413_42
+  chấm lại (log build là lỗi hạ tầng): C hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_413_42
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_413_42
+  chấm lại (log build là lỗi hạ tầng): A hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_266_26
+  chấm lại (log build là lỗi hạ tầng): C hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_266_26
+  chấm lại (log build là lỗi hạ tầng): C junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1124_1131__1324_1331
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_266_26
+  chấm lại (log build là lỗi hạ tầng): A hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_262_26
+  chấm lại (log build là lỗi hạ tầng): C hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_262_26
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-orm::35f96d6e901dbd071b375d809521ef6f1c979868_119_402_262_26
+  chấm lại (log build là lỗi hạ tầng): D hibernate-search::2b1681e3aa7954b7bc13ca4a75761f30d915b03a_60_66__72_7
+  chấm lại (log build là lỗi hạ tầng): A jadx::f5accc84643c40da1148cd753a8118019a381d16_139_152_157_167_140_155
+  chấm lại (log build là lỗi hạ tầng): C jadx::f5accc84643c40da1148cd753a8118019a381d16_139_152_157_167_140_155
+  chấm lại (log build là lỗi hạ tầng): CFL jadx::f5accc84643c40da1148cd753a8118019a381d16_139_152_157_167_140_155
+  chấm lại (log build là lỗi hạ tầng): A hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): B hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-orm::7c315fdbfa45019322e2be4701d6555db886ace7_67_77_73_79_67
+  chấm lại (log build là lỗi hạ tầng): C pmd::a78560c337ee1dc2462357fcc94408928433e235_82_130_89_134_82_87
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-orm::b53728f7278c40ef41e22326f917ca5c718ce6e7_205_267_259_27
+  chấm lại (log build là lỗi hạ tầng): CFL commons-lang::61ed7801188bb19acf5d755eb2e4b74fd9a0b1b0_44_66_51_70_45_
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_90_95__83_8
+  chấm lại (log build là lỗi hạ tầng): C junit5::e07cbb616254fb290d6bd9558580f667db3d799b_44_51_86_88_57_64
+  chấm lại (log build là lỗi hạ tầng): D checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_581_599__664_682
+  chấm lại (log build là lỗi hạ tầng): A checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
+  chấm lại (log build là lỗi hạ tầng): A pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_94_102_36_59
+  chấm lại (log build là lỗi hạ tầng): A pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_86_92_36_59
+  chấm lại (log build là lỗi hạ tầng): C pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_86_92_36_59
+  chấm lại (log build là lỗi hạ tầng): CFL pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_86_92_36_59
+  chấm lại (log build là lỗi hạ tầng): A pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_81_84_36_59
+  chấm lại (log build là lỗi hạ tầng): C pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_81_84_36_59
+  chấm lại (log build là lỗi hạ tầng): CFL pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_81_84_36_59
+  chấm lại (log build là lỗi hạ tầng): D commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): C commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): Z commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): Z junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
+  chấm lại (log build là lỗi hạ tầng): C junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
+  chấm lại (log build là lỗi hạ tầng): A commons-lang::61ed7801188bb19acf5d755eb2e4b74fd9a0b1b0_44_66_51_70_45_
+  chấm lại (log build là lỗi hạ tầng): C commons-lang::61ed7801188bb19acf5d755eb2e4b74fd9a0b1b0_44_66_51_70_45_
+  chấm lại (log build là lỗi hạ tầng): A pmd::a78560c337ee1dc2462357fcc94408928433e235_82_130_89_134_82_87
+  chấm lại (log build là lỗi hạ tầng): CFL pmd::a78560c337ee1dc2462357fcc94408928433e235_82_130_89_134_82_87
+  chấm lại (log build là lỗi hạ tầng): C hibernate-orm::57cfbb616164b6cb93fd6bb1b3f8a4a5d4f7d59f_226_295_290_29
+  chấm lại (log build là lỗi hạ tầng): Z junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1253_1276__1457_1480
+  chấm lại (log build là lỗi hạ tầng): A hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_90_95__83_8
+  chấm lại (log build là lỗi hạ tầng): CFL checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
+  chấm lại (log build là lỗi hạ tầng): Z junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1124_1131__1324_1331
+  chấm lại (log build là lỗi hạ tầng): C pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_94_102_36_59
+  chấm lại (log build là lỗi hạ tầng): CFL pmd::cfbb14c91c24b1a50cf4b41cd855fd780375a14f_48_110_94_102_36_59
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-orm::1fe23ae2edc8ae660d4a9923efb610b383fd0c3d_128_135_135_14
+  chấm lại (log build là lỗi hạ tầng): A hibernate-orm::57cfbb616164b6cb93fd6bb1b3f8a4a5d4f7d59f_226_295_290_29
+  chấm lại (log build là lỗi hạ tầng): A hibernate-orm::1fe23ae2edc8ae660d4a9923efb610b383fd0c3d_128_135_135_14
+  chấm lại (log build là lỗi hạ tầng): C hibernate-orm::1fe23ae2edc8ae660d4a9923efb610b383fd0c3d_128_135_135_14
+  chấm lại (log build là lỗi hạ tầng): A junit5::e07cbb616254fb290d6bd9558580f667db3d799b_44_51_86_88_57_64
+  chấm lại (log build là lỗi hạ tầng): CFL junit5::e07cbb616254fb290d6bd9558580f667db3d799b_44_51_86_88_57_64
+  chấm lại (log build là lỗi hạ tầng): A hibernate-orm::b53728f7278c40ef41e22326f917ca5c718ce6e7_205_267_259_27
+  chấm lại (log build là lỗi hạ tầng): C hibernate-orm::b53728f7278c40ef41e22326f917ca5c718ce6e7_205_267_259_27
+  chấm lại (log build là lỗi hạ tầng): BoN hibernate-orm::1fe23ae2edc8ae660d4a9923efb610b383fd0c3d_128_135_135_14
+Giới hạn chi phí: $3.0
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 65 việc mới (đã có 8727). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+[1/65] D    Move Method              lvl=rm off=False al=True  $0.000
+[2/65] D    Move Method              lvl=rm off=False al=True  $0.000
+[3/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[4/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[5/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[6/65] A    Move Method              lvl=rm off=False al=False  $0.000
+[7/65] D    Move Method              lvl=rm off=False al=True  $0.000
+[8/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[9/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[10/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[11/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[12/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[13/65] C    Move Method              lvl=rm off=False al=True  $0.000
+[14/65] C    Move Method              lvl=rm off=False al=False  $0.000
+[15/65] A    Move Method              lvl=rm off=False al=True  $0.000
+[16/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[17/65] CFL  Move Method              lvl=rm off=False al=False  $0.000
+[18/65] Z    Move Method              lvl=rm off=False al=True  $0.000
+[19/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[20/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[21/65] Z    Move Method              lvl=rm off=False al=False  $0.000
+[22/65] A    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[23/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[24/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[25/65] B    Move Method              lvl=rm off=False al=True  $0.000
+[26/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[27/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[28/65] C    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[29/65] A    Move And Rename Method   lvl=rm off=False al=False  $0.000
+[30/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[31/65] A    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[32/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[33/65] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[34/65] CFL  Move Method              lvl=rm off=False al=True  $0.000
+[35/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[36/65] C    Move Method              lvl=rm off=False al=False  $0.000
+[37/65] C    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[38/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[39/65] CFL  Move And Rename Method   lvl=rm off=False al=False  $0.000
+[40/65] Z    Move Method              lvl=rm off=False al=False  $0.000
+[41/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[42/65] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[43/65] A    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[44/65] C    Extract And Move Method  lvl=rm off=False al=False  $0.000
+[45/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[46/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[47/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[48/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[49/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[50/65] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
+[51/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[52/65] A    Extract Method           lvl=rm off=False al=False  $0.000
+[53/65] C    Extract Method           lvl=rm off=False al=False  $0.000
+[54/65] CFL  Extract Method           lvl=build off=True al=False  $0.000
+[55/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[56/65] BoN  Extract Method           lvl=rm off=False al=False  $0.000
+[57/65] BoN  Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.000
+[58/65] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[59/65] BoN  Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/14947  $0.000
+[60/65] BoN  Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
+[61/65] Z    Move Method              lvl=rm off=False al=False  $0.000
+[62/65] BoN  Extract Method           INFRA INFRA: network: Connection refused [log: build_logs/shenyu/e702f314af5843e7.log]  $0.000
+[63/65] BoN  Extract Method           INFRA INFRA: network: Connection timed out [log: build_logs/shenyu/a61e4f26878157f9.lo  $0.000
+[64/65] BoN  Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/d2fb1395b  $0.000
+[65/65] BoN  Inline Method            INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/e6d1b3e8f  $0.000
+Usage: {'calls': 0, 'cached': 61, 'prompt_tokens': 297811, 'completion_tokens': 53650, 'usd': 0.0769, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

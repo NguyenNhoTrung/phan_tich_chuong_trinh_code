@@ -29,7 +29,19 @@ COMPARE = [("Acand", "C", "H1 engine (cùng thông tin)"), ("A", "Acand", "H2 th
            ("D", "C", "chi phí quyết định của LLM (chẩn đoán)"), ("A", "C", "ReStep vs simple prompt")]
 
 
+OVERLAY = {"full_original": [("full_original_Bfix", {"B"})]}  # B với prompt đã sửa 16/11 thay cho B cũ
+
+
 def latest(run: str) -> dict:
+    out = _latest_raw(run)
+    for other, arms in OVERLAY.get(run, []):
+        for k, r in _latest_raw(other).items():
+            if k[1] in arms and not (r.get("infra_error") or r.get("error")):
+                out[k] = r
+    return out
+
+
+def _latest_raw(run: str) -> dict:
     out = {}
     f = RUNS / run / "results.jsonl"
     if not f.exists():
@@ -51,10 +63,13 @@ _BY = None
 
 
 def _realign(r: dict) -> dict:
-    """Extract And Move: tính lại `aligned` bằng metric đã sửa 16/11 (đáp án lấy từ file lớp đích; bản cũ thiếu đáp
-    án ở 99/142 bài nên luôn ra False). Bản ghi trên đĩa giữ nguyên."""
+    """Tính lại `aligned` từ đầu ra đã lưu, bản ghi trên đĩa giữ nguyên.
+    Extract And Move: metric đã sửa 16/11 (đáp án lấy từ file lớp đích; bản cũ thiếu đáp án ở 99/142 bài).
+    Inline Method: SiteMatch (24/11; trước đó chưa có metric, aligned luôn None -> AS = 0).
+    Extract Method: v2 (24/11) so câu lệnh biến mất khỏi method gốc ở hai phía; v1 chỉ coi 88/441 lời giải của
+    chính developer là khớp."""
     global _BY
-    if r.get("type") != "Extract And Move Method" or not r.get("fields"):
+    if r.get("type") not in ("Extract And Move Method", "Inline Method", "Extract Method") or not r.get("fields"):
         return r
     from restep_pilot import harness, metrics
     if _BY is None:
@@ -63,7 +78,8 @@ def _realign(r: dict) -> dict:
     if x is None:
         return r
     fd = r["fields"]
-    fl = harness.Fields("extract_move", target_file_path=fd.get("target_file_path"), moved_code=fd.get("moved_code"),
+    kind = {"Inline Method": "inline", "Extract Method": "extract"}.get(r["type"], "extract_move")
+    fl = harness.Fields(kind, target_file_path=fd.get("target_file_path"), moved_code=fd.get("moved_code"),
                         refactored_code=fd.get("refactored_code"), target_type=fd.get("target_type"),
                         extra_target_imports=fd.get("extra_target_imports") or [])
     al = metrics.alignment(x, fl)
@@ -179,7 +195,12 @@ def main():
     sections = [("full_original", 0, "Full 1.099, giao ước gốc (BẢNG CHÍNH, so với paper)"),
                 ("full_extended", 0, "Full 431 Move, giao ước mở rộng (kiểu lồng / cùng file)"),
                 ("gate1_DZ_original", 0, "431 Move, nhánh không LLM (D, Z), giao ước gốc"),
-                ("gate1_DZ_extended", 0, "431 Move, nhánh không LLM (D, Z), giao ước mở rộng")]
+                ("gate1_DZ_extended", 0, "431 Move, nhánh không LLM (D, Z), giao ước mở rộng"),
+                ("extract_v5", 0, "v5: 441 Extract Method, engine Extract (hoán đổi đủ A/Acand/C/D/Z)"),
+                ("fair_noRM_original", 0, "v5: C và Z KHÔNG dùng RefactoringMiner trong vòng (431 Move, gốc)"),
+                ("fair_noRM_extended", 0, "v5: C và Z KHÔNG dùng RefactoringMiner trong vòng (431 Move, mở rộng)"),
+                ("fmt_original", 0, "v5: chạy formatter trước build, 88 bài từng trượt vì định dạng (gốc)"),
+                ("fmt_extended", 0, "v5: chạy formatter trước build, 88 bài từng trượt vì định dạng (mở rộng)")]
     for run, rep, title in sections:
         if not latest(run):
             continue
@@ -192,6 +213,10 @@ def main():
         if run == "full_original":
             mv_other = lambda i: by[i]["type"] in MOVE and by[i]["filePathBefore"] != by[i]["filePathAfter"]  # noqa
             out += ["### Ghép cặp, riêng Move khác file", ""] + paired(run, rep, "official", mv_other) + [""]
+            out += ["### Ghép cặp, BỎ guava (lệnh build của benchmark có -DskipTests)", ""]
+            out += paired(run, rep, "official", lambda i: by[i]["projectName"] != "guava") + [""]
+            out += ["### Ghép cặp, riêng guava", ""]
+            out += paired(run, rep, "official", lambda i: by[i]["projectName"] == "guava") + [""]
     for rep in ([] if not any(k[2] in (1, 2) for k in latest("pilot_original")) else [1, 2]):
         out += [f"### rep {rep}", ""] + table("pilot_original", rep, "official", by) + [""]
         out += paired("pilot_original", rep, "official") + [""]

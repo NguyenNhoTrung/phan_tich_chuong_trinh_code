@@ -29,3 +29,13 @@ restep_work/build_logs/
 restep_work/build_cache/
 restep_work/llm_cache/
 restep_work/*.bak_*
+
+# ---- Kịch bản thuyết trình, slide (giữ ở máy, không đưa lên repo)
+*.pptx
+*.ppt
+slides_src/
+TieuLuan_ReStep_slides.html
+ReStep_PhuongPhapLuan_slides.html
+ReStep_Script_*.html
+ReStep_KichBan_TrinhBay.md
+ReStep_ChenhLech_va_CauHoi.html

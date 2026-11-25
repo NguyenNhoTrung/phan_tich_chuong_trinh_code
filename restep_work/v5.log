@@ -1,0 +1,31 @@
+[2026-11-24 17:09 UTC] pha 1 bắt đầu
+[2026-11-24 17:09 UTC] recheck full_original
+[2026-11-24 17:18 UTC] extract_v5: mẫu 40
+[2026-11-24 17:30 UTC] song song: bắt đầu 5 việc
+[2026-11-24 17:30 UTC] v5_recheck_ext lượt 1 bắt đầu
+[2026-11-24 17:30 UTC] v5_fair_extended lượt 1 bắt đầu
+[2026-11-24 17:30 UTC] v5_fair_original lượt 1 bắt đầu
+[2026-11-24 17:30 UTC] v5_fmt_extended lượt 1 bắt đầu
+[2026-11-24 17:30 UTC] v5_fmt_original lượt 1 bắt đầu
+[2026-11-24 18:20 UTC] v5_fair_extended lượt 1 xong sau 49 phút
+[2026-11-24 18:20 UTC] v5_fair_extended lượt 2 bắt đầu
+[2026-11-24 18:20 UTC] v5_recheck_ext lượt 1 xong sau 50 phút
+[2026-11-24 18:20 UTC] v5_recheck_ext lượt 2 bắt đầu
+[2026-11-24 18:21 UTC] v5_recheck_ext lượt 2 xong sau 0 phút
+[2026-11-24 18:42 UTC] v5_fair_extended lượt 2 xong sau 22 phút
+[2026-11-24 18:48 UTC] v5_fair_original lượt 1 xong sau 77 phút
+[2026-11-24 18:48 UTC] v5_fair_original lượt 2 bắt đầu
+[2026-11-24 19:03 UTC] extract_v5: mẫu 40 đã xong (200 bản ghi)
+[2026-11-24 19:03 UTC] extract_v5: đủ 441 (lượt 1, 28 worker)
+[2026-11-24 19:33 UTC] v5_fair_original lượt 2 xong sau 45 phút
+[2026-11-24 22:43 UTC] extract_v5 lượt 1 xong sau 220 phút
+[2026-11-24 22:43 UTC] extract_v5: đủ 441 (lượt 2, 28 worker)
+[2026-11-24 23:36 UTC] v5_fmt_original lượt 1 xong sau 365 phút
+[2026-11-24 23:36 UTC] v5_fmt_original lượt 2 bắt đầu
+[2026-11-24 23:42 UTC] v5_fmt_extended lượt 1 xong sau 372 phút
+[2026-11-24 23:42 UTC] v5_fmt_extended lượt 2 bắt đầu
+[2026-11-25 00:15 UTC] extract_v5 lượt 2 xong sau 91 phút
+[2026-11-25 00:15 UTC] extract_v5 xong
+[2026-11-25 00:43 UTC] v5_fmt_extended lượt 2 xong sau 60 phút
+[2026-11-25 01:30 UTC] v5_fmt_original lượt 2 xong sau 113 phút
+[2026-11-25 01:30 UTC] song song: cả 5 việc xong

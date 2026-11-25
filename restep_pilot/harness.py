@@ -391,6 +391,9 @@ def run_build(x: dict, repo_dir: Path, files: dict[str, str], compile_only: bool
     if compile_only:
         cmd = (cmd.replace(" package", " test-compile") + " -DskipTests") if cmd.startswith("mvn") else \
             cmd.replace(" build", " testClasses")
+    fmt = format_prefix(repo_dir, cmd) if FORMAT_BEFORE_BUILD else ""
+    if fmt:
+        cmd = f"{fmt} > /dev/null 2>&1; {cmd}"
     env = build_env(home, repo_dir)
     t0 = time.time()
     try:
@@ -408,6 +411,26 @@ def run_build(x: dict, repo_dir: Path, files: dict[str, str], compile_only: bool
             return False, f"{INFRA_PREFIX}{infra} [log: {lp}]", dt
         return False, f"{_compile_errors(log)}\n[log: {lp}]", dt
     return ok, "", dt
+
+
+# v5 (24/11): chuẩn hóa định dạng trước build cho MỌI nhánh (bật bằng `run --format-before-build`). Định dạng không
+# đổi hành vi; không bật thì lỗi spotless/format của dự án (vd junit5) đánh trượt mã đúng chỉ vì khoảng trắng.
+FORMAT_BEFORE_BUILD = False
+
+
+def format_prefix(repo_dir: Path, cmd: str) -> str:
+    """Lệnh tự định dạng của dự án nếu dự án dùng spotless; "" nếu không."""
+    repo_dir = Path(repo_dir)
+    if cmd.startswith("./gradlew"):
+        files = list(repo_dir.glob("*.gradle")) + list(repo_dir.glob("*.gradle.kts")) + \
+            list(repo_dir.glob("gradle/**/*.gradle*"))
+        if any("spotless" in f.read_text(errors="replace") for f in files if f.is_file()):
+            return "./gradlew spotlessApply" + GRADLE_OPTS
+    elif cmd.startswith("mvn"):
+        pom = repo_dir / "pom.xml"
+        if pom.exists() and "spotless-maven-plugin" in pom.read_text(errors="replace"):
+            return "mvn -q spotless:apply" + MVN_LOCK
+    return ""
 
 
 def save_build_log(x: dict, files: dict, cmd: str, log: str) -> str:
@@ -434,6 +457,8 @@ _INFRA_PATTERNS = [
                               r"The forked VM terminated|Crashed tests:|SurefireBooterForkException")),
     ("resources", re.compile(r"unable to create native thread|OutOfMemoryError: Java heap space|"
                              r"No space left on device|Too many open files")),
+    # worktree dùng chung: thư mục target/ của lượt trước còn bị giữ/khóa -> maven-clean không xóa được (16/11 seq vs par)
+    ("workspace", re.compile(r"Failed to clean project: Failed to delete")),
 ]
 
 
@@ -471,7 +496,8 @@ def _compile_errors(log: str, limit: int = 15) -> str:
 def _build_cache_key(x: dict, commit: str, files: dict, compile_only: bool) -> str:
     import hashlib
     h = hashlib.sha256()
-    for part in (x["projectName"], commit, x["compileCommand"], str(x["compileJDK"]), str(compile_only)):
+    for part in (x["projectName"], commit, x["compileCommand"], str(x["compileJDK"]), str(compile_only)) + \
+            (("format",) if FORMAT_BEFORE_BUILD else ()):
         h.update(part.encode() + b"\0")
     for k, v in sorted(files.items()):
         h.update(k.encode() + b"\0" + v.encode() + b"\0")

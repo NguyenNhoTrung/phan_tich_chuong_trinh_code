@@ -17,9 +17,9 @@
  "rep": 0,
  "model": "gpt-4o-mini-2024-07-18",
  "backend": "openrouter",
- "workers": 32,
- "max_usd": 11.013,
- "fn": "<function cmd_run at 0x7e10f19d3ba0>",
+ "workers": 16,
+ "max_usd": 19.815,
+ "fn": "<function cmd_run at 0x76514d707ba0>",
  "ids": [
   "checkstyle::deb11214fd5790ed565fbced0dc1ce67846a0653_134_145_168_176_158_166",
   "checkstyle::2126aa10055c8ebfee1c7fbf64eeb1c4c2e07506_227_255_267_275_277_304",

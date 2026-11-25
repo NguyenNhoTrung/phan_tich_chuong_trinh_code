@@ -1,9 +1,9 @@
 {
  "calls": 0,
- "cached": 5,
- "prompt_tokens": 6033,
- "completion_tokens": 861,
- "usd": 0.0014,
+ "cached": 6,
+ "prompt_tokens": 51702,
+ "completion_tokens": 2051,
+ "usd": 0.009,
  "usd_real": 0.0,
  "seconds": 0.0,
  "served_models": []

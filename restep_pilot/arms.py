@@ -27,12 +27,18 @@ from dataclasses import dataclass
 from . import repo
 from . import bench
 from . import engine
+from . import engine_extract
 from . import harness
 from . import metrics
 from . import prompts
 from .llm import LLM
 
-ENGINE_TYPES = ("Move Method", "Move And Rename Method")
+ENGINE_TYPES = ("Move Method", "Move And Rename Method", "Extract Method")
+EXTRACT_ENGINE = False  # v5 (24/11): engine cho Extract Method; bật bằng `run --extract-engine`
+
+
+def _has_engine(x) -> bool:
+    return x["type"] in ENGINE_TYPES and (EXTRACT_ENGINE or x["type"] != "Extract Method")
 
 
 @dataclass
@@ -104,8 +110,10 @@ def arm_A(x, llm: LLM, cfg: RunCfg) -> dict:
 def arm_Acand(x, llm: LLM, cfg: RunCfg) -> dict:
     """A + đúng danh sách ứng viên nhánh C thấy. C − Acand = tác dụng của engine; Acand − A = tác dụng của thông tin."""
     t0 = time.time()
-    if x["type"] not in ENGINE_TYPES:
+    if not _has_engine(x):
         return _rec(x, "Acand", cfg, skipped="no candidates for type")
+    if x["type"] == "Extract Method":
+        return _extract_Acand(x, llm, cfg, t0)
     commit = repo.resolve_before_commit(x)
     if not commit:
         return _rec(x, "Acand", cfg, skipped="commit unresolved")
@@ -194,8 +202,10 @@ def _gold_type(x, d, cfg: RunCfg) -> str | None:
 
 def arm_D(x, llm, cfg: RunCfg) -> dict:
     t0 = time.time()
-    if x["type"] not in ENGINE_TYPES:
+    if not _has_engine(x):
         return _rec(x, "D", cfg, skipped="no engine for type")
+    if x["type"] == "Extract Method":
+        return _extract_D(x, cfg, t0)
     d = bench.parse_decision(x)
     commit = repo.resolve_before_commit(x)
     if not commit:
@@ -213,8 +223,10 @@ def arm_D(x, llm, cfg: RunCfg) -> dict:
 
 def arm_Z(x, llm, cfg: RunCfg) -> dict:
     t0 = time.time()
-    if x["type"] not in ENGINE_TYPES:
+    if not _has_engine(x):
         return _rec(x, "Z", cfg, skipped="no engine for type")
+    if x["type"] == "Extract Method":
+        return _extract_Z(x, cfg, t0)
     commit = repo.resolve_before_commit(x)
     if not commit:
         return _rec(x, "Z", cfg, skipped="commit unresolved")
@@ -230,7 +242,9 @@ def arm_Z(x, llm, cfg: RunCfg) -> dict:
 
 def arm_C(x, llm: LLM, cfg: RunCfg) -> dict:
     t0 = time.time()
-    if x["type"] not in ENGINE_TYPES:
+    if x["type"] == "Extract Method" and _has_engine(x):
+        return _extract_C(x, llm, cfg, t0)
+    if not _has_engine(x):
         # Chưa có engine cho loại này: ReStep rơi về đường dự phòng = LLM tự sinh mã bằng đúng prompt của A
         # (1 lời gọi, không vòng kiểm tra). Ghi route để báo cáo tách riêng; khác A chỉ ở nhiễu lấy mẫu.
         p, src = _prompt(x, cfg)
@@ -273,6 +287,117 @@ def arm_C(x, llm: LLM, cfg: RunCfg) -> dict:
         if top:
             p = prompts.with_decision(p, prompts.decision_block(x, d, target_path=top.path, new_name=new_name,
                                                                  target_type=top.type_name, contract=cfg.contract))
+        out = llm.chat([{"role": "user", "content": p}], rep=cfg.rep, tag="C-fallback")
+        calls += 1
+        f, msg = harness.parse_output(x["type"], out, cfg.contract)
+        extra["route"] = "fallback"
+        return _finish(x, "C", f, msg, cfg, t0, calls, extra, n_verify=nv)
+    return _finish(x, "C", f, "" if f else "no candidate passed", cfg, t0, calls, extra, n_verify=nv)
+
+
+# --------------------------------------------------------------------------- Extract Method (v5)
+
+def _xfeasible(x, cfg: RunCfg):
+    """(Analyzer, toàn bộ đoạn khả thi đã xếp hạng). Top-k dùng CHUNG cho C, Acand, Z."""
+    return engine_extract.ranked_fragments(x["sourceCodeBeforeRefactoring"])
+
+
+def _xengine_try(x, an, order, names, cfg: RunCfg):
+    log, nv = [], 0
+    for f, name in zip(order, names):
+        if nv >= cfg.max_verify:
+            break
+        er = engine_extract.apply(x, an, f, name)
+        if not er.ok:
+            log.append({"lines": [f.line_from, f.line_to], "fail": er.reason})
+            continue
+        nv += 1
+        v = harness.verify(x, er.fields, "", up_to=cfg.inner_level, contract=cfg.contract)
+        log.append({"lines": [f.line_from, f.line_to], "inner": v.passed, "msg": v.message[:200]})
+        if _inner_ok(v, cfg):
+            return er.fields, log, nv
+    return None, log, nv
+
+
+def _gold_rank(x, an, frs):
+    gold = metrics.dev_extract_removed(x)
+    if not gold or an is None:
+        return None
+    for i, f in enumerate(frs):
+        if metrics.jaccard(metrics.statements(an.m.src[an.t[f.a].start:an.t[f.b].end]), gold) >= 0.8:
+            return i
+    return None
+
+
+def _extract_Acand(x, llm, cfg, t0):
+    an, frs = _xfeasible(x, cfg)
+    p, src = _prompt(x, cfg)
+    if frs:
+        p = prompts.with_decision(p, prompts.extract_candidates_block(frs, cfg.k))
+    out = llm.chat([{"role": "user", "content": p}], rep=cfg.rep, tag="Acand")
+    f, msg = harness.parse_output(x["type"], out, cfg.contract)
+    return _finish(x, "Acand", f, msg, cfg, t0, 1, {"prompt_source": src, "raw": out, "n_feasible": len(frs)})
+
+
+def _extract_D(x, cfg, t0):
+    an, frs = _xfeasible(x, cfg)
+    gold = metrics.dev_extract_removed(x)
+    best, bs = None, 0.0
+    for f in frs if an else []:
+        j = metrics.jaccard(metrics.statements(an.m.src[an.t[f.a].start:an.t[f.b].end]), gold)
+        if j > bs:
+            best, bs = f, j
+    if best is None or bs < 0.5:
+        return _finish(x, "D", None, "precondition: developer fragment not extractable by engine", cfg, t0, 0,
+                       {"engine_reason": "gold_infeasible", "gold_jaccard": round(bs, 3)})
+    d = bench.parse_decision(x)
+    er = engine_extract.apply(x, an, best, d.new_name or engine_extract.suggest_name(an, best))
+    if not er.ok:
+        return _finish(x, "D", None, f"precondition: {er.reason}", cfg, t0, 0, {"engine_reason": er.reason})
+    return _finish(x, "D", er.fields, "", cfg, t0, 0, {"gold_jaccard": round(bs, 3)})
+
+
+def _extract_Z(x, cfg, t0):
+    an, frs = _xfeasible(x, cfg)
+    order = frs[:10]
+    f, log, nv = _xengine_try(x, an, order, [engine_extract.suggest_name(an, g) for g in order], cfg) \
+        if order else (None, [], 0)
+    rk = _gold_rank(x, an, frs)
+    return _finish(x, "Z", f, "" if f else "no feasible fragment passed inner checks", cfg, t0, 0,
+                   {"engine_log": log, "n_feasible": len(frs), "gold_rank": rk}, n_verify=nv)
+
+
+def _extract_C(x, llm, cfg, t0):
+    an, frs = _xfeasible(x, cfg)
+    feas = frs[:cfg.k]
+    calls, ranking, new_name, rationale = 0, [], None, ""
+    if feas:
+        out = llm.chat([{"role": "system", "content": prompts.EXTRACT_DECIDE_SYSTEM},
+                        {"role": "user", "content": prompts.extract_decide_prompt(x, feas, cfg.k)}],
+                       json_mode=True, rep=cfg.rep, tag="C-decide")
+        calls += 1
+        try:
+            js = json.loads(out)
+            ranking = [int(i) for i in js.get("ranking", []) if 0 <= int(i) < len(feas)]
+            new_name = js.get("new_name") or None
+            rationale = js.get("rationale", "")
+        except Exception:
+            ranking = []
+        seen = set()
+        ranking = [i for i in ranking if not (i in seen or seen.add(i))]
+        ranking += [i for i in range(len(feas)) if i not in seen]
+    order = [feas[i] for i in ranking]
+    name = new_name if new_name and re.match(r"^[A-Za-z_$][\w$]*$", new_name) else None
+    names = [name or engine_extract.suggest_name(an, f) for f in order]
+    f, log, nv = _xengine_try(x, an, order, names, cfg) if order else (None, [], 0)
+    rk = _gold_rank(x, an, feas)
+    extra = {"llm_choice": [order[0].line_from, order[0].line_to] if order else None, "new_name": new_name,
+             "rationale": rationale, "n_feasible": len(frs), "engine_log": log, "route": "engine",
+             "gold_in_feasible": rk is not None}
+    if f is None and cfg.allow_fallback and calls < cfg.budget:
+        p, _ = _prompt(x, cfg)
+        if order:
+            p = prompts.with_decision(p, prompts.extract_choice_block(order[0], name))
         out = llm.chat([{"role": "user", "content": p}], rep=cfg.rep, tag="C-fallback")
         calls += 1
         f, msg = harness.parse_output(x["type"], out, cfg.contract)

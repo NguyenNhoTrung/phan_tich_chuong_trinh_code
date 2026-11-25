@@ -160,7 +160,10 @@ def find_method_in(src: str, name: str) -> str | None:
     from . import jsrc
     toks = jsrc.tokenize(src)
     for i in range(1, len(toks) - 1):
-        if toks[i].text == name and toks[i + 1].text == "(" and toks[i - 1].text not in (".", "new", "="):
+        prev = toks[i - 1]
+        # khai báo: trước tên là kiểu trả về (id, '>', ']') hoặc modifier; loại lời gọi kiểu `&& name(...) {`
+        if toks[i].text == name and toks[i + 1].text == "(" and prev.text not in (".", "new", "=", "return", "throw") \
+                and (prev.kind == "id" or prev.text in (">", "]", "}", ";", "{")):
             close = jsrc.match_close(toks, i + 1)
             j = close + 1
             while j < len(toks) and toks[j].text not in ("{", ";", "}", "="):

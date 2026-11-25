@@ -157,6 +157,22 @@ def cmd_ranker(args):
 
 # --------------------------------------------------------------------------- run
 
+def _now_infra(r: dict) -> bool:
+    """Bản ghi build THẤT BẠI (không mang nhãn INFRA) mà log build đã lưu nay khớp mẫu hạ tầng (vd mẫu "workspace"
+    thêm 24/11: maven-clean không xóa được target/ của worktree). Chỉ dùng với --recheck-build-logs."""
+    import re
+    if r.get("infra_error") or (r.get("passed") or {}).get("build") is not False:
+        return False
+    m = re.search(r"\[log: ([^\]]+)\]", r.get("message", ""))
+    if not m:
+        return False
+    try:
+        log = (config.WORK / m.group(1)).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return harness.infra_reason(log) is not None
+
+
 def _still_infra(msg: str) -> bool:
     """Bản ghi INFRA cũ còn là lỗi hạ tầng theo bộ phân loại HIỆN TẠI không? Chấm lại từ log build đã lưu nếu có;
     không có log (vd timeout, RM) thì giữ nguyên nhãn."""
@@ -191,8 +207,14 @@ def cmd_run(args):
                 infra_tries[key] += 1
                 if infra_tries[key] >= args.max_infra_retries:
                     done.add(key)  # đã thử đủ số lần: giữ là thất bại hạ tầng, báo cáo riêng
+            elif getattr(args, "recheck_build_logs", False) and _now_infra(r):
+                done.discard(key)  # thất bại build nay xếp là hạ tầng -> chấm lại (LLM lấy từ cache, không tốn phí)
+                infra_tries[key] += 1
+                print(f"  chấm lại (log build là lỗi hạ tầng): {r['arm']} {r['iid'][:70]}")
             elif not r.get("error"):  # bản ghi lỗi (key sai, mạng...) sẽ được chạy lại
                 done.add(key)
+    harness.FORMAT_BEFORE_BUILD = bool(getattr(args, "format_before_build", False))
+    arms.EXTRACT_ENGINE = bool(getattr(args, "extract_engine", False))
     llm = LLM(model=args.model, backend=args.backend)
     cfg = arms.RunCfg(level=args.level, inner_level=args.inner_level, k=args.k, budget=args.budget,
                       max_verify=args.max_verify, rep=args.rep, compile_only=args.compile_only,
@@ -249,17 +271,30 @@ def cmd_run(args):
 
 # --------------------------------------------------------------------------- report
 
+def _official(r: dict):
+    """official chuẩn hóa: bản ghi cũ ghi official=None khi trượt trước build (parse/struct/RM). Đó là THẤT BẠI,
+    không phải "chưa biết" (xem harness.Verdict.official); để None sẽ loại khỏi mẫu số và thổi phồng tỷ lệ."""
+    o = r.get("official")
+    if o is not None:
+        return o
+    passed = r.get("passed") or {}
+    if any(passed.get(lv) is False for lv in ("parse", "struct", "rm")) or r.get("level_reached") in ("", "parse", "struct"):
+        return False
+    return None
+
+
 def _outcome(r: dict, metric: str):
     if r.get("error") or r.get("skipped") or r.get("infra_error"):
         return None
     if metric == "official":
-        return r.get("official")
+        return _official(r)
     if metric == "rm":
         return bool(r.get("passed", {}).get("rm"))
     if metric == "struct":
         return bool(r.get("passed", {}).get("struct"))
     if metric == "aligned_success":
-        return r.get("aligned_success")
+        o = _official(r)
+        return None if o is None else (bool(o) and bool(r.get("aligned")))
     if metric == "rm_aligned":
         return bool(r.get("passed", {}).get("rm")) and bool(r.get("aligned"))
     raise ValueError(metric)
@@ -565,8 +600,8 @@ def cmd_compare_runs(args):
         ra, rb = a[k], b[k]
         if any(r.get("infra_error") or r.get("error") or r.get("skipped") for r in (ra, rb)):
             continue
-        sa = (ra.get("passed"), ra.get("official"), ra.get("aligned"))
-        sb = (rb.get("passed"), rb.get("official"), rb.get("aligned"))
+        sa = (ra.get("passed"), _official(ra), ra.get("aligned"))
+        sb = (rb.get("passed"), _official(rb), rb.get("aligned"))
         if sa == sb:
             same += 1
         else:
@@ -621,6 +656,12 @@ def main(argv=None):
     p.add_argument("--max-verify", type=int, default=3,
                    help="V: tối đa lần gọi bộ kiểm tra trong vòng mỗi instance (C, Z, CFL, BoN)")
     p.add_argument("--max-infra-retries", type=int, default=3)
+    p.add_argument("--format-before-build", action="store_true",
+                   help="chạy formatter của dự án (spotless) trước build cho mọi nhánh")
+    p.add_argument("--extract-engine", action="store_true",
+                   help="v5: bật engine Extract (mặc định tắt để chạy lại các run cũ không trộn hai hành vi)")
+    p.add_argument("--recheck-build-logs", action="store_true",
+                   help="chạy lại bản ghi build thất bại mà log nay khớp mẫu lỗi hạ tầng (sửa nhiễu build)")
     p.add_argument("--rep", type=int, default=0)
     p.add_argument("--model", default=config.DEFAULT_MODEL)
     p.add_argument("--backend", default=config.DEFAULT_BACKEND, choices=["openrouter", "mock"])

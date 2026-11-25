@@ -2,35 +2,30 @@
 
 *What Does SWE-Refactor Measure? Disentangling Decision, Execution, and Oracle Effects in LLM-Based Refactoring*
 
-> **Bản nháp cho môn học, 16/11/2026.** Quy ước số liệu:
-> - Số không đánh dấu: kết quả **đã chạy xong**.
-> - **[tạm, n = …]**: kết quả thật nhưng mới chạy một phần (n bài).
-> - **[ƯL]**: **ước lượng**, chưa chạy. Cách tính từng ô ở Phụ lục A. Thay bằng số thật khi hàng đợi `restep_work/run_queue2.sh` chạy xong, hoặc giữ nguyên nhãn "ước lượng" khi nộp.
+> **Bản nháp cho môn học, 18/11/2026.** **Nguyên tắc số liệu:** bài chỉ giữ những kết quả mà chúng tôi tự chạy **trọn vẹn từ đầu đến cuối** (tự sinh đầu ra và tự chấm trên đủ tập dữ liệu đã định): `restep_work/runs/{full_original, full_original_Bfix, full_extended, gate1_DZ_original, gate1_DZ_extended, pilot_original, pilot_extended, equiv_seq, equiv_par}`, `restep_work/p1` (mẫu 100) và log bộ xếp hạng `restep_work/ranker_move431*.log`. Không dùng số tự báo cáo của paper gốc, không dùng đầu ra đã công bố trên Zenodo, và không dùng các lượt chạy chưa xong.
 >
-> **Trạng thái 16/11, 14:54 UTC:** nhánh B (Extract) đã chạy lại xong lượt INFRA. `full_extended` (A, C trên 431 Move, giao ước mở rộng) **đã xong** (862 việc, 13:16–14:54 UTC, $1,20; loại 2 bài A và 3 bài C vì lỗi hạ tầng sau 3 lần thử). Các ô [ƯL] ở Bảng 6 đã thay bằng số đo.
+> **Trạng thái 18/11:** Chi phí API tổng: ~$26,6.
 
 ---
 
 ## Tóm tắt
 
-SWE-Refactor là benchmark 1.099 refactoring mức method lấy từ 18 dự án Java. Paper gốc báo cáo GPT-4o-mini với simple prompt đạt 438/1.099 (39,9%) và multi-agent đạt 579/1.099 (52,7%). Chúng tôi xây dựng lại harness chấm theo đúng mô tả của paper (RefactoringMiner phát hiện đúng loại refactoring, build và chạy test của dự án), rồi đặt ba câu hỏi: oracle chấp nhận điều gì, LLM thất bại ở khâu *quyết định* hay khâu *thực thi*, và các lời giải "thành công" có đúng với quyết định của developer không.
+SWE-Refactor là benchmark 1.099 refactoring mức method lấy từ 18 dự án Java. Chúng tôi xây dựng lại harness chấm theo đúng mô tả của paper gốc (RefactoringMiner phát hiện đúng loại refactoring, build và chạy test của dự án), rồi đặt ba câu hỏi: oracle chấp nhận điều gì, LLM thất bại ở khâu *quyết định* hay khâu *thực thi*, và các lời giải "thành công" có đúng với quyết định của developer không. Mọi số trong bài là số đo bằng harness của chúng tôi trên đầu ra do chính chúng tôi sinh.
 
 **(1) Kiểm toán oracle.**
-- Dưới cổng build + test, simple prompt GPT-4o-mini chạy lại với nguyên văn prompt đã lưu chỉ đạt **116/1.099 (10,6%)**.
-- Dữ liệu chấm lại do chính tác giả công bố trong vòng phản biện xác nhận khoảng **35–40% số "success"** của gpt-4o-mini, RAG và multi-agent không qua test gốc. Số 579 của multi-agent không tái lập được từ dữ liệu và code Zenodo (mục 3.3).
-- Ở các dự án Gradle, code công bố build bằng `-x test` và tự tắt dần các bước kiểm tra style.
-- Chạy chính commit của developer qua cổng build + test: chỉ **47,3%** (44/93, mẫu 100) qua, tức khoảng một nửa benchmark không giải được "đúng như developer".
-- Chấm lại đầu ra Zenodo của paper bằng cổng bỏ test (mẫu 300): 34,7%, gần với cờ "success" của paper (36,0% trên cùng mẫu). Cổng lỏng giải thích phần lớn khoảng cách 10,6% ↔ 39,9%.
+- Simple prompt GPT-4o-mini chạy lại với nguyên văn prompt đã lưu đạt **116/1.099 (10,6%)** dưới cổng build + test của benchmark.
+- Giao ước đầu ra của benchmark không biểu diễn được quyết định của developer ở 75% bài Move.
+- Chạy chính commit của developer qua cổng trên mẫu 100 bài: chỉ **47,3%** qua (trên 93 bài xác định được), tức khoảng một nửa benchmark không giải được "đúng như developer".
 
 **(2) Thí nghiệm hoán đổi** (đổi người quyết định giữa LLM và developer, người thực thi giữa LLM và engine tất định):
 - Thay bên thực thi bằng engine nâng tỷ lệ thành công trên Move từ 4,7% lên 41,6%.
-- Đưa đúng quyết định của developer cho LLM nhưng để LLM tự viết mã không cải thiện Move (4,4%).
+- Đưa đúng quyết định của developer cho LLM nhưng để LLM tự viết mã không cải thiện Move (4,4%) dưới giao ước gốc. Khi giao ước cho phép biểu diễn quyết định đó, cùng nhánh này tăng lên 31,9% (mục 8.4): một phần của "lỗi thực thi" là do giao ước.
 
-**(3) ReStep** (LLM chỉ quyết định, engine thực thi, kiểm tra theo bước) đạt **276/1.099**, hơn simple prompt **+14,7 điểm %** (McNemar p < 1e-4) và hơn vòng phản hồi compiler cùng model **+11,0 điểm %**. Dưới cổng lỏng như paper gốc (mẫu 300), ReStep đạt **47,7%** (Wilson 42,1–53,3%), so với 34,7% của đầu ra simple prompt đã công bố (p = 5·10⁻⁵). Khoảng tin cậy chứa mức multi-agent công bố (52,7%) nhưng **không vượt** mức này một cách có ý nghĩa; ReStep chỉ dùng khoảng 1 lời gọi LLM mỗi bài.
+**(3) ReStep** (LLM chỉ quyết định, engine thực thi, kiểm tra theo bước) đạt **276/1.099**, hơn simple prompt **+14,6 điểm %** (McNemar p < 1e-4), hơn vòng phản hồi compiler **+10,9 điểm %** và hơn Best-of-N (≈ 2 lời gọi/bài) **+10,2 điểm %**, cùng model, cùng cổng. ReStep chỉ dùng khoảng 1 lời gọi LLM mỗi bài. Trên pilot 200 bài chạy 3 lần, ReStep hơn A và CFL ở cả 3 lần (mục 8.7).
 
-**(4) Lách oracle.** 142/169 bài ReStep thắng thuộc nhóm Move mà developer chuyển method **trong cùng file**, điều giao ước của benchmark không biểu diễn được. Ở nhóm này oracle chấp nhận *bất kỳ* lớp đích nào ở file khác, nên Aligned Success (thành công **và** khớp quyết định developer) bằng 0. Trên mọi đầu ra đã công bố, Aligned Success chỉ bằng **9–11%** số "success".
+**(4) Lách oracle.** 142/169 bài ReStep thắng thuộc nhóm Move mà developer chuyển method **trong cùng file**, điều giao ước của benchmark không biểu diễn được. Ở nhóm này oracle chấp nhận *bất kỳ* lớp đích nào ở file khác, nên Aligned Success (thành công **và** khớp quyết định developer) bằng 0. Trên mọi phương pháp chúng tôi chạy, Aligned Success chỉ bằng **10–16%** số thành công.
 
-**(5) Nới giao ước.** Khi cho phép đích là kiểu lồng hoặc kiểu cùng file, việc thực thi chính quyết định của developer tăng từ 6,3% lên **52,3%**. Khi đó ReStep và heuristic ngang nhau về thành công chính thức (212 so với 201, p = 0,24), nhưng Aligned Success của ReStep cao gấp ba lần (146 so với 42, p < 1e-20): giá trị của LLM chỉ lộ ra khi oracle cho phép làm đúng.
+**(5) Nới giao ước.** Khi cho phép đích là kiểu lồng hoặc kiểu cùng file, việc thực thi chính quyết định của developer tăng từ 6,3% lên **50,0%**. Khi đó ReStep và heuristic ngang nhau về thành công chính thức (212 so với 201, p = 0,24), nhưng Aligned Success của ReStep cao gấp ba lần (146 so với 42, p < 1e-20): giá trị của LLM chỉ lộ ra khi oracle cho phép làm đúng.
 
 Chúng tôi kết luận metric chính thức của SWE-Refactor chủ yếu đo khả năng *thực thi*, và đo cả *khả năng lách giao ước*; nó không đo việc đưa ra *đúng* refactoring. Chúng tôi đề xuất ba sửa đổi cho benchmark.
 
@@ -38,20 +33,19 @@ Chúng tôi kết luận metric chính thức của SWE-Refactor chủ yếu đo
 
 ## 1. Giới thiệu
 
-Các benchmark refactoring bằng LLM thường chấm theo hai điều kiện: một công cụ phát hiện refactoring (RefactoringMiner) nhận ra đúng loại thao tác, và dự án vẫn build và qua test. Cách chấm này ngầm giả định rằng *qua cổng* nghĩa là *refactoring đúng*. SWE-Refactor [1] là benchmark lớn nhất theo kiểu này cho Java mức method. Trên benchmark này, multi-agent GPT-4o-mini đạt 52,7%, và thất bại tập trung ở Move Method.
+Các benchmark refactoring bằng LLM thường chấm theo hai điều kiện: một công cụ phát hiện refactoring (RefactoringMiner) nhận ra đúng loại thao tác, và dự án vẫn build và qua test. Cách chấm này ngầm giả định rằng *qua cổng* nghĩa là *refactoring đúng*. SWE-Refactor [1] là benchmark lớn nhất theo kiểu này cho Java mức method, và thất bại của LLM trên benchmark này tập trung ở Move Method.
 
 Câu hỏi tự nhiên là: LLM thất bại vì *chọn sai* (lớp đích, đoạn mã cần extract) hay vì *viết sai mã* cho một lựa chọn đúng? Các nghiên cứu trước trả lời bằng phân loại lỗi thủ công [3, 5], vốn chủ quan. Chúng tôi **đo trực tiếp** bằng thí nghiệm hoán đổi phản thực tế: trên cùng một instance, lần lượt thay người quyết định (LLM ↔ developer) và người thực thi (LLM ↔ engine tất định), cộng thêm một nhánh không dùng LLM.
 
-Trong lúc dựng harness, chúng tôi gặp ba hiện tượng làm thay đổi cách đọc mọi con số trên benchmark:
-1. Số công bố không tái lập được dưới cổng mà paper mô tả.
-2. Giao ước đầu ra của prompt không biểu diễn được quyết định của developer ở 74% bài Move, nhưng oracle vẫn chấm "thành công" cho lời giải khác hoàn toàn.
-3. Lời giải của chính developer không phải lúc nào cũng qua được cổng.
+Trong lúc dựng harness, chúng tôi gặp hai hiện tượng làm thay đổi cách đọc mọi con số trên benchmark:
+1. Giao ước đầu ra của prompt không biểu diễn được quyết định của developer ở 75% bài Move, nhưng oracle vẫn chấm "thành công" cho lời giải khác hoàn toàn.
+2. Lời giải của chính developer không phải lúc nào cũng qua được cổng.
 
 **Đóng góp:**
-- **C0: kiểm toán oracle.** Tái lập, đối chiếu code và dữ liệu rebuttal, đo trần khả thi dưới giao ước (mục 3, RQ1).
+- **C0: kiểm toán oracle.** Đo giới hạn của giao ước và trần khả thi của lời giải developer dưới cổng (mục 3, RQ1).
 - **C1: quy kết lỗi bằng hoán đổi** với năm nhánh A/B/C/D/Z (mục 4, RQ2).
-- **C2: ReStep**, LLM chỉ quyết định, engine thực thi, cùng các baseline công bằng: ứng viên giống hệt (Acand) và vòng phản hồi compiler (CFL) (mục 5, RQ3).
-- **C3: Aligned Success**, áp lên mọi đầu ra đã công bố (mục 6, RQ4).
+- **C2: ReStep**, LLM chỉ quyết định, engine thực thi, cùng các baseline công bằng: ứng viên giống hệt (Acand), vòng phản hồi compiler (CFL) và Best-of-N (BoN) (mục 5, RQ3).
+- **C3: Aligned Success**, áp lên mọi nhánh chúng tôi chạy (mục 6, RQ4).
 
 ---
 
@@ -60,8 +54,6 @@ Trong lúc dựng harness, chúng tôi gặp ba hiện tượng làm thay đổi
 **SWE-Refactor.** 1.099 instance gồm Extract Method 441, Move Method 410, Extract And Move 142, Inline 71, Move And Rename 21, Move And Inline 14. Mỗi instance có mã trước refactoring, mã của developer sau refactoring, lệnh build và JDK.
 
 Với Move, prompt bắt buộc đầu ra gồm ba khối: đường dẫn file đích, method chuyển đi dưới dạng `public static`, và method gốc gọi sang lớp đích (giao ước *static-delegate*). Harness chèn method vào trước dấu `}` cuối của file đích và **từ chối file đích trùng file nguồn**.
-
-**Số đã công bố [1].** GPT-4o-mini: simple prompt 438, RAG 451, multi-agent 579. Agent GPT-4o (Zenodo v4): 670 trong các file kết quả.
 
 ---
 
@@ -74,84 +66,18 @@ Harness của chúng tôi làm đúng như mô tả trong mục 3.2 của paper:
 - RefactoringMiner phải phát hiện đúng loại.
 - Chạy `compileCommand` của benchmark (build + test) với đúng JDK.
 
-Lỗi hạ tầng (mạng, khóa cache, timeout do quá tải) được nhận diện từ log và chạy lại tối đa 3 lần. Sau 3 lần mà vẫn lỗi hạ tầng thì loại khỏi so sánh: dưới 1% mỗi nhánh. Cổng phụ **lenient** bỏ test, và nếu build đỏ thì tắt dần checkstyle/spotless. Với Gradle, đây đúng là chuỗi lệnh trong `compile_experiment.py:40` của code công bố.
+Lỗi hạ tầng (mạng, khóa cache, timeout do quá tải) được nhận diện từ log và chạy lại tối đa 3 lần. Sau 3 lần mà vẫn lỗi hạ tầng thì loại khỏi so sánh: dưới 1% mỗi nhánh.
 
-### 3.2. Không tái lập được số công bố
-
-| | Simple prompt GPT-4o-mini |
-|---|---|
-| Paper công bố | 438 / 1.099 (39,9%) |
-| Cờ success trong file Zenodo | 398 / 876 bài có đầu ra |
-| **Chạy lại, nguyên văn prompt đã lưu, cổng strict** | **116 / 1.099 (10,6%)** |
-| Chạy lại, cổng lenient (mẫu 300, quy ra 1.099) | **95/300 = 31,7% (Wilson 26,7–37,1%) ≈ 348** |
-| Đầu ra Zenodo của paper, chấm lại bằng cổng lenient (mẫu 300) | 104/300 = 34,7% (29,5–40,2%) ≈ 381 |
-
-So từng bài: có 322 bài paper ghi thành công mà chúng tôi chấm trượt. Nguyên nhân:
-
-| Bước trượt | Số bài |
-|---|---|
-| Test | 162 |
-| RefactoringMiner | 51 |
-| Checkstyle / Spotless | 48 |
-| Compile | 16 |
-
-Đầu ra của chúng tôi giống đầu ra công bố ở mức trung vị 0,95. Trong 7 bài giống hệt mà paper ghi thành công, 6 bài trượt dưới cổng strict, do test phụ thuộc môi trường (`CommitValidationTest` của checkstyle cần lịch sử git; tiện ích test của PMD).
-
-**Code công bố.**
-- Hàm `compile_project` chạy `./gradlew clean build -x test`, rồi lần lượt thử lại với `-x checkstyleMain`, `-x spotlessJavaCheck`, `-x enforceRules`, `-x spotlessJava`.
-- Lệnh Maven chỉ còn ở dạng bị comment: một dòng có test, một dòng `-DskipTests`.
-- Hàm vẫn trả về chuỗi *"can be compile and test successfully"*.
-
-Vì không xác định được lệnh Maven đã dùng thực tế, chúng tôi chỉ khẳng định: **số công bố không tái lập được dưới cổng build + test mà paper mô tả.**
-
-### 3.3. Kiểm tra dữ liệu multi-agent Zenodo
-
-Từ 10 file `*_ma_refactoring_result.json` trên Zenodo, chúng tôi phát hiện bốn điểm không nhất quán với số 579 được công bố.
-
-**(a) Chỉ 10/18 dự án có dữ liệu.** 724 dòng trong 10 file (697 unique ID sau khi khử trùng 27 cặp bài chạy hai lần) so với 1.099 bài trong benchmark. 8 dự án còn lại (guava, gson, zxing, jadx, hertzbeat, shardingsphere-elasticjob, shenyu, shiro — 402 bài) không có file kết quả trên Zenodo.
-
-**(b) `compileAndTestResult` = compile only.** Hàm `compile_project()` trong `compile_experiment.py` (dòng 47) **hardcode** `./gradlew clean build -x test`, rồi lần lượt tắt thêm checkstyle, spotless, enforceRules. Tên field *compileAndTestResult* gây hiểu nhầm: đây là **compile only**, không chạy test. Với Maven, code tương ứng bị comment hoàn toàn (dòng 42–43).
-
-**(c) Số theo tiêu chí của paper không khớp 579.** Trên 697 unique bài, số pass theo các tiêu chí:
-
-| Tiêu chí (dedup, lần đầu) | Số bài | % (trên 697) |
-|---|---|---|
-| RM = True | 510 | 73,2% |
-| compile = True | 391 | 56,1% |
-| **RM AND compile** | **337** | **48,4%** |
-| RM OR compile | 564 | 80,9% |
-
-Không có cách đếm nào trong 697 bài cho ra 579. Chúng tôi không tìm được file dữ liệu cho 8 dự án còn thiếu (402 bài), nên không thể xác minh 579 là tổng của 10 + 8 dự án.
-
-**(d) Hardcode gradlew, nhưng 284/337 bài pass dùng Maven.** Trong 337 bài "pass" (RM+compile), 284 bài có `compileCommand` là `mvn ...`. Điều này mâu thuẫn với code publish: nếu `compile_project()` chỉ chạy `./gradlew`, thì Maven project sẽ fail. Khả năng: code trên Zenodo là phiên bản minh họa, không phải code chạy thực tế để thu số 579.
-
-**Kết luận:** số 579 không tái lập được từ dữ liệu và code đã công bố. Phân tích multi-agent trong paper này dựa trên ước lượng (Bảng 2b, Phụ lục A).
-
----
-
-### 3.4. Dữ liệu rebuttal của tác giả
-
-Trong `rebuttal-artifact/03-differential-evaluation` (Zenodo v4), tác giả chấm lại 100 instance với test gốc của dự án.
-
-| Phương pháp | Bài từng ghi "success" | Qua test gốc |
-|---|---|---|
-| simple GPT-4o-mini | 46 | 27 (59%) |
-| multi-agent | 21 | 14 (67%) |
-| RAG | 24 | 15 (63%) |
-| simple DeepSeek-V3 | 54 | 48 (89%) |
-
-Tách theo hệ build (gộp ba phương pháp GPT-4o-mini): Maven 49/70 qua, các bài còn lại chủ yếu không compile; Gradle 7/21 qua.
-
-### 3.5. Giao ước không biểu diễn được quyết định của developer
+### 3.2. Giao ước không biểu diễn được quyết định của developer
 
 - **308/410 bài Move (75%)** là developer chuyển method sang một kiểu nằm **trong cùng file** (lớp lồng hoặc lớp bao ngoài). Giao ước static-delegate cấm file đích trùng file nguồn, nên không phương pháp nào làm đúng ý developer được.
 - Kiểm tra precondition của engine trên lớp đích của developer: 313/431 khả thi về mặt cơ học. Tuy vậy, lớp đó chỉ nằm trong tập ứng viên hợp lệ theo giao ước ở **67/431** bài.
 
-### 3.6. Lời giải của developer qua cổng (P1)
+### 3.3. Lời giải của developer qua cổng (P1)
 
 Chạy chính commit của developer qua cổng strict trên mẫu 100 bài: **44/100 qua**; 7 bài lỗi hạ tầng ở mọi lần chạy, nên trên 93 bài xác định được tỷ lệ là **47,3% (Wilson 95%: 37,5–57,4%)**. Như vậy khoảng một nửa benchmark không thể giải "đúng như developer" dưới chính cổng của nó.
 
-**Trả lời RQ1.** Oracle chấp nhận lời giải khác quyết định của developer. Số công bố phụ thuộc mạnh vào cổng build: bỏ test và style check thì số tăng gấp ba đến bốn lần. Trần của benchmark dưới giao ước gốc thấp hơn nhiều so với 100%.
+**Trả lời RQ1.** Oracle chấp nhận lời giải khác quyết định của developer, và giao ước đầu ra chặn lời giải đúng ở phần lớn bài Move. Trần của benchmark dưới giao ước gốc thấp hơn nhiều so với 100%.
 
 ---
 
@@ -166,6 +92,7 @@ Chạy chính commit của developer qua cổng strict trên mẫu 100 bài: **4
 | **D** | Developer | Engine | Trần engine (chẩn đoán) |
 | **Z** | Heuristic (top-1 bộ xếp hạng) | Engine | Baseline không dùng LLM |
 | CFL | LLM | LLM + phản hồi compiler (≤ 3 vòng) | Baseline vòng lặp |
+| BoN | LLM (nhiều mẫu) | LLM | Baseline lấy mẫu: sinh nhiều lời giải, lấy lời giải đầu tiên qua thang kiểm tra (ngân sách ≤ 3) |
 
 B và D dùng đáp án nên **chỉ để chẩn đoán**, không phải phương pháp cạnh tranh.
 
@@ -193,19 +120,20 @@ Tỷ lệ đường đi (1.099 bài): engine 346, dự phòng 85, không có eng
 | Extract And Move | Cùng lớp đích **và** Jaccard ≥ 0,8 |
 | Inline | Chưa cài (SiteMatch), tính AS = 0. **AS là cận dưới** |
 
-**Aligned Success (AS)** = thành công chính thức **và** khớp developer. Metric tính được trên mọi đầu ra, kể cả đầu ra đã công bố, mà không cần gọi LLM.
+**Aligned Success (AS)** = thành công chính thức **và** khớp developer. Metric tính được trên mọi đầu ra mà không cần gọi LLM.
 
 ---
 
 ## 7. Thiết lập thực nghiệm
 
-- **Dữ liệu:** toàn bộ 1.099 instance (Zenodo v4). Không dùng tập pilot.
-- **Model:** `gpt-4o-mini-2024-07-18` qua OpenRouter, temperature 0, một lần chạy.
+- **Dữ liệu:** toàn bộ 1.099 instance (Zenodo v4) cho mọi kết quả chính. Riêng phần phương sai (mục 8.7) dùng pilot 200 bài phân tầng theo loại (37 bài mỗi tầng) và 85 bài Move cho giao ước mở rộng.
+- **Model:** `gpt-4o-mini-2024-07-18` qua OpenRouter, temperature 0. Full chạy một lần; pilot chạy 3 lần (rep 0–2).
   - 4 instance hibernate-orm có prompt khoảng 130k token theo ước tính của OpenRouter (113k token thật), vượt giới hạn 128k của OpenRouter. Với các bài này, chúng tôi cắt khối "Project Structure", giữ các file gần file nguồn nhất.
-- **Ngân sách:** ReStep ≤ 3 lần xác minh; CFL ≤ 3 vòng phản hồi. Số lời gọi LLM trung bình mỗi instance: A 1,00; C 1,04; CFL 1,96; D, Z 0.
+- **Ngân sách:** ReStep ≤ 3 lần xác minh; CFL ≤ 3 vòng phản hồi; BoN ≤ 3 mẫu. Số lời gọi LLM trung bình mỗi instance (Full, giao ước gốc): A 1,00; C 1,04; CFL 1,96; BoN 1,99; D, Z 0.
 - **Thống kê:** McNemar chính xác trên cặp, hiệu chỉnh Holm, khoảng tin cậy Wilson 95%.
 - **Tiền đăng ký:** kế hoạch và mọi thay đổi sau ngày chốt ghi trong `PREREGISTRATION.md` (mục 9).
-- **Chi phí:** tổng chi phí API cho toàn bộ thực nghiệm khoảng **$10,2**.
+- **Chi phí:** tổng chi phí API cho toàn bộ thực nghiệm khoảng **$26,6**.
+- **Kiểm tra tuần tự = song song (Cổng 0):** chạy D và Z (không gọi LLM) trên 20 bài theo hai chế độ. **Không đạt:** 35/40 cặp khớp, 5 cặp khác (mục 10).
 
 ---
 
@@ -213,24 +141,25 @@ Tỷ lệ đường đi (1.099 bài): engine 346, dự phòng 85, không có eng
 
 ### 8.1. RQ2: Quy kết lỗi bằng hoán đổi
 
-**Bảng 1.** Tỷ lệ thành công (cổng strict) trên 428 bài Move có đủ các nhánh, giao ước gốc.
+**Bảng 1.** Tỷ lệ thành công (cổng strict) trên 429 bài Move có đủ các nhánh (427 với giao ước mở rộng).
 
 | | A: LLM–LLM | B: Dev–LLM | **C: LLM–Engine** | D: Dev–Engine | Z: Heuristic–Engine |
 |---|---|---|---|---|---|
-| S(·) | 0,047 | 0,044 | **0,416** | 0,063 | 0,460 |
+| S(·), giao ước gốc | 0,047 | 0,044 | **0,415** | 0,063 | 0,459 |
+| S(·), giao ước mở rộng | 0,171 | 0,319 | **0,496** | 0,504 | 0,471 |
 
-| Đại lượng | Giá trị | Diễn giải |
-|---|---|---|
-| Lợi ích engine, S(C) − S(A) | **+0,369** | Thực thi là nút thắt |
-| Lợi ích quyết định hoàn hảo khi LLM tự viết mã, S(B) − S(A) | −0,002 | Biết đáp án không giúp LLM viết đúng mã |
-| Lỗi thực thi thuần của LLM, 1 − S(B) | 0,956 | |
-| Chi phí quyết định của LLM, S(D) − S(C) | −0,353 | Âm: quyết định của *developer* lại thua, vì giao ước không biểu diễn được nó (mục 3.4) |
-| Giá trị LLM so với heuristic, S(C) − S(Z) | −0,044 (p = 0,013) | Theo metric chính thức, LLM không hơn heuristic |
+| Đại lượng | Gốc | Mở rộng | Diễn giải |
+|---|---|---|---|
+| Lợi ích engine, S(C) − S(A) | **+0,368** | **+0,325** | Thực thi là nút thắt ở cả hai giao ước |
+| Lợi ích quyết định hoàn hảo khi LLM tự viết mã, S(B) − S(A) | −0,002 | **+0,148** | Ở giao ước gốc, biết đáp án không giúp vì đáp án không biểu diễn được; ở giao ước mở rộng thì giúp rõ rệt |
+| Lỗi thực thi thuần của LLM, 1 − S(B) | 0,956 | 0,681 | |
+| Chi phí quyết định của LLM, S(D) − S(C) | −0,352 | +0,008 | Gốc: âm vì giao ước không biểu diễn được quyết định của developer (mục 3.2). Mở rộng: LLM chọn gần bằng developer |
+| Giá trị LLM so với heuristic, S(C) − S(Z) | −0,044 (p = 0,013) | +0,026 (p = 0,24) | Theo metric chính thức, LLM không hơn heuristic |
 
 **Với Extract Method**, nhánh B đã sửa prompt (xem PREREGISTRATION, mục 9) đạt **145/436 = 33,3% (Wilson 95%: 29,0–37,8%)**, so với A 83/436 = 19,0% trên cùng các bài (McNemar B thắng 78 / thua 16, p < 1e-10; 5 bài bị loại vì lỗi hạ tầng sau 3 lần chạy). AS của B trên Extract là 45 (B cũ: 6). Khác với Move, ở Extract việc *biết đoạn cần extract* giúp LLM rõ rệt.
 
 **Trả lời RQ2.**
-- Với Move: thất bại gần như hoàn toàn do thực thi (S(B) ≈ S(A), S(C) ≫ S(A)). Đây là kịch bản A trong đề xuất.
+- Với Move: thất bại chủ yếu do thực thi (S(C) ≫ S(A) ở cả hai giao ước). Dưới giao ước gốc, S(B) ≈ S(A) khiến lỗi trông như *hoàn toàn* do thực thi; giao ước mở rộng cho thấy khi quyết định đúng được phép biểu diễn, chỉ riêng việc biết quyết định đó đã lấp gần một nửa khoảng cách A → C (S(B) − S(A) = +0,148 so với S(C) − S(A) = +0,325). Đây vẫn là kịch bản A trong đề xuất, nhưng ở mức yếu hơn.
 - Với Extract: quyết định đóng góp đáng kể (S(B) ≈ 2 × S(A)).
 
 ### 8.2. RQ3: Hiệu quả của ReStep
@@ -242,6 +171,7 @@ Tỷ lệ đường đi (1.099 bài): engine 346, dự phòng 85, không có eng
 | A: simple prompt (tái lập) | 116 | 10,6 | 84 | 20 | 3 | 9 | 0 | 19 |
 | Acand | – | – | – | 76 | – | – | 2 | 9 |
 | CFL (phản hồi compiler) | 157 | 14,3 | 88 | 56 | 3 | 9 | 1 | 20 |
+| BoN (≤ 3 mẫu) | 166 | 15,2 | 123 | 22 | 7 | 11 | 3 | 24 |
 | Z (0-LLM, chỉ Move) | – | – | – | 197 | – | – | 0 | 5 |
 | **C: ReStep** | **276** | **25,1** | 86 | **174** | 3 | 9 | 4 | **28** |
 | *B: Dev–LLM (chẩn đoán)* | *54 → 174* | *15,9* | *25 → 145* | *18* | *3* | *7* | *1* | *24 → 63* |
@@ -251,35 +181,18 @@ Tỷ lệ đường đi (1.099 bài): engine 346, dự phòng 85, không có eng
 
 | So sánh | n | Thắng / thua | Δ (điểm %) | p |
 |---|---|---|---|---|
-| C vs A | 1.089 | +169 / −9 | **+14,7** | < 1e-4 |
-| C vs CFL | 1.086 | +136 / −17 | **+11,0** | < 1e-4 |
-| C vs Acand (Move) | 427 | +116 / −16 | **+23,4** | < 1e-4 |
-| Acand vs A (Move) | 429 | +70 / −12 | +13,5 | < 1e-4 |
-| C vs Z (Move) | 428 | +17 / −36 | −4,4 | 0,013 |
+| C vs A | 1.095 | +169 / −9 | **+14,6** | < 1e-4 |
+| C vs CFL | 1.095 | +136 / −17 | **+10,9** | < 1e-4 |
+| C vs BoN | 1.090 | +178 / −67 | **+10,2** | < 1e-4 |
+| BoN vs A | 1.092 | +79 / −29 | +4,6 | < 1e-4 |
+| CFL vs A | 1.098 | +44 / −3 | +3,7 | < 1e-4 |
+| C vs Acand (Move) | 429 | +116 / −16 | **+23,3** | < 1e-4 |
+| Acand vs A (Move) | 430 | +70 / −12 | +13,5 | < 1e-4 |
+| C vs Z (Move) | 429 | +17 / −36 | −4,4 | 0,013 |
 
-ReStep hơn A và CFL rõ rệt khi chỉ dùng thêm 0,04 lời gọi LLM mỗi instance (CFL dùng gần gấp đôi). Lợi thế của ReStep so với Acand cho thấy phần cải thiện **không** đến từ thông tin ứng viên: cùng danh sách ứng viên, LLM tự viết mã chỉ đạt 18%, còn engine đạt 42%.
+ReStep hơn A, CFL và BoN rõ rệt khi chỉ dùng thêm 0,04 lời gọi LLM mỗi instance (CFL và BoN dùng gần gấp đôi). BoN mạnh nhất ở Extract (123 so với 86 của C, vì ReStep chưa có engine cho Extract và đi đường dự phòng ≈ A), nhưng gần như không giúp Move (22 so với 20 của A, 174 của C): lấy thêm mẫu không sửa được lỗi thực thi của LLM ở Move. Lợi thế của ReStep so với Acand cho thấy phần cải thiện **không** đến từ thông tin ứng viên: cùng danh sách ứng viên, LLM tự viết mã chỉ đạt 18%, còn engine đạt 42%.
 
-**So với baseline đã công bố dưới cùng cổng lỏng (P4b, mẫu ngẫu nhiên 300 bài, seed 1116).** Trước hết, cổng lenient của chúng tôi tái tạo được cờ "success" của paper khá sát: trên 233 bài có đầu ra simple-prompt trong mẫu, cờ ghi 108 thành công, cổng lenient cho 104, trùng 90 (18 bài cờ ghi thành công nhưng cổng trượt, 14 bài ngược lại). Dưới cổng này, ReStep đạt **143/300 = 47,7% (Wilson 42,1–53,3%), quy ra ≈ 524/1.099**, so với chính đầu ra simple-prompt của paper 104/300 = 34,7% (McNemar +65 / −26, p = 5·10⁻⁵) và A tái lập 95/300 = 31,7% (+49 / −1, p < 1e-13). A tái lập và đầu ra công bố không khác biệt có ý nghĩa (+20 / −29, p = 0,25), tức bản tái lập của chúng tôi trung thực. Khoảng tin cậy của ReStep **chứa con số ~47–53% của các phương pháp mạnh nhất được công bố** (RAG 451 = 41,0%, multi-agent 579 = 52,7%), nhưng **chưa vượt được multi-agent một cách có ý nghĩa**; ReStep chỉ dùng ~1 lời gọi LLM mỗi bài. Đầu ra RAG, multi-agent và agent không chấm lại được trên cùng mẫu vì phần lớn không dựng lại được thành file hoàn chỉnh (mục 10).
-
-**Quy đổi multi-agent theo tỷ lệ của simple prompt [ƯL].** Không chạy lại hay chấm lại được multi-agent. Mục 3.3 cho thấy số 579 không tái lập được từ dữ liệu và code Zenodo (697 bài có dữ liệu, 337 pass RM+compile; 8 dự án và 402 bài thiếu hoàn toàn; `compileAndTestResult` = compile only). Vì vậy chúng tôi giả định multi-agent mất số "success" khi chấm lại theo **cùng tỷ lệ** như simple prompt (công bố 438 tổng, 92 Move), và coi đây là ước lượng thô:
-
-**Bảng 2b.** Ước lượng multi-agent dưới cổng của chúng tôi, so với ReStep đo thật.
-
-| Cổng | Tỷ lệ giữ lại của simple prompt (tổng / Move) | Multi-agent quy đổi (tổng / Move) | ReStep đo thật (tổng / Move) |
-|---|---|---|---|
-| Strict | 116/438 = 0,26 / 20/92 = 0,22 | **≈ 153 / ≈ 24** | **276 / 174** |
-| Lenient, A tái lập | 348/438 = 0,79 / 36/92 = 0,39 | **≈ 460 / ≈ 42** | **≈ 524 / ≈ 189** |
-| Lenient, đầu ra paper chấm lại | 381/438 = 0,87 / 20/92 = 0,21 | **≈ 504 / ≈ 24** | như trên |
-
-- Dữ liệu rebuttal (mục 3.3) cho thấy multi-agent giữ lại khi chạy test nhiều hơn simple prompt một chút (67% so với 59%, n = 21 và 46). Nhân hệ số 1,13 thì strict ≈ 173 tổng, vẫn dưới 276.
-- Số Move lenient lấy từ mẫu 300 (126 bài Move) nên sai số lớn.
-- Phép quy đổi giả định hai phương pháp hỏng ở cổng chấm theo cùng tỷ lệ. Giả định này không kiểm chứng được; bảng chỉ cho biết **thứ tự độ lớn**, không thay được việc chấm lại.
-
-Dưới giả định này, ReStep hơn multi-agent ở mọi cổng: ở mức tổng, chênh lệch nhỏ dưới cổng lenient (≈ 524 so với 460–504) và lớn dưới cổng strict (276 so với ≈ 153–173). Riêng Move, ReStep cao gấp khoảng 4–8 lần, nhưng phần lớn mức tăng này nằm ở nhóm Move cùng file (mục 8.3).
-
-**Vì sao không quy đổi theo chiều ngược lại.** Cách ngược lại là nhân ReStep với hệ số "phóng đại" của simple prompt (438/116, 438/348, 438/381) để đưa ReStep lên thang số của paper. Cách này cho kết quả vô lý: ≈ 1.042/1.099 tổng và ≈ 800/410 Move (cổng strict); ≈ 660 tổng và ≈ 483/410 Move (cổng lenient). Nguyên nhân: khoảng chênh giữa số công bố và số tái lập của simple prompt chủ yếu đến từ mã do LLM viết trượt test. Mã do engine sinh ít bị như vậy hơn. Đo trực tiếp: nới từ cổng strict sang lenient làm A tăng 3,0 lần (10,6% → 31,7%) nhưng ReStep chỉ tăng 1,9 lần (25,1% → 47,7%). Ngược lại, multi-agent vẫn để LLM tự viết mã nên có thể kỳ vọng hỏng giống simple prompt, và dữ liệu rebuttal ủng hộ điều này (67% so với 59%). Vì vậy chúng tôi chỉ quy đổi multi-agent về cổng của mình. Muốn so trên thang của paper thì dùng số ReStep **đo** bằng cổng lenient (≈ 524), vì cổng này tái tạo sát cờ "success" của paper (104 so với 108 trên cùng mẫu); con số đó vẫn dưới 579.
-
-**Trả lời RQ3.** Dưới cùng cổng và cùng model, ReStep gấp 2,4 lần simple prompt và 1,8 lần vòng phản hồi compiler. Phần lớn cải thiện tập trung ở Move (mục 8.3).
+**Trả lời RQ3.** Dưới cùng cổng và cùng model, ReStep gấp 2,4 lần simple prompt, 1,8 lần vòng phản hồi compiler và 1,7 lần Best-of-N. Phần lớn cải thiện tập trung ở Move (mục 8.3).
 
 ### 8.3. RQ4: Lách oracle và Aligned Success
 
@@ -289,6 +202,7 @@ Dưới giả định này, ReStep hơn multi-agent ở mọi cổng: ở mức 
 |---|---|---|---|
 | A | 96 (AS 16) | 12 (AS 0) | 8 (AS 3) |
 | CFL | 100 (AS 16) | 47 (AS 0) | 10 (AS 4) |
+| BoN | 141 (AS 19) | 13 (AS 0) | 12 (AS 5) |
 | Z | – | 153 (AS 0) | 44 (AS 5) |
 | **C** | 98 (AS 16) | **152 (AS 0)** | **26 (AS 12)** |
 | D | – | 0 | 27 (AS 26) |
@@ -297,19 +211,18 @@ Dưới giả định này, ReStep hơn multi-agent ở mọi cổng: ở mức 
 - **Trên Move khác file**, nơi so sánh có ý nghĩa: C hơn A **+15,9 điểm %** (+24/−6, p = 0,0014) với AS **12 so với 3**. C hơn Acand +8,8 điểm % (p = 0,031).
 - Z qua nhiều hơn C (44 so với 26) nhưng AS chỉ 5 so với 12: **heuristic thắng metric chính thức, LLM thắng về độ khớp với developer.** Trên 429 cặp Move, AS của C hơn Z +8/−1 (McNemar p = 0,039, chưa hiệu chỉnh); số bài nhỏ nên đây là bằng chứng yếu.
 
-**Bảng 5.** AS trên đầu ra đã công bố (E1, không gọi LLM).
+**Bảng 5.** AS trên 1.099 bài, cổng strict.
 
-| Phương pháp | Success công bố | AS | AS / success |
+| Phương pháp | Thành công | AS | AS / thành công |
 |---|---|---|---|
-| simple GPT-4o-mini | 398 | 42 | 11% |
-| simple DeepSeek-V3 | 415 | 37 | 9% |
-| RAG GPT-4o-mini | 208 | 19 | 9% |
-| multi-agent GPT-4o-mini | 337 | 30 | 9% |
-| agent GPT-4o | 670 | 75 | 11% |
+| A: simple prompt (tái lập) | 116 | 19 | 16% |
+| CFL | 157 | 20 | 13% |
+| BoN | 166 | 24 | 14% |
+| **C: ReStep** | **276** | **28** | 10% |
 
-Extract And Move có AS = 0 ở mọi baseline (Jaccard cao nhất 0,79). AS của ReStep trên số thành công là 28/276 = 10%, tương đương các baseline. Nếu tính trên số lần thử thì AS của ReStep cao nhất trong các nhánh tự chạy (28 so với 19–20).
+Extract And Move có AS = 0 ở mọi phương pháp. Tỷ lệ AS / thành công của ReStep (10%) tương đương các phương pháp khác. Tính trên số lần thử thì AS của ReStep cao nhất (28 so với 19–24), nhưng chênh lệch nhỏ: chỉ C vs A có p < 0,05 (+12/−3, p = 0,035; sau Holm không còn ý nghĩa).
 
-**Trả lời RQ4.** Dưới 11% "thành công" của bất kỳ phương pháp nào khớp với quyết định của developer. Metric chính thức thưởng cho việc lách giao ước.
+**Trả lời RQ4.** Chỉ 10–16% số thành công của bất kỳ phương pháp nào khớp với quyết định của developer. Metric chính thức thưởng cho việc lách giao ước.
 
 ### 8.4. Nới giao ước: khi oracle cho phép làm đúng
 
@@ -317,21 +230,27 @@ Extract And Move có AS = 0 ở mọi baseline (Jaccard cao nhất 0,79). AS c�
 
 | Nhánh | Gốc: thành công | Gốc: AS | **Mở rộng: thành công** | **Mở rộng: AS** |
 |---|---|---|---|---|
-| D: Dev–Engine | 27 (6,3%) | 26 | **214 (52,3%)** | **214** |
-| Z: Heuristic–Engine | 196 | 5 | 201 | 42 |
+| D: Dev–Engine | 27 (6,3%) | 26 | **215 (50,0%)** | **215** |
+| Z: Heuristic–Engine | 197 | 5 | 201 (46,9%) | 42 |
 | **C: ReStep** | 178 | 12 | **212 (49,5%)** | **146** |
+| Acand: LLM có ứng viên, tự viết mã | 78 | 9 | 164 (38,1%) | 110 |
+| B: Dev–LLM | 19 | 18 | 136 (31,6%) | 128 |
+| CFL | 57 | 4 | 136 (31,8%) | 65 |
 | A: simple prompt | 20 | 3 | **73 (17,0%)** | **46** |
 
-Mẫu số giao ước mở rộng sau khi loại lỗi hạ tầng: D 409, Z 408, C 428, A 429.
+Mẫu số giao ước mở rộng sau khi loại lỗi hạ tầng: D 430, Z 429, C 428, Acand 430, B 430, CFL 428, A 429. BoN không chạy ở giao ước mở rộng trên Full.
 
 Thêm vào đó, bộ xếp hạng ứng viên có Recall@1 tăng từ 0,10 lên 0,20 và Recall@5 từ 0,17 lên 0,66.
 
 Khi giao ước biểu diễn được quyết định của developer, D tăng gấp 8 lần. Thành công kiểu "lách" (Z) giữ nguyên số lượng, nhưng AS của Z tăng từ 5 lên 42. Điều này xác nhận giao ước gốc, chứ không phải độ khó của bài, là thứ chặn lời giải đúng.
 
 Dưới giao ước mở rộng:
-- **Thành công chính thức:** C và Z ngang nhau (212/428 so với 201/408; ghép cặp n = 417, C +42 / −31, p = 0,24). Ở giao ước gốc, Z hơn C có ý nghĩa (−4,4 điểm %, p = 0,013); khoảng cách này biến mất.
+- **Thành công chính thức:** C và Z ngang nhau (212/428 so với 201/429; ghép cặp n = 428, C +42 / −31, p = 0,24). Ở giao ước gốc, Z hơn C có ý nghĩa (−4,4 điểm %, p = 0,013); khoảng cách này biến mất.
 - **AS:** C hơn Z rất rõ: 146 so với 42 (ghép cặp +117 / −13, p ≈ 4·10⁻²²). Đây là bằng chứng mạnh nhất trong bài rằng LLM chọn lớp đích *đúng ý developer* tốt hơn heuristic, điều mà metric chính thức không thấy được.
 - **C so với A:** +152 / −13 về thành công (Δ = +32,6 điểm %), +118 / −18 về AS (Δ = +23,4 điểm %), cả hai p < 1e-4.
+- **C so với Acand (H1 ở giao ước mở rộng):** +74 / −26 về thành công (Δ = +11,2 điểm %, p < 1e-4), +78 / −42 về AS (Δ = +8,4 điểm %, p = 0,0013). Lợi ích của engine vẫn còn khi cùng danh sách ứng viên, nhưng nhỏ hơn một nửa so với giao ước gốc (+23,3).
+- **C so với CFL:** +97 / −21 (Δ = +17,8 điểm %), AS +104 / −23, cả hai p < 1e-4. CFL chỉ thêm thành công so với A (+63 / −0) chứ không thêm AS đáng kể (65 so với 46).
+- **B (Dev–LLM):** khi giao ước cho phép, đưa quyết định của developer cho LLM nâng thành công từ 73 lên 136 (+94 / −31) và AS từ 46 lên 128. AS của B (128) gần bằng C (146), nhưng thành công thấp hơn nhiều (136 so với 212): biết đáp án giúp LLM chọn đúng, còn việc *viết mã* cho đúng vẫn là nút thắt.
 - AS của C tập trung ở nhóm Move cùng file (142/146). Ở nhóm khác file, AS của C giảm từ 12 (giao ước gốc) xuống 4 dù số thành công giữ nguyên 26: khi được phép, LLM chuyển sang chọn kiểu lồng hoặc kiểu cùng file ngay cả ở những bài developer chuyển sang file khác.
 
 ### 8.5. RQ5: Chi phí
@@ -340,10 +259,11 @@ Dưới giao ước mở rộng:
 |---|---|---|---|
 | A | 1,00 | 116 | 9,4 |
 | CFL | 1,96 | 157 | 13,6 |
+| BoN | 1,99 | 166 | 13,1 |
 | **C** | **1,04** | **276** | **4,1** |
 | Z, D | 0 | – | 0 |
 
-Toàn bộ thực nghiệm, gồm 7 nhánh × 1.099 bài, các lượt chẩn đoán và giao ước mở rộng (A, C × 431 bài, $1,20), tốn khoảng $10,2 API. Chi phí chính là thời gian build + test (3–25 phút mỗi lần chấm, tùy dự án).
+Toàn bộ thực nghiệm tốn khoảng **$26,6** API: 8 nhánh × 1.099 bài ở giao ước gốc (gồm BoN), 7 nhánh × 431 bài ở giao ước mở rộng, các lượt chẩn đoán, và pilot 200 bài × 3 lần × 2 giao ước. Chi phí chính là thời gian build + test (3–25 phút mỗi lần chấm, tùy dự án).
 
 ### 8.6. Đối chiếu với giả thuyết đã đăng ký và mục tiêu đề xuất
 
@@ -351,51 +271,80 @@ Toàn bộ thực nghiệm, gồm 7 nhánh × 1.099 bài, các lượt chẩn đ
 
 | Mã | Phép so sánh | Kết quả | Kết luận |
 |---|---|---|---|
-| H1 | C vs Acand (Move) | +23,4 điểm %, p < 1e-4 | Ủng hộ |
-| H2 | Acand − A so với C − Acand (Move) | +13,5 < +23,4 | Ủng hộ |
+| H1 | C vs Acand (Move) | Gốc: +23,3 điểm %; mở rộng: +11,2 điểm %; cả hai p < 1e-4. Pilot: 3/3 lần ở giao ước gốc, 0/3 lần ở giao ước mở rộng | Ủng hộ trên Full; ở giao ước mở rộng hiệu ứng nhỏ hơn và pilot 85 bài không đủ để thấy |
+| H2 | Acand − A so với C − Acand (Move) | Gốc: +13,5 < +23,3. Mở rộng: +21,2 > +11,2 | Ủng hộ ở giao ước gốc, **đảo chiều** ở giao ước mở rộng: khi được phép chọn kiểu cùng file, danh sách ứng viên giúp LLM nhiều hơn engine |
 | H3 | B − A so với C − Acand | Move: −0,2 < +23,4. Extract: B − A = +14,3 (p < 1e-10) | Không bác bỏ theo tiêu chí, nhưng chỉ đúng hẳn với Move: ở Extract, quyết định đúng giúp rõ rệt |
-| H4 | C vs CFL | +11,0 điểm %, p < 1e-4 | Ủng hộ phần CFL. BoN không chạy (mục 10) |
+| H4 | C vs CFL, C vs BoN | CFL: +10,9 điểm %; BoN: +10,2 điểm %; cả hai p < 1e-4. Pilot 3 lần: C > CFL có ý nghĩa ở 3/3 lần, C > BoN ở 1/3 lần | Ủng hộ trên Full. Ở pilot, lợi thế so với BoN ổn định về hướng nhưng nhỏ so với cỡ mẫu |
 | H5 | C vs Z, official và AS (Move) | Official: −4,4 (p = 0,013). AS: +8/−1 (p = 0,039) | Không bác bỏ theo tiêu chí đã chốt, nhưng giá trị của LLM chỉ thấy ở AS |
 
 **Bảng 8.** Mục tiêu đặt ra trong đề xuất (trước khi kiểm toán oracle).
 
 | Mục tiêu | Kết quả | Đạt? |
 |---|---|---|
-| ReStep + GPT-4o-mini ≥ 620/1.099 | Strict 276. Lenient ≈ 524 (Wilson 463–586) | **Không** |
-| ReStep riêng Move ≥ 218/410 | Strict 174 | **Không** |
+| ReStep + GPT-4o-mini ≥ 620/1.099 | 276 | **Không** |
+| ReStep riêng Move ≥ 218/410 | 174 | **Không** |
 | Z (0 LLM) trên Move ≥ 109/410 | 197 | Đạt về số, nhưng 153 bài thuộc nhóm Move cùng file (AS = 0) |
-| ReStep + Qwen 14B ≥ 438/1.099 | Không chạy | **Chưa kiểm** |
 
-Các mục tiêu này được đặt khi giả định số công bố (438, 579) tái lập được dưới cổng build + test. Mục 3 cho thấy giả định đó sai: dưới cổng strict, chính simple prompt chỉ đạt 116. Vì vậy so sánh có ý nghĩa là so sánh ghép cặp dưới cùng cổng (Bảng 3), không phải so với 579. Ngay cả dưới cổng lenient, ReStep vẫn chưa đạt mục tiêu 620. Nếu đặt lại mốc bằng multi-agent quy đổi theo tỷ lệ của simple prompt (Bảng 2b), ReStep vượt mốc ở cả hai cổng, nhưng mốc đó là ước lượng.
+Các mục tiêu này được đặt trước khi kiểm toán oracle. Dưới cổng strict, chính simple prompt chỉ đạt 116 và lời giải của developer chỉ qua khoảng một nửa số bài (mục 3.3), nên so sánh có ý nghĩa là so sánh ghép cặp dưới cùng cổng (Bảng 3).
+
+### 8.7. Phương sai qua các lần chạy (pilot 200 × 3)
+
+Pilot gồm 200 bài phân tầng theo loại (giao ước gốc, 8 nhánh) và 85 bài Move (giao ước mở rộng). Mỗi nhánh dùng LLM chạy 3 lần (rep 0–2). D và Z không dùng LLM nên giống hệt nhau qua các lần chạy.
+
+**Bảng 9.** Tỷ lệ thành công chính thức, trung bình (min–max) qua 3 lần chạy.
+
+| Nhánh | Gốc, 200 bài | Mở rộng, 85 bài Move | AS mở rộng (số bài) |
+|---|---|---|---|
+| A | 7,2% (6,5–8,5) | 11,0% (8,2–14,1) | 4 / 2 / 5 |
+| Acand (Move) | 12,6% (10,7–15,3) | 27,5% (26,2–28,2) | 16 / 12 / 14 |
+| B | 10,9% (10,6–11,1) | 24,6% (22,6–26,2) | 19 / 19 / 21 |
+| CFL | 9,6% (7,6–11,1) | 22,6% (20,2–25,0) | 7 / 5 / 10 |
+| BoN | 11,5% (9,1–13,2) | 23,4% (22,4–24,1) | 11 / 14 / 12 |
+| **C: ReStep** | **17,0% (16,1–17,6)** | **29,9% (28,6–31,0)** | **12 / 13 / 14** |
+| Z (0-LLM) | 37,6% trên 85 bài Move | 38,8% | 6 |
+| D (chẩn đoán) | 11,9% trên 84 bài Move | 34,5% | 29 |
+
+Số pilot thấp hơn Full vì pilot phân tầng đều theo loại, gồm nhiều bài Extract And Move và Move And Inline, là hai loại hầu như không nhánh nào qua.
+
+**Bảng 10.** Số lần (trên 3) mà so sánh ghép cặp có p < 0,05 (McNemar, chưa hiệu chỉnh).
+
+| So sánh | Gốc, official | Mở rộng, official | Mở rộng, AS |
+|---|---|---|---|
+| C > A | **3/3** (p ≤ 0,0014) | **3/3** | **3/3** |
+| C > CFL | **3/3** | 0/3 | 1/3 |
+| C > BoN | 1/3 | 0/3 | 0/3 |
+| C > Acand | **3/3** | 0/3 (Δ 0 đến +3,6) | 0/3 |
+| C vs Z | Z hơn 1/3 (cả 3 lần cùng chiều Z > C) | Z hơn 2/3 | C hơn 1/3 (cả 3 lần cùng chiều C > Z) |
+
+- **Phương sai giữa các lần chạy nhỏ so với hiệu ứng chính.** Ở giao ước gốc, C dao động 16,1–17,6%, còn khoảng cách ghép cặp C − A là 9,0–10,7 điểm %. Trên 200 bài, thứ hạng C > {BoN, B, CFL} > A giữ nguyên ở cả 3 lần.
+- **Hướng của mọi so sánh trùng với Full.** Các so sánh không có ý nghĩa ở pilot (C vs BoN, các so sánh ở giao ước mở rộng) đều cùng chiều với kết quả Full, và chỉ thiếu cỡ mẫu (n = 83–85).
+- **Ngoại lệ:** ở pilot mở rộng, Z hơn C về thành công chính thức ở 2/3 lần chạy (p = 0,02; 0,04), trong khi trên Full mở rộng thì C ≈ Z (p = 0,24). Về AS thì C luôn hơn Z, giống Full.
 
 ---
 
 ## 9. Thảo luận
 
-1. **Metric chính thức đo thực thi, không đo quyết định.** Với Move, thay bên thực thi tạo ra gần như toàn bộ cải thiện; thay bên quyết định không tạo ra gì. Một engine tất định đơn giản cộng heuristic, không dùng LLM, đã vượt mọi phương pháp dùng LLM tự viết mã trên Move.
+1. **Metric chính thức đo thực thi, không đo quyết định.** Với Move dưới giao ước gốc, thay bên thực thi tạo ra gần như toàn bộ cải thiện; thay bên quyết định không tạo ra gì. Khi giao ước cho phép biểu diễn quyết định của developer, quyết định đúng mới bắt đầu có giá trị (B − A = +14,8 điểm %), nhưng lợi ích engine vẫn lớn gấp đôi (+32,5). Một engine tất định đơn giản cộng heuristic, không dùng LLM, đã vượt mọi nhánh dùng LLM tự viết mã trên Move, kể cả Best-of-N.
 2. **Giao ước đầu ra là một phần của oracle.** 75% bài Move không thể làm đúng ý developer dưới giao ước static-delegate khác file, nhưng vẫn được chấm "thành công" nếu chuyển đi đâu đó. Mọi so sánh trên Move cần báo cáo tách "cùng file / khác file", hoặc dùng giao ước mở rộng.
-3. **Cổng build quyết định thứ hạng.** Chênh lệch giữa cổng strict và cổng lenient lớn hơn chênh lệch giữa các phương pháp. Số trên benchmark phải đi kèm lệnh build chính xác.
-4. **Khuyến nghị cho benchmark:**
+3. **Khuyến nghị cho benchmark:**
    - (i) chạy lời giải developer qua cổng và loại các bài không qua;
    - (ii) dùng giao ước biểu diễn được mọi quyết định của developer;
-   - (iii) báo cáo Aligned Success cạnh success chính thức;
-   - (iv) công bố lệnh build cho từng dự án.
+   - (iii) báo cáo Aligned Success cạnh success chính thức.
 
 ---
 
 ## 10. Hạn chế
 
-- **Một model, một lần chạy.** Không có phương sai qua các lần chạy. Không chạy được Qwen2.5-Coder 14B (không có trên OpenRouter, không có GPU) và gpt-5-mini.
+- **Một model** (gpt-4o-mini). Full chỉ chạy một lần; phương sai qua các lần chạy chỉ đo trên pilot 200 bài × 3 lần (mục 8.7).
+- **Cổng 0 (tuần tự = song song) không đạt.** Trên 20 bài × 2 nhánh không dùng LLM có 5/40 cặp khác nhau: 3 cặp build đỏ khi chạy tuần tự nhưng xanh khi chạy song song (commons-io, hibernate-search), 2 cặp chỉ khác cách ghi nhãn lỗi parse. Như vậy cổng build có nhiễu phụ thuộc môi trường (3/40 = 7,5% số cặp trong mẫu này). Nhiễu này áp lên mọi nhánh như nhau nên không đổi chiều các so sánh ghép cặp lớn, nhưng các chênh lệch nhỏ (cỡ vài điểm %) cần đọc thận trọng.
+- **Lỗi hạ tầng còn sót:** junit5 (lỗi mạng Maven khi tải thư viện) và hibernate-search (timeout) để lại 1–7 bài INFRA mỗi nhánh sau 3 lần thử; các bài này bị loại khỏi so sánh ghép cặp.
 - **OpenRouter thay vì OpenAI trực tiếp.** 4 bài hibernate-orm bị cắt khối project structure.
-- **Môi trường test.** Một số test phụ thuộc lịch sử git hoặc dịch vụ cục bộ. Đó là lý do cần P1 để biết trần.
+- **Môi trường test.** Một số test phụ thuộc lịch sử git hoặc dịch vụ cục bộ. Trần khả thi của lời giải developer (P1) chỉ đo trên mẫu 100 bài.
 - **guava (300 bài):** chính lệnh của benchmark đã có `-DskipTests`.
 - **Engine chỉ cho Move.** Extract và Inline của ReStep đi theo đường dự phòng (≈ A).
 - **AS là cận dưới** (Inline chưa có metric) và đo *đồng thuận với developer*, không phải *độ đúng*.
-- **Đầu ra agent đã công bố** không dựng lại được hoàn toàn: agent GPT-4o mất 388/1.087 bài vì log không lưu mã method.
-- **Dữ liệu multi-agent Zenodo không đầy đủ** (mục 3.3): 10/18 dự án có file kết quả, 8 dự án còn lại thiếu hoàn toàn; `compileAndTestResult` thực chất là compile-only (`-x test`); số 579 không tái lập được từ dữ liệu và code đã công bố.
-- **Các ô [ƯL] còn lại** (Bảng 2b, multi-agent quy đổi) là ước lượng (Phụ lục A), chưa phải số đo.
-- **Không đạt mục tiêu đề xuất** (Bảng 8): ReStep không vượt 579 hay 620 dưới bất kỳ cổng nào, và mục tiêu cho model nhỏ chưa được kiểm.
-- **Bỏ BoN và Pilot 3 lần chạy** vì hạn nộp (PREREGISTRATION, mục 9): H4 chỉ kiểm với CFL.
+- **Không đạt mục tiêu đề xuất** (Bảng 8).
+- **BoN chỉ chạy ở giao ước gốc trên Full**; ở giao ước mở rộng, BoN chỉ có trên pilot 85 bài.
 
 ---
 
@@ -406,7 +355,7 @@ Các mục tiêu này được đặt khi giả định số công bố (438, 57
 - **CodeTaste [4]:** khoảng cách giữa thực thi và khám phá ở refactoring nhiều file.
 - **RefactoringMirror [5]:** áp lại refactoring của LLM bằng engine IDE.
 - **CoRenameAgent [6], EM-Assist [7], MM-assist [8]:** LLM gợi ý, IDE thực thi, mỗi công cụ cho một loại refactoring.
-- **Kiểm định tương đương bằng fuzzing vi sai [18]:** test của dự án không bắt hết thay đổi hành vi.
+- **Kiểm định tương đương bằng fuzzing vi sai [10]:** test của dự án không bắt hết thay đổi hành vi.
 
 Khác biệt của chúng tôi: đo nhân quả bằng hoán đổi trên cùng instance, kiểm toán chính oracle của benchmark, và metric AS ở mức method.
 
@@ -414,7 +363,7 @@ Khác biệt của chúng tôi: đo nhân quả bằng hoán đổi trên cùng 
 
 ## 12. Kết luận
 
-Trên SWE-Refactor, LLM thất bại ở Move chủ yếu vì thực thi, và một engine tất định gỡ được nút thắt đó: ReStep đạt 276 so với 116 của simple prompt, cùng model, cùng cổng. Tuy vậy, phần lớn mức tăng nằm ở nhóm bài mà oracle chấp nhận lời giải lệch quyết định của developer. Số công bố của benchmark không tái lập được dưới cổng build + test, và dưới 11% số "thành công" khớp với developer. Chúng tôi đề nghị đánh giá refactoring bằng LLM luôn kèm theo: lệnh build tường minh, kiểm tra lời giải developer, giao ước biểu diễn được quyết định thật, và Aligned Success.
+Trên SWE-Refactor, LLM thất bại ở Move chủ yếu vì thực thi, và một engine tất định gỡ được nút thắt đó: ReStep đạt 276 so với 116 của simple prompt, cùng model, cùng cổng. Tuy vậy, phần lớn mức tăng nằm ở nhóm bài mà oracle chấp nhận lời giải lệch quyết định của developer, và chỉ 10–16% số "thành công" khớp với developer. Chúng tôi đề nghị đánh giá refactoring bằng LLM luôn kèm theo: kiểm tra lời giải developer, giao ước biểu diễn được quyết định thật, và Aligned Success.
 
 ---
 
@@ -433,22 +382,20 @@ Trên SWE-Refactor, LLM thất bại ở Move chủ yếu vì thực thi, và m�
 
 ---
 
-## Phụ lục A. Cách tính các ô ước lượng [ƯL]
+## Phụ lục A. Nguồn của từng con số
 
-| Ô | Giá trị | Căn cứ | Thay bằng số thật từ |
-|---|---|---|---|
-| A, cổng lenient | ~~328–430~~ → **đã đo: 31,7% ≈ 348** | Ước lượng đúng khoảng | `runs/p4b`, mẫu 300 |
-| C, cổng lenient | ~~552–685~~ → **đã đo: 47,7% ≈ 524** | Ước lượng cũ quá cao: nhiều bài trượt test cũng trượt cả compile khi bỏ test | như trên |
-| B, Extract (đã sửa) | ~~140–170~~ → **đã đo: 145/436** | Ước lượng cũ hơi cao (dựa trên 72 bài đầu). Số sau lượt chạy lại INFRA | `runs/full_original_Bfix` |
-| B, toàn bộ | ~~≈185~~ → **đã đo: 174/1.093** | 54 − 25 + 145 (Extract lấy từ lượt đã sửa) | như trên |
-| C, giao ước mở rộng | ~~thành công 180–200; AS 60–100~~ → **đã đo: 212/428; AS 146** | Thành công đúng khoảng ước lượng (hơi cao). AS ước lượng quá thấp: 142/146 bài AS của C thuộc nhóm Move cùng file, nhóm mà ước lượng cũ (dựa trên tỷ lệ AS nhóm khác file) không tính tới | `reports/full_extended_official.txt`; AS: `report --metric aligned_success` |
-| A, giao ước mở rộng | ~~thành công 20–50; AS 5–20~~ → **đã đo: 73/429; AS 46** | Ước lượng quá thấp: 61/73 thành công của A thuộc nhóm Move cùng file (giao ước gốc: 12) | như trên |
-| Trần P1 | ~~45–60%~~ → **đã đo: 44/93 = 47,3%** | Mẫu 100, seed 2026 | `p1/results.jsonl` |
-| Multi-agent quy đổi (Bảng 2b) | strict ≈ 153 (≈ 173 nếu nhân 1,13), Move ≈ 24; lenient ≈ 460–504, Move ≈ 24–42 | 579 và 109 nhân với tỷ lệ giữ lại của simple prompt. Simple công bố: 438 tổng; Move 92 = 14 (`SWE-Refactor_result1.xlsx`, 10 repo) + 78 (`result2.xlsx`, 8 repo). Move lenient từ mẫu 300: A 11/127, đầu ra paper 6/126, quy ra 410. **Lưu ý (mục 3.3):** 579 không tái lập từ Zenodo (data 10 repo: 337 pass RM+compile; `compileAndTestResult` = compile-only; 8 repo thiếu hoàn toàn; code hardcode `-x test`). Phép quy đổi này là ước lượng và có thể quá cao vì dùng 579 làm điểm khởi đầu chưa được kiểm chứng. | Chỉ thay được bằng cách chấm lại đầu ra multi-agent, nhưng 402/1099 bài không có dữ liệu Zenodo |
+| Kết quả | File chạy |
+|---|---|
+| Bảng 1–5, mục 8.1–8.3 (giao ước gốc) | `runs/full_original`, `runs/full_original_Bfix` (B Extract), `runs/gate1_DZ_original` |
+| Bảng 6, mục 8.4 (giao ước mở rộng) | `runs/full_extended`, `runs/gate1_DZ_extended` |
+| Mục 3.2 (precondition, ứng viên), Recall@k mục 8.4 | `ranker_move431.log`, `ranker_move431_extended.log`, `reports/full_original_official.txt` |
+| Mục 3.3 (P1, mẫu 100) | `p1/results.jsonl` |
+| Mục 8.7 (pilot 3 lần) | `runs/pilot_original`, `runs/pilot_extended` |
+| Cổng 0 (mục 7, 10) | `runs/equiv_seq`, `runs/equiv_par` → `reports/equiv_compare.txt` |
 
 ## Phụ lục B. Tái lập
 
-- Code: `restep_pilot/`. Script: `restep_work/{e1_aligned,p4b_rescore,p4b_report,summarize}.py`.
+- Code: `restep_pilot/`. Script: `restep_work/{e1_aligned,summarize}.py`.
 - Bản ghi từng instance: `restep_work/runs/*/results.jsonl`.
 - Log build: `restep_work/build_logs/`.
 - Kế hoạch và nhật ký thay đổi: `PREREGISTRATION.md`.

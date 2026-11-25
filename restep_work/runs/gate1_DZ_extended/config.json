@@ -17,9 +17,9 @@
  "rep": 0,
  "model": "gpt-4o-mini-2024-07-18",
  "backend": "mock",
- "workers": 4,
+ "workers": 8,
  "max_usd": null,
- "fn": "<function cmd_run at 0x723f09d47ba0>",
+ "fn": "<function cmd_run at 0x78e1c5807ba0>",
  "ids": [
   "checkstyle::65655da48ab358df81d37532cca208969a0bbded_255_258__277_280",
   "checkstyle::65655da48ab358df81d37532cca208969a0bbded_52_63__227_238",

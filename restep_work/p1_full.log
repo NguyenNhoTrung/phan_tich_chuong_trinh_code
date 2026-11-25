@@ -92,3 +92,24 @@ Move Method                cùng file    27    0    27    0      18      0      
 Move Method                khác file     7    0     1    6       2      0            0
 
 Mọi chỗ 'dev qua cổng' < n − bỏ là phát hiện về nhiễu/oracle của benchmark (C0). Instance flaky phải được loại hoặc báo cáo riêng cho MỌI nhánh như nhau.
+P1: 100 instance, 7 cần chạy, 1 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1/results.jsonl
+[1/7] shenyu::9725874eaa20ec87a3d8beea168f3a9ade9ba76d_100_114_114 rm=False build=0/0 
+[2/7] hibernate-orm::26e73937756de5781043f120905b71abe9398e5e_38_6 rm=False build=1/1 
+[3/7] shardingsphere-elasticjob::1bdc817c6a81cd0e0ffffc51aec25ec8d rm=True build=0/0 
+[4/7] junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1201_1226__ rm=True build=0/1 
+[5/7] shenyu::d8c7b57eed6c5ab5880cca8f49920e8b4eb30f8d_48_68_156_1 rm=False build=1/1 
+[6/7] hibernate-orm::ba05533a036e73ac119169392b0da49273dc2e5b_330_ rm=False build=1/1 
+[7/7] shenyu::b40664d4aa0d0b5e389aecf072d3f25144b80024_113_130_205 rm=True build=1/1 
+
+loại                       dạng          n   bỏ   RM+  RM?  build✓  flaky dev qua cổng
+Extract And Move Method    cùng file    19    0     3    0       4      0            0
+Extract Method             cùng file    33    0    33    0      19      0           19
+Extract Method             khác file     1    0     0    0       0      0            0
+Inline Method              cùng file     9    0     9    0       8      0            8
+Move And Inline Method     cùng file     2    0     0    0       2      0            0
+Move And Rename Method     cùng file     1    0     1    0       0      0            0
+Move And Rename Method     khác file     1    0     1    0       0      0            0
+Move Method                cùng file    27    0    27    0      18      0           18
+Move Method                khác file     7    0     1    6       2      0            0
+
+Mọi chỗ 'dev qua cổng' < n − bỏ là phát hiện về nhiễu/oracle của benchmark (C0). Instance flaky phải được loại hoặc báo cáo riêng cho MỌI nhánh như nhau.

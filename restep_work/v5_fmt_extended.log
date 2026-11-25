@@ -1,0 +1,668 @@
+Giới hạn chi phí: $3.0
+88 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 616 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/fmt_extended/results.jsonl
+[1/616] Acand Extract Method           no candidates for type  $0.000
+[2/616] Acand Extract And Move Method  no candidates for type  $0.000
+[3/616] Acand Extract Method           no candidates for type  $0.000
+[4/616] Acand Extract And Move Method  no candidates for type  $0.000
+[5/616] Acand Move Method              lvl=parse off=False al=False  $0.000
+[6/616] B    Move Method              lvl=parse off=False al=True  $0.000
+[7/616] A    Move Method              lvl=parse off=False al=False  $0.000
+[8/616] D    Move Method              lvl=- off=False al=None  $0.000
+[9/616] D    Extract And Move Method  no engine for type  $0.000
+[10/616] D    Extract Method           no engine for type  $0.000
+[11/616] D    Extract And Move Method  no engine for type  $0.000
+[12/616] D    Extract Method           no engine for type  $0.000
+[13/616] B    Extract And Move Method  lvl=struct off=False al=True  $0.002
+[14/616] Z    Extract And Move Method  no engine for type  $0.002
+[15/616] Z    Extract Method           no engine for type  $0.002
+[16/616] Z    Extract And Move Method  no engine for type  $0.002
+[17/616] Z    Extract Method           no engine for type  $0.002
+[18/616] CFL  Move Method              lvl=struct off=False al=False  $0.002
+[19/616] A    Extract And Move Method  lvl=rm off=False al=False  $0.002
+[20/616] C    Extract And Move Method  lvl=rm off=False al=False  $0.002
+[21/616] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.002
+[22/616] A    Extract Method           lvl=rm off=False al=False  $0.002
+[23/616] A    Move Method              lvl=parse off=False al=False  $0.002
+[24/616] C    Extract Method           lvl=rm off=False al=False  $0.002
+[25/616] B    Extract Method           lvl=rm off=False al=False  $0.002
+[26/616] A    Extract And Move Method  lvl=parse off=False al=False  $0.002
+[27/616] CFL  Extract Method           lvl=rm off=False al=False  $0.002
+[28/616] Acand Extract Method           no candidates for type  $0.002
+[29/616] Acand Extract Method           no candidates for type  $0.002
+[30/616] Acand Extract And Move Method  no candidates for type  $0.002
+[31/616] B    Move Method              lvl=parse off=False al=False  $0.002
+[32/616] C    Move Method              lvl=rm off=False al=False  $0.002
+[33/616] B    Extract And Move Method  lvl=rm off=False al=True  $0.002
+[34/616] B    Extract And Move Method  lvl=- off=False al=None  $0.004
+[35/616] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.004
+[36/616] C    Extract And Move Method  lvl=rm off=False al=False  $0.004
+[37/616] A    Extract And Move Method  lvl=rm off=False al=False  $0.004
+[38/616] C    Extract And Move Method  lvl=parse off=False al=False  $0.004
+[39/616] D    Move Method              lvl=- off=False al=None  $0.004
+[40/616] D    Extract Method           no engine for type  $0.004
+[41/616] D    Extract Method           no engine for type  $0.004
+[42/616] D    Extract And Move Method  no engine for type  $0.004
+[43/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[44/616] Z    Extract Method           no engine for type  $0.004
+[45/616] Z    Extract Method           no engine for type  $0.004
+[46/616] Z    Extract And Move Method  no engine for type  $0.004
+[47/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[48/616] B    Extract Method           lvl=build off=True al=False  $0.004
+[49/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[50/616] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.004
+[51/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[52/616] A    Extract Method           lvl=struct off=False al=True  $0.004
+[53/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[54/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[55/616] Acand Extract Method           no candidates for type  $0.004
+[56/616] Acand Extract Method           no candidates for type  $0.004
+[57/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[58/616] A    Extract Method           lvl=build off=True al=False  $0.004
+[59/616] C    Extract Method           lvl=build off=True al=False  $0.004
+[60/616] A    Extract Method           lvl=rm off=False al=True  $0.004
+[61/616] C    Extract Method           lvl=struct off=False al=True  $0.004
+[62/616] B    Extract Method           lvl=rm off=False al=False  $0.004
+[63/616] D    Move Method              lvl=- off=False al=None  $0.004
+[64/616] D    Extract Method           no engine for type  $0.004
+[65/616] D    Extract Method           no engine for type  $0.004
+[66/616] C    Extract Method           lvl=rm off=False al=True  $0.004
+[67/616] Z    Extract Method           no engine for type  $0.004
+[68/616] Z    Extract Method           no engine for type  $0.004
+[69/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[70/616] B    Extract Method           lvl=build off=True al=False  $0.004
+[71/616] A    Extract Method           lvl=build off=True al=False  $0.004
+[72/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[73/616] A    Extract And Move Method  lvl=parse off=False al=False  $0.004
+[74/616] CFL  Extract Method           lvl=struct off=False al=True  $0.004
+[75/616] Acand Move Method              lvl=struct off=False al=False  $0.004
+[76/616] Acand Extract And Move Method  no candidates for type  $0.004
+[77/616] Acand Extract Method           no candidates for type  $0.004
+[78/616] B    Move Method              lvl=parse off=False al=False  $0.004
+[79/616] B    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.004
+[80/616] A    Extract Method           lvl=rm off=False al=True  $0.004
+[81/616] CFL  Extract Method           lvl=rm off=False al=True  $0.004
+[82/616] C    Extract And Move Method  lvl=parse off=False al=False  $0.004
+[83/616] C    Extract Method           lvl=rm off=False al=True  $0.004
+[84/616] D    Move Method              lvl=- off=False al=None  $0.004
+[85/616] D    Extract And Move Method  no engine for type  $0.004
+[86/616] D    Extract Method           no engine for type  $0.004
+[87/616] B    Extract Method           lvl=rm off=False al=True  $0.004
+[88/616] Z    Extract And Move Method  no engine for type  $0.004
+[89/616] Z    Extract Method           no engine for type  $0.004
+[90/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[91/616] CFL  Extract And Move Method  lvl=struct off=False al=False  $0.004
+[92/616] CFL  Extract Method           lvl=rm off=False al=True  $0.004
+[93/616] A    Move And Rename Method   lvl=- off=False al=None  $0.004
+[94/616] C    Extract Method           lvl=build off=True al=False  $0.004
+[95/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[96/616] Acand Move And Rename Method   lvl=parse off=False al=False  $0.004
+[97/616] Acand Extract Method           no candidates for type  $0.004
+[98/616] Acand Extract Method           no candidates for type  $0.004
+[99/616] B    Move And Rename Method   lvl=- off=False al=None  $0.004
+[100/616] A    Extract Method           lvl=build off=True al=True  $0.004
+[101/616] CFL  Extract Method           lvl=build off=True al=True  $0.004
+[102/616] CFL  Extract Method           INFRA INFRA: timeout after 3600s  $0.004
+[103/616] C    Extract Method           lvl=build off=True al=True  $0.004
+[104/616] C    Move And Rename Method   lvl=rm off=False al=False  $0.004
+[105/616] D    Move And Rename Method   lvl=- off=False al=None  $0.004
+[106/616] D    Extract Method           no engine for type  $0.004
+[107/616] D    Extract Method           no engine for type  $0.004
+[108/616] Z    Move And Rename Method   lvl=- off=False al=None  $0.004
+[109/616] Z    Extract Method           no engine for type  $0.004
+[110/616] Z    Extract Method           no engine for type  $0.004
+[111/616] CFL  Move And Rename Method   lvl=- off=False al=None  $0.004
+[112/616] A    Extract Method           lvl=build off=True al=True  $0.004
+[113/616] CFL  Extract Method           lvl=build off=True al=True  $0.004
+[114/616] A    Move Method              lvl=- off=False al=None  $0.004
+[115/616] B    Extract Method           lvl=build off=True al=True  $0.004
+[116/616] A    Extract Method           lvl=rm off=False al=False  $0.004
+[117/616] A    Extract Method           lvl=rm off=False al=True  $0.004
+[118/616] Acand Extract Method           no candidates for type  $0.004
+[119/616] Acand Extract Method           no candidates for type  $0.004
+[120/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[121/616] B    Extract Method           lvl=rm off=False al=False  $0.004
+[122/616] CFL  Extract Method           lvl=build off=True al=False  $0.004
+[123/616] C    Extract Method           lvl=rm off=False al=True  $0.004
+[124/616] C    Extract Method           lvl=rm off=False al=False  $0.004
+[125/616] C    Extract Method           lvl=build off=True al=True  $0.004
+[126/616] D    Move Method              lvl=- off=False al=None  $0.004
+[127/616] D    Extract Method           no engine for type  $0.004
+[128/616] D    Extract Method           no engine for type  $0.004
+[129/616] CFL  Extract Method           lvl=rm off=False al=True  $0.004
+[130/616] Z    Extract Method           no engine for type  $0.004
+[131/616] Z    Extract Method           no engine for type  $0.004
+[132/616] CFL  Move Method              lvl=- off=False al=None  $0.004
+[133/616] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[134/616] B    Extract Method           lvl=build off=True al=True  $0.004
+[135/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[136/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[137/616] B    Move Method              lvl=- off=False al=None  $0.004
+[138/616] B    Extract Method           lvl=build off=True al=True  $0.004
+[139/616] D    Move Method              lvl=- off=False al=None  $0.004
+[140/616] B    Extract Method           lvl=rm off=False al=True  $0.004
+[141/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[142/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[143/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[144/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[145/616] B    Extract Method           lvl=build off=True al=False  $0.004
+[146/616] D    Move Method              lvl=- off=False al=None  $0.004
+[147/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[148/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[149/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[150/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[151/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[152/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[153/616] D    Move Method              lvl=- off=False al=None  $0.004
+[154/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[155/616] CFL  Move Method              lvl=struct off=False al=False  $0.004
+[156/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[157/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[158/616] B    Move Method              lvl=- off=False al=None  $0.004
+[159/616] C    Extract Method           lvl=build off=True al=False  $0.004
+[160/616] D    Move Method              lvl=- off=False al=None  $0.004
+[161/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[162/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[163/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[164/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[165/616] B    Move Method              lvl=- off=False al=None  $0.004
+[166/616] CFL  Extract Method           lvl=build off=True al=False  $0.004
+[167/616] D    Move Method              lvl=- off=False al=None  $0.004
+[168/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[169/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[170/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[171/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[172/616] B    Move Method              lvl=- off=False al=None  $0.004
+[173/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[174/616] D    Move Method              lvl=- off=False al=None  $0.004
+[175/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[176/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[177/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[178/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/83e0f8a  $0.004
+[179/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[180/616] A    Extract Method           lvl=build off=True al=False  $0.004
+[181/616] D    Move Method              lvl=- off=False al=None  $0.004
+[182/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[183/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[184/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[185/616] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/83e0f8a  $0.004
+[186/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[187/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[188/616] D    Move Method              lvl=- off=False al=None  $0.004
+[189/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/4e69d68  $0.004
+[190/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[191/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[192/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[193/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[194/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[195/616] D    Move Method              lvl=- off=False al=None  $0.004
+[196/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[197/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[198/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[199/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[200/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[201/616] C    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/70bec63c30fd55ff.lo  $0.004
+[202/616] D    Move Method              lvl=- off=False al=None  $0.004
+[203/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[204/616] C    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/a4e5ae72bad05911.lo  $0.004
+[205/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[206/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[207/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[208/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[209/616] D    Move Method              lvl=- off=False al=None  $0.004
+[210/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[211/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[212/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[213/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[214/616] B    Move Method              lvl=- off=False al=None  $0.004
+[215/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[216/616] D    Move Method              lvl=- off=False al=None  $0.004
+[217/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[218/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[219/616] A    Move Method              lvl=- off=False al=None  $0.004
+[220/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[221/616] B    Move Method              lvl=- off=False al=None  $0.004
+[222/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[223/616] D    Move Method              lvl=- off=False al=None  $0.004
+[224/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[225/616] CFL  Move Method              lvl=- off=False al=None  $0.004
+[226/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[227/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[228/616] B    Move Method              lvl=- off=False al=None  $0.004
+[229/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[230/616] D    Move Method              lvl=- off=False al=None  $0.004
+[231/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[232/616] CFL  Move Method              lvl=struct off=False al=False  $0.004
+[233/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[234/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[235/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[236/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[237/616] D    Move Method              lvl=- off=False al=None  $0.004
+[238/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[239/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[240/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[241/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[242/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[243/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[244/616] D    Move Method              lvl=- off=False al=None  $0.004
+[245/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[246/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[247/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[248/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[249/616] B    Move Method              lvl=- off=False al=None  $0.004
+[250/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[251/616] D    Move Method              lvl=- off=False al=None  $0.004
+[252/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[253/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[254/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[255/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[256/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[257/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[258/616] D    Move Method              lvl=- off=False al=None  $0.004
+[259/616] C    Move Method              INFRA INFRA: timeout after 3600s  $0.004
+[260/616] CFL  Move Method              lvl=struct off=False al=False  $0.004
+[261/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[262/616] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/1d58162  $0.004
+[263/616] B    Move Method              lvl=- off=False al=None  $0.004
+[264/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[265/616] D    Move Method              lvl=- off=False al=None  $0.004
+[266/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[267/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[268/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[269/616] Acand Move Method              lvl=struct off=False al=False  $0.004
+[270/616] B    Move Method              lvl=- off=False al=None  $0.004
+[271/616] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/a84b23b  $0.004
+[272/616] D    Move Method              lvl=- off=False al=None  $0.004
+[273/616] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/a6af1ef  $0.004
+[274/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[275/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[276/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[277/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[278/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[279/616] D    Move Method              lvl=- off=False al=None  $0.004
+[280/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[281/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[282/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[283/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[284/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[285/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[286/616] D    Move Method              lvl=- off=False al=None  $0.004
+[287/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[288/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[289/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[290/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[291/616] B    Move Method              lvl=- off=False al=None  $0.004
+[292/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[293/616] D    Move Method              lvl=- off=False al=None  $0.004
+[294/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[295/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[296/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[297/616] Acand Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/e2172af  $0.004
+[298/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[299/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[300/616] D    Move Method              lvl=- off=False al=None  $0.004
+[301/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[302/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[303/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[304/616] Acand Move Method              lvl=struct off=False al=False  $0.004
+[305/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[306/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[307/616] D    Move Method              lvl=- off=False al=None  $0.004
+[308/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/904672f  $0.004
+[309/616] CFL  Move Method              lvl=struct off=False al=False  $0.004
+[310/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[311/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[312/616] B    Move Method              lvl=- off=False al=None  $0.004
+[313/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[314/616] D    Move Method              lvl=- off=False al=None  $0.004
+[315/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[316/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[317/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[318/616] Acand Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/9a6d40c  $0.004
+[319/616] B    Move Method              lvl=- off=False al=None  $0.004
+[320/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[321/616] D    Move Method              lvl=- off=False al=None  $0.004
+[322/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[323/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[324/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[325/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[326/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[327/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[328/616] D    Move Method              lvl=- off=False al=None  $0.004
+[329/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[330/616] CFL  Move Method              lvl=struct off=False al=False  $0.004
+[331/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[332/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[333/616] B    Move Method              lvl=- off=False al=None  $0.004
+[334/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[335/616] D    Move Method              lvl=- off=False al=None  $0.004
+[336/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[337/616] CFL  Move Method              lvl=struct off=False al=False  $0.004
+[338/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[339/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[340/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[341/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[342/616] D    Move Method              lvl=- off=False al=None  $0.004
+[343/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[344/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[345/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[346/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[347/616] B    Move Method              lvl=- off=False al=None  $0.004
+[348/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[349/616] D    Move Method              lvl=- off=False al=None  $0.004
+[350/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[351/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[352/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[353/616] Acand Move Method              lvl=struct off=False al=False  $0.004
+[354/616] B    Move Method              lvl=- off=False al=None  $0.004
+[355/616] C    Move Method              INFRA INFRA: timeout after 3600s  $0.004
+[356/616] D    Move Method              lvl=- off=False al=None  $0.004
+[357/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[358/616] Acand Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/c024108  $0.004
+[359/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[360/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[361/616] B    Move Method              lvl=- off=False al=None  $0.004
+[362/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[363/616] D    Move Method              lvl=- off=False al=None  $0.004
+[364/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[365/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[366/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[367/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[368/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[369/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[370/616] D    Move Method              lvl=- off=False al=None  $0.004
+[371/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[372/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[373/616] A    Move Method              lvl=struct off=False al=False  $0.004
+[374/616] Acand Move Method              lvl=struct off=False al=False  $0.004
+[375/616] B    Move Method              lvl=- off=False al=None  $0.004
+[376/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[377/616] D    Move Method              lvl=- off=False al=None  $0.004
+[378/616] Z    Move Method              INFRA INFRA: timeout after 3600s  $0.004
+[379/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[380/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[381/616] CFL  Move Method              lvl=struct off=False al=False  $0.004
+[382/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[383/616] Acand Move Method              lvl=struct off=False al=False  $0.004
+[384/616] D    Move Method              lvl=- off=False al=None  $0.004
+[385/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[386/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[387/616] A    Move Method              lvl=struct off=False al=False  $0.004
+[388/616] Acand Move Method              lvl=struct off=False al=False  $0.004
+[389/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[390/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[391/616] D    Move Method              lvl=- off=False al=None  $0.004
+[392/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[393/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[394/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[395/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/ae2e068  $0.004
+[396/616] B    Move Method              lvl=- off=False al=None  $0.004
+[397/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[398/616] D    Move Method              lvl=- off=False al=None  $0.004
+[399/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[400/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[401/616] A    Move Method              lvl=- off=False al=None  $0.004
+[402/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[403/616] B    Move Method              lvl=- off=False al=None  $0.004
+[404/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[405/616] D    Move Method              lvl=- off=False al=None  $0.004
+[406/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[407/616] CFL  Move Method              lvl=- off=False al=None  $0.004
+[408/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[409/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[410/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[411/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[412/616] D    Move Method              lvl=- off=False al=None  $0.004
+[413/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[414/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[415/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[416/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[417/616] B    Move Method              lvl=- off=False al=None  $0.004
+[418/616] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/000e43f  $0.004
+[419/616] D    Move Method              lvl=- off=False al=None  $0.004
+[420/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[421/616] Acand Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/eca3ba5  $0.004
+[422/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[423/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[424/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[425/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[426/616] D    Move Method              lvl=- off=False al=None  $0.004
+[427/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[428/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[429/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[430/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[431/616] B    Move Method              lvl=- off=False al=None  $0.004
+[432/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/5e477da  $0.004
+[433/616] D    Move Method              lvl=- off=False al=None  $0.004
+[434/616] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/5e477  $0.004
+[435/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[436/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[437/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[438/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[439/616] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/6550fed  $0.004
+[440/616] D    Move Method              lvl=- off=False al=None  $0.004
+[441/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[442/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[443/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[444/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[445/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[446/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[447/616] D    Move Method              lvl=- off=False al=None  $0.004
+[448/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/e6932bb  $0.004
+[449/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[450/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[451/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[452/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[453/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[454/616] D    Move Method              lvl=- off=False al=None  $0.004
+[455/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[456/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[457/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[458/616] Acand Move Method              lvl=parse off=False al=False  $0.004
+[459/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[460/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[461/616] D    Move Method              lvl=- off=False al=None  $0.004
+[462/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[463/616] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/c8501  $0.004
+[464/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[465/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[466/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[467/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[468/616] D    Move Method              lvl=- off=False al=None  $0.004
+[469/616] C    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/72ae6bb  $0.004
+[470/616] CFL  Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/9ea5964  $0.004
+[471/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/367393a  $0.004
+[472/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[473/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[474/616] A    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/9ea5964  $0.004
+[475/616] D    Move Method              lvl=- off=False al=None  $0.004
+[476/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[477/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[478/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[479/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[480/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[481/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[482/616] D    Move Method              lvl=- off=False al=None  $0.004
+[483/616] A    Move Method              lvl=rm off=False al=False  $0.004
+[484/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[485/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/c21f373  $0.004
+[486/616] Acand Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/0760e46  $0.004
+[487/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[488/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/7dfb043  $0.004
+[489/616] D    Move Method              lvl=- off=False al=None  $0.004
+[490/616] C    Move Method              INFRA INFRA: timeout after 3600s  $0.004
+[491/616] A    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/5452cb6  $0.004
+[492/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[493/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/fd1ce71  $0.004
+[494/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[495/616] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b6948  $0.004
+[496/616] D    Move Method              lvl=- off=False al=None  $0.004
+[497/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/b694887  $0.004
+[498/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[499/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[500/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[501/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[502/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[503/616] D    Move Method              lvl=- off=False al=None  $0.004
+[504/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[505/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[506/616] A    Move Method              lvl=struct off=False al=False  $0.004
+[507/616] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/11670da  $0.004
+[508/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[509/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[510/616] D    Move Method              lvl=- off=False al=None  $0.004
+[511/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[512/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[513/616] CFL  Move Method              lvl=struct off=False al=False  $0.004
+[514/616] A    Move Method              lvl=rm off=False al=False  $0.004
+[515/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[516/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[517/616] D    Move Method              lvl=- off=False al=None  $0.004
+[518/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[519/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[520/616] A    Move Method              lvl=rm off=False al=False  $0.004
+[521/616] A    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/7e3f7dd  $0.004
+[522/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[523/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[524/616] D    Move Method              lvl=- off=False al=None  $0.004
+[525/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[526/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[527/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[528/616] A    Move Method              lvl=rm off=False al=False  $0.004
+[529/616] B    Move Method              lvl=parse off=False al=True  $0.004
+[530/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[531/616] D    Move Method              lvl=- off=False al=None  $0.004
+[532/616] Z    Move Method              INFRA INFRA: timeout after 3600s  $0.004
+[533/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[534/616] A    Move Method              lvl=parse off=False al=False  $0.004
+[535/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[536/616] B    Move Method              lvl=- off=False al=None  $0.004
+[537/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[538/616] D    Move Method              lvl=- off=False al=None  $0.004
+[539/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[540/616] CFL  Move Method              lvl=parse off=False al=False  $0.004
+[541/616] A    Extract Method           lvl=struct off=False al=False  $0.004
+[542/616] Acand Extract Method           no candidates for type  $0.004
+[543/616] Acand Move Method              INFRA INFRA: timeout after 3600s  $0.004
+[544/616] C    Extract Method           lvl=struct off=False al=False  $0.004
+[545/616] D    Extract Method           no engine for type  $0.004
+[546/616] Z    Extract Method           no engine for type  $0.004
+[547/616] CFL  Extract Method           lvl=struct off=False al=False  $0.004
+[548/616] A    Extract Method           lvl=rm off=False al=False  $0.004
+[549/616] Acand Extract Method           no candidates for type  $0.004
+[550/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[551/616] C    Extract Method           lvl=rm off=False al=False  $0.004
+[552/616] D    Extract Method           no engine for type  $0.004
+[553/616] Z    Extract Method           no engine for type  $0.004
+[554/616] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[555/616] A    Extract Method           lvl=rm off=False al=False  $0.004
+[556/616] Acand Extract Method           no candidates for type  $0.004
+[557/616] B    Extract Method           lvl=rm off=False al=False  $0.004
+[558/616] C    Extract Method           lvl=rm off=False al=False  $0.004
+[559/616] D    Extract Method           no engine for type  $0.004
+[560/616] Z    Extract Method           no engine for type  $0.004
+[561/616] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[562/616] A    Extract Method           lvl=rm off=False al=False  $0.004
+[563/616] Acand Extract Method           no candidates for type  $0.004
+[564/616] B    Extract Method           lvl=rm off=False al=False  $0.004
+[565/616] C    Extract Method           lvl=rm off=False al=False  $0.004
+[566/616] D    Extract Method           no engine for type  $0.004
+[567/616] Z    Extract Method           no engine for type  $0.004
+[568/616] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[569/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[570/616] Acand Extract Method           no candidates for type  $0.004
+[571/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[572/616] CFL  Move Method              lvl=rm off=False al=False  $0.004
+[573/616] D    Extract Method           no engine for type  $0.004
+[574/616] Z    Extract Method           no engine for type  $0.004
+[575/616] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[576/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[577/616] Acand Extract Method           no candidates for type  $0.004
+[578/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[579/616] C    Extract Method           lvl=rm off=False al=True  $0.004
+[580/616] D    Extract Method           no engine for type  $0.004
+[581/616] Z    Extract Method           no engine for type  $0.004
+[582/616] CFL  Extract Method           lvl=rm off=False al=True  $0.004
+[583/616] A    Extract Method           lvl=struct off=False al=False  $0.004
+[584/616] Acand Extract Method           no candidates for type  $0.004
+[585/616] B    Extract Method           lvl=struct off=False al=True  $0.004
+[586/616] C    Extract Method           lvl=struct off=False al=False  $0.004
+[587/616] D    Extract Method           no engine for type  $0.004
+[588/616] Z    Extract Method           no engine for type  $0.004
+[589/616] B    Extract Method           lvl=rm off=False al=False  $0.004
+[590/616] A    Extract Method           lvl=rm off=False al=False  $0.004
+[591/616] Acand Extract Method           no candidates for type  $0.004
+[592/616] Z    Move Method              lvl=rm off=False al=False  $0.004
+[593/616] C    Extract Method           lvl=rm off=False al=False  $0.004
+[594/616] D    Extract Method           no engine for type  $0.004
+[595/616] Z    Extract Method           no engine for type  $0.004
+[596/616] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[597/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[598/616] Acand Extract Method           no candidates for type  $0.004
+[599/616] C    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/ab8ece2fcd1ee6f0.lo  $0.004
+[600/616] C    Move Method              lvl=rm off=False al=False  $0.004
+[601/616] D    Extract Method           no engine for type  $0.004
+[602/616] Z    Extract Method           no engine for type  $0.004
+[603/616] B    Extract Method           lvl=rm off=False al=False  $0.004
+[604/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[605/616] A    Extract Method           lvl=rm off=False al=True  $0.004
+[606/616] Acand Move Method              lvl=rm off=False al=False  $0.004
+[607/616] CFL  Extract Method           lvl=rm off=False al=False  $0.004
+[608/616] A    Extract Method           lvl=rm off=False al=False  $0.004
+[609/616] B    Extract Method           lvl=rm off=False al=False  $0.004
+[610/616] B    Extract Method           lvl=rm off=False al=False  $0.004
+[611/616] C    Extract Method           lvl=rm off=False al=False  $0.004
+[612/616] A    Extract Method           INFRA INFRA: timeout after 3600s  $0.004
+[613/616] B    Extract Method           INFRA INFRA: timeout after 3600s  $0.004
+[614/616] B    Extract Method           INFRA INFRA: timeout after 3600s  $0.004
+[615/616] CFL  Extract Method           INFRA INFRA: timeout after 3600s  $0.004
+[616/616] C    Extract Method           lvl=rm off=False al=False  $0.004
+Usage: {'calls': 2, 'cached': 533, 'prompt_tokens': 8435832, 'completion_tokens': 239639, 'usd': 1.4092, 'usd_real': 0.0037, 'seconds': 25.8, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
+Giới hạn chi phí: $3.0
+88 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 46 việc mới (đã có 570). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/fmt_extended/results.jsonl
+[1/46] B    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000
+[2/46] CFL  Extract Method           lvl=build off=True al=False  $0.000
+[3/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[4/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[5/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[6/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[7/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[8/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[9/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[10/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[11/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[12/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[13/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[14/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[15/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[16/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[17/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[18/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[19/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[20/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[21/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[22/46] Acand Move Method              lvl=rm off=False al=False  $0.000
+[23/46] A    Move Method              lvl=rm off=False al=False  $0.000
+[24/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[25/46] A    Move Method              lvl=rm off=False al=False  $0.000
+[26/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[27/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[28/46] Acand Move Method              lvl=rm off=False al=False  $0.000
+[29/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[30/46] A    Extract Method           lvl=rm off=False al=False  $0.000
+[31/46] B    Extract Method           lvl=rm off=False al=True  $0.000
+[32/46] B    Extract Method           lvl=rm off=False al=True  $0.000
+[33/46] CFL  Extract Method           lvl=rm off=False al=False  $0.000
+[34/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[35/46] Acand Move Method              lvl=rm off=False al=False  $0.000
+[36/46] A    Move Method              lvl=rm off=False al=False  $0.000
+[37/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[38/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[39/46] Acand Move Method              lvl=rm off=False al=False  $0.000
+[40/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[41/46] CFL  Move Method              lvl=rm off=False al=False  $0.000
+[42/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[43/46] C    Move Method              lvl=rm off=False al=False  $0.000
+[44/46] Z    Move Method              lvl=rm off=False al=False  $0.000
+[45/46] Acand Move Method              INFRA INFRA: timeout after 3600s  $0.000
+[46/46] Acand Move Method              INFRA INFRA: timeout after 3600s  $0.000
+Usage: {'calls': 0, 'cached': 32, 'prompt_tokens': 198404, 'completion_tokens': 8789, 'usd': 0.035, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

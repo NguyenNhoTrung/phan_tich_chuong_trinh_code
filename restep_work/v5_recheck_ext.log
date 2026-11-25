@@ -1,0 +1,69 @@
+  chấm lại (log build là lỗi hạ tầng): A hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): A checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
+  chấm lại (log build là lỗi hạ tầng): C commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): C junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
+  chấm lại (log build là lỗi hạ tầng): D hibernate-search::2b1681e3aa7954b7bc13ca4a75761f30d915b03a_60_66__72_7
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): D checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_581_599__664_682
+  chấm lại (log build là lỗi hạ tầng): CFL checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
+  chấm lại (log build là lỗi hạ tầng): D commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): Z commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): Z junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
+Giới hạn chi phí: $3.0
+431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 19 việc mới (đã có 2998). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+[1/19] D    Move Method              lvl=rm off=False al=True  $0.000
+[2/19] D    Move Method              lvl=rm off=False al=True  $0.000
+[3/19] D    Move Method              lvl=rm off=False al=True  $0.000
+[4/19] A    Move Method              lvl=rm off=False al=True  $0.000
+[5/19] A    Move Method              lvl=rm off=False al=False  $0.000
+[6/19] Z    Move Method              lvl=rm off=False al=True  $0.000
+[7/19] Z    Move Method              lvl=rm off=False al=False  $0.000
+[8/19] C    Move Method              lvl=rm off=False al=True  $0.000
+[9/19] C    Move Method              lvl=rm off=False al=False  $0.000
+[10/19] CFL  Move Method              lvl=rm off=False al=True  $0.000
+[11/19] CFL  Move Method              lvl=rm off=False al=False  $0.000
+[12/19] B    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/05d739e8f  $0.000
+[13/19] CFL  Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b2dcbaa4d  $0.000
+[14/19] D    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b16e0882c  $0.000
+[15/19] CFL  Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/80127730e  $0.000
+[16/19] Acand Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/8a2a9  $0.000
+[17/19] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/60020  $0.000
+[18/19] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/eb36f  $0.000
+[19/19] CFL  Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/14947  $0.000
+Usage: {'calls': 0, 'cached': 12, 'prompt_tokens': 71900, 'completion_tokens': 5008, 'usd': 0.0138, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
+  chấm lại (log build là lỗi hạ tầng): A hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): A checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
+  chấm lại (log build là lỗi hạ tầng): C commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): C junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
+  chấm lại (log build là lỗi hạ tầng): D hibernate-search::2b1681e3aa7954b7bc13ca4a75761f30d915b03a_60_66__72_7
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): D checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_581_599__664_682
+  chấm lại (log build là lỗi hạ tầng): CFL checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
+  chấm lại (log build là lỗi hạ tầng): D commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): Z commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): Z junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
+  chấm lại (log build là lỗi hạ tầng): D commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): D hibernate-search::2b1681e3aa7954b7bc13ca4a75761f30d915b03a_60_66__72_7
+  chấm lại (log build là lỗi hạ tầng): D checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_581_599__664_682
+  chấm lại (log build là lỗi hạ tầng): A hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): A checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
+  chấm lại (log build là lỗi hạ tầng): Z commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): Z junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
+  chấm lại (log build là lỗi hạ tầng): C commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+  chấm lại (log build là lỗi hạ tầng): C junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
+  chấm lại (log build là lỗi hạ tầng): CFL hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
+  chấm lại (log build là lỗi hạ tầng): CFL checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
+Giới hạn chi phí: $3.0
+431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 11 việc mới (đã có 3006). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+[1/11] D    Move Method              lvl=rm off=False al=True  $0.000
+[2/11] D    Move Method              lvl=rm off=False al=True  $0.000
+[3/11] D    Move Method              lvl=rm off=False al=True  $0.000
+[4/11] A    Move Method              lvl=rm off=False al=True  $0.000
+[5/11] A    Move Method              lvl=rm off=False al=False  $0.000
+[6/11] Z    Move Method              lvl=rm off=False al=True  $0.000
+[7/11] Z    Move Method              lvl=rm off=False al=False  $0.000
+[8/11] C    Move Method              lvl=rm off=False al=True  $0.000
+[9/11] C    Move Method              lvl=rm off=False al=False  $0.000
+[10/11] CFL  Move Method              lvl=rm off=False al=False  $0.000
+[11/11] CFL  Move Method              lvl=rm off=False al=True  $0.000
+Usage: {'calls': 0, 'cached': 6, 'prompt_tokens': 51702, 'completion_tokens': 2051, 'usd': 0.009, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

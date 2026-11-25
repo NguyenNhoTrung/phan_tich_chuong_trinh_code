@@ -221,3 +221,5 @@ Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'us
 Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
 Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
+431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_original/results.jsonl
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

@@ -1,0 +1,17 @@
+KHÁC D     commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+   equiv_seq: ({'parse': True, 'struct': True, 'rm': True, 'build': False}, False, True) '[INFO] BUILD FAILURE\n[log: build_logs/commons-io/68cb1c3995470734.log]'
+   equiv_par: ({'parse': True, 'struct': True, 'rm': True, 'build': True}, True, True) 'RM detected Move Method'
+KHÁC Z     commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
+   equiv_seq: ({'parse': True, 'struct': True, 'rm': True, 'build': False}, False, True) '[INFO] BUILD FAILURE\n[log: build_logs/commons-io/68cb1c3995470734.log]'
+   equiv_par: ({'parse': True, 'struct': True, 'rm': True, 'build': True}, True, True) 'RM detected Move Method'
+KHÁC D     hibernate-search::2b1681e3aa7954b7bc13ca4a75761f30d915b03a_60_66__72_7
+   equiv_seq: ({'parse': True, 'struct': True, 'rm': True, 'build': False}, False, True) '[INFO] Hibernate Search Build - Config .................... FAILURE [02:05 min]\n[INFO] BUILD FAILURE\n[log: build_logs/hi'
+   equiv_par: ({'parse': True, 'struct': True, 'rm': True, 'build': True}, True, True) 'RM detected Move Method'
+KHÁC D     hibernate-search::eb7e2caf23d4cf385d1f6b4cd99a9f2195297a3f_44_52__45_5
+   equiv_seq: ({'parse': False}, False, None) 'precondition: cannot parse source method'
+   equiv_par: ({'parse': False}, None, None) 'precondition: cannot parse source method'
+KHÁC Z     hibernate-search::eb7e2caf23d4cf385d1f6b4cd99a9f2195297a3f_44_52__45_5
+   equiv_seq: ({'parse': False}, False, None) 'no feasible candidate passed inner checks'
+   equiv_par: ({'parse': False}, None, None) 'no feasible candidate passed inner checks'
+
+equiv_seq vs equiv_par: 40 cặp chung; khớp 35, khác 5 (bỏ qua cặp có lỗi hạ tầng/skip). Yêu cầu: khác = 0.

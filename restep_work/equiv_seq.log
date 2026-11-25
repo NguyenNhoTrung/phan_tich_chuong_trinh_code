@@ -1,3 +1,43 @@
 20 instance × ['D', 'Z'] -> 40 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/equiv_seq/results.jsonl
 [1/40] D    Move Method              lvl=rm off=False al=True  $0.000
 [2/40] Z    Move Method              lvl=rm off=False al=False  $0.000
+20 instance × ['D', 'Z'] -> 38 việc mới (đã có 2). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/equiv_seq/results.jsonl
+[1/38] D    Move Method              lvl=build off=True al=True  $0.000
+[2/38] D    Move Method              lvl=struct off=False al=True  $0.000
+[3/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[4/38] D    Move Method              lvl=struct off=False al=True  $0.000
+[5/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[6/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[7/38] D    Move Method              lvl=build off=True al=True  $0.000
+[8/38] Z    Move Method              lvl=build off=True al=False  $0.000
+[9/38] Z    Move Method              lvl=build off=True al=False  $0.000
+[10/38] Z    Move Method              lvl=rm off=False al=False  $0.000
+[11/38] Z    Move Method              lvl=build off=True al=False  $0.000
+[12/38] Z    Move Method              lvl=rm off=False al=False  $0.000
+[13/38] Z    Move Method              lvl=rm off=False al=True  $0.000
+[14/38] Z    Move Method              lvl=build off=True al=False  $0.000
+[15/38] D    Move Method              lvl=build off=True al=True  $0.000
+[16/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[17/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[18/38] D    Move Method              lvl=struct off=False al=True  $0.000
+[19/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[20/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[21/38] D    Move Method              lvl=build off=True al=True  $0.000
+[22/38] Z    Move Method              lvl=build off=True al=True  $0.000
+[23/38] Z    Move Method              lvl=build off=True al=False  $0.000
+[24/38] Z    Move Method              lvl=rm off=False al=False  $0.000
+[25/38] Z    Move Method              lvl=build off=True al=False  $0.000
+[26/38] Z    Move Method              lvl=rm off=False al=False  $0.000
+[27/38] Z    Move Method              lvl=rm off=False al=True  $0.000
+[28/38] Z    Move Method              lvl=build off=True al=False  $0.000
+[29/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[30/38] D    Move Method              lvl=- off=False al=None  $0.000
+[31/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[32/38] D    Move Method              lvl=build off=True al=True  $0.000
+[33/38] D    Move Method              lvl=rm off=False al=True  $0.000
+[34/38] Z    Move Method              lvl=rm off=False al=True  $0.000
+[35/38] Z    Move Method              lvl=- off=False al=None  $0.000
+[36/38] Z    Move Method              lvl=rm off=False al=False  $0.000
+[37/38] Z    Move Method              lvl=build off=True al=False  $0.000
+[38/38] Z    Move Method              lvl=rm off=False al=False  $0.000
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

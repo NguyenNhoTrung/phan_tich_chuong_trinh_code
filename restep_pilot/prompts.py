@@ -243,3 +243,54 @@ def decide_prompt(x: dict, cands: list, k: int, want_name: bool) -> str:
 def cfl_feedback(stage: str, message: str) -> str:
     return (f"Your previous answer failed the {stage} check:\n{message.strip()[:2000]}\n\n"
             "Fix the problem and answer again in exactly the same output format.")
+
+
+# --------------------------------------------------------------------------- Extract Method (v5): ứng viên = đoạn câu lệnh
+
+def extract_candidate_lines(frs: list, k: int) -> list[str]:
+    """Danh sách đoạn ứng viên, DÙNG CHUNG cho C (extract_decide_prompt) và Acand: hai nhánh thấy y hệt."""
+    out = []
+    for i, f in enumerate(frs[:k]):
+        ps = ", ".join(f"{ty} {nm}" for ty, nm in f.params) or "none"
+        ret = ("returns the method's result" if f.tail_return else
+               f"returns {f.out[1]}" if f.out else "returns nothing")
+        out.append(f"[{i}] lines {f.line_from}-{f.line_to} of the method ({f.n_stmts} statement(s); "
+                   f"parameters: {ps}; {ret}):")
+        out.append("```java\n" + f.text.rstrip() + "\n```")
+    return out
+
+
+def extract_candidates_block(frs: list, k: int) -> str:
+    return ("Candidate fragments to extract (already checked: each is a contiguous block of statements that can be "
+            "mechanically extracted into a new method):\n" + "\n".join(extract_candidate_lines(frs, k)) + "\n\n")
+
+
+def extract_choice_block(f, name: str | None) -> str:
+    """Đường dự phòng của C: quyết định của LLM (đoạn + tên) đưa cho LLM tự viết mã (không dùng đáp án developer)."""
+    lines = ["Refactoring decision (already made, follow it exactly):"]
+    if name:
+        lines.append(f"- Extracted method name: {name}")
+    lines.append("- Move exactly these statements of the original method into the new method:\n" + f.text.rstrip())
+    lines.append("- Output format is unchanged: the final code block must contain the refactored original method "
+                 "(now calling the new method) followed by the new method.")
+    return "\n".join(lines) + "\n\n"
+
+
+def extract_decide_prompt(x: dict, frs: list, k: int) -> str:
+    src = x["sourceCodeBeforeRefactoring"].strip()
+    numbered = "\n".join(f"{i + 1:4d}| {ln}" for i, ln in enumerate(src.split("\n")))
+    lines = ["Refactoring: Extract Method",
+             f"Class: {x['classNameBefore']}  (file {x['filePathBefore']})",
+             "Method to refactor (with line numbers):", "```java", numbered, "```",
+             "Candidate fragments to extract (already checked: each is a contiguous block of statements that can be "
+             "mechanically extracted into a new method):"]
+    lines += extract_candidate_lines(frs, k)
+    lines.append("")
+    lines.append("Choose the fragment a developer of this project would most naturally extract into its own method, "
+                 "and name the new method. Return JSON: {\"ranking\": [best index, second, third], "
+                 "\"new_name\": \"<new method name in camelCase>\", \"rationale\": \"<one sentence>\"}")
+    return "\n".join(lines)
+
+
+EXTRACT_DECIDE_SYSTEM = ("You are an expert Java engineer deciding which code fragment to extract into a new method. "
+                         "You only make the decision; a deterministic tool performs the edit. Answer with JSON only.")

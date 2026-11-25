@@ -454,3 +454,14 @@ Giới hạn chi phí: $11.013
 [6/7] B    Extract Method           INFRA INFRA: network: Connection timed out [log: build_logs/shenyu/fe7876fb41d6d407.lo  $0.000
 [7/7] B    Extract Method           INFRA INFRA: timeout after 3600s  $0.000
 Usage: {'calls': 0, 'cached': 7, 'prompt_tokens': 13335, 'completion_tokens': 2152, 'usd': 0.0033, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
+Giới hạn chi phí: $19.815
+441 instance × ['B'] -> 5 việc mới (đã có 436). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original_Bfix/results.jsonl
+[1/5] B    Extract Method           INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
+[2/5] B    Extract Method           INFRA INFRA: network: Connection refused [log: build_logs/shenyu/bf775bee81752c50.log]  $0.000
+[3/5] B    Extract Method           lvl=rm off=False al=False  $0.000
+[4/5] B    Extract Method           lvl=build off=True al=False  $0.000
+[5/5] B    Extract Method           INFRA INFRA: timeout after 3600s  $0.000
+Usage: {'calls': 0, 'cached': 5, 'prompt_tokens': 10453, 'completion_tokens': 1591, 'usd': 0.0025, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
+Giới hạn chi phí: $19.815
+441 instance × ['B'] -> 0 việc mới (đã có 441). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original_Bfix/results.jsonl
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

@@ -180,3 +180,64 @@ def test_rendered_prompt_matches_majority_stored_format():
         if checked >= 200:
             break
     assert checked > 50 and matched / checked > 0.95, (matched, checked)
+
+
+# --------------------------------------------------------------------------- SiteMatch cho Inline Method
+INL_BEFORE = """class K {
+    private int helper(int a) { return a + 1; }
+    int f(int x) { return helper(x) * 2; }
+    int g(int x) { Runnable r = new Runnable() { public void run() { helper(x); } }; return helper(x); }
+}
+"""
+INL_DEV = INL_BEFORE.replace("return helper(x) * 2;", "return (x + 1) * 2;")
+
+
+def _inl_x():
+    return {"type": "Inline Method", "description": "Inline Method\tprivate helper(a int) : int inlined to f(x int) : int in class K",
+            "classNameBefore": "K", "methodNameBefore": "K#helper", "sourceCodeBeforeForWhole": INL_BEFORE,
+            "sourceCodeAfterForWhole": INL_DEV}
+
+
+def test_inline_sitematch():
+    x = _inl_x()
+    assert metrics.inline_sites(INL_BEFORE, INL_DEV, "helper") == {"f"}
+    assert metrics.alignment(x, harness.Fields("inline", refactored_code=INL_DEV))["aligned"] is True
+    # inline nhầm chỗ (g) -> không khớp; lời gọi trong lớp vô danh tính cho method run(), không phải g
+    wrong = INL_BEFORE.replace("return helper(x);", "return x + 1;")
+    r = metrics.alignment(x, harness.Fields("inline", refactored_code=wrong))
+    assert r["aligned"] is False and r["inline_sites"] == ["g"]
+    # không đổi gì -> không khớp
+    assert metrics.alignment(x, harness.Fields("inline", refactored_code=INL_BEFORE))["aligned"] is False
+
+
+# --------------------------------------------------------------------------- engine Extract (v5)
+EXT_M = """    public int total(List<Integer> xs, int k) {
+        int s = 0;
+        for (int v : xs) {
+            s += v * k;
+        }
+        int bonus = s > 100 ? 10 : 0;
+        System.out.println(s);
+        return s + bonus;
+    }"""
+
+
+def test_extract_engine_output_and_preconditions():
+    from restep_pilot import engine_extract as E
+    an, frs = E.ranked_fragments(EXT_M)
+    assert an is not None and frs
+    # đoạn [int s = 0; for ...] : biến ra s (khai báo bên trong đoạn), tham số xs, k
+    f, why = an.analyze(0, 0, 1)
+    assert f is not None, why
+    assert f.out[:2] == ("int", "s") and [n for _, n in f.params] == ["xs", "k"]
+    x = {"sourceCodeBeforeForWhole": "class Q {\n" + EXT_M + "\n}\n", "type": "Extract Method"}
+    r = E.apply(x, an, f, "sumScaled")
+    assert r.ok and "int s = sumScaled(xs, k);" in r.code
+    assert "private int sumScaled(List<Integer> xs, int k) {" in r.code and "return s;" in r.code
+    # hai biến ra (s và bonus đều dùng sau) -> không khả thi
+    f2, why2 = an.analyze(0, 0, 2)
+    assert f2 is None and "output" in why2
+    # đuôi có return -> giữ return, lời gọi thành `return m(...)`
+    f3, _ = an.analyze(0, 3, 4)
+    assert f3 is not None and f3.tail_return
+    assert "return report(s, bonus);" in E.apply(x, an, f3, "report").code

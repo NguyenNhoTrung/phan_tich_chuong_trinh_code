@@ -40,3 +40,6 @@
 [39/40] D    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.000
 [40/40] Z    Move Method              lvl=rm off=False al=False  $0.000
 Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'seconds': 0.0, 'served_models': []}
+20 instance × ['D', 'Z'] -> 1 việc mới (đã có 39). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/equiv_par/results.jsonl
+[1/1] D    Move Method              lvl=rm off=False al=True  $0.000
+Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

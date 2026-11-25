@@ -1,0 +1,32 @@
+[2026-11-16 16:48 UTC] BẮT ĐẦU run_rest. Đã tiêu $10.185 / $30
+[2026-11-16 16:48 UTC] chờ P4b lenient đang chạy xong...
+backend: openrouter
+  OPENROUTER_BASE_URL = https://openrouter.ai/api/v1
+  model gửi lên = openai/gpt-4o-mini-2024-07-18
+  OPENROUTER_API_KEY = (có, 73 ký tự)
+reply: OK!
+model thực tế do API trả về: ['openai/gpt-4o-mini-2024-07-18']
+=> ĐÚNG gpt-4o-mini.
+[2026-11-17 03:39 UTC] P1 full 1099 x3 (out=p1_full3)
+[2026-11-17 03:39 UTC] full_original lượt 1 (còn $19.815)
+[2026-11-17 03:40 UTC] full_original lượt 2 (còn $19.815)
+[2026-11-17 03:41 UTC] full_original_Bfix lượt 1 (còn $19.815)
+[2026-11-17 04:41 UTC] full_original_Bfix lượt 2 (còn $19.815)
+[2026-11-17 04:41 UTC] full_original lượt 1 (còn $19.815)
+[2026-11-17 11:26 UTC] full_original lượt 2 (còn $15.122)
+[2026-11-17 12:03 UTC] full_extended lượt 1 (còn $15.122)
+[2026-11-17 13:56 UTC] full_extended lượt 2 (còn $11.634)
+[2026-11-17 14:24 UTC] pilot_original lượt 1 (còn $11.634)
+[2026-11-17 14:56 UTC] pilot_original lượt 2 (còn $11.498)
+[2026-11-17 15:18 UTC] pilot_original lượt 1 (còn $11.498)
+[2026-11-17 16:56 UTC] pilot_original lượt 2 (còn $8.873)
+[2026-11-17 17:17 UTC] pilot_original lượt 1 (còn $8.873)
+[2026-11-17 18:32 UTC] pilot_original lượt 2 (còn $6.335)
+[2026-11-17 18:53 UTC] pilot_extended lượt 1 (còn $6.335)
+[2026-11-17 19:22 UTC] pilot_extended lượt 2 (còn $5.936)
+[2026-11-17 19:43 UTC] pilot_extended lượt 1 (còn $5.936)
+[2026-11-17 20:20 UTC] pilot_extended lượt 2 (còn $4.655)
+[2026-11-17 20:41 UTC] pilot_extended lượt 1 (còn $4.655)
+[2026-11-17 21:10 UTC] pilot_extended lượt 2 (còn $3.391)
+[2026-11-17 21:31 UTC] chờ run_queue2.sh (tmux queue) xong để không chấm P4b chồng nhau...
+[2026-11-18 19:49 UTC] P1 xong
