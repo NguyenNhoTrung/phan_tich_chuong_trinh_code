@@ -160,10 +160,19 @@ def find_method_in(src: str, name: str) -> str | None:
     from . import jsrc
     toks = jsrc.tokenize(src)
     for i in range(1, len(toks) - 1):
-        if toks[i].text == name and toks[i + 1].text == "(" and toks[i - 1].text not in (".", "new", "="):
+        prev = toks[i - 1]
+        # Khai báo: tên đứng sau kiểu trả về (id không phải từ khóa câu lệnh, '>' của generic, ']' của mảng) hoặc
+        # sau modifier/annotation (constructor). Sửa 25/11/2026: bản cũ nhận cả lời gọi `if (!m(x)) {` là khai báo
+        # (tới '{' của khối if), làm sai đáp án developer ở 210/441 bài Extract Method.
+        if toks[i].text == name and toks[i + 1].text == "(" and (
+                prev.kind == "id" and prev.text not in ("return", "new", "throw", "else", "case", "yield", "assert")
+                or prev.text in (">", "]", ")")):
             close = jsrc.match_close(toks, i + 1)
+            if close < 0:
+                continue
             j = close + 1
-            while j < len(toks) and toks[j].text not in ("{", ";", "}", "="):
+            # giữa ')' và '{' chỉ được có mệnh đề throws
+            while j < len(toks) and (toks[j].kind == "id" or toks[j].text in (".", ",", "<", ">", "@")):
                 j += 1
             if j < len(toks) and toks[j].text == "{":
                 # lùi về đầu khai báo
