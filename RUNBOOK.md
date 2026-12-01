@@ -21,6 +21,8 @@ Biến môi trường:
 | `RESTEP_SLOTS` | 4 | số worktree song song mỗi project (mỗi nhóm `build` / `rm`) |
 | `RESTEP_POOL` | (trống) | nhóm worktree riêng cho một lượt chạy (vd kiểm tra tuần tự) |
 | `RESTEP_BUILD_TIMEOUT` | 3600 | giây |
+| `RESTEP_T0` | 0 | T0 (epoch giây) cho `--total-usd`; nên đặt bằng thời điểm bắt đầu đợt chạy có ngân sách chung |
+| `RESTEP_TIMEOUT_REAL_RATIO` | 0.33 | S1.2: tỷ lệ của giới hạn build dùng để coi quá giờ lặp lại là thất bại thật |
 
 ## 1. Build trước (tải thư viện, phát hiện commit không build được)
 
@@ -71,7 +73,29 @@ $PY -m restep_pilot report --name pilot_original --contract original --metric of
 
 ## 5. Cổng 3: Full
 
-Như Cổng 2 với `--ids-file restep_work/ids_full1099.txt`, nhánh `A,Acand,C,CFL` (+`BoN` nếu ngân sách cho phép), `--rep 0`.
+Như Cổng 2 với `--ids-file restep_work/ids_full1099.txt`, nhánh `A,Acand,C,CFL` (+`BoN` nếu ngân sách cho phép), `--rep 0`,
+thêm `--total-usd 20 --since $RESTEP_T0`. Xong thì chạy `gate-check` (mục Tiêu chí dừng).
+
+## Tiêu chí dừng (mục 9, 24/11/2026)
+
+`run` dừng nhận việc mới, dừng các việc đang chạy ở lời gọi LLM kế tiếp, và thoát với mã 3 khi gặp một trong các điều kiện:
+
+| Mã | Điều kiện | Tùy chọn |
+|---|---|---|
+| S2.1 | Chi phí cộng dồn từ T0 (đọc `llm_cache`) chạm trần | `--total-usd 20 --since $RESTEP_T0` |
+| S2.2 | Chi phí của lượt này chạm trần | `--max-usd` |
+| S2.3 | INFRA > 20% trong 200 lần chạy đầu gần nhất | `--infra-threshold`, `--infra-window` (`--infra-threshold 1` để tắt) |
+| S2.4 | Model API trả về đổi giữa lượt, hoặc không chứa chuỗi mong đợi | `--expect-served` |
+| AuthError | Key sai hoặc hết credit | |
+
+Ở mức từng bài: lỗi API được chạy lại tối đa `--max-error-retries` lần (HTTP 400 không chạy lại), và build quá giờ ở mọi lần thử được ghi thành thất bại thật nếu bản build tham chiếu chạy nhanh (S1.2). Hàng đợi mặc định xáo trộn theo `--order-seed`, nên cắt giữa chừng vẫn còn một mẫu ngẫu nhiên.
+
+Kiểm tra cổng sau khi chạy (mã thoát 1 nếu không đạt):
+
+```bash
+$PY -m restep_pilot gate-check --name full_original,full_original_Bfix   # Cổng 3 + điều kiện Cổng 4 (H1)
+$PY restep_work/replay_stops.py full_original                             # phát lại tiêu chí dừng trên log đã lưu
+```
 
 ## Ghi chú vận hành
 
