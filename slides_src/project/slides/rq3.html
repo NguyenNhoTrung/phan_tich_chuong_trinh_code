@@ -1,0 +1,27 @@
+<section id="rq3">
+<div class="head">
+  <p class="eyebrow">RQ3 · Hiệu quả ReStep</p>
+  <h2>Gấp 2,4 lần simple prompt — cùng model, cùng cổng</h2>
+</div>
+<div style="display:flex; gap:56px; align-items:flex-start;">
+  <div style="flex:1;">
+    <table style="font-size:27px;">
+      <thead><tr><th>Phương pháp</th><th class="num">Thành công</th><th class="num">%</th><th class="num">Move</th></tr></thead>
+      <tbody>
+        <tr><td>A · simple prompt</td><td class="num">116</td><td class="num">10,6</td><td class="num">20</td></tr>
+        <tr><td>CFL · phản hồi compiler</td><td class="num">157</td><td class="num">14,3</td><td class="num">56</td></tr>
+        <tr><td>Z · heuristic (0-LLM)</td><td class="num">—</td><td class="num">—</td><td class="num">197</td></tr>
+        <tr style="background:var(--paper-2);"><td class="hi"><b>C · ReStep</b></td><td class="num hi"><b>276</b></td><td class="num hi"><b>25,1</b></td><td class="num hi"><b>174</b></td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:22px;">1.099 bài, cổng strict (build + test). So sánh cổng lenient full-1099 đang hoàn tất.</p>
+  </div>
+  <div style="flex:0.85; display:flex; flex-direction:column; gap:24px;">
+    <div class="stat"><p class="num" style="font-size:56px;">+14,7 đ%</p><p class="cap">C vs A &nbsp;·&nbsp; +169/−9 &nbsp;·&nbsp; McNemar p &lt; 1e-4</p></div>
+    <div class="stat"><p class="num" style="font-size:56px;">+11,0 đ%</p><p class="cap">C vs CFL &nbsp;·&nbsp; +136/−17 &nbsp;·&nbsp; p &lt; 1e-4</p></div>
+  </div>
+</div>
+<p class="body" style="margin-top:36px; max-width:1580px;">Cùng danh sách ứng viên, LLM tự viết mã chỉ đạt <b>18%</b>, còn engine đạt <b style="color:var(--teal);">42%</b> — cải thiện không đến từ thông tin, mà từ thực thi.</p>
+<div class="footer"><span>Cổng strict · đủ 1.099 bài</span><span class="pg"></span></div>
+<aside>Kết quả chính dưới cổng strict đủ 1.099 bài. ReStep 276 so với simple prompt 116 và CFL 157. McNemar ghép cặp: hơn A 14,7 điểm, hơn CFL 11,0 điểm, đều p nhỏ hơn 1e-4. Điểm mấu chốt: cùng danh sách ứng viên, LLM tự viết mã chỉ 18%, engine đạt 42% — cải thiện đến từ thực thi chứ không phải thông tin ứng viên. Phần so sánh cổng lenient trên đủ 1.099 bài đang chạy nên chưa đưa vào.</aside>
+</section>
