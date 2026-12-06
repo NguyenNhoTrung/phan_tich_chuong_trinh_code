@@ -29,6 +29,13 @@ PROMPT_FILE = {
 }
 
 
+STATIC_LINE = {
+    "Move Method": "The moved method code should be updated to the public static method.",
+    "Move And Rename Method": "The moved method code should be updated to the public static method.",
+    "Extract And Move Method": "The extracted method code should be the public static method.",
+}
+
+
 @lru_cache(maxsize=1)
 def stored_prompts() -> dict[str, str]:
     out = {}
@@ -46,6 +53,14 @@ def _render(x: dict, project_structure: list[str] | None) -> str:
     # KHÔNG thêm bước "No need to refactor" (chỉ ~13% prompt lưu có bước này). Sửa 15/11/2026: bản cũ dựng theo
     # dạng thiểu số làm nhánh LLM trượt hàng loạt trên bài không có prompt lưu (guava, gson, zxing...).
     tpl = re.sub(r"Call Relationship:\n\{call_relationship\}\n\n", "", tpl)
+    line = STATIC_LINE.get(x["type"])
+    if line and line not in tpl:
+        # Sửa 25/11/2026: mọi prompt đã lưu của Move, Move And Rename, Extract And Move (100%, 276/276) có thêm dòng
+        # yêu cầu public static ngay trước dòng "The refactored method code should use the moved class...", nhưng
+        # template trong bộ dữ liệu không có. Thiếu dòng này làm test định dạng prompt trượt (146/200 khớp).
+        k = tpl.find("The refactored method code should use the moved class")
+        if k >= 0:
+            tpl = tpl[:k] + line + "\n" + tpl[k:]
     return tpl.format(
         task_description=TASK,
         code_to_refactor=x["sourceCodeBeforeRefactoring"].strip(),

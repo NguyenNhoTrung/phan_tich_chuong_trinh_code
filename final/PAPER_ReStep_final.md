@@ -20,7 +20,7 @@ Các benchmark refactoring bằng LLM thường coi một lời giải là "thà
 
 **(4) Lách oracle.** 142/169 bài ReStep thắng thuộc nhóm Move cùng file, nơi Aligned Success (thành công **và** khớp quyết định developer) bằng 0 với mọi phương pháp. Với metric AS đã sửa (Extract so câu lệnh bị lấy khỏi method gốc, Inline so vị trí inline), AS chỉ bằng **20–39%** số thành công của các nhánh dùng LLM. ReStep có tỷ lệ thấp nhất (54/276 = 19,6%), simple prompt cao nhất (45/116 = 38,8%).
 
-**(5) Nới giao ước.** Khi cho phép đích là kiểu lồng hoặc kiểu cùng file, việc thực thi chính quyết định của developer tăng từ 6,3% lên **50,0%**. Khi đó ReStep và heuristic ngang nhau về thành công chính thức (212 so với 201, p = 0,24), nhưng Aligned Success của ReStep cao gấp ba lần (146 so với 42, p < 1e-20): giá trị của LLM nằm ở quyết định, và chỉ lộ ra khi oracle cho phép làm đúng.
+**(5) Nới giao ước.** Khi cho phép đích là kiểu lồng hoặc kiểu cùng file, việc thực thi chính quyết định của developer tăng từ 6,3% lên **50,0%**. Khi đó ReStep và heuristic ngang nhau về thành công chính thức (212 so với 201, p = 0,24), nhưng Aligned Success của ReStep cao gấp ba lần (146 so với 42, p < 1e-20): giá trị của LLM nằm ở quyết định, và chỉ lộ ra khi oracle cho phép làm đúng. Khi mỗi nhánh chỉ được thử 1 lần, ReStep hơn heuristic cả về thành công chính thức (+42/−12, p = 0,0001); thế ngang bằng ở ngân sách 3 lần đến từ việc heuristic được thử thêm ứng viên (mục 9.11).
 
 Chúng tôi kết luận metric chính thức của SWE-Refactor đo khả năng *khớp giao ước và compile* nhiều hơn đo việc đưa ra *đúng* refactoring. Chúng tôi đề xuất bốn sửa đổi cụ thể cho benchmark (chạy lời giải developer qua cổng, giao ước biểu diễn được quyết định thật, bỏ `-DskipTests`, báo cáo Aligned Success), một tập con kiểm chứng được gồm 271 bài, và thiết kế hoán đổi quyết định/thực thi như một công cụ quy kết lỗi có đối chứng.
 
@@ -73,7 +73,7 @@ Về phương pháp luận, nghiên cứu được **đăng ký trước** (gi�
 
 ### 1.5. Cấu trúc bài
 
-Mục 2 trình bày bối cảnh SWE-Refactor. Mục 3 tổng quan công trình liên quan theo sáu chủ đề. Mục 4–7 lần lượt trình bày kiểm toán oracle, thiết kế hoán đổi, ReStep và Aligned Success. Mục 8 mô tả thiết lập thực nghiệm, mục 9 báo cáo kết quả (9.8–9.10 là các lượt chạy bổ sung về guava, tập kiểm chứng được và độ vững). Mục 10 thảo luận và đối chiếu với các công trình liên quan, mục 11 phân tích các đe dọa tính hợp lệ, mục 12 nêu phạm vi và hướng phát triển, mục 13 kết luận.
+Mục 2 trình bày bối cảnh SWE-Refactor. Mục 3 tổng quan công trình liên quan theo sáu chủ đề. Mục 4–7 lần lượt trình bày kiểm toán oracle, thiết kế hoán đổi, ReStep và Aligned Success. Mục 8 mô tả thiết lập thực nghiệm, mục 9 báo cáo kết quả (9.8–9.10 là các lượt chạy bổ sung về guava, tập kiểm chứng được và độ vững; 9.11 tính lại kết quả ở ngân sách 1, 2 và 3 lần). Mục 8.5 liệt kê mười kịch bản thí nghiệm và chỉ ra mục báo cáo của từng kịch bản. Mục 10 thảo luận và đối chiếu với các công trình liên quan, mục 11 phân tích các đe dọa tính hợp lệ, mục 12 nêu phạm vi và hướng phát triển, mục 13 kết luận.
 
 ---
 
@@ -284,7 +284,7 @@ Mã nguồn có các lệnh đọc kết quả đã công bố (`calibrate`, `au
 
 ### 8.2. Ngân sách và tính công bằng giữa các nhánh
 
-- **Ngân sách:** trần 3 lời gọi LLM và 3 lần kiểm tra trong vòng mỗi instance cho C, CFL và BoN. Thực tế C dùng tối đa 2 lời gọi (quyết định, cộng dự phòng). Số lời gọi LLM trung bình mỗi instance (Full, giao ước gốc): A 1,00; C 1,04; CFL 1,96; BoN 1,99; D, Z 0.
+- **Ngân sách:** trần 3 lời gọi LLM và 3 lần kiểm tra trong vòng mỗi instance cho C, CFL và BoN. Thực tế C dùng tối đa 2 lời gọi (quyết định, cộng dự phòng). Số lời gọi LLM trung bình mỗi instance (Full, giao ước gốc): A 1,00; C 1,04; CFL 1,96; BoN 1,99; D, Z 0. Con số 3 được chốt trong kế hoạch đăng ký trước; mục 9.11 tính lại kết quả ở ngân sách 1 và 2 lần.
 - **Thông tin ngang bằng:** Acand nhận đúng danh sách ứng viên của C; ở giao ước mở rộng, các nhánh LLM tự viết mã được thêm đúng một câu chỉ dẫn để có cùng khả năng biểu diễn như engine.
 - **Cổng chấm cuối giống nhau cho mọi nhánh:** RefactoringMiner ∧ build ∧ test của benchmark. Kiểm tra *trong vòng* của các nhánh có vòng lặp chỉ gồm parse, cấu trúc và RefactoringMiner, không compile, không test.
 - **Chạy lại baseline:** nhánh A được chạy lại, không dùng số đã công bố làm nhánh so sánh.
@@ -307,6 +307,27 @@ Kế hoạch thí nghiệm (câu hỏi, giả thuyết H1–H5 và tiêu chí b�
 - **Lượt bổ sung v5 (24–25/11)**, được ghi trong `restep_work/reports/PLAN_v5_2026-11-24.md` *trước* khi có kết quả: chấm lại các bản ghi build có log khớp mẫu lỗi hạ tầng, C và Z không dùng RefactoringMiner trong vòng, chạy formatter trước build cho mọi nhánh, và engine Extract.
 
 Các thu hẹp kế hoạch vì ngân sách và thời hạn (bỏ BoN ở giao ước mở rộng trên Full, pilot thay cho 3 lần chạy Full) cũng được ghi trước khi có kết quả liên quan, và được phản ánh trong mục 11–12.
+
+### 8.5. Kịch bản thí nghiệm
+
+Bảng 8a liệt kê mười kịch bản thí nghiệm. Mỗi kịch bản có một câu hỏi, dữ liệu, các nhánh hoặc điều kiện được chạy, phép so sánh, và mục báo cáo kết quả. KB1 đến KB7 có trong kế hoạch đăng ký trước ngày 15/11/2026. KB8 nằm trong kế hoạch v5 ghi ngày 24/11, trước khi có kết quả. KB9 và KB10 là phân tích khám phá, làm sau khi đã có kết quả chính (mục 8.4), nên chỉ có p chưa hiệu chỉnh.
+
+Bảng 8a. Kịch bản thí nghiệm.
+
+| Mã | Kịch bản | Câu hỏi | Dữ liệu | Nhánh, điều kiện | So sánh, metric | Kết quả |
+|---|---|---|---|---|---|---|
+| KB1 | Tái lập bài gốc | Chạy lại simple prompt của SWE-Refactor dưới harness của chúng tôi thì được bao nhiêu? | 1.099 bài | A: prompt gốc, `gpt-4o-mini-2024-07-18`, cổng RefactoringMiner ∧ build ∧ test | Tỷ lệ thành công của A, khoảng Wilson; số công bố chỉ để định hướng | 4.1, 4.5, 9.2 |
+| KB2 | Kiểm toán oracle | Oracle chấp nhận và từ chối lời giải nào? | 1.099 bài, mỗi bài build 3 lần | Commit developer (P1); giao ước Move; lệnh build từng dự án | Tỷ lệ developer qua cổng theo loại; số bài Move giao ước không biểu diễn được; số bài có `-DskipTests` | 4.2 đến 4.4 |
+| KB3 | Hoán đổi quyết định và thực thi | Lỗi nằm ở khâu chọn hay khâu viết mã? | 431 Move; 441 Extract | A, Acand, B, C, D, Z | C vs Acand, Acand vs A, B vs A, C vs D, C vs Z; McNemar, Holm | 9.1 |
+| KB4 | So với baseline cùng ngân sách | ReStep có hơn các cách cứu mã của LLM không? | 1.099 bài | C, CFL, BoN, A; trần 3 lời gọi, 3 lần kiểm tra | C vs CFL, C vs BoN, C vs A | 9.2 |
+| KB5 | Độ khớp với developer | Bao nhiêu thành công khớp quyết định của developer? | 1.099 bài | Mọi nhánh | AS, tỷ lệ AS trên thành công | 9.3 |
+| KB6 | Nới giao ước | Khi oracle cho phép làm đúng như developer thì kết quả đổi ra sao? | 431 Move | A, Acand, B, C, D, Z, CFL ở giao ước mở rộng | Như KB3 và KB5 | 9.4 |
+| KB7 | Chi phí và phương sai | Mỗi nhánh tốn bao nhiêu, kết quả có ổn định giữa các lần chạy? | 1.099 bài; pilot 200 bài × 3 lần | Mọi nhánh | Lời gọi mỗi bài, USD; chênh lệch giữa các lần chạy | 9.5, 9.7 |
+| KB8 | Độ vững | Kết quả có phụ thuộc vòng kiểm tra RefactoringMiner hay lỗi định dạng? | 431 Move; 88 bài trượt vì định dạng | C, Z không có RefactoringMiner trong vòng; formatter trước build | C vs Acand, C vs Z | 9.10 |
+| KB9 | Nhóm con | Kết quả có do một dự án chi phối không? | 300 bài guava; 271 bài kiểm chứng được | Mọi nhánh | Như KB4, tách theo nhóm | 9.8, 9.9 |
+| KB10 | Ngân sách vòng lặp | Trần 3 lần có quyết định kết luận không? | 1.099 bài; 431 Move | C, Z, CFL ở k = 1, 2, 3; số lần chạy lại hạ tầng | Thành công theo k; C vs CFL, C vs Z ở từng k | 9.11 |
+
+KB1 lặp lại thí nghiệm simple prompt của SWE-Refactor [1] ở những điều kiện chúng tôi giữ được giống bài gốc: cùng 1.099 instance (Zenodo v4), cùng văn bản prompt (đọc nguyên văn ở khoảng 72% instance), cùng model, cùng tiêu chí thành công, cùng mã ghép đầu ra và RefactoringMiner. Có bốn điểm khác: harness do chúng tôi dựng lại theo mô tả và mã chấm đã công bố (mục 4.1); model được gọi qua OpenRouter với nhiệt độ 0 và seed 7; khoảng 28% prompt được dựng lại từ template (mục 8.4); và cổng của chúng tôi chạy test ở dự án Gradle, trong khi mã chấm công bố dùng `-x test` (mục 4.5). Kết quả của KB1 (A đạt 116/1.099) là mốc so sánh cho các kịch bản KB3 đến KB10. Phần còn lại của kịch bản này là chấm lại đầu ra đã công bố dưới cùng hai cổng (P4b); phần đó chưa xong trên đủ tập nên số công bố chỉ được nhắc để định hướng, không đưa vào bảng kết quả.
 
 ---
 
@@ -569,6 +590,62 @@ Bỏ vòng kiểm tra chỉ làm C mất 5 bài (gốc) và 8 bài (mở rộng)
 
 **Chấm lại lỗi hạ tầng.** Quét log build tìm thấy 58 bản ghi "build thất bại" ở `full_original` và 11 ở `full_extended` có log khớp mẫu lỗi hạ tầng. Lượt chấm lại không đổi số thành công của nhánh nào. Khi đối chiếu mã, chúng tôi thấy lượt chấm lại dùng lại bộ nhớ đệm build (thất bại không phải hạ tầng được lưu đệm), nên phần lớn các bản ghi này *không* được build lại thật. Số liệu chính vì thế giữ nguyên như lượt chạy gốc; mục 11.1 ghi đây là một nguồn nhiễu còn lại.
 
+### 9.11. Ngân sách vòng lặp: 1, 2 hay 3 lần
+
+Trần 3 lời gọi LLM và 3 lần kiểm tra trong vòng (mục 8.2) được chốt trong kế hoạch đăng ký trước và không chỉnh theo kết quả. Mục này (kịch bản KB10) kiểm tra kết luận có phụ thuộc vào con số 3 hay không, bằng cách tính kết quả ở ngân sách k = 1 và k = 2.
+
+Cách tính. Mọi vòng lặp dừng ở lần đầu tiên qua kiểm tra trong vòng (tới tầng RefactoringMiner). Vì vậy kết quả ở k nhỏ hơn suy ra được từ log của lượt chạy k = 3, không cần gọi lại API hay build lại (`restep_work/budget_ablation.py`):
+
+- Z: bài qua ở lần kiểm tra thứ j có kết quả như ở k = 3 nếu j ≤ k. Nếu j > k, Z không có lời giải và bài tính là trượt.
+- CFL: bài dùng r vòng có kết quả như ở k = 3 nếu r ≤ k. Nếu r > k, đầu ra cuối là của vòng thứ k, vốn đã trượt tầng RefactoringMiner; tầng này thuộc cổng chính thức nên bài tính là trượt.
+- C: khi engine qua ở lần j ≤ k, kết quả không đổi. Khi j > k, C rơi về đường dự phòng (LLM tự viết mã), và lượt chạy không có đầu ra đó; chúng tôi báo cáo cận dưới (dự phòng trượt) và cận trên (dự phòng qua). Bài đã đi đường dự phòng hoặc không có engine cũng có kết quả không đổi, vì prompt, ứng viên đầu bảng và nhiệt độ 0 không đổi.
+
+Số của Z và CFL vì thế là chính xác, còn số của C là một khoảng. Kiểm tra hợp lý: CFL ở k = 1 gửi đúng prompt của A với nhiệt độ 0 và đạt 115/1.098, so với 116 của A.
+
+Bảng 9.11a. Số bài thành công chính thức theo ngân sách k, giao ước gốc.
+
+| Nhánh | Tập | n | k = 1 | k = 2 | k = 3 |
+|---|---|---|---|---|---|
+| C | 431 Move | 429 | 176 đến 184 | 176 đến 180 | 178 |
+| Z | 431 Move | 430 | 176 | 176 | 197 |
+| CFL | 431 Move | 431 | 20 | 52 | 57 |
+| C | 1.099 bài | 1.095 | 274 đến 282 | 274 đến 278 | 276 |
+| CFL | 1.099 bài | 1.098 | 115 | 150 | 157 |
+
+Bảng 9.11b. So sánh ghép cặp ở từng k (thắng / thua của C). Bài mà kết quả của C không xác định ở k đó bị loại khỏi cặp. Z ở giao ước mở rộng lấy từ lượt `gate1_DZ_extended` (418 bài dùng được), nên số cặp khác mục 9.4.
+
+| k | C vs CFL, 1.099 bài | C vs Z, Move, giao ước gốc | C vs Z, Move, giao ước mở rộng |
+|---|---|---|---|
+| 1 | +167 / −8 (n = 1.087, p < 1e-4) | +17 / −17 (n = 421, p = 1,0) | +42 / −12 (n = 408, p = 0,0001) |
+| 2 | +139 / −14 (n = 1.091, p < 1e-4) | +17 / −17 (n = 425, p = 1,0) | +42 / −12 (n = 413, p = 0,0001) |
+| 3 | +136 / −17 (n = 1.095, p < 1e-4) | +17 / −36 (n = 429, p = 0,013) | +42 / −31 (n = 417, p = 0,24) |
+
+Có bốn kết quả.
+
+C gần như không dùng tới lần thử thứ hai. Trong 167 bài C đạt qua đường engine ở giao ước gốc, 165 bài qua ngay lần kiểm tra đầu, 2 bài qua ở lần thứ ba. Giảm k từ 3 xuống 1 làm số thành công của C đổi trong khoảng từ −2 đến +6 bài. Ở giao ước mở rộng, 198/200 bài qua ở lần đầu, và k = 1 cho 210 đến 219 so với 212 ở k = 3. Kết quả này khớp với mục 9.10, nơi bỏ RefactoringMiner khỏi vòng lặp chỉ làm C mất 5 đến 8 bài.
+
+CFL được lợi nhiều nhất ở vòng thứ hai: trên 1.099 bài, từ 115 lên 150 (+35), vòng thứ ba thêm 7. Ở Move là 20, 52 rồi 57. Phần tăng thêm giảm dần sau vòng hai, giống nhận xét của Olausson và cộng sự về vòng sửa ở ngân sách nhỏ [32]. Với k = 1, CFL trùng với A, nên k = 3 là mức không làm thiệt baseline vòng sửa trong phạm vi chúng tôi đo.
+
+Lợi thế của C so với CFL giảm khi k tăng (chênh ròng +159 ở k = 1, +125 ở k = 2, +119 ở k = 3) nhưng có ý nghĩa ở cả ba mức. Kết luận về H4 với CFL không phụ thuộc vào con số 3.
+
+Kết luận về H5 phụ thuộc vào ngân sách. Heuristic Z được lợi từ vòng lặp: 21 bài qua ở lần kiểm tra thứ ba (giao ước gốc 176 lên 197, mở rộng 180 lên 201). Ở k = 1 và k = 2, C và Z hòa ở giao ước gốc (+17 / −17), còn ở giao ước mở rộng C hơn Z (+42 / −12, p = 0,0001). Chỉ ở k = 3, Z hơn C ở giao ước gốc (p = 0,013) và hai bên hòa ở giao ước mở rộng (p = 0,24). Vậy kết quả "heuristic thắng hoặc hòa LLM theo metric chính thức" ở mục 9.1 và 9.4 đến từ việc heuristic được thử thêm ứng viên. Aligned Success không đổi theo k: ở giao ước mở rộng, C có 146 và Z có 42 ở cả k = 1 lẫn k = 3.
+
+Bảng chưa có BoN. Log của lượt BoN trên Full nằm trên máy chạy và không có trong bản sao dữ liệu dùng cho mục này; `budget_ablation.py` tính BoN theo cùng quy tắc với CFL khi có log đó (mẫu đầu tiên trượt thì BoN giữ mẫu đầu, vốn đã trượt tầng RefactoringMiner).
+
+Giới hạn của phân tích: đây là phân tích hậu kiểm, không đăng ký trước; nó giả định RefactoringMiner cho cùng kết quả ở lần kiểm tra trong vòng và ở lần chấm cuối; và nó không đo ngân sách lớn hơn 3, như vòng sửa tới 20 lượt của MANTRA và RefAgent [2, 34] (mục 12).
+
+Số lần chạy lại khi gặp lỗi hạ tầng. Trần 3 lần chạy lại (mục 4.1) cũng được kiểm trên log `full_original`, gồm 7.693 cặp bài × nhánh và mọi bản ghi chạy lại.
+
+| Lần chạy cho kết quả hợp lệ đầu tiên | Số cặp |
+|---|---|
+| 1 | 7.289 |
+| 2 | 271 |
+| 3 | 106 |
+| 4 (từ các lượt chạy lại sau đó) | 17 |
+| Vẫn lỗi hạ tầng sau 3 lần | 10 |
+
+Trong 404 cặp lỗi hạ tầng ở lần đầu, 377 cặp (93%) có kết quả hợp lệ trong 3 lần. Lần thứ tư thêm 17 cặp, tức 0,2% tổng số cặp. Trần 3 lần giữ được gần hết phần cứu được, và số cặp bị loại dưới 1% mỗi nhánh.
+
 ---
 
 ## 10. Thảo luận
@@ -670,6 +747,7 @@ Các giới hạn dưới đây là phạm vi có chủ đích hoặc do ngân s
 - **Bảo toàn hành vi.** Hướng tiếp: bổ sung kiểm thử vi sai hoặc fuzzing [10] cho các lời giải qua cổng, nhất là guava.
 - **Engine cho Inline** (71 bài) và cho Extract dựa trên API refactoring của IDE như EM-Assist [4], để kiểm tra kết luận quyết định/thực thi khi engine bao phủ đầy đủ hơn.
 - **BoN chỉ chạy ở giao ước gốc trên Full.** Hướng tiếp: BoN mở rộng trên Full, và một baseline vòng sửa dài (tới 20 lượt) kiểu MANTRA/RefAgent [2, 34] để đo đường cong chi phí–hiệu quả.
+- Ngân sách vòng lặp với BoN và với k > 3: mục 9.11 mới tính k = 1, 2, 3 cho C, Z và CFL. Hướng tiếp: chạy `budget_ablation.py` trên log BoN của lượt Full, và chạy CFL, BoN với k = 5 và k = 10 trên tập 271 bài kiểm chứng được.
 - **Không đạt mục tiêu đề xuất** (Bảng 8). Các mục tiêu được đặt theo số công bố trước khi kiểm toán oracle; chúng tôi giữ chúng trong bài để minh bạch.
 
 ---
