@@ -29,8 +29,8 @@ class StopRequested(RuntimeError):
 # --------------------------------------------------------------------------- S2.1 / S2.2 chi phí cộng dồn
 
 def price(model: str) -> tuple[float, float]:
-    return config.PRICES.get(model) or next(
-        (v for k, v in sorted(config.PRICES.items(), key=lambda kv: -len(kv[0])) if k in model), (0.0, 0.0))
+    from . import models
+    return models.price(model)
 
 
 def cache_spent_usd(since: float, model: str | None = None) -> float:

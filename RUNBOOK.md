@@ -76,6 +76,42 @@ $PY -m restep_pilot report --name pilot_original --contract original --metric of
 Như Cổng 2 với `--ids-file restep_work/ids_full1099.txt`, nhánh `A,Acand,C,CFL` (+`BoN` nếu ngân sách cho phép), `--rep 0`,
 thêm `--total-usd 20 --since $RESTEP_T0`. Xong thì chạy `gate-check` (mục Tiêu chí dừng).
 
+## 6. KB7: đổi model (Qwen2.5-Coder-7B, GPT-4o, o3-mini)
+
+Mục đích: xem kết luận ở Move (engine viết mã hơn LLM tự viết khi cùng danh sách lớp) có giữ với model yếu hơn và
+mạnh hơn gpt-4o-mini không. Cùng giao thức với `full_original`: giao ước gốc, `--level build --inner-level rm
+--budget 3 --max-verify 3 --rep 0`.
+
+```bash
+$PY -m restep_pilot models                    # bảng model: id gửi lên, giá, endpoint
+$PY -m restep_pilot.check_model --kb7         # BẮT BUỘC trước khi chạy: endpoint có phục vụ đúng model không
+DRY=1 bash restep_work/run_kb7_models.sh      # in các lệnh sẽ chạy, không gọi LLM
+PY=$PY bash restep_work/run_kb7_models.sh     # chạy thật: 3 model × {431 Move: A, Acand, C; 1.099: A, C}
+$PY restep_work/kb7_table.py > restep_work/reports/KB7_models.md
+```
+
+Chạy từng phần: `MODELS="gpt-4o" SETS="move" bash restep_work/run_kb7_models.sh`. Kết quả từng bài:
+`restep_work/runs/kb7_<qwen7b|gpt4o|o3mini>_<move|full>/results.jsonl`.
+
+| Việc | Cách làm |
+|---|---|
+| Thêm hoặc sửa model | `restep_pilot/models.py` (khóa, id gửi lên, giá, model suy luận hay không) |
+| Id hoặc giá trên OpenRouter khác bảng | `RESTEP_ROUTE_<KEY>=...`, `RESTEP_PRICE_<KEY>=vào,ra` trong `.env` (xem `.env.example`) |
+| Chạy Qwen cục bộ (vLLM, Ollama) | `RESTEP_BASEURL_QWEN2_5_CODER_7B_INSTRUCT=http://localhost:8000/v1`; khi đó giá tính là 0 |
+| Trần chi phí mỗi lượt | mặc định trong `cap_for` của script; ghi đè bằng `MAX_USD=...` |
+
+Lưu ý khi đọc kết quả:
+
+- **o3-mini là model suy luận:** không nhận `temperature` và `seed`. Nhánh BoN (nếu chạy thêm) chỉ đa dạng nhờ không
+  đặt seed, nên không so trực tiếp với BoN ở temperature 0,8 của các model khác.
+- **Qwen 7B không dùng `response_format=json_object`:** nhánh C dựa vào prompt để nhận JSON. Tỷ lệ C rơi về đường dự
+  phòng vì JSON hỏng phải báo cáo riêng (trường `route` trong bản ghi).
+- **Model không có giá thì `run` từ chối chạy** khi có `--max-usd`/`--total-usd` (trước đây trần chi phí lặng lẽ vô
+  hiệu). Thêm giá, hoặc `--allow-unpriced` nếu chấp nhận.
+- **Bảng chỉ có số khi có lượt chạy.** `kb7_table.py` in "chưa chạy" cho model chưa chạy và "dở x/n" cho lượt chạy dở.
+  Các khoảng trong `restep_work/kb7_projection.json` là **dự phóng đặt ra trước khi chạy** (slide báo cáo lần 3), không
+  phải kết quả đo; chỉ in ra với `--with-projection`, trong bảng riêng có nhãn.
+
 ## Tiêu chí dừng (mục 9, 24/11/2026)
 
 `run` dừng nhận việc mới, dừng các việc đang chạy ở lời gọi LLM kế tiếp, và thoát với mã 3 khi gặp một trong các điều kiện:
