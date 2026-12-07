@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
-from . import config
+from . import config, models
 
 
 @dataclass
@@ -30,14 +30,12 @@ class Usage:
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def usd(self, model: str) -> float:
-        pi, po = config.PRICES.get(model) or next(
-            (v for k, v in sorted(config.PRICES.items(), key=lambda kv: -len(kv[0])) if k in model), (0.0, 0.0))
+        pi, po = models.price(model)
         return (self.prompt_tokens * pi + self.completion_tokens * po) / 1e6
 
     def usd_real(self, model: str) -> float:
         """Chi phí thật (bỏ các lần lấy từ cache). Dùng cho giới hạn --max-usd."""
-        pi, po = config.PRICES.get(model) or next(
-            (v for k, v in sorted(config.PRICES.items(), key=lambda kv: -len(kv[0])) if k in model), (0.0, 0.0))
+        pi, po = models.price(model)
         return (self.real_prompt_tokens * pi + self.real_completion_tokens * po) / 1e6
 
     def as_dict(self, model: str) -> dict:
@@ -66,6 +64,7 @@ class LLM:
         """Trả về nội dung text. `tag` chỉ để log, không vào khóa cache."""
         payload = {"model": self.model, "messages": messages, "temperature": self.temperature,
                    "seed": self.seed, "json": json_mode, "rep": rep, "max_tokens": self.max_tokens}
+        payload.update(models.cache_extra(self.model))  # rỗng với model không suy luận: khóa cache cũ không đổi
         key = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         path = config.CACHE_DIR / key[:2] / f"{key}.json"
         rec = None
@@ -109,18 +108,18 @@ class LLM:
         return content
 
     def _call_openrouter(self, messages, json_mode):
-        key = os.getenv("OPENROUTER_API_KEY")
+        base_url, key_env = models.endpoint(self.model)  # mặc định OpenRouter; model có endpoint riêng thì dùng nó
+        key = os.getenv(key_env)
+        spec = models.get(self.model)
+        if not key and spec is not None and spec.base_url and spec.free:
+            key = "local"  # endpoint cục bộ (vLLM/Ollama) thường không cần key
         if not key:
-            raise AuthError("Chưa đặt OPENROUTER_API_KEY trong .env (hoặc export OPENROUTER_API_KEY=...), "
+            raise AuthError(f"Chưa đặt {key_env} trong .env (hoặc export {key_env}=...), "
                             "hoặc dùng --backend mock")
-        body = {"model": config.openrouter_model(self.model), "messages": messages,
-                "temperature": self.temperature, "max_tokens": self.max_tokens}
-        if self.seed is not None:
-            body["seed"] = self.seed
-        if json_mode:
-            body["response_format"] = {"type": "json_object"}
+        body = models.request_body(self.model, messages, temperature=self.temperature, seed=self.seed,
+                                   max_tokens=self.max_tokens, json_mode=json_mode)
         req = urllib.request.Request(
-            config.OPENROUTER_BASE_URL.rstrip("/") + "/chat/completions",
+            base_url.rstrip("/") + "/chat/completions",
             data=json.dumps(body).encode(), method="POST",
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         delay = 2.0

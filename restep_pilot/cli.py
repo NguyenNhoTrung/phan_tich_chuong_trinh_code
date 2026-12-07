@@ -25,6 +25,7 @@ from . import config
 from . import engine
 from . import harness
 from . import metrics
+from . import models
 from . import repo
 from . import sampling
 from . import stopping
@@ -284,6 +285,14 @@ def cmd_run(args):
     harness.FORMAT_BEFORE_BUILD = bool(getattr(args, "format_before_build", False))
     arms.EXTRACT_ENGINE = bool(getattr(args, "extract_engine", False))
     stop = stopping.StopFlag()
+    args.model = models.resolve(args.model)
+    spec = models.get(args.model)
+    if args.backend != "mock" and (args.max_usd is not None or args.total_usd is not None) \
+            and not models.is_priced(args.model) and not args.allow_unpriced:
+        sys.exit(f"Model {args.model!r} không có giá trong restep_pilot/models.py nên trần chi phí sẽ không bao giờ "
+                 "dừng lượt chạy. Thêm giá (RESTEP_PRICE_<KEY>=vào,ra), hoặc thêm --allow-unpriced nếu chấp nhận.")
+    if args.expect_served is None and spec is not None and args.backend != "mock":
+        args.expect_served = spec.served_contains or None
     spent_before = stopping.cache_spent_usd(args.since, args.model) if args.total_usd is not None else 0.0
     llm = LLM(model=args.model, backend=args.backend)
     guard = stopping.BudgetGuard(lambda: llm.usage.usd_real(args.model), max_usd=args.max_usd,
@@ -776,6 +785,18 @@ def cmd_gate_check(args):
 
 # --------------------------------------------------------------------------- main
 
+def cmd_models(args):
+    print(f"{'khóa':28s} {'id gửi lên':34s} {'USD/1M (vào, ra)':18s} endpoint")
+    for s in models.all_specs():
+        ep = s.base_url or "OpenRouter"
+        pr = "miễn phí (cục bộ)" if s.free else f"{s.price[0]:g}, {s.price[1]:g}"
+        mark = " [suy luận]" if s.reasoning else ""
+        print(f"{s.key:28s} {s.route:34s} {pr:18s} {ep}{mark}")
+        if s.note:
+            print(f"{'':28s} {s.note}")
+    print("\nKB7 chạy:", ", ".join(models.KB7_MODELS), "| mốc so:", models.BASELINE_MODEL)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="restep_pilot")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -826,7 +847,10 @@ def main(argv=None):
     p.add_argument("--recheck-build-logs", action="store_true",
                    help="chạy lại bản ghi build thất bại mà log nay khớp mẫu lỗi hạ tầng (sửa nhiễu build)")
     p.add_argument("--rep", type=int, default=0)
-    p.add_argument("--model", default=config.DEFAULT_MODEL)
+    p.add_argument("--model", default=config.DEFAULT_MODEL,
+                   help="khóa hoặc bí danh trong restep_pilot/models.py (xem lệnh `models`), vd gpt-4o, o3-mini")
+    p.add_argument("--allow-unpriced", action="store_true",
+                   help="cho chạy model không có giá dù có --max-usd/--total-usd (trần chi phí khi đó vô hiệu)")
     p.add_argument("--backend", default=config.DEFAULT_BACKEND, choices=["openrouter", "mock"])
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--max-usd", type=float, default=None, help="trần chi phí thật của riêng lượt này (S2.2)")
@@ -843,6 +867,9 @@ def main(argv=None):
     p.add_argument("--order", default="shuffle", choices=["shuffle", "roundrobin"])
     p.add_argument("--order-seed", type=int, default=20261113)
     p.set_defaults(fn=cmd_run)
+
+    p = sub.add_parser("models", help="liệt kê model trong bảng (KB7): id gửi lên, giá, endpoint")
+    p.set_defaults(fn=cmd_models)
 
     p = sub.add_parser("report")
     common(p)
