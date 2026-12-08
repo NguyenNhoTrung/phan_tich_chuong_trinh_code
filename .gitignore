@@ -33,6 +33,7 @@ restep_work/*.bak_*
 # ---- Kịch bản thuyết trình, slide (giữ ở máy, không đưa lên repo)
 *.pptx
 *.ppt
+!Presentation/*.pptx
 slides_src/
 TieuLuan_ReStep_slides.html
 ReStep_PhuongPhapLuan_slides.html

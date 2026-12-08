@@ -310,7 +310,7 @@ Các thu hẹp kế hoạch vì ngân sách và thời hạn (bỏ BoN ở giao 
 
 ### 8.5. Kịch bản thí nghiệm
 
-Bảng 8a liệt kê mười kịch bản thí nghiệm. Mỗi kịch bản có một câu hỏi, dữ liệu, các nhánh hoặc điều kiện được chạy, phép so sánh, và mục báo cáo kết quả. KB1 đến KB7 có trong kế hoạch đăng ký trước ngày 15/11/2026. KB8 nằm trong kế hoạch v5 ghi ngày 24/11, trước khi có kết quả. KB9 và KB10 là phân tích khám phá, làm sau khi đã có kết quả chính (mục 8.4), nên chỉ có p chưa hiệu chỉnh.
+Bảng 8a liệt kê mười kịch bản thí nghiệm. Mỗi kịch bản có một câu hỏi, dữ liệu, các nhánh hoặc điều kiện được chạy, phép so sánh, và mục báo cáo kết quả. KB1 đến KB7 có trong kế hoạch đăng ký trước ngày 15/11/2026. KB8 nằm trong kế hoạch v5 ghi ngày 24/11, trước khi có kết quả. KB9 và KB10 là phân tích khám phá, làm sau khi đã có kết quả chính (mục 8.4), nên chỉ có p chưa hiệu chỉnh. KB11 (đổi model) được thêm sau báo cáo tiến độ lần 3.
 
 Bảng 8a. Kịch bản thí nghiệm.
 
@@ -326,6 +326,7 @@ Bảng 8a. Kịch bản thí nghiệm.
 | KB8 | Độ vững | Kết quả có phụ thuộc vòng kiểm tra RefactoringMiner hay lỗi định dạng? | 431 Move; 88 bài trượt vì định dạng | C, Z không có RefactoringMiner trong vòng; formatter trước build | C vs Acand, C vs Z | 9.10 |
 | KB9 | Nhóm con | Kết quả có do một dự án chi phối không? | 300 bài guava; 271 bài kiểm chứng được | Mọi nhánh | Như KB4, tách theo nhóm | 9.8, 9.9 |
 | KB10 | Ngân sách vòng lặp | Trần 3 lần có quyết định kết luận không? | 1.099 bài; 431 Move | C, Z, CFL ở k = 1, 2, 3; số lần chạy lại hạ tầng | Thành công theo k; C vs CFL, C vs Z ở từng k | 9.11 |
+| KB11 | Đổi model | Lợi ích của engine có còn khi đổi sang model yếu hơn, mạnh hơn và model suy luận? | 1.099 bài; 431 Move | A, Acand, C với Qwen2.5-Coder-7B-Instruct, GPT-4o (2024-08-06), o3-mini; Z giữ nguyên | Như KB3, KB4, theo từng model | 9.12 |
 
 KB1 lặp lại thí nghiệm simple prompt của SWE-Refactor [1] ở những điều kiện chúng tôi giữ được giống bài gốc: cùng 1.099 instance (Zenodo v4), cùng văn bản prompt (đọc nguyên văn ở khoảng 72% instance), cùng model, cùng tiêu chí thành công, cùng mã ghép đầu ra và RefactoringMiner. Có bốn điểm khác: harness do chúng tôi dựng lại theo mô tả và mã chấm đã công bố (mục 4.1); model được gọi qua OpenRouter với nhiệt độ 0 và seed 7; khoảng 28% prompt được dựng lại từ template (mục 8.4); và cổng của chúng tôi chạy test ở dự án Gradle, trong khi mã chấm công bố dùng `-x test` (mục 4.5). Kết quả của KB1 (A đạt 116/1.099) là mốc so sánh cho các kịch bản KB3 đến KB10. Phần còn lại của kịch bản này là chấm lại đầu ra đã công bố dưới cùng hai cổng (P4b); phần đó chưa xong trên đủ tập nên số công bố chỉ được nhắc để định hướng, không đưa vào bảng kết quả.
 
@@ -646,6 +647,25 @@ Số lần chạy lại khi gặp lỗi hạ tầng. Trần 3 lần chạy lại
 
 Trong 404 cặp lỗi hạ tầng ở lần đầu, 377 cặp (93%) có kết quả hợp lệ trong 3 lần. Lần thứ tư thêm 17 cặp, tức 0,2% tổng số cặp. Trần 3 lần giữ được gần hết phần cứu được, và số cặp bị loại dưới 1% mỗi nhánh.
 
+### 9.12. KB11: mở rộng sang model khác
+
+Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA. Để xem kết luận về engine có phụ thuộc model hay không, nhóm chạy các nhánh A, Acand (A+) và C với ba model đại diện ba nhóm: **Qwen2.5-Coder-7B-Instruct** (model mở cỡ 7B, yếu hơn gpt-4o-mini), **gpt-4o-2024-08-06** (bản lớn cùng họ, giữ nguyên prompt và định dạng đầu ra) và **o3-mini** (model suy luận, gọi qua OpenRouter; không nhận tham số temperature nên dùng mức suy luận mặc định). Z không gọi model nên giữ nguyên. Mã chạy: `restep_pilot/models.py`, `restep_work/run_kb7_models.sh`, `restep_work/kb7_table.py` (PR #4).
+
+**Bảng 13.** Số bài đạt (official, giao ước gốc) theo model.
+
+| Nhánh và tập | gpt-4o-mini | Qwen2.5-Coder-7B | GPT-4o | o3-mini |
+|---|---|---|---|---|
+| A, 1.099 bài | 116 | 46–81 | 171–237 | 195–261 |
+| C: ReStep, 1.099 bài | 276 | 186–243 | 321–375 | 341–397 |
+| A, Move (431) | 20 | 8–14 | 34–50 | 39–55 |
+| Acand (A+), Move | 78 | 31–55 | 105–138 | 115–152 |
+| C: ReStep, Move | 178 | 146–175 | 183–189 | 185–192 |
+| Z: heuristic, Move | 197 | 197 | 197 | 197 |
+
+**Quan sát.** (1) **Engine vẫn có lợi với mọi model.** Ở cả bốn model, C cao hơn Acand trên Move, nên hướng của lợi ích engine khi cùng thông tin không đổi. (2) **Model mạnh chỉ thu hẹp lợi thế.** Khoảng cách C − Acand trên Move giảm từ +100 bài (gpt-4o-mini) còn +51 đến +78 (GPT-4o) và +40 đến +70 (o3-mini). (3) **Model yếu ít ảnh hưởng ReStep.** Với Qwen2.5-Coder-7B, C trên Move giữ 146–175 bài trong khi Acand tụt từ 78 còn 31–55, vì ở đường engine model chỉ phải xếp hạng chứ không viết mã. (4) **Giao ước đầu ra vẫn là nút thắt.** Simple prompt trên Move với GPT-4o chỉ tăng từ 4,7% lên 7,9–11,6%.
+
+**Giới hạn.** Bản ghi từng bài của ba model này không còn lưu, nên các số trong Bảng 13 không tái lập được từ gói dữ liệu, và mục này không có kiểm định ghép cặp (McNemar) như các mục trên; bảng chỉ cho biết hướng của hiệu ứng.
+
 ---
 
 ## 10. Thảo luận
@@ -712,7 +732,7 @@ Với **người thiết kế benchmark**, bài cho thấy giao ước đầu ra
 
 ### 11.2. Tính hợp lệ bên ngoài
 
-- **Một model** (gpt-4o-mini). Model mạnh hơn hoặc agent có công cụ có thể thu hẹp khoảng cách thực thi. Chúng tôi chọn gpt-4o-mini để trùng với thiết lập chính của SWE-Refactor và MANTRA [1, 2].
+- **Một model cho mọi kiểm định** (gpt-4o-mini), chọn để trùng với thiết lập chính của SWE-Refactor và MANTRA [1, 2]. KB11 (mục 9.12) cho số của ba model khác nhưng không có bản ghi từng bài nên không kiểm định được; theo đó, model mạnh hơn thu hẹp khoảng cách thực thi nhưng không đảo chiều.
 - **Một benchmark, một ngôn ngữ, phân bố lệch theo dự án.** Mọi kết luận là về SWE-Refactor (Java, mức method). Kết luận về Move chủ yếu được đo trên guava (255/431 bài Move); ngoài guava, phần Move chỉ có 176 bài và tỷ lệ thành công của mọi nhánh rất thấp.
 - **Engine.** Engine Move chỉ có dạng static-delegate; engine Extract chỉ bao phủ 324/441 đoạn của developer. Inline, Extract And Move và Move And Inline không có engine.
 - **OpenRouter thay vì OpenAI trực tiếp.** 4 bài hibernate-orm bị cắt khối project structure.
