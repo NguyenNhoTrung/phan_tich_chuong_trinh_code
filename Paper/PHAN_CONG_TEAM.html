@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phân công KHMT01 — hoàn thiện tiểu luận IT5440 (08/12/2026)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --ink: #1c1d22;
+    --mute: #6b6f76;
+    --rule: #e2ddd0;
+    --accent: #4a3f2a;
+    --warn-bg: #fff4d6; --warn-bd: #d9b64a; --warn-ink: #6b4a00;
+    --ok-bg: #e8f1e4; --ok-bd: #78a564; --ok-ink: #2a4c1c;
+    --info-bg: #eaeef5; --info-bd: #7389ad; --info-ink: #1e2d4a;
+    --red-bg: #fbe8e3; --red-bd: #cb6a56; --red-ink: #6a2210;
+    --p1: #b85c42; --p2: #c79234; --p3: #5a8a52;
+  }
+  * { box-sizing: border-box; }
+  html { font-family: "Inter","Segoe UI","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Liberation Sans","Noto Sans",sans-serif; font-size: 15px; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; padding: 32px 16px 80px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  h1 { font-size: 26pt; line-height: 1.2; margin: 0 0 6px 0; letter-spacing: -0.3px; }
+  h1 .sub { display: block; font-size: 13pt; font-weight: 500; color: var(--mute); margin-top: 6px; letter-spacing: 0; }
+  h2 { font-size: 15pt; margin: 36px 0 12px 0; padding-bottom: 6px; border-bottom: 2px solid var(--accent); letter-spacing: -0.1px; }
+  h3 { font-size: 13pt; margin: 18px 0 8px 0; }
+  p { margin: 6px 0; }
+  code { background: #ede8d9; padding: 1px 6px; border-radius: 3px; font-size: 0.9em; font-family: "JetBrains Mono","Consolas","Liberation Mono",monospace; color: #3a3222; }
+
+  .banner { border: 1px solid var(--warn-bd); background: var(--warn-bg); color: var(--warn-ink); padding: 12px 16px; border-radius: 6px; margin: 18px 0 8px 0; }
+  .banner b { color: var(--warn-ink); }
+  .banner.red { border-color: var(--red-bd); background: var(--red-bg); color: var(--red-ink); }
+  .banner.ok { border-color: var(--ok-bd); background: var(--ok-bg); color: var(--ok-ink); }
+
+  .intro { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
+  .intro p { margin: 6px 0; }
+  .meta { font-size: 13px; color: var(--mute); margin-top: 8px; }
+
+  /* Done summary */
+  .done { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-ink); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+  .done ul { margin: 6px 0 0 20px; padding: 0; }
+  .done li { margin: 3px 0; }
+
+  /* Person cards */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--rule); border-left: 5px solid var(--accent); border-radius: 6px; padding: 14px 16px 12px 16px; }
+  .card h3 { margin: 0 0 2px 0; display: flex; align-items: baseline; gap: 10px; font-size: 14pt; }
+  .card .who { font-weight: 700; }
+  .card .role { font-size: 12.5px; color: var(--mute); margin-bottom: 10px; }
+  .card ul { margin: 8px 0 8px 0; padding: 0 0 0 4px; list-style: none; }
+  .card li { padding: 5px 0 5px 28px; position: relative; line-height: 1.45; }
+  .card li::before { content: "☐"; position: absolute; left: 4px; top: 4px; color: var(--mute); font-size: 15px; }
+  .card li.done::before { content: "☑"; color: var(--p3); }
+  .card li.done { color: var(--mute); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .card li { cursor: pointer; border-radius: 3px; }
+  .card li:hover { background: #f5f0e0; }
+  .card .files { font-size: 12.5px; color: var(--mute); border-top: 1px dashed var(--rule); padding-top: 8px; margin-top: 8px; }
+  .card .files code { font-size: 11.5px; }
+
+  .pri { display: inline-block; font-size: 10.5px; padding: 1px 8px; border-radius: 10px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; vertical-align: middle; }
+  .pri.p1 { background: var(--red-bg); color: var(--p1); border: 1px solid var(--p1); }
+  .pri.p2 { background: var(--warn-bg); color: var(--p2); border: 1px solid var(--p2); }
+  .pri.p3 { background: var(--ok-bg); color: var(--p3); border: 1px solid var(--p3); }
+
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px 0; background: var(--card); }
+  th, td { border: 1px solid var(--rule); padding: 7px 10px; font-size: 13.5px; text-align: left; vertical-align: top; }
+  th { background: #efe9d8; font-weight: 600; }
+  td.fill { color: var(--mute); font-style: italic; }
+
+  .timeline { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 20px; }
+  .timeline ol { margin: 6px 0 0 18px; padding: 0; }
+  .timeline li { margin: 7px 0; padding-left: 4px; }
+  .timeline b { color: var(--accent); }
+
+  .trung { background: var(--info-bg); border: 1px solid var(--info-bd); color: var(--info-ink); border-radius: 8px; padding: 16px 20px; }
+  .trung h3 { margin-top: 0; color: var(--info-ink); }
+  .trung ol { margin: 6px 0 0 20px; padding: 0; }
+  .trung li { margin: 6px 0; }
+
+  .footer { margin-top: 36px; font-size: 12.5px; color: var(--mute); border-top: 1px solid var(--rule); padding-top: 12px; }
+  .footer code { font-size: 11.5px; }
+
+  .reset { background: none; border: 1px solid var(--rule); color: var(--mute); padding: 4px 10px; font-size: 12px; border-radius: 4px; cursor: pointer; }
+  .reset:hover { background: #ede8d9; color: var(--ink); }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .card li:hover { background: none; }
+    .reset { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Phân công hoàn thiện tiểu luận KHMT01
+    <span class="sub">Học phần IT5440 — kỳ 2026.1 · Nhóm KHMT01 · tạo lúc 08/12/2026</span>
+  </h1>
+
+  <div class="intro">
+    <p><b>Mục tiêu:</b> nộp một bộ hồ sơ nhất quán — <b>PDF tiểu luận bản cuối</b> + repo GitHub + slide báo cáo.
+      Bản chuẩn về nội dung đã khóa ở <code>final/PAPER_ReStep_final.md</code>; toàn bộ việc còn lại là <b>hợp nhất PDF</b> và các mục P0 giảng viên yêu cầu.</p>
+    <p><b>Nhắc lại từ Thông báo lần 2 (IT5440):</b> điểm giữa kỳ = điểm tiểu luận + đánh giá đóng góp cá nhân. Thi cuối kỳ closed-book, 3 câu (khoa học + quá trình thực hiện + đạo đức AI). Thi bình thường dự kiến <b>cuối tháng 12 hoặc đầu tháng 1/2027</b>.</p>
+    <p class="meta">Mỗi người hãy <b>tự commit</b> phần mình (để thầy thấy đóng góp cá nhân). Mọi số trong bài phải lấy từ script trong <code>restep_work/</code> hoặc từ <code>final/SUMMARY.md</code>, <b>không gõ tay</b>. AI được dùng hỗ trợ viết, nhưng người phụ trách phải tự đọc lại, kiểm số và viết bằng lời của mình.</p>
+  </div>
+
+  <div class="banner red"><b>Hạn hành chính đã quá:</b> việc <i>tạo + chia sẻ GitHub cho giảng viên + email thông báo</i> phải hoàn thành trước 23h00 28/11/2026 theo Thông báo lần 2. Khánh/Quân xác nhận giúp Trung đã làm chưa — nếu chưa, xử lý <b>ngay trong 24h tới</b> (xem mục "Phần của nhóm trưởng Trung").</div>
+
+  <div class="done">
+    <b>Đã xong trong phiên 08/12/2026</b> (đã push lên <code>main</code> — commit <code>c65e96c</code>). Các bạn không cần làm lại:
+    <ul>
+      <li>Khoảng tin cậy <b>bootstrap theo cụm dự án</b> cho mọi so sánh chính (script <code>restep_work/cluster_bootstrap.py</code>, báo cáo ở <code>restep_work/reports/CLUSTER_BOOTSTRAP.md</code>); hợp nhất vào bài báo bản cuối §8.3, §9.8 (Bảng 11b), §11.4, §12.</li>
+      <li>Đổi tiêu đề bản cuối: bỏ "nhân quả" → "<b>hoán đổi có đối chứng</b>" (giảng viên yêu cầu ở Tiêu chí 3).</li>
+      <li>Xóa <b>đường dẫn tuyệt đối</b> <code>/mnt/scratch/...</code> khỏi 20 tệp đã commit (JSON vẫn hợp lệ, line-counts không đổi, stats tái lập trùng khớp).</li>
+      <li>Dựng cấu trúc kho theo thông báo: <code>Reference/</code> · <code>Code/</code> · <code>Paper/</code> (có <code>Paper/en/</code> bản tiếng Anh LaTeX) · <code>Presentation/</code>. Mỗi thư mục có README.</li>
+      <li>Điền nhóm <b>KHMT01</b> + 7 thành viên vào bìa <code>tieuluan.html</code> và <code>Paper/en/main.tex</code> (còn ô MSHV + tên giảng viên — xem bảng dưới).</li>
+      <li>Bản thảo tiếng Anh LaTeX cho arXiv/hội nghị ở <code>Paper/en/main.tex</code> + <code>refs.bib</code> (54 tài liệu) — build bằng <code>xelatex</code>.</li>
+      <li>Tài liệu minh bạch dữ liệu: <code>final/DATA_AVAILABILITY.md</code> (lượt chạy nào trong repo, lượt nào còn ngoài) và checklist <code>final/CHECKLIST_NOP.md</code>.</li>
+    </ul>
+  </div>
+
+  <div class="banner"><b>Mẹo dùng trang này:</b> click vào từng dòng việc để <b>tick ☐→☑</b> (lưu vào trình duyệt của bạn). Khi làm xong, chụp màn hình gửi group hoặc <code>Ctrl+P</code> để in ra.</div>
+
+  <h2>1. Thu thập MSHV và tên giảng viên</h2>
+  <p>Mỗi người tự điền MSHV của mình vào bảng dưới, rồi báo Khánh (hoặc người nhận nhiệm vụ xuất PDF) để chèn vào bìa. Ai gặp giảng viên gần nhất xin xác nhận họ tên đầy đủ.</p>
+  <table>
+    <tr><th style="width:28%">Thành viên</th><th style="width:20%">Vai trò</th><th>MSHV (tự điền)</th></tr>
+    <tr><td>Nguyễn Nho Trung</td><td>Nhóm trưởng</td><td class="fill">[Trung điền MSHV]</td></tr>
+    <tr><td>Nguyễn Nho Dũng</td><td>Thành viên</td><td class="fill">[Dũng điền MSHV]</td></tr>
+    <tr><td>Lê Đình Quân</td><td>Thành viên</td><td class="fill">[Quân điền MSHV]</td></tr>
+    <tr><td>Dương Tiến Đạt</td><td>Thành viên</td><td class="fill">[Đạt điền MSHV]</td></tr>
+    <tr><td>Nguyễn Thu Tươi</td><td>Thành viên</td><td class="fill">[Tươi điền MSHV]</td></tr>
+    <tr><td>Nguyễn Phúc Nguyên</td><td>Thành viên</td><td class="fill">[Nguyên điền MSHV]</td></tr>
+    <tr><td>Phạm Duy Khánh</td><td>Thành viên</td><td class="fill">[Khánh điền MSHV]</td></tr>
+    <tr><td colspan="2"><b>Giảng viên hướng dẫn</b></td><td class="fill">[Người gặp thầy trước điền họ tên đầy đủ]</td></tr>
+  </table>
+
+  <h2>2. Phân công cho 6 thành viên (không tính Trung)</h2>
+  <p class="meta">Mỗi dòng việc có một <span class="pri p1">P0</span> (bắt buộc trước nộp), <span class="pri p2">P1</span> (nên có), <span class="pri p3">P2</span> (điểm cộng). Click để tick khi xong.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3><span class="who">Nguyễn Nho Dũng</span></h3>
+      <div class="role">Chủ trì Chương 2 + Chương 3 (công trình liên quan), danh mục tài liệu, thư mục <code>Reference/</code></div>
+      <ul>
+        <li><span class="pri p1">P0</span> Đồng bộ <b>danh mục tham khảo trong <code>tieuluan.html</code></b> từ 10 lên 54 tài liệu theo <code>final/PAPER_ReStep_final.md</code> (giữ nguyên định dạng citation, cập nhật số [n] trong thân bài).</li>
+        <li><span class="pri p1">P0</span> Điền số thật <b>N1…N5</b> vào sơ đồ PRISMA trong <code>Reference/README.md</code> (lấy từ nhật ký tìm kiếm ACM/IEEE/Scopus/arXiv của chính Dũng — không gõ ước lượng).</li>
+        <li><span class="pri p2">P1</span> Đọc toàn văn và <b>xác minh</b> 4–5 bài 2026 thầy gợi ý (REFINE, RefactorAssist, FrontierRefactor, SWE-Bench ProMax, "Foundation Models as Oracles for Refactoring Correctness Detection") — chỉ thêm vào danh mục khi có bản thật, cập nhật cả <code>Paper/en/refs.bib</code>.</li>
+        <li><span class="pri p2">P1</span> Đưa file PDF các tài liệu đã tải về <code>Reference/pdf/</code> (bỏ qua các bài có bản quyền).</li>
+        <li><span class="pri p3">P2</span> Thêm mảng "phương pháp luận đánh giá benchmark" (BetterBench, ABC checklist) nếu tìm được bản thật.</li>
+      </ul>
+      <div class="files">File liên quan: <code>tieuluan_src/tieuluan.html</code> · <code>Reference/README.md</code> · <code>final/PAPER_ReStep_final.md</code> § Tài liệu tham khảo · <code>Paper/en/refs.bib</code></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="who">Lê Đình Quân</span></h3>
+      <div class="role">Chủ trì Chương 4 (kiểm toán oracle) + Chương 5 Thảo luận + <b>liên hệ ngoài</b></div>
+      <ul>
+        <li><span class="pri p1">P0</span> <b>Soạn email cho tác giả SWE-Refactor</b> (Yisen Xu — Concordia Univ.): giọng xây dựng, hỏi lệnh Maven thực tế đã dùng (nhất là guava); gửi đường dẫn repo và bài báo bản cuối; mời phản hồi. Gửi draft vào group để Trung bấm Send từ hộp thư Trung.</li>
+        <li><span class="pri p1">P0</span> <b>Soạn email gửi giảng viên</b> (2 địa chỉ ghi trong <code>ThongbaoLan2.IT5440.20261.pdf</code> mục I.2; CC cả nhóm): báo cáo đã tạo + chia sẻ kho GitHub (link + commit cuối). Gửi draft cho Trung bấm Send (xem mục "Trung").</li>
+        <li><span class="pri p1">P0</span> Rà <b>giọng văn Mục 10</b> (Thảo luận và Khuyến nghị) của bài báo — đảm bảo mang tính xây dựng, không gay gắt, vì bài phê bình chính benchmark đang trong vòng phản biện.</li>
+        <li><span class="pri p2">P1</span> Tách RQ1 trong bài thành <i>tái lập</i> và <i>tính hợp lệ cấu trúc</i>, viết ngắn một đoạn chuyển ý cho rõ.</li>
+      </ul>
+      <div class="files">File liên quan: <code>final/PAPER_ReStep_final.md</code> § Mục 4 + Mục 10 · <code>Paper/EMAIL_DRAFTS.md</code> <i>(tạo mới để Trung dán vào Gmail)</i></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="who">Dương Tiến Đạt</span></h3>
+      <div class="role">Chủ trì Chương 3 (phương pháp) + <b>pipeline xuất PDF</b></div>
+      <ul>
+        <li><span class="pri p1">P0</span> Viết <b>một script duy nhất</b> (<code>restep_work/make_tables.py</code> hoặc Makefile) sinh ra TẤT cả bảng/hình trong bài từ <code>restep_work/runs/*/results.jsonl</code>. Mục tiêu: không còn số nào gõ tay, mọi số trùng với <code>final/SUMMARY.md</code>.</li>
+        <li><span class="pri p1">P0</span> <b>Xuất PDF tiểu luận cuối</b> bằng WeasyPrint từ <code>tieuluan_src/tieuluan.html</code> (sau khi Nguyên hợp nhất số, Dũng cập nhật danh mục) → lưu vào <code>Paper/TieuLuan_ReStep_IT5440_v2.pdf</code>. Lệnh: <code>weasyprint tieuluan_src/tieuluan.html Paper/TieuLuan_ReStep_IT5440_v2.pdf</code>.</li>
+        <li><span class="pri p1">P0</span> Xóa/đánh dấu lỗi thời file <code>tieuluan_src/</code> cũ (<code>PAPER_ReStep_v4_draft.md</code> root, <code>TieuLuan_ReStep_IT5440.pdf</code> cũ nếu còn) — để thầy không chấm nhầm bản cũ.</li>
+        <li><span class="pri p2">P1</span> Rà lại Δexec trong bài: mọi chỗ dùng phải là <b>C − Acand (+23,3)</b> chứ không phải C − A (+36,8).</li>
+      </ul>
+      <div class="files">File liên quan: <code>tieuluan_src/tieuluan.html</code> · <code>restep_work/summarize.py</code> · <code>final/PAPER_ReStep_final.md</code> · <code>Paper/</code></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="who">Nguyễn Thu Tươi</span></h3>
+      <div class="role">Chủ trì Chương 5 § Aligned Success + <b>đọc tay (rater 1)</b></div>
+      <ul>
+        <li><span class="pri p1">P0</span> Cùng Nguyên: <b>đọc tay độc lập</b> theo giao thức <code>final/MANUAL_REVIEW.md</code>. Mỗi người chấm riêng, KHÔNG xem kết quả của nhau. Mẫu: các bài "thành công nhưng khác developer" của ReStep (trước tiên trên guava, sau đó ngoài guava).</li>
+        <li><span class="pri p1">P0</span> Sau khi cả hai chấm xong: <b>tính hệ số Cohen's κ</b> giữa 2 rater. Báo cáo κ và tỉ lệ đồng thuận vào Mục 9.3 của bài báo.</li>
+        <li><span class="pri p2">P1</span> Viết 1 đoạn ngắn trong Mục 9.3: lời giải "thành công nhưng khác developer" phần lớn là <i>chấp nhận được / kém hơn / sai</i>?</li>
+      </ul>
+      <div class="files">File liên quan: <code>final/MANUAL_REVIEW.md</code> · <code>experiments/manual_review_app.html</code> (công cụ chấm) · <code>final/PAPER_ReStep_final.md</code> § 9.3</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="who">Nguyễn Phúc Nguyên</span></h3>
+      <div class="role">Chủ trì Chương 5 § kết quả chính + <b>hợp nhất số trong <code>tieuluan.html</code></b></div>
+      <ul>
+        <li><span class="pri p1">P0</span> <b>Hợp nhất phần thân <code>tieuluan.html</code></b> về bộ số bản cuối 25/11. Danh sách chính xác từng số cần đổi ở <code>final/CHECKLIST_NOP.md</code> mục C. Gồm: P1 47,3% → <b>49,2% (535/1.088)</b>; Δexec +36,8 → <b>+23,3 (C−Acand)</b>; +14,7/+11,0 → <b>+14,6/+10,9</b>; guava "170/276" → <b>"151/169 bài C thắng A là guava; ngoài guava BoN hơn ReStep"</b>; AS: ReStep lên bộ số <b>19,6% / 20–39%</b>.</li>
+        <li><span class="pri p1">P0</span> Cùng Tươi: <b>đọc tay độc lập</b> (rater 2) — không thảo luận với Tươi trước khi chấm xong. Xem giao thức <code>final/MANUAL_REVIEW.md</code>.</li>
+        <li><span class="pri p1">P0</span> Kiểm chéo mọi số trong Chương 5 sau khi hợp nhất khớp với <code>final/SUMMARY.md</code>.</li>
+        <li><span class="pri p2">P1</span> Nhúng <b>Bảng 11b (CI theo cụm)</b> từ bài báo vào Chương 5 của <code>tieuluan.html</code> (đã có sẵn trong <code>final/PAPER_ReStep_final.md</code> § 9.8).</li>
+      </ul>
+      <div class="files">File liên quan: <code>tieuluan_src/tieuluan.html</code> · <code>final/CHECKLIST_NOP.md</code> mục C · <code>final/SUMMARY.md</code> · <code>restep_work/reports/CLUSTER_BOOTSTRAP.md</code></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="who">Phạm Duy Khánh</span></h3>
+      <div class="role">Chủ trì Chương 5 § 9.12 (KB11 — 3 model) + <b>khôi phục dữ liệu</b></div>
+      <ul>
+        <li><span class="pri p1">P0</span> <b>Khôi phục dữ liệu per-instance</b> của 3 model KB11 từ máy thuê về repo: thư mục <code>runs/kb7_qwen7b_move</code>, <code>runs/kb7_qwen7b_full</code>, tương tự cho <code>kb7_gpt4o_*</code> và <code>kb7_o3mini_*</code>. Chi tiết ở <code>final/DATA_AVAILABILITY.md</code>. Khi có, chạy <code>python3 restep_work/kb7_table.py</code> và kiểm số khớp Bảng 13 trong bài.</li>
+        <li><span class="pri p2">P1</span> Khôi phục các lượt độ vững (nếu có): <code>runs/extract_v5</code>, <code>runs/fair_noRM_*</code>, <code>runs/fmt_*</code>, <code>runs/pilot_extended</code>. Chạy lại <code>summarize.py</code> xác nhận trùng <code>final/SUMMARY.md</code>.</li>
+        <li><span class="pri p2">P1</span> Tạo <b>DOI Zenodo</b> cho mã + dữ liệu (dùng chính account GitHub cá nhân, link vào Zenodo). Điền DOI vào Phụ lục B của bài báo.</li>
+        <li><span class="pri p2">P1</span> Lưu ý: tên file đã đổi <code>restep_work/kb7_projection.json</code> → <code>restep_work/kb7_results.json</code>. Rà slide tiến độ lần 3 nếu còn tham chiếu tên cũ.</li>
+      </ul>
+      <div class="files">File liên quan: <code>final/DATA_AVAILABILITY.md</code> · <code>restep_work/kb7_table.py</code> · <code>restep_work/run_kb7_models.sh</code> · <code>final/PAPER_ReStep_final.md</code> § 9.12</div>
+    </div>
+
+  </div>
+
+  <h2>3. Lộ trình đề xuất</h2>
+  <div class="timeline">
+    <ol>
+      <li><b>Tuần 08–14/12</b>: Dũng làm xong danh mục tham khảo + PRISMA; Nguyên hợp nhất số <code>tieuluan.html</code>; Tươi + Nguyên chấm độc lập (song song, không chờ nhau). Khánh bắt đầu khôi phục dữ liệu KB11.</li>
+      <li><b>Tuần 15–21/12</b>: Đạt chạy script sinh bảng + xuất PDF nháp đầu tiên; Quân rà Mục 10 và soạn 2 email draft. Tươi + Nguyên công bố κ, cập nhật Mục 9.3.</li>
+      <li><b>Tuần 22–28/12</b>: Khánh hoàn tất DOI Zenodo. Đạt xuất PDF bản chính thức (sau khi hợp nhất mọi sửa đổi). Cả nhóm rà một vòng cuối.</li>
+      <li><b>Hạn cuối (trước ngày thi)</b>: Trung bấm Settings share GitHub (nếu chưa) + gửi 2 email đã soạn + approve PDF cuối. Đạt commit PDF cuối vào <code>Paper/</code> và push <code>main</code>.</li>
+    </ol>
+  </div>
+
+  <h2>4. Phần của nhóm trưởng Trung — chỉ còn vài phút click</h2>
+  <div class="trung">
+    <h3>Chỉ 3 việc không ai thay được (ước ~10 phút)</h3>
+    <ol>
+      <li><b>GitHub Settings → Collaborators</b>: vào <code>https://github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code/settings/access</code>, thêm quyền <b>đọc</b> cho <b>2 email của giảng viên</b> (ghi trong <code>ThongbaoLan2.IT5440.20261.pdf</code> mục I.2). <i>(Nếu đã làm từ tháng 11 thì bỏ qua.)</i></li>
+      <li><b>Bấm Send cho 2 email</b> Quân chuẩn bị sẵn (dán từ <code>Paper/EMAIL_DRAFTS.md</code> vào Gmail):
+        <ul>
+          <li>Email cho giảng viên (2 địa chỉ trong <code>ThongbaoLan2.IT5440.20261.pdf</code> mục I.2; CC cả nhóm): thông báo đã tạo/chia sẻ kho và link commit cuối.</li>
+          <li>Email cho tác giả SWE-Refactor: hỏi lệnh build thực tế, gửi link bài báo bản cuối.</li>
+        </ul>
+      </li>
+      <li><b>Approve PDF cuối</b> Đạt xuất: mở <code>Paper/TieuLuan_ReStep_IT5440_v2.pdf</code>, xem trang bìa + 2–3 trang mẫu, OK thì cho Đạt commit & push.</li>
+    </ol>
+    <p class="meta">MSHV + họ tên giảng viên: Trung nhớ gửi MSHV của mình vào bảng ở Mục 1, và xin tên giảng viên nếu người gặp thầy trước chưa điền.</p>
+  </div>
+
+  <h2>5. Hướng dẫn kỹ thuật ngắn</h2>
+  <table>
+    <tr><th style="width:30%">Việc</th><th>Lệnh / cách làm</th></tr>
+    <tr><td>Clone repo và cài môi trường</td><td><code>git clone git@github.com:NguyenNhoTrung/phan_tich_chuong_trinh_code.git</code> → đọc <code>RUNBOOK.md</code> mục 0</td></tr>
+    <tr><td>Chạy lại thống kê theo cụm (không cần build Java)</td><td><code>python3 restep_work/cluster_bootstrap.py</code> (chỉ thư viện chuẩn)</td></tr>
+    <tr><td>Chạy <code>summarize.py</code> (cần scipy)</td><td>Tạo venv theo RUNBOOK mục 0, sau đó <code>python -m scripts</code> — xem <code>final/SUMMARY.md</code> là đầu ra tham chiếu</td></tr>
+    <tr><td>Xuất PDF tiểu luận từ HTML</td><td><code>pip install weasyprint</code> → <code>weasyprint tieuluan_src/tieuluan.html Paper/TieuLuan_ReStep_IT5440_v2.pdf</code></td></tr>
+    <tr><td>Build bản tiếng Anh</td><td><code>cd Paper/en && latexmk -xelatex main.tex</code> (cần TeXLive có XeLaTeX)</td></tr>
+    <tr><td>Commit riêng cá nhân</td><td><code>git add &lt;file của bạn&gt; && git commit -m "Tên: mô tả"</code> — tên trong commit giúp thầy đánh giá đóng góp cá nhân</td></tr>
+  </table>
+
+  <h2>6. Checklist của giảng viên — còn gì chưa tick</h2>
+  <ul>
+    <li><span class="pri p1">P0</span> Một phiên bản duy nhất (PDF, bài báo, slide cùng bộ số): <b>chờ Nguyên + Đạt</b>.</li>
+    <li><span class="pri p1">P0</span> Bìa có tên nhóm, thành viên, MSHV, giảng viên: <b>đã có nhóm + 7 tên; chờ MSHV + tên thầy</b>.</li>
+    <li><span class="pri p1">P0</span> Mọi số sinh từ script: <b>chờ Đạt</b>.</li>
+    <li>✅ CI theo cụm dự án cạnh McNemar — <b>đã xong trong phiên 08/12</b>.</li>
+    <li>✅ "Nhân quả" → "hiệu can thiệp"; Δexec = C − Acand — <b>đã xong</b> trong bài báo bản cuối (Đạt rà lại trong <code>tieuluan.html</code>).</li>
+    <li><span class="pri p2">P1</span> ≥ 2 model (KB11): <b>đã có 3 model thật, chờ Khánh khôi phục dữ liệu per-instance</b>.</li>
+    <li><span class="pri p1">P0</span> Đọc tay κ: <b>chờ Tươi + Nguyên</b>.</li>
+    <li>✅ Xóa đường dẫn tuyệt đối — <b>đã xong</b>.</li>
+    <li><span class="pri p1">P0</span> Quy trình tìm tài liệu + bổ sung công trình 2026: <b>chờ Dũng</b>.</li>
+    <li><span class="pri p1">P0</span> Đã liên hệ tác giả SWE-Refactor: <b>chờ Quân soạn + Trung bấm Send</b>.</li>
+    <li>✅ Khai báo công cụ AI — <b>đã có trong lời cam kết</b>.</li>
+  </ul>
+
+  <div class="toolbar">
+    <div class="footer" style="margin:0;padding:0;border:none;">
+      <b>File quan trọng:</b> <code>final/PAPER_ReStep_final.md</code> · <code>final/CHECKLIST_NOP.md</code> · <code>final/DATA_AVAILABILITY.md</code> · <code>RUNBOOK.md</code> · <code>Paper/PHAN_CONG_BAO_CAO.md</code>
+    </div>
+    <button class="reset" onclick="if(confirm('Bỏ tick tất cả việc? (chỉ trên trình duyệt này)')) { localStorage.removeItem('khmt01_ticks'); location.reload(); }">Reset ticks</button>
+  </div>
+
+  <div class="footer">
+    Trang này tự lưu trạng thái tick trên <i>trình duyệt của mỗi người</i> (không đồng bộ qua repo). Để báo cáo tiến độ, chụp màn hình trang gửi group, hoặc <code>Ctrl/Cmd+P</code> → "Save as PDF".
+    <br>Tạo 08/12/2026. Mọi nội dung lấy từ <code>DanhGia_NhomKHMT01_ReStep.docx</code>, <code>ThongbaoLan2.IT5440.20261.pdf</code>, <code>final/CHECKLIST_NOP.md</code>.
+  </div>
+
+</div>
+
+<script>
+  // Persist checkbox state per <li> text, scoped to this document.
+  (function(){
+    const KEY = 'khmt01_ticks';
+    const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+    document.querySelectorAll('.card li').forEach((li, i) => {
+      const id = 'li_' + i;
+      if (state[id]) li.classList.add('done');
+      li.addEventListener('click', () => {
+        li.classList.toggle('done');
+        state[id] = li.classList.contains('done');
+        localStorage.setItem(KEY, JSON.stringify(state));
+      });
+    });
+  })();
+</script>
+</body>
+</html>
