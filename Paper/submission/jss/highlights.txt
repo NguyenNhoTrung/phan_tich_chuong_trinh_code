@@ -1,0 +1,5 @@
+Simple prompting scores 116 of 1,099 items (10.6%) under SWE-Refactor's own gate.
+The developer's own commit passes the benchmark gate in only 49.2% of items.
+The output contract cannot express the developer's decision in 74% of Move items.
+With the same candidates, an engine writer lifts Move success from 18.1% to 41.5%.
+Only 20-39% of successful solutions also match the developer's decision.

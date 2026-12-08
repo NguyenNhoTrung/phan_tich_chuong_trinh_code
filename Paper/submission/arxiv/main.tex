@@ -1,0 +1,56 @@
+% arXiv preprint (cs.SE). Compile with pdfLaTeX: arXiv detects pdfLaTeX automatically;
+% XeLaTeX support is not documented, so this file avoids fontspec.
+%   python3 ../sync_from_draft.py arxiv && latexmk -pdf main.tex
+% arXiv format rules (info.arxiv.org/help/policies/format_requirements.html):
+% 10-14 pt, single spacing, margins >= 1 inch, no line numbers, no watermarks, no margin notes.
+\documentclass[11pt]{article}
+
+\usepackage[T5]{fontenc}          % Vietnamese diacritics under pdfLaTeX (vntex)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\pp}{\,pp}
+\newcommand{\pval}[1]{\textit{p}\,{=}\,#1}
+
+% ICSME 2027 requires the arXiv title to differ from the title submitted for review.
+\title{Decision or Execution? A Controlled Swap Study and Oracle Audit\\
+of LLM-Based Refactoring on SWE-Refactor}
+
+% arXiv: no "et al.", list every author. Affiliation only, no course code
+% (arXiv moderation may decline course projects).
+\author{Nguyễn Nho Trung \and Nguyễn Nho Dũng \and Lê Đình Quân \and Dương Tiến Đạt \and
+Nguyễn Thu Tươi \and Nguyễn Phúc Nguyên \and Phạm Duy Khánh\\[4pt]
+Hanoi University of Science and Technology, Hanoi, Vietnam}
+\date{December 2026}   % arXiv advises against \today
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\input{body}
+
+\section*{Data Availability}
+% arXiv: links to code or data must resolve to a public repository.
+Code, per-instance records and the pre-registration are archived at
+Zenodo: \url{https://doi.org/10.5281/zenodo.XXXXXXX} (DOI to be minted before upload).
+
+\section*{Use of Generative AI}
+% arXiv requires reporting significant use of text-to-text generative AI.
+% State which tool, for which parts, and that the authors checked the output.
+Write here which AI tools were used, in which sections, and how the output was checked.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}}
+
+\end{document}
