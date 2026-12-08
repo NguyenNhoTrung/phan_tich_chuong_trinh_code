@@ -1,0 +1,317 @@
+% ReStep / SWE-Refactor oracle audit -- English draft (arXiv / SE conference).
+% COMPILE WITH XeLaTeX (handles Vietnamese author names):
+%   latexmk -xelatex main.tex      (or:  xelatex main; bibtex main; xelatex main; xelatex main)
+% This is a WORKING DRAFT translated from final/PAPER_ReStep_final.md (the canonical VN version).
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{fontspec}
+\usepackage{geometry}
+\geometry{a4paper,margin=2cm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\setlength{\parindent}{1em}
+\newcommand{\pp}{\,pp}   % percentage points
+\newcommand{\pval}[1]{\textit{p}\,{=}\,#1}
+
+\title{\textbf{Decision or Execution? A Controlled Swap Study and\\ Oracle Audit of LLM-Based Refactoring on SWE-Refactor}}
+\author{Nguyễn Nho Trung \quad Nguyễn Nho Dũng \quad Lê Đình Quân \quad Dương Tiến Đạt\\
+Nguyễn Thu Tươi \quad Nguyễn Phúc Nguyên \quad Phạm Duy Khánh\\[2pt]
+\normalsize Group KHMT01 --- Course IT5440, Semester 2026.1\\
+\normalsize Advisor: \textit{[advisor name --- to fill]} \quad Student IDs: \textit{[to fill]}}
+\date{Draft, December 2026 (based on the final version dated 25 Nov 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent LLM refactoring benchmarks typically call a solution ``successful'' when a
+refactoring detector confirms the requested operation and the project still builds and
+passes tests. We test the assumption behind this scoring on SWE-Refactor~\cite{ref1}, a
+benchmark of 1{,}099 method-level refactorings from 18 Java projects. We rebuild the
+grading harness as described in the original paper (RefactoringMiner + build + test) and
+ask three questions: what the oracle accepts, whether LLMs fail at \emph{deciding} or at
+\emph{executing}, and whether ``successful'' solutions match the developer's decision. All
+numbers are measured by our harness on outputs we generate ourselves; the experiment plan
+was \emph{pre-registered} and every post-lock change is logged with its reason and bias
+direction.
+\textbf{(1) Oracle audit (main contribution).} Replayed simple prompting with
+gpt-4o-mini scores \textbf{116/1{,}099 (10.6\%)} under the benchmark's build+test gate.
+Three oracle defects: the output contract cannot represent the developer's decision in
+\textbf{317/431 Move items (74\%)}; the developer's own commit passes the gate in only
+\textbf{535/1{,}088 = 49.2\%} of items (Wilson 95\%: 46.2--52.1\%); and the build command
+for guava (300 items) carries \texttt{-DskipTests}, so for 27\% of the benchmark ``passes
+tests'' means only ``compiles''. Only \textbf{271 items} are both developer-passable and
+actually test-run.
+\textbf{(2) Swap experiment.} On Move, with the identical candidate list, replacing the
+LLM writer by a deterministic engine raises success from 18.1\% to 41.5\%
+($+116/{-}16$, \pval{<}1e{-}4); this holds without RefactoringMiner in the loop
+($+22.1\pp$). On Extract, giving the LLM the correct snippet nearly doubles success
+(B 33.1\% vs.\ A 19.1\%), while an Extract engine does \emph{not} help: on Extract the
+\emph{decision} is the bottleneck.
+\textbf{(3) ReStep} (LLM decides, engine executes, step-wise checks) reaches
+\textbf{276/1{,}099}, beating simple prompting by $+14.6\pp$, but \textbf{151/169 of its
+wins are in guava}; excluding guava it beats simple prompting by only $+1.9\pp$ and
+\emph{Best-of-N beats it}. Under project-cluster bootstrap, the full-set advantage over
+Best-of-N is no longer significant.
+\textbf{(4) Oracle gaming.} Aligned Success (success \emph{and} agreement with the
+developer's decision) is only 20--39\% of successes; ReStep is lowest (19.6\%). When the
+contract is relaxed so the developer's decision is representable, executing it rises from
+6.3\% to 50.0\%; ReStep and the heuristic tie on official success but ReStep's Aligned
+Success is $3\times$ higher. The benchmark's official metric measures \emph{contract-fit
+and compilation} more than \emph{correct} refactoring; we propose four fixes and a
+271-item verifiable subset.
+
+\smallskip
+\noindent\textbf{Keywords:} automated refactoring, large language models, Move Method,
+oracle validity, counterfactual failure attribution, benchmark evaluation, pre-registration.
+\end{abstract}
+
+\section{Introduction}
+Refactoring --- changing code structure without changing behavior --- is among the tasks
+LLMs and coding agents are given most. An empirical study of agent pull requests reports
+51{,}412 refactorings, but most are low-level (renames, type changes) rather than design
+refactorings such as Move Method~\cite{ref38,ref39}. Structural refactorings, which require
+choosing \emph{where} a method goes and rewriting call sites, remain hard.
+
+To measure progress, the community built benchmarks with execution oracles:
+RefactorBench~\cite{ref12}, CodeTaste~\cite{ref11}, and SWE-Refactor~\cite{ref1}.
+SWE-Refactor has 1{,}099 ``pure'' method-level refactorings from 18 Java projects and
+counts an output successful when it compiles, passes tests, \emph{and} RefactoringMiner
+confirms the requested type~\cite{ref1}. The implicit assumption is that \emph{passing the
+gate} means \emph{correct refactoring}. This is suspect on three grounds with independent
+evidence: test oracles over-count success~\cite{ref14,ref15,ref19,ref20}; tests are weak at
+certifying behavior preservation for refactoring (differential fuzzing finds 21.65\% of
+non-equivalent refactorings still pass existing tests~\cite{ref10}); and oracles can even
+\emph{reject correct} solutions~\cite{ref18,ref21}.
+
+\textbf{Research questions.} Given a failing Move Method, did the LLM \emph{choose} the
+wrong target or \emph{write} the code wrong? Prior work answers via manual/LLM-judge
+attribution (unreliable: 14.2\% step accuracy on Who\&When~\cite{ref30}) or via
+architectural assumption (tool-use pipelines~\cite{ref4,ref6,ref3} that do not measure the
+split's contribution). We measure it directly with a counterfactual swap: on the same
+instance we swap the decider (LLM $\leftrightarrow$ developer) and the executor
+(LLM $\leftrightarrow$ deterministic engine), plus a no-LLM heuristic arm. We address
+RQ1 (what the oracle accepts/rejects), RQ2 (decision/execution attribution), RQ3 (ReStep
+vs.\ equal-budget baselines), RQ4 (how many successes match developers) and RQ5 (cost).
+
+\textbf{Contributions.} \emph{C0 (main):} an oracle audit measuring contract
+representability, developer pass-rate on all 1{,}099 items, and the true scope of the test
+gate, yielding a 271-item verifiable subset. \emph{C1:} a factorial swap attribution with
+five arms for both Move and Extract. \emph{C2:} ReStep as a \emph{measuring instrument}
+(LLM ranks, engine executes) with fair baselines --- identical candidates (Acand),
+compiler-feedback loop (CFL) and Best-of-N (BoN) at equal call/verification budget.
+\emph{C3:} Aligned Success, a metric combining the official gate with developer-decision
+agreement. The study is pre-registered (H1--H5, rejection criteria, metrics locked and
+sha256-hashed before any LLM run), every change logged with bias direction, all comparisons
+paired (exact McNemar + Holm), and per-instance records are released.
+
+\section{Background: SWE-Refactor}
+SWE-Refactor mines refactoring commits with RefactoringMiner, filters to pure method-level
+refactorings with PurityChecker, and keeps only items whose refactored code is covered by
+some test~\cite{ref1}. The 1{,}099 instances comprise Extract Method 441, Move Method 410,
+Extract-and-Move 142, Inline 71, Move-and-Rename 21, Move-and-Inline 14. Move-flavored
+types are more than half the benchmark. The distribution is skewed: \textbf{guava alone has
+300 items} (250/410 Move Method, 220/317 same-file Move), and the benchmark's build command
+for all 300 carries \texttt{-DskipTests}. For Move, the prompt's \emph{static-delegate}
+output contract requires a target file path, the moved method as \texttt{public static},
+and a delegating original; the harness \textbf{rejects a target equal to the source file}.
+
+\section{Related Work}
+We organize related work into six themes (details in the VN version). \emph{Benchmark /
+oracle validity:} most work measures \emph{false positives} (wrong solutions
+accepted)~\cite{ref14,ref15,ref16,ref17,ref19,ref20,ref21}; SWE-bench Verified's
+``tests filter out valid solutions'' criterion~\cite{ref18} and CodeTaste's admission that
+one human choice does not cover all valid decisions~\cite{ref11} are closest to our
+false-negative and representability measures. \emph{LLM refactoring:} from simple
+prompting~\cite{ref36,ref37} and tool-guided prompting~\cite{ref35} to multi-agent repair
+loops~\cite{ref34}; MANTRA is our closest setup (same model, Java, six types, same
+gate)~\cite{ref2}, reaching 582/703 but mostly via the review/repair loop. \emph{LLM
+decides, tool executes:} EM-Assist~\cite{ref4}, MM-assist~\cite{ref6} and
+CoRenameAgent~\cite{ref7} --- MM-assist is the direct precedent for our
+``precondition-filtered candidates + LLM ranking'' recipe; unlike them we \emph{measure}
+the split by swapping both sides. \emph{Failure attribution:}
+oracle-retrieval~\cite{ref24}, Who\&When~\cite{ref30}, counterfactual replay in
+AgenTracer~\cite{ref31}; our swap is a factorial, interventional variant at the
+\emph{stage} level. \emph{Behavior preservation / agreement:} tests miss $\sim$1/5
+non-equivalent refactorings~\cite{ref10}; MANTRA reports only 18\% of successes match the
+developer exactly~\cite{ref2}; Aligned Success extends this to all arms. \emph{Move Method
+recommendation:} JMove~\cite{ref47}, Methodbook~\cite{ref49}, feTruth~\cite{ref52},
+HMove~\cite{ref53}, MM-assist~\cite{ref6}.
+
+\section{Oracle Audit (RQ1)}
+Our harness replays the published grading code: assemble output at the pre-refactor commit,
+require RefactoringMiner~3.0.10 to detect the correct type, then build+test with the
+benchmark's \texttt{compileCommand} and locked JDK. Infrastructure errors (six log
+patterns) are retried $\le 3\times$; real compile/Checkstyle failures always count as
+failures.
+
+\textbf{(4.2) Contract cannot represent the developer.} In \textbf{317/431 Move items
+(74\%)} the developer moves the method to a type \emph{in the same file}; the
+static-delegate contract forbids source=target, so under the original contract no method
+can match the developer. On those items, simple prompting picks the source file as target
+in 173 cases and is rejected at the structural tier. The developer's target is in the
+valid candidate set for only 67/431 items (15.5\%) --- the ceiling of any
+candidate-selecting arm.
+
+\textbf{(4.3) Developer solutions through the gate (P1).} Running the developer's own
+commit through the full gate (3 builds each) passes in only \textbf{535/1{,}088 = 49.2\%}
+(Wilson 46.2--52.1\%). Strikingly, same-file Move (which the contract forbids) passes 75\%
+when the real commit is run, while cross-file Move --- the only representable Move group ---
+passes lowest at 12\%.
+
+\textbf{(4.4) guava does not run tests.} All 300 guava items skip tests, so for 27\% of the
+benchmark the gate is ``RefactoringMiner + compile''. Combining 4.3 and 4.4, the
+\textbf{verifiable subset} (developer-passable \emph{and} tests actually run) is only
+\textbf{271 items} (222 Extract, 19 Inline, 21 Move, 4 Move-and-Rename, 5 Extract-and-Move).
+
+\textbf{Reproduction vs.\ published numbers.} Our replayed simple prompt scores 116/1{,}099
+vs.\ 438 reported~\cite{ref1}; we do \emph{not} treat this as a like-for-like comparison
+(Gradle projects are built with \texttt{-x test} in the published code; we reconstruct
+prompts for $\sim$28\% of items), so all comparisons in this paper are \emph{paired,
+same-gate, same-model} between arms we run.
+
+\section{Swap Design (RQ2) and ReStep}
+A solution has a \emph{decider} (target class / extracted snippet) and an \emph{executor}
+(who writes the code). Swapping each role on the same instance attributes success without
+manual labeling. Arms: \textbf{A} LLM decides+writes (simple prompt); \textbf{Acand} LLM
+decides+writes but given the same candidate list as C; \textbf{B} developer decides, LLM
+writes; \textbf{C} LLM decides (ranks), engine writes (= ReStep); \textbf{D} developer
+decides, engine writes; \textbf{Z} heuristic decides, engine writes (no LLM). B and D use
+the answer and are diagnostic only. Fair baselines at equal budget: \textbf{CFL} ($\le 3$
+compiler-feedback rounds) and \textbf{BoN} ($\le 3$ samples). The clean execution effect is
+$\Delta_\text{exec} = S(\text{C}) - S(\text{Acand})$ (same information, different writer),
+\emph{not} $S(\text{C})-S(\text{A})$.
+
+\section{Aligned Success}
+Aligned Success (AS) requires \emph{both} the official gate \emph{and} a structural match to
+the developer's decision: for Move, same target file and type; for Extract, Jaccard
+$\ge 0.8$ over the statement set removed from the original method; for Inline, same
+receiving methods. AS is validated on the developers' own solutions (433/441 match on
+Extract) and applied to every arm, including non-LLM ones.
+
+\section{Experimental Setup}
+Model gpt-4o-mini (temperature 0 for A/Acand/C; 0.8 for BoN), via OpenRouter. Statistics:
+two-sided exact McNemar on paired instances, Holm over the 8 pre-registered comparisons,
+Wilson 95\% intervals. \textbf{Cluster bootstrap (added post-lock, exploratory):} because
+same-project items share a build command, test suite and code structure, we resample the 18
+projects with replacement (5{,}000 times, fixed seed) for every main comparison, alongside
+McNemar (code: \texttt{restep\_work/cluster\_bootstrap.py}). Total API cost $\approx\$26.9$
+(12{,}607 real calls), $\approx 1$ LLM call/instance (A 1.00, C 1.04, CFL 1.96). The plan
+was locked and sha256-hashed on 15 Nov 2026; every later change is logged with its bias
+direction (e.g.\ a prompt-rebuild fix that was \emph{biased toward ReStep}).
+
+\section{Results}
+
+\subsection{Attribution by swapping (RQ2)}
+\begin{table}[t]\centering\small
+\caption{Move, original contract: paired comparisons (official).}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Comparison (Move) & win/loss & $\Delta$ (\pp) \\ \midrule
+C vs.\ Acand (engine $|$ same info) & $+116/{-}16$ & \textbf{+23.3} \\
+Acand vs.\ A (candidate info) & $+70/{-}12$ & +13.5 \\
+C vs.\ Z (LLM vs.\ heuristic) & $+17/{-}36$ & $-4.4$ \\
+C vs.\ A (ReStep vs.\ simple) & $+152/{-}13$ & +32.6 \\ \bottomrule
+\end{tabular}
+\end{table}
+On Move, with identical information, letting the engine write raises success by
+$+23.3\pp$ ($\pval{<}1e{-}4$), and still $+22.1\pp$ without RefactoringMiner in the loop.
+But most of A$\to$C is \emph{not} a writing problem: 189/431 fail because the LLM picks a
+same-file target (correct, but contract-forbidden) and 89 because it invents a non-existent
+target. On Extract, perfect decisions nearly double success (B 33.1\% vs.\ A 19.1\%,
+$+79/{-}17$), while the Extract engine with the (near-)developer decision is \emph{worse}
+than the LLM (111 vs.\ 136 of 418 pairs, \pval{0.005}): \textbf{on Extract the decision is
+the bottleneck}.
+
+\subsection{ReStep and cluster-robust CIs (RQ3)}
+\begin{table}[t]\centering\small
+\caption{Full set (1{,}099): ReStep (C) vs.\ baselines, with project-cluster 95\% CIs.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Comparison & $\Delta$ (\pp) & McNemar \textit{p} & cluster CI \\ \midrule
+C $-$ A, full & +14.6 & 2e{-}39 & $[{+}0.9;{+}30.9]$ \\
+C $-$ CFL, full & +10.8 & 6e{-}24 & $[{+}0.6;{+}22.8]$ \\
+C $-$ BoN, full & +10.2 & 9e{-}13 & $[{-}7.2;{+}27.7]$ \\
+C $-$ A, no guava & +1.9 & 0.0015 & $[{+}0.5;{+}3.6]$ \\
+C $-$ CFL, no guava & +1.4 & 0.035 & $[{+}0.3;{+}2.8]$ \\
+BoN $-$ C, no guava & +4.2 & 0.0007 & $[{+}1.0;{+}8.8]$ \\
+C $-$ Acand, Move & +23.3 & 7e{-}20 & $[{+}1.6;{+}33.2]$ \\
+C $-$ Z, Move & $-4.4$ & 0.013 & $[{-}7.5;{+}5.9]$ \\ \bottomrule
+\end{tabular}
+\end{table}
+ReStep reaches 276/1{,}099 vs.\ 116 for A. But \textbf{151/169 of C's wins over A are in
+guava} and 142/169 are same-file Move. Excluding guava, C beats A by only $+1.9\pp$ and
+\textbf{BoN beats C} ($+62/{-}29$, \pval{0.0007}). Directions are unchanged under cluster
+bootstrap, but full-set certainty is inflated: the C$-$BoN full-set CI contains 0 (only
+2/18 projects favor C), so ``ReStep beats Best-of-N overall'' does not hold once
+project correlation is accounted for. We therefore use ReStep as a measuring instrument,
+not as the best method.
+
+\subsection{Oracle gaming and Aligned Success (RQ4)}
+AS is 20--39\% of successes across LLM arms; ReStep is lowest (54/276 = 19.6\%), simple
+prompting highest (45/116 = 38.8\%). The gap concentrates on same-file Move, where AS is 0
+for every arm: the official metric rewards solutions that \emph{cannot} match the developer.
+
+\subsection{Relaxing the contract}
+Allowing nested/same-file targets, executing the developer's own decision rises from 6.3\%
+to \textbf{50.0\%}. ReStep and the heuristic then tie on official success (212 vs.\ 201,
+\pval{0.24}), but ReStep's Aligned Success is $3\times$ higher (146 vs.\ 42,
+$\pval{<}1e{-}20$). At a 1-try budget ReStep also beats the heuristic on official success
+($+42/{-}12$, \pval{0.0001}); the tie at budget 3 comes from the heuristic getting extra
+candidate tries.
+
+\subsection{Generalization across models (KB11)}
+We ran A, Acand and C with three further models. Per-run ranges (official, original
+contract): on Move, C $-$ Acand stays positive for all models, shrinking from $+100$ items
+(gpt-4o-mini) to $+40$--$78$ for stronger models; weaker Qwen2.5-Coder-7B keeps C high
+because the engine path only ranks. This answers ``does the engine benefit survive a model
+change?'' (yes, direction-wise); it is not a paired comparison. Per-instance data for these
+runs is being restored to the artifact (see \texttt{DATA\_AVAILABILITY.md}).
+
+\section{Discussion}
+The official metric measures contract-fit and compilation more than correctness. We
+recommend benchmark builders: (1) run the developer's solution through the output gate and
+report its pass rate; (2) use a contract that can represent the real decision; (3) remove
+\texttt{-DskipTests}; (4) report an agreement metric such as Aligned Success. The swap
+design is a reusable, controlled failure-attribution tool for code-transformation tasks.
+
+\section{Threats to Validity}
+\emph{Internal:} 3/40 sequential-vs-parallel pairs differed (environment). Arm C reuses A's
+cached answer on 618/668 non-Move items, so off-Move C$-$A is noise. \emph{External:} one
+primary model, one full run (variance estimated on pilot $200\times3$; KB11 adds three
+models). \emph{Construct:} AS uses a Jaccard threshold; the manual-review study (two coders,
+Cohen's $\kappa$) is scaffolded but not yet scored. \emph{Statistical conclusion:}
+McNemar treats items as independent; cluster bootstrap shows the full-set C$-$BoN advantage,
+Acand$-$A on Move, and C$-$Z on Move do not survive clustering, while the oracle audit,
+C$-$Acand, B$-$A on Extract, and BoN$-$C outside guava do.
+
+\section{Conclusion}
+SWE-Refactor's ``success'' is dominated by the benchmark's own structure: 74\% of Move
+decisions are not representable, only 49.2\% of developer solutions pass, and 27\% of items
+skip tests. Within that frame, the swap gives a controlled result: on Move, with fixed
+information, the engine adds $+23.3\pp$ (robust to removing the check loop); on Extract the
+decision is the bottleneck. ReStep's apparent dominance is a benchmark artifact (mostly
+guava); the real value of the LLM is in \emph{deciding}, and shows up only when the oracle
+allows the correct answer to be expressed.
+
+\section*{Data Availability}
+Code, per-instance records and the pre-registration are released
+(\texttt{restep\_pilot/}, \texttt{restep\_work/runs/}, \texttt{PREREGISTRATION.md}). Some
+runs (multi-model KB11; robustness variants) are being restored to the artifact before a
+Zenodo DOI is minted; see \texttt{final/DATA\_AVAILABILITY.md}. AI tools assisted the
+research and writing, as permitted by the course.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}}
+
+\end{document}

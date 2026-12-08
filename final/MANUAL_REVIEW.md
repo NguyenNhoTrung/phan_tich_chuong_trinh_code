@@ -142,11 +142,11 @@ im`
 - Loại: **Move Method** · dự án `javaparser` · khác file
 - RefactoringMiner: `public getParamPos(node Node) : int from class com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserSymbolDeclaration to private getParamPos(node Node) : int from class com.github.javaparser.symbolso`
 - Developer: đích `com.github.javaparser.symbolsolver.javaparsermodel.TypeExtractor` · file `javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/javaparsermodel/TypeExtractor.java`
-- **A**: official=False aligned=False · chọn `javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/JavaSymbolSolver.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/javaparser/1/javaparser-symbol-solver-core/src/main/java/com/githu`
+- **A**: official=False aligned=False · chọn `javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/JavaSymbolSolver.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/javaparser/1/javaparser-symbol-solver-core/src/main/java/com/githu`
 - **C**: official=True aligned=False · chọn `['javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/javaparsermodel/declarations/AstResolutionUtils.java', None]` · route=engine · msg: `RM detected Move Method`
   - lý do LLM: _The method is a utility function related to AST resolution, making it most suitable for the AstResolutionUtils class._
 - **Z**: official=True aligned=False · chọn `javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/javaparsermodel/declarations/AstResolutionUtils.java` · route=None · msg: `RM detected Move Method`
-- **CFL**: official=False aligned=False · chọn `javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/JavaSymbolSolver.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/javaparser/4/javaparser-symbol-solver-core/src/main/java/com/githu`
+- **CFL**: official=False aligned=False · chọn `javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/JavaSymbolSolver.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/javaparser/4/javaparser-symbol-solver-core/src/main/java/com/githu`
 
 **Nhãn:** ☐ HỢP_LÝ ☐ KHÔNG_HỢP_LÝ ☐ KHÔNG_RÕ · **Lớp lỗi:** ______ · **Ghi chú:** ______
 
@@ -248,7 +248,7 @@ im`
 - Loại: **Move Method** · dự án `pmd` · khác file
 - RefactoringMiner: `public getVersionWithParserThatThrowsSemanticError() : LanguageVersion from class net.sourceforge.pmd.processor.PmdRunnableTest to public getVersionWithParserThatThrowsSemanticError() : LanguageVersion from class net.sou`
 - Developer: đích `net.sourceforge.pmd.lang.DummyLanguageModule` · file `pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java`
-- **A**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/pmd/3/pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguag`
+- **A**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/pmd/3/pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguag`
 - **C**: official=False aligned=True · chọn `['pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java', None]` · route=engine · msg: `[INFO] PMD language module testing utilities .............. FAILURE [ 49.088 s]
 [INFO] BUILD FAILURE
 [log: build_logs/pmd/9f02aabf6c877483.log]`
@@ -256,7 +256,7 @@ im`
 - **Z**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java` · route=None · msg: `[INFO] PMD language module testing utilities .............. FAILURE [ 49.088 s]
 [INFO] BUILD FAILURE
 [log: build_logs/pmd/9f02aabf6c877483.log]`
-- **CFL**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/pmd/3/pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguag`
+- **CFL**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/pmd/3/pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguag`
 
 **Nhãn:** ☐ HỢP_LÝ ☐ KHÔNG_HỢP_LÝ ☐ KHÔNG_RÕ · **Lớp lỗi:** ______ · **Ghi chú:** ______
 
@@ -265,10 +265,10 @@ im`
 - Loại: **Move Method** · dự án `pmd` · khác file
 - RefactoringMiner: `package testViolationCounterOnMulti() : void from class net.sourceforge.pmd.processor.GlobalListenerTest to package testViolationCounterOnMulti() : void from class net.sourceforge.pmd.reporting.GlobalAnalysisListenerTest`
 - Developer: đích `net.sourceforge.pmd.reporting.GlobalAnalysisListenerTest` · file `pmd-core/src/test/java/net/sourceforge/pmd/reporting/GlobalAnalysisListenerTest.java`
-- **A**: official=False aligned=False · chọn `pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/pmd/0/pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.`
-- **C**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/reporting/GlobalAnalysisListenerTest.java` · route=fallback · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/pmd/3/pmd-core/src/test/java/net/sourceforge/pmd/processor/GlobalL`
+- **A**: official=False aligned=False · chọn `pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/pmd/0/pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.`
+- **C**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/reporting/GlobalAnalysisListenerTest.java` · route=fallback · msg: `[ERROR] restep_work/repos/.wt/pmd/3/pmd-core/src/test/java/net/sourceforge/pmd/processor/GlobalL`
 - **Z**: official=False aligned=None · chọn `None` · route=None · msg: `no feasible candidate passed inner checks`
-- **CFL**: official=False aligned=False · chọn `pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/pmd/0/pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.`
+- **CFL**: official=False aligned=False · chọn `pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/pmd/0/pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.`
 
 **Nhãn:** ☐ HỢP_LÝ ☐ KHÔNG_HỢP_LÝ ☐ KHÔNG_RÕ · **Lớp lỗi:** ______ · **Ghi chú:** ______
 
@@ -278,7 +278,7 @@ im`
 - RefactoringMiner: `package testAnalysisCache() : void from class net.sourceforge.pmd.processor.GlobalListenerTest to package testAnalysisCache() : void from class net.sourceforge.pmd.reporting.GlobalAnalysisListenerTest`
 - Developer: đích `net.sourceforge.pmd.reporting.GlobalAnalysisListenerTest` · file `pmd-core/src/test/java/net/sourceforge/pmd/reporting/GlobalAnalysisListenerTest.java`
 - **A**: official=False aligned=False · chọn `pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.java` · route=None · msg: `RM did not detect Move Method`
-- **C**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/reporting/GlobalAnalysisListenerTest.java` · route=fallback · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/pmd/0/pmd-core/src/test/java/net/sourceforge/pmd/processor/GlobalL`
+- **C**: official=False aligned=True · chọn `pmd-core/src/test/java/net/sourceforge/pmd/reporting/GlobalAnalysisListenerTest.java` · route=fallback · msg: `[ERROR] restep_work/repos/.wt/pmd/0/pmd-core/src/test/java/net/sourceforge/pmd/processor/GlobalL`
 - **Z**: official=False aligned=None · chọn `None` · route=None · msg: `no feasible candidate passed inner checks`
 - **CFL**: official=False aligned=False · chọn `pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.java` · route=None · msg: `RM did not detect Move Method`
 
@@ -425,7 +425,7 @@ im`
 - RefactoringMiner: `private getRequiredCharsetNames() : Set<String> from class org.apache.commons.io.input.CharSequenceInputStreamTest to public getRequiredCharsetNames() : Set<String> from class org.apache.commons.io.CharsetsTest`
 - Developer: đích `org.apache.commons.io.CharsetsTest` · file `src/test/java/org/apache/commons/io/CharsetsTest.java`
 - **A**: official=True aligned=True · chọn `src/test/java/org/apache/commons/io/CharsetsTest.java` · route=None · msg: `RM detected Move Method`
-- **C**: official=False aligned=False · chọn `['src/test/java/org/apache/commons/io/input/AbstractInputStreamTest.java', None]` · route=engine · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/commons-io/7/src/test/java/org/apache/commons/io/input/CharSequenc`
+- **C**: official=False aligned=False · chọn `['src/test/java/org/apache/commons/io/input/AbstractInputStreamTest.java', None]` · route=engine · msg: `[ERROR] restep_work/repos/.wt/commons-io/7/src/test/java/org/apache/commons/io/input/CharSequenc`
   - lý do LLM: _The method is related to character sets, making it more appropriate for the CharsetsTest class which focuses on charset functionalities._
 - **Z**: official=True aligned=True · chọn `src/test/java/org/apache/commons/io/CharsetsTest.java` · route=None · msg: `RM detected Move Method`
 - **CFL**: official=True aligned=True · chọn `src/test/java/org/apache/commons/io/CharsetsTest.java` · route=None · msg: `RM detected Move Method`
@@ -441,7 +441,7 @@ im`
 - **C**: official=False aligned=True · chọn `['src/test/java/org/apache/commons/io/file/PathUtilsTest.java', None]` · route=engine · msg: `io ---
 [INFO] argLine set to -javaagent:/home/benchmark/.m2/repository/org/jacoco/org.jacoco.agent/0.8.7/org.jacoco.agent-0.8.7-runtime.jar=destfile=/mnt/scratc`
   - lý do LLM: _The method is a test case specifically for the functionality of PathUtils, making PathUtilsTest the most appropriate location._
-- **Z**: official=False aligned=False · chọn `src/main/java/org/apache/commons/io/file/PathUtils.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/commons-io/7/src/main/java/org/apache/commons/io/file/PathUtils.ja`
+- **Z**: official=False aligned=False · chọn `src/main/java/org/apache/commons/io/file/PathUtils.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/commons-io/7/src/main/java/org/apache/commons/io/file/PathUtils.ja`
 - **CFL**: official=True aligned=True · chọn `src/test/java/org/apache/commons/io/file/PathUtilsTest.java` · route=None · msg: `RM detected Move Method`
 
 **Nhãn:** ☐ HỢP_LÝ ☐ KHÔNG_HỢP_LÝ ☐ KHÔNG_RÕ · **Lớp lỗi:** ______ · **Ghi chú:** ______
@@ -469,7 +469,7 @@ im`
 - RefactoringMiner: `public testCopyOfSortedNatural() : void from class com.google.common.collect.ImmutableSortedMapTest.CreationTests to public testCopyOfSortedNatural() : void from class com.google.common.collect.ImmutableSortedMapTest`
 - Developer: đích `com.google.common.collect.ImmutableSortedMapTest` · file `android/guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java`
 - **A**: official=True aligned=False · chọn `android/guava-tests/test/com/google/common/collect/ImmutableMapTest.java` · route=None · msg: `RM detected Move Method`
-- **C**: official=False aligned=False · chọn `['guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java', None]` · route=engine · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/guava/3/guava-tests/test/com/google/common/collect/ImmutableSorted`
+- **C**: official=False aligned=False · chọn `['guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java', None]` · route=engine · msg: `[ERROR] restep_work/repos/.wt/guava/3/guava-tests/test/com/google/common/collect/ImmutableSorted`
   - lý do LLM: _The method testCopyOfSortedNatural is a test specifically for the ImmutableSortedMap class, making ImmutableSortedMapTest the most appropriate location for it._
 - **Z**: official=True aligned=False · chọn `guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableSortedMap.java` · route=None · msg: `RM detected Move Method`
 - **CFL**: official=True aligned=False · chọn `android/guava-tests/test/com/google/common/collect/ImmutableMapTest.java` · route=None · msg: `RM detected Move Method`
@@ -482,9 +482,9 @@ im`
 - RefactoringMiner: `public testBuilderComparator() : void from class com.google.common.collect.ImmutableSortedMapTest.CreationTests to public testBuilderComparator() : void from class com.google.common.collect.ImmutableSortedMapTest`
 - Developer: đích `com.google.common.collect.ImmutableSortedMapTest` · file `android/guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java`
 - **A**: official=True aligned=False · chọn `android/guava-tests/test/com/google/common/collect/ImmutableMapTest.java` · route=None · msg: `RM detected Move Method`
-- **C**: official=False aligned=False · chọn `['guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java', None]` · route=engine · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/guava/1/guava-tests/test/com/google/common/collect/ImmutableSorted`
+- **C**: official=False aligned=False · chọn `['guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java', None]` · route=engine · msg: `[ERROR] restep_work/repos/.wt/guava/1/guava-tests/test/com/google/common/collect/ImmutableSorted`
   - lý do LLM: _The method testBuilderComparator is a test case specifically for the ImmutableSortedMap class, making ImmutableSortedMapTest the most appropriate location for it._
-- **Z**: official=False aligned=False · chọn `guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/guava/1/guava-tests/test/com/google/common/collect/ImmutableSorted`
+- **Z**: official=False aligned=False · chọn `guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/guava/1/guava-tests/test/com/google/common/collect/ImmutableSorted`
 - **CFL**: official=True aligned=False · chọn `android/guava-tests/test/com/google/common/collect/ImmutableMapTest.java` · route=None · msg: `RM detected Move Method`
 
 **Nhãn:** ☐ HỢP_LÝ ☐ KHÔNG_HỢP_LÝ ☐ KHÔNG_RÕ · **Lớp lỗi:** ______ · **Ghi chú:** ______
@@ -556,7 +556,7 @@ im`
 - **C**: official=False aligned=False · chọn `['src/main/java/com/puppycrawl/tools/checkstyle/api/FullIdent.java', None]` · route=engine · msg: `[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.293 s <<< FAILURE! - in com.puppycrawl.tools.checkstyle.internal.CommitValidationTest
 `
   - lý do LLM: _The method extractQualifiedName logically belongs in FullIdent as it directly utilizes its functionality to create a full identifier from an AST._
-- **Z**: official=False aligned=False · chọn `src/main/java/com/puppycrawl/tools/checkstyle/api/DetailAST.java` · route=None · msg: `[ERROR] /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/checkstyle/20/src/main/java/com/puppycrawl/tools/checkstyle/checks`
+- **Z**: official=False aligned=False · chọn `src/main/java/com/puppycrawl/tools/checkstyle/api/DetailAST.java` · route=None · msg: `[ERROR] restep_work/repos/.wt/checkstyle/20/src/main/java/com/puppycrawl/tools/checkstyle/checks`
 - **CFL**: official=False aligned=False · chọn `src/main/java/com/puppycrawl/tools/checkstyle/utils/TokenUtil.java` · route=None · msg: `[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.517 s <<< FAILURE! - in com.puppycrawl.tools.checkstyle.internal.CommitValidationTest
 `
 

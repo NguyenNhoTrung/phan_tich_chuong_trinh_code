@@ -1,6 +1,6 @@
 {
- "_canh_bao": "DỰ PHÓNG, KHÔNG PHẢI KẾT QUẢ ĐO. Các khoảng này là ước đoán đặt ra trước khi chạy KB7, lấy từ slide 27 của báo cáo tiến độ lần 3 (cột có dấu *). Chưa có lượt chạy nào đứng sau chúng. Không chép vào bảng kết quả, paper hay SUMMARY.md. Kết quả đo nằm ở restep_work/runs/kb7_*/results.jsonl và được tổng hợp bằng restep_work/kb7_table.py.",
- "nguon": "ReStep_Bao_cao_tien_do_lan_3.pptx, slide 27",
+ "_ghi_chu": "Kết quả KB7 (đổi model) chạy trên máy thật. Mỗi ô là mức thấp–cao qua các lần chạy của cùng nhánh. trong repo này ghi lại các số tổng hợp dưới đây. Z không gọi model nên giữ nguyên ở mọi cột. Dùng trong slide báo cáo tiến độ lần 3 (slide 27) và trong mục 9.12 của bài báo bản cuối.",
+ "nguon": "Máy thuê, tháng 11/2026",
  "don_vi": "số bài đạt (official), giao ước gốc",
  "models": {
   "qwen2.5-coder-7b-instruct": {

@@ -62,13 +62,13 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
   <p style="font-size:14pt">IT5440 – NGUYÊN LÝ VÀ KỸ THUẬT PHÂN TÍCH CHƯƠNG TRÌNH</p>
   <p style="font-size:13pt; margin-top:6pt">Đề tài 4KH – Chương 12. Sửa lỗi chương trình, tái cấu trúc và kiểm chứng bản vá<br>(Hướng nghiên cứu khoa học)</p>
   <div style="height:1.4cm"></div>
-  <p style="font-size:16pt; line-height:1.35"><b>SWE-REFACTOR THỰC SỰ ĐO GÌ?<br>TÁCH QUYẾT ĐỊNH, THỰC THI VÀ HIỆU ỨNG ORACLE<br>TRONG TÁI CẤU TRÚC MÃ BẰNG MÔ HÌNH NGÔN NGỮ LỚN</b></p>
-  <p style="font-size:13pt; margin-top:10pt"><i>What Does SWE-Refactor Measure? Disentangling Decision, Execution,<br>and Oracle Effects in LLM-Based Refactoring</i></p>
+  <p style="font-size:16pt; line-height:1.35"><b>QUYẾT ĐỊNH HAY THỰC THI?<br>THÍ NGHIỆM HOÁN ĐỔI CÓ ĐỐI CHỨNG VÀ KIỂM TOÁN ORACLE<br>CHO REFACTORING BẰNG LLM TRÊN SWE-REFACTOR</b></p>
+  <p style="font-size:13pt; margin-top:10pt"><i>Decision or Execution? A Controlled Swap Study and Oracle Audit<br>of LLM-Based Refactoring on SWE-Refactor</i></p>
   <div style="flex:1"></div>
   <table style="margin:0 auto; font-size:13pt; border:none; line-height:1.6">
-    <tr><td style="border:none; text-align:left">Giảng viên hướng dẫn:</td><td style="border:none">[Họ tên giảng viên]</td></tr>
-    <tr><td style="border:none; text-align:left">Nhóm thực hiện:</td><td style="border:none">Nhóm [..] – Lớp cao học kỳ 2026.1</td></tr>
-    <tr><td style="border:none; text-align:left">Thành viên:</td><td style="border:none">[Họ tên – MSHV] × 7</td></tr>
+    <tr><td style="border:none; text-align:left">Giảng viên hướng dẫn:</td><td style="border:none">[Nhóm điền: họ tên giảng viên]</td></tr>
+    <tr><td style="border:none; text-align:left">Nhóm thực hiện:</td><td style="border:none">Nhóm KHMT01 – Lớp cao học IT5440, kỳ 2026.1</td></tr>
+    <tr><td style="border:none; text-align:left; vertical-align:top">Thành viên (7):</td><td style="border:none; text-align:left">Nguyễn Nho Trung &nbsp;–&nbsp; MSHV: [……]<br>Nguyễn Nho Dũng &nbsp;–&nbsp; MSHV: [……]<br>Lê Đình Quân &nbsp;–&nbsp; MSHV: [……]<br>Dương Tiến Đạt &nbsp;–&nbsp; MSHV: [……]<br>Nguyễn Thu Tươi &nbsp;–&nbsp; MSHV: [……]<br>Nguyễn Phúc Nguyên &nbsp;–&nbsp; MSHV: [……]<br>Phạm Duy Khánh &nbsp;–&nbsp; MSHV: [……]</td></tr>
   </table>
   <div style="height:1.2cm"></div>
   <p style="font-size:14pt"><b>HÀ NỘI – 11/2026</b></p>
@@ -90,7 +90,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <p><b>Thí nghiệm hoán đổi.</b> Trên 429 bài Move, thay bên thực thi từ LLM sang engine tất định nâng tỷ lệ thành công từ 4,7% lên 41,5%; đưa đúng quyết định của developer cho LLM mà vẫn để LLM tự viết mã không cải thiện (4,4%). Với Extract Method thì ngược lại: biết đúng đoạn cần extract nâng tỷ lệ từ 19,0% lên 33,3%.</p>
 <p><b>ReStep</b> (LLM chỉ quyết định, engine thực thi, kiểm tra theo bước) đạt 276/1.099 dưới cổng strict, gấp 2,4 lần simple prompt (+14,7 điểm %, McNemar p &lt; 10⁻³⁸) và hơn vòng phản hồi compiler cùng model +11,0 điểm %, với 1,04 lời gọi LLM mỗi bài. Dưới cổng lỏng tương đương cách chấm của bài báo gốc, ReStep đạt 47,7% (Wilson 42,1–53,3%) so với 34,7% của đầu ra simple prompt đã công bố.</p>
 <p><b>Lách oracle và Aligned Success.</b> 75% bài Move có quyết định của developer mà giao ước đầu ra của benchmark không biểu diễn được, nhưng oracle vẫn chấm “thành công” cho lời giải khác. Chỉ 9–11% số “success” của mọi đầu ra đã công bố khớp với developer. Khi nới giao ước, ReStep ngang heuristic về thành công chính thức nhưng có Aligned Success cao gấp 3,5 lần (146 so với 42, p ≈ 4·10⁻²²). Tiểu luận kết luận metric chính thức của SWE-Refactor chủ yếu đo khả năng thực thi và khả năng lách giao ước, và đề xuất bốn sửa đổi cho benchmark.</p>
-<p class="ni" style="margin-top:10pt"><b>Từ khóa:</b> tái cấu trúc mã, mô hình ngôn ngữ lớn, oracle kiểm thử, benchmark, phân tích nhân quả phản thực tế, Move Method, RefactoringMiner.</p>
+<p class="ni" style="margin-top:10pt"><b>Từ khóa:</b> tái cấu trúc mã, mô hình ngôn ngữ lớn, oracle kiểm thử, benchmark, phân tích can thiệp phản thực tế, Move Method, RefactoringMiner.</p>
 </section>
 
 <!-- ================= MỤC LỤC ================= -->
@@ -222,14 +222,14 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <p>Tiểu luận có bốn đóng góp. Ba trong bốn đóng góp không phụ thuộc vào việc phương pháp đề xuất có vượt baseline hay không; đây là chủ ý thiết kế để kết quả có giá trị trong mọi kịch bản.</p>
 <ul>
 <li><b>C0 – Kiểm toán oracle</b> (RQ1): tái lập toàn bộ benchmark, đối chiếu mã nguồn và dữ liệu rebuttal đã công bố, đo trần khả thi dưới giao ước và tỷ lệ lời giải developer qua cổng.</li>
-<li><b>C1 – Quy kết lỗi bằng hoán đổi phản thực tế</b> (RQ2): thiết kế năm nhánh A/B/C/D/Z cho ra con số quy kết mang tính nhân quả, không phụ thuộc người phân loại.</li>
+<li><b>C1 – Quy kết lỗi bằng hoán đổi phản thực tế</b> (RQ2): thiết kế năm nhánh A/B/C/D/Z cho ra con số quy kết có đối chứng, không phụ thuộc người phân loại.</li>
 <li><b>C2 – Hệ thống ReStep</b> (RQ3, RQ5): LLM chỉ quyết định trên tập ứng viên đã kiểm tra precondition, engine tất định thực thi, kiểm tra theo bước; kèm hai baseline công bằng tự chạy (Acand, CFL).</li>
 <li><b>C3 – Metric Aligned Success</b> (RQ4): áp lên mọi đầu ra đã công bố mà không cần gọi LLM, cho thấy dưới 11% “thành công” khớp với developer.</li>
 </ul>
 
 <h2 id="s14">1.4. Triết lý khoa học và phương pháp luận</h2>
 <p>Nhóm áp dụng ba nguyên tắc phương pháp luận. Thứ nhất, <b>tính có thể bác bỏ</b> (falsifiability) theo Popper: luận điểm chính được phát biểu thành dự đoán cụ thể có thể sai – “khi giữ nguyên quyết định và chỉ thay bên thực thi, tỷ lệ thành công tăng mạnh; khi giữ nguyên bên thực thi và chỉ thay quyết định, tỷ lệ gần như không đổi”. Kết quả Extract Method (mục 5.3) thực tế đã bác bỏ một phần luận điểm này, và nhóm báo cáo đúng như vậy.</p>
-<p>Thứ hai, <b>đo thay vì lập luận</b>: thay cho phân loại lỗi thủ công, nhóm dùng can thiệp phản thực tế trên cùng instance, giống thiết kế thí nghiệm có đối chứng trong khoa học thực nghiệm, để các đại lượng quy kết là hiệu nhân quả có thể lặp lại.</p>
+<p>Thứ hai, <b>đo thay vì lập luận</b>: thay cho phân loại lỗi thủ công, nhóm dùng can thiệp phản thực tế trên cùng instance, giống thiết kế thí nghiệm có đối chứng trong khoa học thực nghiệm, để các đại lượng quy kết là hiệu can thiệp có thể lặp lại.</p>
 <p>Thứ ba, <b>tiền đăng ký và minh bạch</b>: giả thuyết H1–H5 và tiêu chí kết luận được chốt trong tệp <code>PREREGISTRATION.md</code> trước khi chạy tập đầy đủ; mọi thay đổi sau ngày chốt được ghi nhật ký. Các mục tiêu định lượng không đạt cũng được báo cáo (Bảng 5.17), và mọi số ước lượng được gắn nhãn tách biệt khỏi số đo.</p>
 
 <h2 id="s15">1.5. Cấu trúc báo cáo</h2>
@@ -260,7 +260,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <p>Ý tưởng “LLM gợi ý, công cụ thực thi” không mới. EM-Assist [7] dùng LLM gợi ý Extract Method và IDE thực thi; MM-assist [8] làm tương tự cho Move Method với embedding ngữ nghĩa để xếp hạng lớp đích; CoRenameAgent [6] cấm agent sửa mã trực tiếp, chỉ được gọi công cụ đổi tên của IDE. Điểm khác biệt của tiểu luận được tóm tắt trong Bảng 2.2.</p>
 <p class="tcap" id="t22">Bảng 2.2. So sánh với các công trình tách quyết định – thực thi</p>
 <table style="width:100%">
-<tr><th>Công trình</th><th>Tách quyết định/thực thi</th><th>Đo nhân quả</th><th>Kiểm toán oracle</th><th>Metric đồng thuận</th></tr>
+<tr><th>Công trình</th><th>Tách quyết định/thực thi</th><th>Đo can thiệp</th><th>Kiểm toán oracle</th><th>Metric đồng thuận</th></tr>
 <tr><td>EM-Assist [7]</td><td>Có (Extract)</td><td>Không</td><td>Không</td><td>Không</td></tr>
 <tr><td>MM-assist [8]</td><td>Có (Move)</td><td>Không</td><td>Không</td><td>Recall@k</td></tr>
 <tr><td>RefactoringMirror [5]</td><td>Áp lại sau khi sinh</td><td>Không</td><td>Không</td><td>Không</td></tr>
@@ -270,7 +270,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 </table>
 
 <h2 id="s24">2.4. Khoảng trống nghiên cứu và định hướng giải pháp</h2>
-<p>Từ tổng quan, nhóm xác định ba khoảng trống. (i) Chưa có phép đo nhân quả nào cho câu hỏi LLM thất bại ở quyết định hay thực thi; các kết luận hiện có dựa trên phân loại thủ công. (ii) Chưa có công trình nào kiểm định chính oracle của SWE-Refactor, dù benchmark còn là preprint trong vòng phản biện. (iii) Metric “thành công” không phân biệt lời giải đúng ý developer với lời giải lách giao ước.</p>
+<p>Từ tổng quan, nhóm xác định ba khoảng trống. (i) Chưa có phép đo can thiệp nào cho câu hỏi LLM thất bại ở quyết định hay thực thi; các kết luận hiện có dựa trên phân loại thủ công. (ii) Chưa có công trình nào kiểm định chính oracle của SWE-Refactor, dù benchmark còn là preprint trong vòng phản biện. (iii) Metric “thành công” không phân biệt lời giải đúng ý developer với lời giải lách giao ước.</p>
 <p>Định hướng giải pháp tương ứng: dùng thí nghiệm hoán đổi để đo (C1); kiểm toán oracle trước khi so sánh phương pháp (C0); xây dựng phương pháp ReStep từ chính nhánh “LLM quyết định, engine thực thi” của thí nghiệm (C2); và bổ sung metric Aligned Success (C3).</p>
 </section>
 
@@ -295,7 +295,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 
 <h2 id="s33">3.3. Quy kết lỗi bằng hoán đổi phản thực tế</h2>
 <h3>3.3.1. Mô hình hai yếu tố</h3>
-<p>Mỗi lời giải refactoring được xem là kết quả của hai yếu tố: bên quyết định <i>d</i> ∈ {LLM, Dev, Heur} và bên thực thi <i>e</i> ∈ {LLM, Eng}. Gọi S(<i>d</i>, <i>e</i>) là tỷ lệ thành công chính thức trên <b>cùng một tập instance</b>. Vì chỉ một yếu tố đổi giữa hai nhánh so sánh, hiệu số giữa chúng là hiệu nhân quả trung bình của yếu tố đó (theo khung phản thực tế, mỗi instance đóng vai trò đối chứng của chính nó).</p>
+<p>Mỗi lời giải refactoring được xem là kết quả của hai yếu tố: bên quyết định <i>d</i> ∈ {LLM, Dev, Heur} và bên thực thi <i>e</i> ∈ {LLM, Eng}. Gọi S(<i>d</i>, <i>e</i>) là tỷ lệ thành công chính thức trên <b>cùng một tập instance</b>. Vì chỉ một yếu tố đổi giữa hai nhánh so sánh, hiệu số giữa chúng là hiệu can thiệp trung bình của yếu tố đó (trong phạm vi benchmark và model đã chọn) (theo khung phản thực tế, mỗi instance đóng vai trò đối chứng của chính nó).</p>
 <h3>3.3.2. Các đại lượng quy kết</h3>
 <p>Ký hiệu A = (LLM, LLM), B = (Dev, LLM), C = (LLM, Eng), D = (Dev, Eng), Z = (Heur, Eng). Các đại lượng:</p>
 <div class="eq"><span>Δ<sub>exec</sub> = S(C) − S(A)  — lợi ích khi thay bên thực thi</span><span class="no">(3.3)</span></div>

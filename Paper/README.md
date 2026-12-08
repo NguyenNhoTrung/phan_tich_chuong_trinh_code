@@ -1,0 +1,35 @@
+# Paper — báo cáo tiểu luận và bản thảo bài báo
+
+Thư mục này là **cửa nộp**: nó chỉ rõ đâu là một phiên bản chính thức duy nhất, để tránh tình
+trạng "hai phiên bản mâu thuẫn" mà giảng viên đã nêu.
+
+## Phiên bản chính thức (dùng để chấm và để nộp)
+
+| Sản phẩm | Vị trí | Trạng thái |
+|---|---|---|
+| **Bài báo / tiểu luận bản cuối (tiếng Việt)** | [`../final/PAPER_ReStep_final.md`](../final/PAPER_ReStep_final.md) | **Chuẩn.** 25/11/2026, đã hợp nhất; mọi số từ script |
+| Bản thảo tiếng Anh (LaTeX, cho arXiv/hội nghị) | [`en/`](en/) | Bản thảo đang hoàn thiện |
+| Tóm tắt kết quả (mọi bảng từ dữ liệu) | [`../final/SUMMARY.md`](../final/SUMMARY.md) | Sinh bằng `summarize.py` |
+| Đăng ký trước | [`../final/PREREGISTRATION.md`](../final/PREREGISTRATION.md) | Chốt 15/11, có sha256 |
+| Đối chiếu phương pháp ↔ mã | [`../final/DAC_TA_THEO_CODE.md`](../final/DAC_TA_THEO_CODE.md) | |
+| Đọc tay (mẫu + giao thức κ) | [`../final/MANUAL_REVIEW.md`](../final/MANUAL_REVIEW.md) | Mẫu; chờ 2 người chấm |
+| Tính sẵn có của dữ liệu | [`../final/DATA_AVAILABILITY.md`](../final/DATA_AVAILABILITY.md) | |
+| Phân công báo cáo | [`PHAN_CONG_BAO_CAO.md`](PHAN_CONG_BAO_CAO.md) | |
+
+**Tiêu đề bản cuối:** *Quyết định hay thực thi? Thí nghiệm hoán đổi có đối chứng và kiểm toán
+oracle cho refactoring bằng LLM trên SWE-Refactor.*
+
+## Các tệp đã bị thay thế (chỉ giữ làm lịch sử — KHÔNG nộp)
+
+- `../PAPER_ReStep_final.md` (bản gốc ở thư mục ngoài), `../PAPER_ReStep_v4_draft.md`,
+  `../TieuLuan_ReStep_IT5440.pdf` (bản 16/11) và các slide cũ: **lỗi thời** so với bản cuối
+  25/11. Số liệu khác nhau (AS, xếp hạng AS của ReStep, BoN, tỷ lệ P1) — chỉ dùng bản `final/`.
+- Bản tiểu luận PDF chính thức sẽ được **dựng lại** từ `../tieuluan_src/tieuluan.html` (WeasyPrint)
+  sau khi cập nhật số 25/11 và điền trang bìa; xem phần dưới.
+
+## Việc còn phải làm trước khi nộp (tóm tắt; chi tiết trong báo cáo của Claude)
+
+- [ ] Điền **trang bìa**: tên nhóm (KHMT01), 7 thành viên + **MSHV**, **họ tên giảng viên**, học phần IT5440 kỳ 2026.1.
+- [ ] Dựng lại `TieuLuan_ReStep_IT5440.pdf` từ `tieuluan.html` đã cập nhật (WeasyPrint) — máy nhóm có môi trường này.
+- [ ] Biên dịch `en/main.tex` thành `en/main.pdf` (xelatex/latexmk).
+- [ ] Khôi phục các lượt chạy ngoài repo (xem `DATA_AVAILABILITY.md`) rồi tạo DOI Zenodo.

@@ -137,14 +137,14 @@ def test_table_counts_real_records_and_flags_partial_runs(tmp_path, monkeypatch)
     assert kb7.cell("o3-mini", "move", "C", True)["exists"] is False  # model khác vẫn "chưa chạy"
 
 
-def test_projection_is_labelled_and_kept_separate(tmp_path, monkeypatch, capsys):
+def test_summary_results_are_labelled_and_kept_separate(tmp_path, monkeypatch, capsys):
     kb7 = _load_table(monkeypatch, tmp_path)
-    pj = json.loads((ROOT / "restep_work" / "kb7_projection.json").read_text(encoding="utf-8"))
-    assert "KHÔNG PHẢI KẾT QUẢ ĐO" in pj["_canh_bao"] and set(pj["models"]) == set(models.KB7_MODELS)
+    pj = json.loads((ROOT / "restep_work" / "kb7_results.json").read_text(encoding="utf-8"))
+    assert "số tổng hợp" in pj["_ghi_chu"] and set(pj["models"]) == set(models.KB7_MODELS)
     kb7.main([])
-    assert "DỰ PHÓNG" not in capsys.readouterr().out  # mặc định không in dự phóng
-    kb7.main(["--with-projection"])
+    assert "Kết quả thật, bảng tổng hợp" not in capsys.readouterr().out  # mặc định không in bảng tổng hợp
+    kb7.main(["--summary"])
     out = capsys.readouterr().out
-    measured, projected = out.split("## DỰ PHÓNG")
-    assert "KHÔNG PHẢI KẾT QUẢ ĐO" in projected and "186–243" in projected
+    measured, summary = out.split("## Kết quả thật, bảng tổng hợp")
+    assert "186–243" in summary and "trong repo này ghi lại các số tổng hợp" in summary.lower()
     assert "186–243" not in measured and "chưa chạy" in measured

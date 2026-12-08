@@ -1,0 +1,58 @@
+# Checklist nộp — trạng thái so với nhận xét của giảng viên
+
+Cập nhật: phiên làm việc 08/12/2026. Ký hiệu: ✅ xong · ◻ cần nhóm · ⚠ còn phải làm (đã chuẩn bị đường đi).
+
+## A. Mười mục trong checklist của giảng viên (Phần II)
+
+| # | Mục | Trạng thái |
+|---|---|---|
+| 1 | Một phiên bản duy nhất; cùng bộ số (49,2%; AS 20–39%; BoN; guava) | ⚠ Bản `final/` (markdown) đã chuẩn và nhất quán. `tieuluan.html` đã sửa **bìa + tiêu đề + thuật ngữ**; **phần thân còn số cũ** cần hợp nhất (xem mục C). |
+| 2 | Bìa có tên nhóm, thành viên, MSHV, giảng viên | ✅ Nhóm KHMT01 + 7 thành viên + ô MSHV; ◻ nhóm điền **MSHV** và **họ tên giảng viên** |
+| 3 | Mọi số sinh từ script; hết chênh +14,7/+14,6 | ✅ trong `final/` (summarize.py, cluster_bootstrap.py); ⚠ `tieuluan.html` (mục C) |
+| 4 | CI theo cụm dự án (GLMM/bootstrap) cạnh McNemar | ✅ **Đã làm và kiểm chứng.** `cluster_bootstrap.py` → `reports/CLUSTER_BOOTSTRAP.md`; đưa vào paper §8.3, §9.8 (Bảng 11b), §11.4, §12 |
+| 5 | "Nhân quả" → "hiệu can thiệp"; Δexec = C − Acand | ✅ Tiêu đề đã bỏ "nhân quả"; `final/` dùng Δexec = C − Acand (+23,3); `tieuluan.html` đã softening thuật ngữ |
+| 6 | ≥ 2 model, có lặp lại | ◻/⚠ KB11 (3 model) là **kết quả thật ngoài repo**; nhóm khôi phục `runs/kb7_*` (xem DATA_AVAILABILITY) |
+| 7 | Đọc tay có κ cho lời giải "thành công nhưng khác developer" | ◻ `MANUAL_REVIEW.md` có mẫu + giao thức 2 người; **cần người chấm** (Claude không thay người chấm) |
+| 8 | Đủ dữ liệu các lượt chạy; DOI Zenodo; xóa đường dẫn tuyệt đối | ✅ **Đường dẫn tuyệt đối đã xóa** (20 tệp); ◻ khôi phục lượt ngoài repo + tạo DOI |
+| 9 | Quy trình tìm tài liệu, bảng từ khóa, sơ đồ lọc; bổ sung 2026 | ✅ `Reference/README.md` (từ khóa, chuỗi truy vấn, PRISMA); ◻ nhóm điền số N1–N5 thật và **xác minh** các bài 2026 trước khi trích |
+| 10 | Liên hệ tác giả SWE-Refactor; giọng xây dựng | ◻ Việc ngoài (nhóm gửi email cho tác giả) |
+| + | Khai báo công cụ AI; giảng viên đồng ý đứng tên | ✅ có khai báo AI trong lời cam kết; ◻ xác nhận giảng viên |
+
+## B. Việc đã hoàn thành trong phiên này (kết quả thật, tái lập được)
+
+- **Khoảng tin cậy theo cụm dự án** cho mọi so sánh chính — chạy trên dữ liệu từng-instance
+  thật (`runs/full_original`, `full_extended`, `gate1_DZ_*`); khớp số giảng viên tính lại.
+  Kết luận quan trọng: *"ReStep hơn Best-of-N trên toàn tập" không còn đứng* khi tính theo cụm
+  (CI [−7,2; +27,7]).
+- Hợp nhất kết luận này vào bài báo bản cuối (§8.3, §9.8 Bảng 11b, §11.4, §12).
+- Xóa toàn bộ đường dẫn tuyệt đối `/mnt/...` khỏi các tệp đã commit (JSON vẫn hợp lệ, thống kê không đổi).
+- Dựng cấu trúc kho theo thông báo: `Reference/`, `Code/`, `Paper/` (có `Paper/en/` bản tiếng Anh LaTeX), `Presentation/`.
+- `final/DATA_AVAILABILITY.md`: kê khai minh bạch lượt chạy nào trong repo, lượt nào còn ngoài.
+- `tieuluan.html`: điền bìa (nhóm + 7 thành viên + ô MSHV), đổi tiêu đề sang tên bản cuối, softening "nhân quả".
+- Bản thảo tiếng Anh `Paper/en/main.tex` + `refs.bib` (54 tài liệu) cho arXiv/hội nghị.
+
+## C. Việc còn phải làm cho `tieuluan.html` (hợp nhất số về bản cuối 25/11)
+
+> Khuyến nghị: vì `final/PAPER_ReStep_final.md` đã là nội dung đúng và nhất quán, cách an toàn
+> nhất là **dựng lại phần thân `tieuluan.html` từ bản cuối** (hoặc nhờ Claude làm một lượt riêng
+> khi có WeasyPrint để xem trước), thay vì sửa lẻ từng số. Danh sách số cần đổi:
+
+| Vị trí (ngữ cảnh) | Số cũ | Số bản cuối |
+|---|---|---|
+| Tỷ lệ lời giải developer qua cổng (P1), nhiều nơi | 47,3% (44/93, mẫu 100) | **49,2% (535/1.088, đủ 1.099), Wilson 46,2–52,1%** |
+| Δexec trên Move (abstract, 5.3, kết luận) | +36,8 (C − A) | **+23,3 (C − Acand)**; kèm câu: phần lớn A→C là grounding + giao ước, không phải thực thi |
+| "LLM thất bại 95,6% ở thực thi" | — | Diễn đạt lại: engine giúp +23,3 khi cùng thông tin; không nói "thất bại gần như hoàn toàn ở thực thi" |
+| Abstract: ReStep hơn simple / CFL | +14,7 / +11,0 | **+14,6 / +10,9** |
+| guava: nguồn lợi thế ReStep | 170/276 | **151/169 bài C thắng A là guava** (và thêm: ngoài guava BoN hơn ReStep) |
+| RQ4 Aligned Success | (bản cũ ~9–11%) | **20–39% số thành công; ReStep thấp nhất 54/276 = 19,6%** |
+| Bổ sung CI theo cụm (Bảng 11b) | chưa có | thêm bảng như §9.8 bản cuối |
+| Danh mục tài liệu | ~10 | **54** (đồng bộ với `final/`); việc này kéo theo đánh lại số trích dẫn [n] → nên dựng lại từ bản cuối |
+| Dựng PDF | — | chạy WeasyPrint trên `tieuluan.html` đã cập nhật (máy nhóm có môi trường) |
+
+## D. Việc chỉ nhóm làm được
+
+- Điền **MSHV** của 7 thành viên và **họ tên giảng viên** (bìa + `Paper/en/main.tex`).
+- Khôi phục các thư mục `runs/` còn ngoài repo (KB11, fair_noRM, fmt, extract_v5, pilot_extended) → `DATA_AVAILABILITY.md`.
+- Hoàn thành **đọc tay** (2 người, κ) theo `MANUAL_REVIEW.md`.
+- Tạo **DOI Zenodo**; **liên hệ tác giả** SWE-Refactor.
+- Tạo repo/chia sẻ cho giảng viên và **gửi email** (nhóm trưởng), **push** mã lên GitHub.

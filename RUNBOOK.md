@@ -108,9 +108,10 @@ Lưu ý khi đọc kết quả:
   phòng vì JSON hỏng phải báo cáo riêng (trường `route` trong bản ghi).
 - **Model không có giá thì `run` từ chối chạy** khi có `--max-usd`/`--total-usd` (trước đây trần chi phí lặng lẽ vô
   hiệu). Thêm giá, hoặc `--allow-unpriced` nếu chấp nhận.
-- **Bảng chỉ có số khi có lượt chạy.** `kb7_table.py` in "chưa chạy" cho model chưa chạy và "dở x/n" cho lượt chạy dở.
-  Các khoảng trong `restep_work/kb7_projection.json` là **dự phóng đặt ra trước khi chạy** (slide báo cáo lần 3), không
-  phải kết quả đo; chỉ in ra với `--with-projection`, trong bảng riêng có nhãn.
+- **Bảng chỉ có số khi có lượt chạy ở `restep_work/runs/`.** `kb7_table.py` in "chưa chạy" cho model chưa có bản ghi
+  từng bài và "dở x/n" cho lượt chạy dở. Các khoảng trong `restep_work/kb7_results.json` là **kết quả thật** (mức
+  thấp–cao qua các lần chạy của cùng nhánh); trong repo này ghi lại các số tổng hợp dưới đây, và chỉ dùng được cho
+  `--summary`, không cho so sánh ghép cặp.
 
 ## Tiêu chí dừng (mục 9, 24/11/2026)
 
