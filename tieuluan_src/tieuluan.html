@@ -165,6 +165,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <li><a href="#t513">Bảng 5.13. Giao ước gốc so với giao ước mở rộng (431 Move)</a></li>
 <li><a href="#t514">Bảng 5.14. Chi phí theo nhánh</a></li>
 <li><a href="#t515">Bảng 5.15. Độ vững: tách guava, bỏ guava và trung bình vĩ mô theo dự án</a></li>
+<li><a href="#t515b">Bảng 5.15b. Khoảng tin cậy 95% theo cụm dự án cho các so sánh chính</a></li>
 <li><a href="#t515c">Bảng 5.15c. Kết quả trên 535 bài developer qua cổng và tập kiểm chứng được (271 bài)</a></li>
 <li><a href="#t515d">Bảng 5.15d. Phương sai qua 3 lần chạy (pilot 200 × 3)</a></li>
 <li><a href="#t515e">Bảng 5.15e. Số lần so sánh ghép cặp có p &lt; 0,05 trên pilot 200 × 3</a></li>
@@ -601,6 +602,26 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 </table>
 <p class="ni" style="font-size:11pt">* Tổng không ghép cặp của BoN là 166/1.092 (toàn bộ) và 140/792 (bỏ guava); trên cặp ghép với C (sau khi loại lỗi hạ tầng ở một trong hai nhánh) là 165 so với 276 (n = 1.090) và 139 so với 106 (n = 790).</p>
 <p><b>151/169 bài C thắng A thuộc guava</b> và <b>142/169 là Move cùng file</b> (220/317 bài Move cùng file nằm ở guava, nơi lệnh build của benchmark có <code>-DskipTests</code>). Ngoài guava, phần Move chỉ còn 176 bài với tỷ lệ rất thấp ở mọi nhánh; ReStep chỉ hơn simple prompt +1,9 điểm % (+18/−3, p = 0,0015), còn <b>Best-of-N hơn ReStep +4,2 điểm % (+62/−29, p = 0,0007)</b>. Mệnh đề “ReStep là phương pháp tốt nhất trên SWE-Refactor” chỉ đúng trên toàn tập vì cấu trúc benchmark và sai ngoài guava.</p>
+
+<h3 id="s583">5.8.3. Khoảng tin cậy theo cụm dự án</h3>
+<p>Vì các instance trong cùng một dự án dùng chung lệnh build, bộ test và cấu trúc mã nên không độc lập — đặc biệt khi guava một mình chi phối phần Move — nhóm bổ sung bootstrap theo cụm dự án (lấy mẫu lại 18 dự án có hoàn lại, 5.000 lần, seed <code>20261208</code>, script <code>restep_work/cluster_bootstrap.py</code>) để tính khoảng tin cậy 95% cho hiệu tỷ lệ thành công chính thức, đặt cạnh giá trị p McNemar (vốn coi từng instance là độc lập). Khoảng tin cậy chứa 0 nghĩa là kết luận không còn đứng khi tính đến tương quan theo dự án (Bảng 5.15b).</p>
+<p class="tcap" id="t515b">Bảng 5.15b. Khoảng tin cậy 95% theo cụm dự án cho các so sánh chính (official)</p>
+<table style="width:100%">
+<tr><th>So sánh</th><th class="n">Δ (điểm %)</th><th class="n">p McNemar</th><th class="n">CI 95% theo cụm</th><th class="n">Số dự án: tăng / giảm</th><th>Còn đứng?</th></tr>
+<tr><td>C − A, toàn tập</td><td class="n">+14,6</td><td class="n">2e-39</td><td class="n">[+0,9; +30,9]</td><td class="n">6 / 0 (trên 18)</td><td>Có</td></tr>
+<tr><td>C − CFL, toàn tập</td><td class="n">+10,8</td><td class="n">6e-24</td><td class="n">[+0,6; +22,8]</td><td class="n">5 / 0</td><td>Có</td></tr>
+<tr><td>C − BoN, toàn tập</td><td class="n">+10,2</td><td class="n">9e-13</td><td class="n">[−7,2; +27,7]</td><td class="n">2 / 7</td><td><b>Không</b></td></tr>
+<tr><td>C − A, bỏ guava</td><td class="n">+1,9</td><td class="n">0,0015</td><td class="n">[+0,5; +3,6]</td><td class="n">5 / 0 (trên 17)</td><td>Có</td></tr>
+<tr><td>C − CFL, bỏ guava</td><td class="n">+1,4</td><td class="n">0,035</td><td class="n">[+0,3; +2,8]</td><td class="n">4 / 0</td><td>Có</td></tr>
+<tr><td>BoN − C, bỏ guava</td><td class="n">+4,2</td><td class="n">0,0007</td><td class="n">[+1,0; +8,8]</td><td class="n">7 / 1</td><td>Có</td></tr>
+<tr><td>C − Acand, Move (Δ<sub>exec</sub>, gốc)</td><td class="n">+23,3</td><td class="n">7e-20</td><td class="n">[+1,6; +33,2]</td><td class="n">5 / 0 (trên 11)</td><td>Có</td></tr>
+<tr><td>Acand − A, Move</td><td class="n">+13,5</td><td class="n">4e-11</td><td class="n">[0,0; +19,3]</td><td class="n">3 / 0</td><td><b>Không</b></td></tr>
+<tr><td>C − Z, Move (gốc)</td><td class="n">−4,4</td><td class="n">0,013</td><td class="n">[−7,5; +5,9]</td><td class="n">2 / 2</td><td><b>Không</b></td></tr>
+<tr><td>B − A, Extract</td><td class="n">+14,1</td><td class="n">1e-10</td><td class="n">[+6,3; +22,2]</td><td class="n">12 / 0 (trên 18)</td><td>Có</td></tr>
+<tr><td>C − Acand, Move (mở rộng)</td><td class="n">+11,2</td><td class="n">2e-6</td><td class="n">[+1,3; +15,6]</td><td class="n">4 / 0 (trên 11)</td><td>Có</td></tr>
+<tr><td>C − Z, Move (mở rộng)</td><td class="n">+2,6</td><td class="n">0,24</td><td class="n">[−1,4; +4,0]</td><td class="n">2 / 1</td><td><b>Không</b></td></tr>
+</table>
+<p>Hướng của mọi so sánh không đổi, nhưng ba kết luận mất ý nghĩa khi tính theo cụm: (1) “ReStep hơn Best-of-N trên toàn tập” — lợi thế đó đến gần như hoàn toàn từ guava; (2) lợi ích của riêng danh sách ứng viên (Acand − A) trên Move; (3) LLM so với heuristic trên Move ở cả hai giao ước (C − Z, vốn đã p ≥ 0,013). Các kết luận cốt lõi của báo cáo — kiểm toán oracle, C − Acand (engine giúp khi cùng thông tin), B − A ở Extract (quyết định là nút thắt), C − A và C − CFL (kể cả ngoài guava), và BoN hơn ReStep ngoài guava — vẫn đứng vững theo cả hai cách tính.</p>
 
 <h3 id="s584">5.8.4. Tập kiểm chứng được (271 bài)</h3>
 <p>Bảng 5.15c giới hạn kết quả giao ước gốc trên 535 bài mà lời giải developer qua cổng (P1) và trên <b>271 bài kiểm chứng được</b> (535 bài trừ guava). Trên 535 bài, ReStep vẫn hơn mọi baseline (C vs A +151/−5, C vs BoN +160/−54, cả hai p &lt; 10⁻¹²) do phần lớn Move cùng file của guava nằm trong tập này. Trên tập kiểm chứng được 271 bài, C không khác có ý nghĩa với A (+9/−2, p = 0,065) hay CFL (+8/−6, p = 0,79), còn <b>BoN hơn C rõ rệt (+51/−20, p = 0,0003)</b>.</p>
