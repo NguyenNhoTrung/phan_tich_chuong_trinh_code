@@ -287,10 +287,10 @@ command including tests; we call the model through OpenRouter; and we rebuild th
 about 28\% of items whose prompt was not stored. All comparisons in this paper are therefore
 \emph{paired, same gate, same model}, between arms we run ourselves.
 
-\sevietsau{P4b -- chấm lại đầu ra đã công bố của SWE-Refactor dưới cùng cổng strict và
-lenient. Lượt \texttt{p4b} mới chạy trên mẫu 300/1.099 bài, chưa đủ tập, nên theo nguyên tắc
-số liệu chưa được báo cáo. Khi xong, thêm một bảng đặt số công bố (438) cạnh số chấm lại để
-giải thích chênh lệch 438 so với 116.}
+We also did not rescore the published SWE-Refactor outputs under our gate on the full set: a
+rescoring pass was run on a 300-item sample only, and, following our reporting rule (only
+full-set runs are reported), we leave the full rescoring, which would explain the gap between
+438 and 116 item by item, to future work.
 
 \paragraph{Answer to RQ1.}
 The oracle accepts solutions that differ from the developer's decision, the output contract

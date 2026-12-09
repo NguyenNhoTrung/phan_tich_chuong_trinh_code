@@ -1,6 +1,18 @@
-% Packages and macros shared by the three venue versions (pdfLaTeX).
-\usepackage[T5]{fontenc}          % Vietnamese diacritics under pdfLaTeX (vntex)
-\usepackage[utf8]{inputenc}
+% Packages and macros shared by the three venue versions (pdfLaTeX; XeLaTeX/Tectonic also works).
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}        % Vietnamese diacritics under pdfLaTeX (vntex)
+  \usepackage[utf8]{inputenc}
+\else                             % XeLaTeX / Tectonic: Unicode fonts
+  \usepackage{fontspec}
+  \makeatletter
+  \@ifclassloaded{IEEEtran}%
+    {\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+      ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}%
+    {\setmainfont{lmroman10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,SmallCapsFont=lmromancaps10-regular,
+      ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
+  \makeatother
+\fi
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{amsmath,amssymb}

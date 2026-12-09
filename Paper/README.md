@@ -7,7 +7,9 @@ trạng "hai phiên bản mâu thuẫn" mà giảng viên đã nêu.
 
 | Sản phẩm | Vị trí | Trạng thái |
 |---|---|---|
-| **Bài báo / tiểu luận bản cuối (tiếng Việt)** | [`../final/PAPER_ReStep_final.md`](../final/PAPER_ReStep_final.md) | **Chuẩn.** 25/11/2026, đã hợp nhất; mọi số từ script |
+| **PDF báo cáo tiểu luận (nộp chấm)** | [`TieuLuan_ReStep_KHMT01_IT5440.pdf`](TieuLuan_ReStep_KHMT01_IT5440.pdf) | **09/12/2026**, 66 trang; dựng từ `../tieuluan_src/tieuluan.html` bằng `../tieuluan_src/build_pdf.sh` |
+| **PDF bài báo (khuôn arXiv cs.SE, tiếng Anh)** | [`BaiBao_ReStep_arXiv.pdf`](BaiBao_ReStep_arXiv.pdf) | **09/12/2026**, 24 trang; nguồn TeX ở `../reports/bai_bao_3_noi_2026-12-09/arxiv/` (dựng bằng `dong_bo.sh arxiv`) |
+| Bài báo / tiểu luận bản cuối (tiếng Việt, markdown) | [`../final/PAPER_ReStep_final.md`](../final/PAPER_ReStep_final.md) | **Chuẩn.** 25/11/2026, đã hợp nhất; mọi số từ script |
 | Bản thảo tiếng Anh (LaTeX, cho arXiv/hội nghị) | [`en/`](en/) | Bản thảo đang hoàn thiện |
 | Tóm tắt kết quả (mọi bảng từ dữ liệu) | [`../final/SUMMARY.md`](../final/SUMMARY.md) | Sinh bằng `summarize.py` |
 | Đăng ký trước | [`../final/PREREGISTRATION.md`](../final/PREREGISTRATION.md) | Chốt 15/11, có sha256 |
@@ -29,9 +31,10 @@ oracle cho refactoring bằng LLM trên SWE-Refactor.*
 - Bản tiểu luận PDF chính thức sẽ được **dựng lại** từ `../tieuluan_src/tieuluan.html` (WeasyPrint)
   sau khi cập nhật số 25/11 và điền trang bìa; xem phần dưới.
 
-## Việc còn phải làm trước khi nộp (tóm tắt; chi tiết trong báo cáo của Claude)
+## Việc còn phải làm trước khi nộp
 
-- [ ] Điền **trang bìa**: tên nhóm (KHMT01), 7 thành viên + **MSHV**, **họ tên giảng viên**, học phần IT5440 kỳ 2026.1.
-- [ ] Dựng `Paper/TieuLuan_ReStep_IT5440_v2.pdf` từ `tieuluan.html` đã cập nhật (WeasyPrint) — máy nhóm có môi trường này.
-- [ ] Biên dịch `en/main.tex` thành `en/main.pdf` (xelatex/latexmk).
+- [x] Bìa: giảng viên, nhóm KHMT01, 7 thành viên + MSHV (09/12).
+- [x] Dựng PDF báo cáo và PDF bài báo arXiv (09/12); bản arXiv không còn ô [SẼ VIẾT SAU].
+- [ ] Cả nhóm đọc lại Phụ lục D (phân công, đóng góp) trong báo cáo và mục khai báo dùng AI của bài báo.
 - [ ] Khôi phục các lượt chạy ngoài repo (xem `DATA_AVAILABILITY.md`) rồi tạo DOI Zenodo.
+- [ ] Trước khi nộp ICSME/JSS: link ẩn danh (ICSME), CRediT và tài trợ (JSS) — còn ô [SẼ VIẾT SAU].

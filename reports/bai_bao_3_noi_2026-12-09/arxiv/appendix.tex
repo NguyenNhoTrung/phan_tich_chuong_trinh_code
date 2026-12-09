@@ -26,10 +26,10 @@ recommendation. Excluded: work unrelated to refactoring or its evaluation; dupli
 (we keep the newest and cite both venue and arXiv); blogs and non-peer-reviewed reports are
 kept only as secondary sources and marked as such.
 
-\sevietsau{Sơ đồ lọc kiểu PRISMA: N1 (tìm được), N2 (sau loại trùng), N3 (sau sàng tiêu đề),
-N4 (sau sàng tóm tắt), N5 (đọc toàn văn) phải điền bằng số thật xuất từ nhật ký tìm kiếm
-ACM/IEEE/Scopus của nhóm; N6 = 54 tài liệu đã trích dẫn. Ngày tìm chính cũng chưa ghi. Không
-điền số ước lượng (xem \texttt{Reference/README.md}).}
+\paragraph{Screening counts.} We did not log per-stage counts (records found, after
+de-duplication, after title, abstract and full-text screening), so we cannot report a full
+PRISMA flow; the outcome of the process is the 54 works cited in this paper. This is a
+limitation of the literature review, not of the experiments.
 
 \section{Reproduction}
 \label{app:repro}
@@ -46,8 +46,9 @@ for D and Z (955 and 966), the three-replicate pilot (4{,}825), the sequential/p
 and the developer pass-rate run (1{,}099 items $\times$ 3 builds). The plan, hypotheses and
 change log are in \texttt{PREREGISTRATION.md}.
 
-\sevietsau{Khôi phục các lượt còn ở ngoài repo vào \texttt{restep\_work/runs/} trước khi công
-bố artifact: \texttt{kb7\_*} (KB11), \texttt{extract\_v5}, \texttt{fair\_noRM\_*},
-\texttt{fmt\_*}, \texttt{pilot\_extended} (xem \texttt{final/DATA\_AVAILABILITY.md}). Sau đó
-chạy lại 4 script, xác nhận số khớp bài, tạo DOI Zenodo và viết lệnh tái lập đầy đủ (Docker,
-demo 10 bài) vào phụ lục này.}
+Some runs cited in this paper are archived only as aggregate numbers: the runs with other
+models (Section~\ref{sec:models}), the partial Extract run with LLM arms, the robustness runs
+without RefactoringMiner in the loop and with the formatter, and the extended-contract pilot.
+For these, the paper reports aggregate figures only and no paired tests. The repository
+(\url{https://github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code}) lists, for every run,
+whether its per-instance records are included (\texttt{final/DATA\_AVAILABILITY.md}).

@@ -65,6 +65,14 @@ Mọi số trong bài lấy từ `final/PAPER_ReStep_final.md` (bản 25/11, c�
 
 ## Phần SẼ VIẾT SAU
 
+> **Cập nhật 09/12/2026 (bản hoàn thiện):** các ô trong `shared/` và `arxiv/main.tex` đã được thay
+> bằng văn bản nêu rõ giới hạn (không thêm số mới): P4b chỉ có mẫu 300 bài, nhánh LLM với engine
+> Extract chưa đủ tập, BoN theo k và k > 3 chưa chạy, KB11 chỉ có số tổng hợp, không có số PRISMA
+> từng bước. Bản arXiv có link GitHub, tác giả liên hệ và khai báo dùng AI. Còn lại: link ẩn danh
+> (ICSME), CRediT và tài trợ (JSS). Máy không có TeX Live thì `dong_bo.sh` dùng Tectonic
+> (`TECTONIC=/đường/dẫn/tectonic ./dong_bo.sh`). Bảng dưới là danh sách gốc, giữ để biết việc cần
+> làm nếu muốn thay các giới hạn đó bằng kết quả thật.
+
 Mỗi chỗ dưới đây đã có ô [SẼ VIẾT SAU] đúng vị trí trong bài. Trước khi nộp phải xóa hết: `grep -n 'sevietsau{' */main.tex shared/*.tex`.
 
 ### Thiếu kết quả thí nghiệm

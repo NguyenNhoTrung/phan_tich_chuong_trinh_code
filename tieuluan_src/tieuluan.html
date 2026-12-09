@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <title>Tiểu luận IT5440 – ReStep</title>
 <style>
+@font-face { font-family: "Tinos"; src: url(fonts/Tinos-Regular.ttf); font-weight: normal; font-style: normal; }
+@font-face { font-family: "Tinos"; src: url(fonts/Tinos-Bold.ttf); font-weight: bold; font-style: normal; }
+@font-face { font-family: "Tinos"; src: url(fonts/Tinos-Italic.ttf); font-weight: normal; font-style: italic; }
+@font-face { font-family: "Tinos"; src: url(fonts/Tinos-BoldItalic.ttf); font-weight: bold; font-style: italic; }
 @page { size: A4; margin: 3.5cm 2.5cm 3cm 2.5cm;
-  @bottom-center { content: counter(page); font-family: "Times New Roman","Liberation Serif",serif; font-size: 12pt; } }
+  @bottom-center { content: counter(page); font-family: "Times New Roman","Tinos","Liberation Serif",serif; font-size: 12pt; } }
 @page cover { margin: 2.5cm 2.5cm 2.5cm 2.5cm; @bottom-center { content: none; } }
 
-html { font-family: "Times New Roman","Liberation Serif",serif; font-size: 13pt; color: #000; }
+html { font-family: "Times New Roman","Tinos","Liberation Serif",serif; font-size: 13pt; color: #000; }
 body { margin: 0; line-height: 1.5; text-align: justify; hyphens: auto; }
 p { margin: 6pt 0 0 0; text-indent: 1cm; }
 p.ni, li p, td p { text-indent: 0; }
-.cover { page: cover; text-align: center; line-height: 1.4; border: 3px double #000; padding: 1.2cm 1cm; height: 23.4cm; box-sizing: border-box; display: flex; flex-direction: column; }
+.cover { page: cover; text-align: center; line-height: 1.4; border: 3px double #000; padding: 1.2cm 1cm; height: 24.6cm; box-sizing: border-box; display: flex; flex-direction: column; }
+.cover > * { flex-shrink: 0; }
 .cover p { text-indent: 0; text-align: center; margin: 0; }
 .front { page: front; }
 
@@ -45,6 +50,7 @@ li { margin: 2pt 0; }
 .box { border: 0.8pt solid #444; padding: 4pt 10pt 8pt 10pt; margin: 8pt 0; background: #f6f6f3; page-break-inside: avoid; }
 .box p { text-indent: 0; }
 code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
+.ref p .url, p .url { overflow-wrap: anywhere; font-size: 10.5pt; }
 .ref p { text-indent: -1cm; padding-left: 1cm; margin-top: 3pt; }
 .abbr td:first-child { font-weight: bold; white-space: nowrap; }
 .sig { margin-top: 30pt; text-align: right; text-indent: 0; }
@@ -57,21 +63,21 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
   <p style="font-size:14pt"><b>BỘ GIÁO DỤC VÀ ĐÀO TẠO</b></p>
   <p style="font-size:15pt"><b>ĐẠI HỌC BÁCH KHOA HÀ NỘI</b></p>
   <p>———————————————</p>
-  <div style="height:1.6cm"></div>
+  <div style="height:1.0cm"></div>
   <p style="font-size:16pt"><b>TIỂU LUẬN MÔN HỌC</b></p>
-  <p style="font-size:14pt">IT5440 – NGUYÊN LÝ VÀ KỸ THUẬT PHÂN TÍCH CHƯƠNG TRÌNH</p>
+  <p style="font-size:13pt">IT5440 – NGUYÊN LÝ VÀ KỸ THUẬT PHÂN TÍCH CHƯƠNG TRÌNH</p>
   <p style="font-size:13pt; margin-top:6pt">Đề tài 4KH – Chương 12. Sửa lỗi chương trình, tái cấu trúc và kiểm chứng bản vá<br>(Hướng nghiên cứu khoa học)</p>
-  <div style="height:1.4cm"></div>
-  <p style="font-size:16pt; line-height:1.35"><b>QUYẾT ĐỊNH HAY THỰC THI?<br>THÍ NGHIỆM HOÁN ĐỔI CÓ ĐỐI CHỨNG VÀ KIỂM TOÁN ORACLE<br>CHO REFACTORING BẰNG LLM TRÊN SWE-REFACTOR</b></p>
+  <div style="height:0.8cm"></div>
+  <p style="font-size:15pt; line-height:1.35"><b>QUYẾT ĐỊNH HAY THỰC THI?<br>THÍ NGHIỆM HOÁN ĐỔI CÓ ĐỐI CHỨNG<br>VÀ KIỂM TOÁN ORACLE CHO REFACTORING<br>BẰNG LLM TRÊN <span style="white-space:nowrap">SWE-REFACTOR</span></b></p>
   <p style="font-size:13pt; margin-top:10pt"><i>Decision or Execution? A Controlled Swap Study and Oracle Audit<br>of LLM-Based Refactoring on SWE-Refactor</i></p>
   <div style="flex:1"></div>
-  <table style="margin:0 auto; font-size:13pt; border:none; line-height:1.6">
-    <tr><td style="border:none; text-align:left">Giảng viên hướng dẫn:</td><td style="border:none">[Nhóm điền: họ tên giảng viên]</td></tr>
-    <tr><td style="border:none; text-align:left">Nhóm thực hiện:</td><td style="border:none">Nhóm KHMT01 – Lớp cao học IT5440, kỳ 2026.1</td></tr>
-    <tr><td style="border:none; text-align:left; vertical-align:top">Thành viên (7):</td><td style="border:none; text-align:left">Nguyễn Nho Trung &nbsp;–&nbsp; MSHV: [……]<br>Nguyễn Nho Dũng &nbsp;–&nbsp; MSHV: [……]<br>Lê Đình Quân &nbsp;–&nbsp; MSHV: [……]<br>Dương Tiến Đạt &nbsp;–&nbsp; MSHV: 20261265M<br>Nguyễn Thu Tươi &nbsp;–&nbsp; MSHV: 20261230M<br>Nguyễn Phúc Nguyên &nbsp;–&nbsp; MSHV: 20261222M<br>Phạm Duy Khánh &nbsp;–&nbsp; MSHV: [……]</td></tr>
+  <table style="margin:0 auto; font-size:13pt; border:none; line-height:1.45">
+    <tr><td style="border:none; text-align:left; white-space:nowrap">Giảng viên hướng dẫn:</td><td style="border:none">PGS.TS. Huỳnh Quyết Thắng</td></tr>
+    <tr><td style="border:none; text-align:left; white-space:nowrap">Nhóm thực hiện:</td><td style="border:none">Nhóm KHMT01 – Lớp cao học IT5440, kỳ 2026.1</td></tr>
+    <tr><td style="border:none; text-align:left; vertical-align:top">Thành viên (7):</td><td style="border:none; text-align:left">Nguyễn Nho Trung &nbsp;–&nbsp; MSHV: 20261235M<br>Nguyễn Nho Dũng &nbsp;–&nbsp; MSHV: 20261236M<br>Lê Đình Quân &nbsp;–&nbsp; MSHV: 20261225M<br>Dương Tiến Đạt &nbsp;–&nbsp; MSHV: 20261265M<br>Nguyễn Thu Tươi &nbsp;–&nbsp; MSHV: 20261230M<br>Nguyễn Phúc Nguyên &nbsp;–&nbsp; MSHV: 20261222M<br>Phạm Duy Khánh &nbsp;–&nbsp; MSHV: 20261087M</td></tr>
   </table>
-  <div style="height:1.2cm"></div>
-  <p style="font-size:14pt"><b>HÀ NỘI – 11/2026</b></p>
+  <div style="height:0.6cm"></div>
+  <p style="font-size:14pt"><b>HÀ NỘI – 12/2026</b></p>
 </section>
 
 <!-- ================= CAM KẾT ================= -->
@@ -79,7 +85,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <h1>Lời cam kết</h1>
 <p>Nhóm học viên thực hiện tiểu luận cam kết rằng toàn bộ nội dung trình bày trong báo cáo này là kết quả làm việc của nhóm. Mọi số liệu thực nghiệm trong báo cáo đều được tạo ra từ các lần chạy thực tế của hệ thống do nhóm xây dựng, được lưu lại ở mức từng instance (thư mục <code>restep_work/runs/*/results.jsonl</code>) và có thể tái lập bằng các script đi kèm. Các kết quả không đạt mục tiêu ban đầu cũng được báo cáo đầy đủ (mục 5.9).</p>
 <p>Mọi ý tưởng, số liệu, bảng biểu của tác giả khác đều được trích dẫn nguồn trong danh mục Tài liệu tham khảo. Theo hướng dẫn của môn học, nhóm có sử dụng công cụ trí tuệ nhân tạo để hỗ trợ tìm kiếm tài liệu, viết mã thực nghiệm và biên tập văn bản; toàn bộ kết luận khoa học được nhóm kiểm tra lại trên dữ liệu gốc.</p>
-<p class="sig">Hà Nội, ngày 16 tháng 11 năm 2026<br><b>Đại diện nhóm thực hiện</b><br><br><br>[Ký, ghi rõ họ tên]</p>
+<p class="sig">Hà Nội, ngày 09 tháng 12 năm 2026<br><b>Đại diện nhóm thực hiện</b><br><br><br>Nguyễn Nho Trung (nhóm trưởng)</p>
 </section>
 
 <!-- ================= TÓM TẮT ================= -->
@@ -107,10 +113,15 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <li class="l2"><a href="#s14">1.4. Triết lý khoa học và phương pháp luận</a></li>
 <li class="l2"><a href="#s15">1.5. Cấu trúc báo cáo</a></li>
 <li class="l1"><a href="#c2">Chương 2. Tổng quan nghiên cứu liên quan</a></li>
-<li class="l2"><a href="#s21">2.1. Tái cấu trúc mã tự động bằng LLM</a></li>
+<li class="l2"><a href="#s21">2.1. Quy trình tìm kiếm tài liệu và bộ từ khóa</a></li>
 <li class="l2"><a href="#s22">2.2. Benchmark SWE-Refactor và các số đã công bố</a></li>
-<li class="l2"><a href="#s23">2.3. Tách quyết định và thực thi trong các công trình trước</a></li>
-<li class="l2"><a href="#s24">2.4. Khoảng trống nghiên cứu và định hướng giải pháp</a></li>
+<li class="l2"><a href="#s23">2.3. Benchmark refactoring và tính hợp lệ của oracle</a></li>
+<li class="l2"><a href="#s24">2.4. Phương pháp refactoring bằng LLM</a></li>
+<li class="l2"><a href="#s25">2.5. LLM đề xuất, công cụ thực thi</a></li>
+<li class="l2"><a href="#s26">2.6. Quy kết lỗi và thay thế oracle</a></li>
+<li class="l2"><a href="#s27">2.7. Bảo toàn hành vi và metric đồng thuận với developer</a></li>
+<li class="l2"><a href="#s28">2.8. Khuyến nghị Move Method</a></li>
+<li class="l2"><a href="#s29">2.9. Khoảng trống nghiên cứu và định hướng giải pháp</a></li>
 <li class="l1"><a href="#c3">Chương 3. Cơ sở lý thuyết</a></li>
 <li class="l2"><a href="#s31">3.1. Refactoring mức method</a></li>
 <li class="l2"><a href="#s32">3.2. Oracle cho refactoring</a></li>
@@ -140,12 +151,15 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <li class="l1"><a href="#refs">Tài liệu tham khảo</a></li>
 <li class="l1"><a href="#appA">Phụ lục A. Đối chiếu các ô ước lượng đề cương với số đo cuối cùng</a></li>
 <li class="l1"><a href="#appB">Phụ lục B. Tái lập kết quả</a></li>
+<li class="l1"><a href="#appC">Phụ lục C. Đối chiếu với yêu cầu của Thông báo lần 2</a></li>
+<li class="l1"><a href="#appD">Phụ lục D. Phân công và đóng góp của thành viên</a></li>
 </ul>
 </section>
 
 <section class="front lot">
 <h1 id="lot">Danh mục bảng</h1>
 <ul>
+<li><a href="#t20">Bảng 2.0. Bộ từ khóa tìm kiếm theo bốn nhóm</a></li>
 <li><a href="#t21">Bảng 2.1. Kết quả GPT-4o-mini công bố trên SWE-Refactor</a></li>
 <li><a href="#t22">Bảng 2.2. So sánh với các công trình tách quyết định – thực thi</a></li>
 <li><a href="#t41">Bảng 4.1. Năm nhánh của thí nghiệm hoán đổi và ba baseline</a></li>
@@ -173,9 +187,12 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <li><a href="#t515f">Bảng 5.15f. Độ vững khi bỏ RefactoringMiner khỏi vòng lặp (431 Move)</a></li>
 <li><a href="#t515g">Bảng 5.15g. Thành công chính thức theo ngân sách vòng lặp k = 1, 2, 3</a></li>
 <li><a href="#t515h">Bảng 5.15h. So sánh ghép cặp theo ngân sách vòng lặp k = 1, 2, 3</a></li>
+<li><a href="#t515i">Bảng 5.15i. Số bài đạt theo model (KB11: Qwen2.5-Coder-7B, GPT-4o, o3-mini)</a></li>
 <li><a href="#t516">Bảng 5.16. Đối chiếu giả thuyết H1–H5</a></li>
 <li><a href="#t517">Bảng 5.17. Mục tiêu đặt ra trong đề cương</a></li>
 <li><a href="#t518">Bảng 5.18. Các mối đe dọa và cách xử lý</a></li>
+<li><a href="#tC1">Bảng C.1. Vị trí đáp ứng các nội dung của Thông báo lần 2</a></li>
+<li><a href="#tD1">Bảng D.1. Phân công và đóng góp của các thành viên</a></li>
 </ul>
 <h2 id="lof" style="text-align:center; margin-top:24pt">Danh mục hình vẽ</h2>
 <ul>
@@ -211,9 +228,9 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <section class="mainstart">
 <h1 id="c1">Chương 1. Giới thiệu</h1>
 <h2 id="s11">1.1. Đặt vấn đề</h2>
-<p>Tái cấu trúc mã (refactoring) là phép biến đổi chương trình giữ nguyên hành vi nhằm cải thiện cấu trúc bên trong [11]. Đây là một trong ba nhóm phép biến đổi chương trình của Chương 12 môn học, bên cạnh sửa lỗi tự động và kiểm chứng bản vá. Khác với sửa lỗi, refactoring không có test thất bại để làm mục tiêu; vì vậy câu hỏi “phép biến đổi này có đúng không” phụ thuộc hoàn toàn vào <i>oracle</i> – cơ chế quyết định một đầu ra là chấp nhận được.</p>
-<p>Các benchmark refactoring bằng mô hình ngôn ngữ lớn (LLM) hiện nay chấm theo hai điều kiện: một công cụ phát hiện refactoring (thường là RefactoringMiner [9]) nhận ra đúng loại thao tác, và dự án vẫn build và qua test. Cách chấm này ngầm giả định rằng <i>qua cổng</i> nghĩa là <i>refactoring đúng</i>. SWE-Refactor [1] là benchmark lớn nhất theo kiểu này cho Java mức method, với 1.099 instance từ 18 dự án. Trên benchmark này, phương pháp multi-agent dùng GPT-4o-mini đạt 52,7% và thất bại tập trung ở Move Method.</p>
-<p>Câu hỏi tự nhiên là: LLM thất bại vì <i>chọn sai</i> (lớp đích, đoạn mã cần extract) hay vì <i>viết sai mã</i> cho một lựa chọn đúng? Các nghiên cứu trước trả lời bằng phân loại lỗi thủ công [3, 5], vốn chủ quan và khó lặp lại. Tiểu luận này <b>đo trực tiếp</b> bằng một thí nghiệm hoán đổi phản thực tế: trên cùng một instance, lần lượt thay người quyết định (LLM ↔ developer) và người thực thi (LLM ↔ engine tất định), cộng thêm một nhánh hoàn toàn không dùng LLM.</p>
+<p>Tái cấu trúc mã (refactoring) là phép biến đổi chương trình giữ nguyên hành vi nhằm cải thiện cấu trúc bên trong [55]. Đây cũng là một trong những việc mà LLM và các coding agent được giao nhiều nhất: một nghiên cứu thực nghiệm trên tập AIDev ghi nhận 51.412 refactoring trong 12.256 pull request do agent tạo, nhưng phần lớn là thao tác cấp thấp như đổi tên biến hay đổi kiểu, không phải các refactoring thiết kế như Move Method [38]; một nghiên cứu khác trên năm agent thương mại cũng thấy các loại refactoring phổ biến nhất của agent xoay quanh annotation [39]. Những refactoring cấu trúc, nơi cần chọn <i>đặt method ở đâu</i> và <i>viết lại các lời gọi ra sao</i>, vẫn là vùng khó. Đây là một trong ba nhóm phép biến đổi chương trình của Chương 12 môn học, bên cạnh sửa lỗi tự động và kiểm chứng bản vá. Khác với sửa lỗi, refactoring không có test thất bại để làm mục tiêu; vì vậy câu hỏi “phép biến đổi này có đúng không” phụ thuộc hoàn toàn vào <i>oracle</i> – cơ chế quyết định một đầu ra là chấp nhận được.</p>
+<p>Các benchmark refactoring bằng mô hình ngôn ngữ lớn (LLM) hiện nay chấm theo hai điều kiện: một công cụ phát hiện refactoring (thường là RefactoringMiner [8]) nhận ra đúng loại thao tác, và dự án vẫn build và qua test. Cách chấm này ngầm giả định rằng <i>qua cổng</i> nghĩa là <i>refactoring đúng</i>. SWE-Refactor [1] là benchmark lớn nhất theo kiểu này cho Java mức method, với 1.099 instance từ 18 dự án. Trên benchmark này, phương pháp multi-agent dùng GPT-4o-mini đạt 52,7% và thất bại tập trung ở Move Method.</p>
+<p>Câu hỏi tự nhiên là: LLM thất bại vì <i>chọn sai</i> (lớp đích, đoạn mã cần extract) hay vì <i>viết sai mã</i> cho một lựa chọn đúng? Các nghiên cứu trước trả lời bằng phân loại lỗi thủ công [2, 3], vốn chủ quan và khó lặp lại. Tiểu luận này <b>đo trực tiếp</b> bằng một thí nghiệm hoán đổi phản thực tế: trên cùng một instance, lần lượt thay người quyết định (LLM ↔ developer) và người thực thi (LLM ↔ engine tất định), cộng thêm một nhánh hoàn toàn không dùng LLM.</p>
 <p>Trong lúc dựng harness, nhóm gặp ba hiện tượng làm thay đổi cách đọc mọi con số trên benchmark: (1) số công bố không tái lập được dưới cổng mà bài báo mô tả; (2) giao ước đầu ra của prompt không biểu diễn được quyết định của developer ở 74% bài Move (317/431), nhưng oracle vẫn chấm “thành công” cho lời giải khác hoàn toàn; (3) lời giải của chính developer không phải lúc nào cũng qua được cổng (chỉ 49,2% trên đủ 1.088 bài xác định được), và 27% benchmark (guava) không chạy test. Ba hiện tượng này biến tiểu luận từ một bài “đề xuất phương pháp mới” thành một bài vừa đề xuất phương pháp, vừa kiểm định chính thước đo.</p>
 
 <h2 id="s12">1.2. Câu hỏi nghiên cứu</h2>
@@ -241,16 +258,25 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <p>Thứ ba, <b>tiền đăng ký và minh bạch</b>: giả thuyết H1–H5 và tiêu chí kết luận được chốt trong tệp <code>PREREGISTRATION.md</code> trước khi chạy tập đầy đủ; mọi thay đổi sau ngày chốt được ghi nhật ký. Các mục tiêu định lượng không đạt cũng được báo cáo (Bảng 5.17), và mọi số ước lượng được gắn nhãn tách biệt khỏi số đo.</p>
 
 <h2 id="s15">1.5. Cấu trúc báo cáo</h2>
-<p>Chương 2 tổng quan các nghiên cứu liên quan và các số đã công bố trên SWE-Refactor. Chương 3 trình bày cơ sở lý thuyết: refactoring mức method, oracle, mô hình quy kết phản thực tế và các công cụ thống kê. Chương 4 trình bày giải pháp đề xuất gồm bốn đóng góp C0–C3. Chương 5 trình bày thiết lập, kết quả theo từng RQ, phân tích độ vững và các mối đe dọa. Chương 6 kết luận và nêu hướng phát triển.</p>
+<p>Chương 2 tổng quan các nghiên cứu liên quan và các số đã công bố trên SWE-Refactor. Chương 3 trình bày cơ sở lý thuyết: refactoring mức method, oracle, mô hình quy kết phản thực tế và các công cụ thống kê. Chương 4 trình bày giải pháp đề xuất gồm bốn đóng góp C0–C3. Chương 5 trình bày thiết lập, kết quả theo từng RQ, phân tích độ vững và các mối đe dọa. Chương 6 kết luận và nêu hướng phát triển. Phụ lục A đối chiếu đề cương với số đo, Phụ lục B hướng dẫn tái lập, Phụ lục C đối chiếu báo cáo với các yêu cầu của Thông báo lần 2 của học phần, Phụ lục D trình bày phân công và đóng góp của từng thành viên.</p>
 </section>
 
 <!-- ================= CHƯƠNG 2 ================= -->
 <section>
 <h1 id="c2">Chương 2. Tổng quan nghiên cứu liên quan</h1>
-<h2 id="s21">2.1. Tái cấu trúc mã tự động bằng LLM</h2>
-<p>Trước LLM, refactoring tự động chủ yếu do các engine trong IDE thực hiện (Eclipse JDT, IntelliJ), với precondition được kiểm tra hình thức nhưng người dùng phải tự quyết định thao tác nào cần làm. Từ năm 2023, LLM được dùng để đồng thời <i>đề xuất</i> và <i>sinh mã</i> refactoring. Liu và cộng sự [5] khảo sát tiềm năng của LLM trong refactoring tự động và nhận thấy một tỷ lệ đáng kể đầu ra không an toàn (làm đổi hành vi hoặc không compile); họ đề xuất RefactoringMirror, phát hiện refactoring trong mã LLM sinh ra rồi áp lại bằng engine của IntelliJ, áp lại thành công 94,3%. MANTRA [3] kết hợp RAG với hợp tác đa tác tử và đếm số ca giống hệt developer. CodeTaste [4] chỉ ra “khoảng cách thực thi – khám phá” ở refactoring nhiều file: agent mạnh thực thi tốt khi được chỉ dẫn chi tiết, nhưng kém khi phải tự chọn refactoring.</p>
-<p>Về kiểm chứng, nghiên cứu fuzzing vi sai [10] cho thấy bộ test của dự án không bắt hết thay đổi hành vi do refactoring bằng LLM gây ra, tức oracle dựa trên test là chưa đủ mạnh. Đây là bối cảnh trực tiếp cho đóng góp C0 của tiểu luận.</p>
-
+<h2 id="s21">2.1. Quy trình tìm kiếm tài liệu và bộ từ khóa</h2>
+<p>Tài liệu được tìm có chủ đích trên ACM Digital Library (ICSE, FSE, ASE, ICSME, SANER, MSR, TOSEM), IEEE Xplore (TSE và các hội nghị IEEE), Scopus (dò chéo, lọc theo trích dẫn), arXiv cs.SE và cs.LG (tiền ấn phẩm 2024–2026), cùng Semantic Scholar và Google Scholar để tìm xuôi–ngược trích dẫn (snowballing). Cửa sổ thời gian là 2009–2026 cho phần nền tảng (RefactoringMiner, JMove) và tập trung vào 2023–2026 cho refactoring bằng LLM. Bộ từ khóa chia thành bốn nhóm (Bảng 2.0).</p>
+<p class="tcap" id="t20">Bảng 2.0. Bộ từ khóa tìm kiếm theo bốn nhóm</p>
+<table style="width:100%">
+<tr><th>Nhóm</th><th>Từ khóa tiếng Anh</th><th>Tiếng Việt</th></tr>
+<tr><td>Bài toán</td><td>automated refactoring; Move Method; Extract Method; LLM-based refactoring</td><td>tái cấu trúc tự động; chuyển method; trích method</td></tr>
+<tr><td>Đánh giá</td><td>benchmark validity; test oracle; plausible vs correct patch; evaluation harness</td><td>tính hợp lệ của benchmark; oracle kiểm thử; bản vá hợp lý và bản vá đúng</td></tr>
+<tr><td>Kiến trúc</td><td>LLM + IDE; tool-augmented LLM; refactoring engine; agentic refactoring</td><td>LLM kết hợp công cụ; engine refactoring</td></tr>
+<tr><td>Phân tích</td><td>failure attribution; counterfactual ablation; behavior preservation</td><td>quy kết lỗi; hoán đổi phản thực tế; bảo toàn hành vi</td></tr>
+</table>
+<p>Chuỗi truy vấn mẫu: <code>("refactoring") AND ("large language model" OR LLM OR agent) AND (benchmark OR evaluation OR oracle OR "behavior preservation")</code>, năm 2018–2026; <code>("Move Method" OR "Extract Method") AND (recommendation OR LLM OR IDE)</code>. Snowballing xuất phát từ SWE-Refactor [1], MANTRA [2], MM-assist [6], CodeTaste [11] và các nghiên cứu về tính hợp lệ của oracle [14, 15]. <b>Tiêu chí chọn:</b> (a) benchmark hoặc phương pháp refactoring mã, ưu tiên mức method và Java; (b) tính hợp lệ của oracle hoặc test cho benchmark sinh và sửa mã; (c) quy kết lỗi, hoán đổi, ablation; (d) khuyến nghị Move/Extract Method cổ điển làm nền. <b>Tiêu chí loại:</b> công trình không liên quan đến refactoring hoặc việc đánh giá nó; bản trùng (giữ bản mới nhất, ghi cả nơi đăng lẫn arXiv); blog và báo cáo chưa bình duyệt chỉ giữ làm nguồn phụ và ghi rõ.</p>
+<p>Kết quả là 54 tài liệu chuyên ngành được trích dẫn (mục [1]–[54] của danh mục), xếp theo sáu chủ đề ở các mục 2.3–2.8; năm mục cuối [55]–[59] là tài liệu nền về refactoring và thống kê. Nhóm không ghi lại số lượng ở từng bước sàng lọc (số tìm được, sau loại trùng, sau sàng tiêu đề, tóm tắt, toàn văn), nên tiểu luận không trình bày sơ đồ PRISMA đầy đủ; đây là một giới hạn của phần tổng quan, không ảnh hưởng đến các thực nghiệm. Danh mục và bộ từ khóa được lưu trong thư mục <code>Reference/</code> của kho GitHub.</p>
+<p>Chúng tôi tổ chức công trình liên quan theo sáu chủ đề. Mỗi chủ đề kết thúc bằng một đoạn chỉ rõ bài này khác ở đâu. Việc khảo sát dựa trên tìm kiếm có chủ đích (vài chục truy vấn), không phải tổng quan hệ thống, nên các khẳng định "chưa có công trình nào" đều phải hiểu là "theo khảo sát của chúng tôi".</p>
 <h2 id="s22">2.2. Benchmark SWE-Refactor và các số đã công bố</h2>
 <p>SWE-Refactor [1] gồm 1.099 instance refactoring mức method từ 18 dự án Java; mỗi instance có mã trước refactoring, mã của developer sau refactoring, lệnh build và phiên bản JDK. Với Move Method, prompt bắt buộc đầu ra gồm ba khối: đường dẫn file đích, method chuyển đi dưới dạng <code>public static</code>, và method gốc gọi sang lớp đích (nhóm gọi là giao ước <i>static-delegate</i>). Harness chèn method vào trước dấu <code>}</code> cuối của file đích và từ chối file đích trùng file nguồn. Bảng 2.1 tóm tắt các số công bố mà tiểu luận đối chiếu.</p>
 <p class="tcap" id="t21">Bảng 2.1. Kết quả GPT-4o-mini công bố trên SWE-Refactor [1]</p>
@@ -262,23 +288,44 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <tr><td>Simple prompt, DeepSeek-V3</td><td class="n">457</td><td class="n">41,6</td><td class="n">76</td></tr>
 <tr><td>Agent GPT-4o (Zenodo v4, cờ success trong file)</td><td class="n">670</td><td class="n">–</td><td class="n">–</td></tr>
 </table>
-<p>Ngoài bài báo gốc, RefactorPlatform [2] công bố kết quả sơ bộ trên tập con compound (177 bài), trong đó vòng phản hồi compiler đưa gpt-5-mini lên 28/33. Kết quả này là lý do nhóm đưa vòng phản hồi compiler (CFL) vào làm baseline tự chạy.</p>
+<p>Ngoài bài báo gốc, RefactorPlatform [13] công bố kết quả sơ bộ trên tập con compound (177 bài), trong đó vòng phản hồi compiler đưa gpt-5-mini lên 28/33. Kết quả này là lý do nhóm đưa vòng phản hồi compiler (CFL) vào làm baseline tự chạy.</p>
 
-<h2 id="s23">2.3. Tách quyết định và thực thi trong các công trình trước</h2>
-<p>Ý tưởng “LLM gợi ý, công cụ thực thi” không mới. EM-Assist [7] dùng LLM gợi ý Extract Method và IDE thực thi; MM-assist [8] làm tương tự cho Move Method với embedding ngữ nghĩa để xếp hạng lớp đích; CoRenameAgent [6] cấm agent sửa mã trực tiếp, chỉ được gọi công cụ đổi tên của IDE. Điểm khác biệt của tiểu luận được tóm tắt trong Bảng 2.2.</p>
+<h2 id="s23">2.3. Benchmark refactoring và tính hợp lệ của oracle</h2>
+<p>Các benchmark refactoring hiện có chấm theo ba kiểu. Kiểu thứ nhất là <i>test + kiểm tra AST về loại refactoring</i>: RefactorBench gồm 100 tác vụ refactoring đa file viết tay trên các repository Python, chấm bằng unit test dựa trên AST, mỗi tác vụ có ba mức cụ thể của chỉ dẫn [12]; RefactorPlatform dựng harness có kiểm soát trên chính 100 tác vụ này và cho thấy chia khối theo AST hơn chia theo cửa sổ token 25–30 điểm %, còn một agent RAG gọn đạt 86% so với 66% của cách ủy thác cho sub-agent [13]; SWE-Refactor thuộc kiểu này [1]. Kiểu thứ hai là <i>test + luật tĩnh về mẫu mong muốn</i>: CodeTaste gồm 100 instance từ 87 repository ở 6 ngôn ngữ, đo Alignment = Pass × tỷ lệ tuân thủ chỉ dẫn [11]. Kiểu thứ ba là <i>phát hiện rồi áp lại</i> bằng engine (RefactoringMirror [3], xem mục 2.5).</p>
+<p>Song song, có một dòng nghiên cứu ngày càng dày về tính hợp lệ của oracle trên các benchmark kiểu SWE-bench. PatchDiff so sánh vi sai bản vá với bản vá chuẩn và thấy 29,6% bản vá hợp lý hành xử khác bản vá chuẩn, trong đó 28,6% chắc chắn sai khi kiểm tra thủ công [14]. SWE-ABS làm mạnh test cho 50,2% bài của SWE-bench Verified và khiến agent dẫn đầu tụt hạng [15]. SWE-Bench+ và UTBoost cũng báo cáo các vấn đề về test yếu và rò rỉ lời giải [16, 17]. Trong sửa lỗi tự động, Qi và cộng sự cùng Smith và cộng sự đã chỉ ra từ 2015 rằng bản vá qua test thường quá khớp với test [19, 20]. Về phía khả năng dựng lại, các nghiên cứu về snapshot Java lịch sử cho thấy phần lớn lịch sử thay đổi không compile được nguyên trạng, chủ yếu vì phụ thuộc biến mất [22], và các benchmark kiểu SWE-bench mới hơn coi việc chạy bản vá chuẩn qua harness là bước xây dựng bắt buộc [21]. Ở phía định dạng, ràng buộc định dạng đầu ra được ghi nhận là làm giảm chất lượng suy luận của LLM [23].</p>
+<p><b>Khác biệt của bài này.</b> Gần như toàn bộ tài liệu về oracle đo <i>dương tính giả</i> (lời giải sai được chấp nhận). Chúng tôi đo thêm hai chiều mà, theo khảo sát của chúng tôi, chưa được đo cho benchmark refactoring: <i>âm tính giả</i> (lời giải của developer bị cổng từ chối, mục 4.3) và <i>tính biểu diễn được của giao ước</i> (giao ước đầu ra không chứa được quyết định của developer, mục 4.2). Gần nhất với điểm thứ hai là tiêu chí "test lọc bỏ lời giải hợp lệ" của SWE-bench Verified [18] và thừa nhận của CodeTaste rằng một lựa chọn của con người không bao phủ mọi quyết định hợp lệ [11].</p>
+<h2 id="s24">2.4. Phương pháp refactoring bằng LLM</h2>
+<p>Các phương pháp refactoring bằng LLM có thể xếp theo mức độ "LLM tự viết mã". Ở một đầu là prompt đơn: Shirafuji và cộng sự dùng few-shot với GPT-3.5 để đơn giản hóa chương trình Python, sinh nhiều ứng viên rồi lọc, một dạng sớm của Best-of-N [36]; Cordeiro và cộng sự đánh giá StarCoder2 trên 30 dự án Java và so mức giảm code smell với developer [37]. Ở giữa là các hệ dùng công cụ để <i>hướng dẫn</i> LLM: iSMELL ghép nhiều bộ phát hiện smell chuyên gia (gồm Feature Envy, động cơ của Move Method) vào prompt để LLM refactor [35]. Ở đầu kia là các hệ đa agent có vòng sửa: RefAgent dùng bốn agent (lập kế hoạch, sinh mã, compiler, tester) với vòng phản hồi compile và test kéo dài tới 20 lượt [34].</p>
+<p>MANTRA là phương pháp gần nhất với bài này về thiết lập: cùng model gpt-4o-mini-2024-07-18, cùng Java, cùng sáu loại refactoring mức method, cùng tiêu chí compile ∧ test ∧ RefactoringMiner [2]. MANTRA kết hợp RAG theo ngữ cảnh, ba agent Developer/Reviewer/Repair và học tăng cường bằng lời, đạt <b>582/703 (82,8%)</b> so với 61/703 (8,7%) của prompt thô. Ablation cho thấy bỏ agent Reviewer (agent chạy RefactoringMiner và gửi phản hồi) làm số thành công giảm 61,9%, bỏ agent Repair (tối đa 20 lần sửa) giảm 50,7% [2]. Nói cách khác, sức mạnh của MANTRA đến chủ yếu từ vòng kiểm tra và sửa, trong khi LLM vẫn tự viết toàn bộ mã.</p>
+<p>Về chi phí của vòng sửa, Self-Debugging báo cáo mức tăng tới 12% và hiệu quả mẫu tương đương sinh nhiều hơn 10 lần ứng viên [33], nhưng Olausson và cộng sự chỉ ra rằng khi tính cả chi phí, self-repair nhiều khi không hơn lấy mẫu độc lập, nhất là khi ngân sách nhỏ, và bị giới hạn bởi chất lượng phản hồi [32].</p>
+<p><b>Khác biệt của bài này.</b> Các phương pháp trên đều để LLM viết mã refactoring rồi tìm cách sửa mã đó. ReStep không cho LLM viết mã cho bước đã có engine: đầu ra của LLM chỉ là một JSON xếp hạng ứng viên. Vì MANTRA và RefAgent dùng vòng sửa tới 20 lượt, chúng tôi đặt hai baseline ở cùng ngân sách nhỏ với ReStep (CFL ≤ 3 vòng phản hồi compiler, BoN ≤ 3 mẫu) và báo cáo chi phí theo số lời gọi, đúng tinh thần đánh giá có tính chi phí của [32].</p>
+<h2 id="s25">2.5. LLM đề xuất, công cụ thực thi</h2>
+<p>Ý tưởng tách "LLM quyết định" khỏi "công cụ tất định thực thi" đã xuất hiện ở nhiều nơi. Trong refactoring, nhóm của Dig, Tsantalis và cộng sự xây một chuỗi trợ lý IntelliJ theo cùng công thức. EM-Assist để LLM sinh ứng viên Extract Method, dùng phân tích tĩnh của IDE loại ứng viên không hợp lệ, xếp hạng phần còn lại và để IntelliJ thực thi; nghiên cứu hình thành cho thấy 57,4% gợi ý thô của LLM chứa đoạn không hợp lệ để extract, và trên 1.752 Extract Method thật, recall top-5 đạt 53,4% so với 39,4% của công cụ tĩnh tốt nhất [4, 5]. <b>MM-assist</b> làm điều tương tự cho Move Method: trong 2.016 gợi ý của LLM, tới 80% là ảo giác; công cụ lọc lớp đích ảo giác bằng precondition của IntelliJ, dùng embedding và RAG nhận biết refactoring, để LLM xếp hạng, rồi để IDE thực thi; recall cải thiện 1,7 lần trên benchmark phổ biến và ít nhất 2,4 lần trên 210 refactoring nguồn mở gần đây, 82,8% gợi ý được 30 người dùng đánh giá tích cực [6]. CoRenameAgent mở rộng sang rename phối hợp, để agent suy ra phạm vi và gọi API refactoring của IntelliJ, đạt F1 cao hơn RENAS 2,3–3,1 lần [7].</p>
+<p>RefactoringMirror đi theo hướng ngược lại: để LLM refactor tự do, phát hiện các refactoring LLM đã làm rồi <i>áp lại</i> chúng bằng engine IntelliJ đã được kiểm thử. Trong cùng nghiên cứu, 13/176 lời giải của ChatGPT là không an toàn (đổi chức năng hoặc lỗi cú pháp), còn RefactoringMirror nhận diện và áp lại chính xác <b>94,3%</b> refactoring của LLM và tránh được mọi lời giải lỗi [3]. Ngoài refactoring, MELT và PyCraft dùng LLM để sinh ví dụ, từ đó suy ra luật biến đổi Comby để công cụ tất định thực thi [41, 42]; AutoClean của Uber giao các phép viết lại tất định cho PolyglotPiranha với nguyên tắc "công cụ tĩnh xử lý tốt các phép viết lại tất định; AI hữu ích nhất cho quyết định lan truyền" [40]. Ở chiều ngược lại, hệ di trú mã của Google để công cụ tất định tìm vị trí cần sửa và LLM sinh chỉnh sửa, với 74,45% thay đổi do LLM tạo [43]; CodePlan dùng phân tích phụ thuộc tất định để lập kế hoạch cho các chỉnh sửa của LLM [27].</p>
+<p><b>Khác biệt của bài này.</b> Chúng tôi ghi nhận rõ <b>MM-assist [6] là tiền lệ trực tiếp cho công thức "ứng viên đã lọc precondition + LLM xếp hạng" mà ReStep dùng.</b> Điểm khác của ReStep nằm ở ba chỗ. (a) Engine của ReStep là engine tất định viết riêng cho giao ước của benchmark (static-delegate cho Move, tách đoạn câu lệnh cho Extract), không phải thao tác refactoring của IDE. (b) ReStep được đánh giá đầu-cuối trên SWE-Refactor dưới cổng compile ∧ test ∧ RefactoringMiner, còn MM-assist báo cáo recall của lớp đích. (c) Quan trọng nhất, các hệ trên <i>giả định</i> phép tách quyết định/thực thi là có lợi; chúng tôi <i>đo</i> phép tách đó bằng cách hoán đổi cả hai bên trên cùng instance, với các nhánh đối chứng có cùng thông tin (Acand) và cùng ngân sách (CFL, BoN). Khác với RefactoringMirror, ReStep dùng engine từ đầu chứ không áp lại sau khi LLM đã viết mã.</p>
+<h2 id="s26">2.6. Quy kết lỗi và thay thế oracle</h2>
+<p>Bằng chứng rằng lỗi chỉnh sửa mã của LLM có phần lớn nằm ở khâu thực thi đến từ nhiều nguồn. Trong SWE-agent, chỉ riêng giao diện chỉnh sửa đáng giá 7,7 điểm trên SWE-bench Lite (18,0% xuống 10,3% khi bỏ lệnh edit); 51,7% quỹ đạo có ít nhất một lần chỉnh sửa thất bại, xác suất cuối cùng thành công giảm từ 90,5% xuống 57,2% sau một lần chỉnh sửa hỏng, và 23,4% bài không giải được là do chuỗi chỉnh sửa hỏng [25]. Trên benchmark refactoring 89 bài của Aider, chỉ đổi định dạng chỉnh sửa sang unified diff đã nâng GPT-4 Turbo từ 20% lên 61% [28]. Agentless cho thấy một pipeline cố định định vị → sửa → kiểm tra đạt 32,00% trên SWE-bench Lite với chi phí $0,70 mỗi bài [26].</p>
+<p>Về phương pháp quy kết, cách phổ biến trong kỹ thuật phần mềm là <i>thay oracle cho một khâu</i>: SWE-bench dùng oracle retrieval làm cận trên (1,96% → 4,80% với Claude 2) [24]; Zhao và cộng sự cho các hệ RAG-APR định vị hoàn hảo và thấy thành công vẫn dưới 50% [29]. Trong hệ đa agent, Who&amp;When chú thích agent và bước gây lỗi trên log của 127 hệ, và cho thấy quy kết tự động rất kém tin cậy (53,5% đúng agent, 14,2% đúng bước) [30]; AgenTracer dán nhãn bước gây lỗi bằng <i>phát lại phản thực tế</i> (thay một bước bằng hành động đã sửa rồi mô phỏng lại) [31].</p>
+<p><b>Khác biệt của bài này.</b> Thí nghiệm hoán đổi của chúng tôi là phiên bản <i>can thiệp, giai thừa</i> của ý tưởng oracle retrieval và phát lại phản thực tế: thay ở mức khâu chứ không ở mức bước, thay cả hai khâu theo cả hai chiều (quyết định ∈ {LLM, developer} × thực thi ∈ {LLM, engine}), và mỗi yếu tố có oracle tất định (lớp đích thật của developer, engine thực thi). Cách này tránh hẳn sự kém tin cậy của quy kết bằng LLM-as-judge [30]. Theo khảo sát của chúng tôi (không đầy đủ), chưa có công trình SE nào chạy đủ thiết kế 2×2 này.</p>
+<h2 id="s27">2.7. Bảo toàn hành vi và metric đồng thuận với developer</h2>
+<p>Tính đúng của refactoring có hai mặt: bảo toàn hành vi và chất lượng thiết kế. Về bảo toàn hành vi, như đã nêu, test bỏ sót khoảng một phần năm refactoring không tương đương [10] và chỉ phủ khoảng 22% mã bị refactor trong dự án thật [44]. Bản thân engine refactoring của IDE cũng có lỗi: kiểm thử tự động engine của Eclipse, NetBeans và JastAdd tìm thấy 57 lỗi gây lỗi compile và 63 lỗi đổi hành vi [45]; nghiên cứu hệ thống đầu tiên trên 518 lỗi engine của Eclipse, IntelliJ IDEA và NetBeans cho thấy Extract (28,76%), Inline (16,99%) và Move (15,44%) là ba loại dễ lỗi nhất, với 66 lỗi đổi hành vi [46]. RefactoringMiner rất chính xác ở các loại đơn (precision và recall khoảng 0,98–0,99 cho Move Method và Extract Method) nhưng recall cho Extract And Move Method chỉ 0,701 trên benchmark của chính công cụ [8, 9].</p>
+<p>Về đồng thuận với developer, các công trình khuyến nghị refactoring chấm bằng việc khớp với <i>một</i> lựa chọn của developer. EM-Assist coi một gợi ý Extract Method là khớp khi dòng đầu và dòng cuối lệch trong khoảng 1–3% độ dài method [4]; GEMS đối chiếu với tập câu lệnh chuẩn [54]. MANTRA báo cáo hai mức: thành công, rồi <i>giống hệt</i> refactoring của developer, và chỉ <b>105/582 (18%)</b> thành công của MANTRA giống hệt developer [2]. CodeTaste định nghĩa thành công là khớp lựa chọn của con người và cho thấy con số sụp từ 69,6% (khi được chỉ dẫn cụ thể) xuống 7,9% (chế độ trực tiếp, chỉ biết vùng cần refactor), 15,1% khi lập kế hoạch và 20,6% khi chọn kế hoạch bằng oracle; chính các tác giả thừa nhận Alignment "không bắt được mọi quyết định refactoring hợp lệ", và bộ luật của họ đồng thuận với chuyên gia 80% (κ = 0,60) [11].</p>
+<p><b>Khác biệt của bài này.</b> Aligned Success gần với cách báo cáo hai mức của MANTRA, nhưng (i) đòi <i>cả</i> cổng chính thức <i>lẫn</i> khớp quyết định cấu trúc (Move: khớp file và kiểu đích; Extract: Jaccard ≥ 0,8 giữa tập câu lệnh bị lấy khỏi method gốc ở hai phía, một dạng tương tự theo tập của dung sai dòng ở EM-Assist; Inline: khớp tập method nhận phần inline), (ii) được tính trên <i>mọi</i> nhánh, kể cả baseline không dùng LLM, và (iii) được đặt cạnh phép đo tính biểu diễn được của giao ước, nên có thể tách "không khớp vì chọn khác" khỏi "không khớp vì không được phép khớp". Theo khảo sát của chúng tôi, chưa có công trình nào kết hợp một cổng đúng đắn với một cổng đồng thuận theo cách này trên toàn bộ một benchmark.</p>
+<h2 id="s28">2.8. Khuyến nghị Move Method</h2>
+<p>Khuyến nghị Move Method có lịch sử dài. JDeodorant dùng khoảng cách Jaccard giữa method và các lớp [48]; JMove dùng tập phụ thuộc, và trên 195 cơ hội Move Method tổng hợp, precision của JMove nằm trong khoảng 21–32% còn JDeodorant tối đa 15% [47]; MethodBook dùng mô hình chủ đề quan hệ và cho 80 developer đánh giá gợi ý [49]; PathMove dùng biểu diễn đường đi kiểu code2vec, đạt precision trung bình 0,376 trên tập JMove và lập luận rằng precision quan trọng hơn recall trong thực tế [50]. Các phương pháp học sâu phát hiện Feature Envy và gợi ý lớp đích [51], trong đó feTruth huấn luyện trên các Move thật do RefactoringMiner khai thác nhưng phải lọc dương tính giả bằng heuristic và cây quyết định [52]; HMove dùng mạng nơ-ron siêu đồ thị kết hợp LLM kiểm tra precondition [53]. MM-assist [6] là đại diện mới nhất, kết hợp LLM, IDE và embedding. Một quan sát xuyên suốt là kết quả trên tập <i>tổng hợp</i> (chuyển method về lớp gốc) cao hơn hẳn trên Move <i>thật</i> của developer.</p>
+<p><b>Khác biệt của bài này.</b> Bộ xếp hạng heuristic của ReStep không phải đóng góp chính; nó là baseline Z và là nguồn ứng viên. Điều chúng tôi bổ sung là đo xem recall của bộ xếp hạng phụ thuộc vào giao ước đến mức nào (Recall@5 từ 0,17 lên 0,66 khi nới giao ước, mục 5.6), và chỉ ra rằng trên SWE-Refactor, một heuristic có thể thắng LLM theo metric chính thức nhưng thua xa về đồng thuận với developer.</p>
+<h2 id="s29">2.9. Khoảng trống nghiên cứu và định hướng giải pháp</h2>
+<p>Từ tổng quan, nhóm xác định ba khoảng trống; Bảng 2.2 tóm tắt vị trí của tiểu luận so với các công trình gần nhất. (i) Chưa có phép đo can thiệp nào cho câu hỏi LLM thất bại ở quyết định hay thực thi; các kết luận hiện có dựa trên phân loại thủ công. (ii) Chưa có công trình nào kiểm định chính oracle của SWE-Refactor, dù benchmark còn là preprint trong vòng phản biện. (iii) Metric “thành công” không phân biệt lời giải đúng ý developer với lời giải lách giao ước.</p>
 <p class="tcap" id="t22">Bảng 2.2. So sánh với các công trình tách quyết định – thực thi</p>
 <table style="width:100%">
 <tr><th>Công trình</th><th>Tách quyết định/thực thi</th><th>Đo can thiệp</th><th>Kiểm toán oracle</th><th>Metric đồng thuận</th></tr>
-<tr><td>EM-Assist [7]</td><td>Có (Extract)</td><td>Không</td><td>Không</td><td>Không</td></tr>
-<tr><td>MM-assist [8]</td><td>Có (Move)</td><td>Không</td><td>Không</td><td>Recall@k</td></tr>
-<tr><td>RefactoringMirror [5]</td><td>Áp lại sau khi sinh</td><td>Không</td><td>Không</td><td>Không</td></tr>
-<tr><td>MANTRA [3]</td><td>Không</td><td>Không</td><td>Không</td><td>Đếm ca giống hệt</td></tr>
-<tr><td>CodeTaste [4]</td><td>Không</td><td>Một phần</td><td>Không</td><td>Mức nhiều file</td></tr>
+<tr><td>EM-Assist [4, 5]</td><td>Có (Extract)</td><td>Không</td><td>Không</td><td>Không</td></tr>
+<tr><td>MM-assist [6]</td><td>Có (Move)</td><td>Không</td><td>Không</td><td>Recall@k</td></tr>
+<tr><td>RefactoringMirror [3]</td><td>Áp lại sau khi sinh</td><td>Không</td><td>Không</td><td>Không</td></tr>
+<tr><td>MANTRA [2]</td><td>Không</td><td>Không</td><td>Không</td><td>Đếm ca giống hệt</td></tr>
+<tr><td>CodeTaste [11]</td><td>Không</td><td>Một phần</td><td>Không</td><td>Mức nhiều file</td></tr>
 <tr><td><b>Tiểu luận này</b></td><td><b>Có (Move)</b></td><td><b>Hoán đổi 5 nhánh</b></td><td><b>Có</b></td><td><b>AS mức method</b></td></tr>
 </table>
-
-<h2 id="s24">2.4. Khoảng trống nghiên cứu và định hướng giải pháp</h2>
-<p>Từ tổng quan, nhóm xác định ba khoảng trống. (i) Chưa có phép đo can thiệp nào cho câu hỏi LLM thất bại ở quyết định hay thực thi; các kết luận hiện có dựa trên phân loại thủ công. (ii) Chưa có công trình nào kiểm định chính oracle của SWE-Refactor, dù benchmark còn là preprint trong vòng phản biện. (iii) Metric “thành công” không phân biệt lời giải đúng ý developer với lời giải lách giao ước.</p>
 <p>Định hướng giải pháp tương ứng: dùng thí nghiệm hoán đổi để đo (C1); kiểm toán oracle trước khi so sánh phương pháp (C0); xây dựng phương pháp ReStep từ chính nhánh “LLM quyết định, engine thực thi” của thí nghiệm (C2); và bổ sung metric Aligned Success (C3).</p>
 </section>
 
@@ -293,7 +340,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 
 <h2 id="s32">3.2. Oracle cho refactoring</h2>
 <h3>3.2.1. Thang kiểm tra bốn bậc</h3>
-<p>Một đầu ra được chấm qua bốn bậc theo thứ tự: (1) <i>parse</i> – đầu ra có đúng định dạng ba khối và mã Java phân tích cú pháp được; (2) <i>cấu trúc</i> – đầu ra ghép được vào repository (đường dẫn hợp lệ, method tồn tại); (3) <i>RefactoringMiner</i> – công cụ RM [9] phát hiện đúng loại refactoring trên diff; (4) <i>build + test</i> – lệnh <code>compileCommand</code> của benchmark chạy thành công với đúng JDK. Thành công chính thức được định nghĩa:</p>
+<p>Một đầu ra được chấm qua bốn bậc theo thứ tự: (1) <i>parse</i> – đầu ra có đúng định dạng ba khối và mã Java phân tích cú pháp được; (2) <i>cấu trúc</i> – đầu ra ghép được vào repository (đường dẫn hợp lệ, method tồn tại); (3) <i>RefactoringMiner</i> – công cụ RM [8] phát hiện đúng loại refactoring trên diff; (4) <i>build + test</i> – lệnh <code>compileCommand</code> của benchmark chạy thành công với đúng JDK. Thành công chính thức được định nghĩa:</p>
 <div class="eq"><span>Official(o) = RM(o) ∧ Build(o) ∧ Test(o)</span><span class="no">(3.1)</span></div>
 <p class="ni">trong đó <i>o</i> là đầu ra; RM, Build, Test là các vị từ Boolean của bậc tương ứng.</p>
 <h3>3.2.2. Cổng strict và cổng lenient</h3>
@@ -371,7 +418,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <tr><td>Extract And Move</td><td>Cùng lớp đích <b>và</b> Jaccard ≥ 0,8 giữa thân method mới và method developer tách ra</td><td>Đáp án có ở 141/142 bài</td></tr>
 <tr><td>Inline (SiteMatch)</td><td>Tập method có số lời gọi tới method bị inline <i>giảm</i> phải trùng với tập đó ở commit developer</td><td>Khớp 63/63 bài xác định được; 8/71 không xác định được tính AS = 0</td></tr>
 </table>
-<p>Khác với MANTRA [3] chỉ đếm số ca giống hệt văn bản, AS đo từng quyết định cấu trúc và chỉ tính trên các ca đã đúng về chức năng. AS đo <i>đồng thuận với developer</i>, không phải <i>độ đúng</i> tuyệt đối.</p>
+<p>Khác với MANTRA [2] chỉ đếm số ca giống hệt văn bản, AS đo từng quyết định cấu trúc và chỉ tính trên các ca đã đúng về chức năng. AS đo <i>đồng thuận với developer</i>, không phải <i>độ đúng</i> tuyệt đối.</p>
 </section>
 
 <!-- ================= CHƯƠNG 5 ================= -->
@@ -550,7 +597,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <tr><td><i>B: Dev–LLM (chẩn đoán)</i></td><td class="n"><i>175</i></td><td class="n"><i>102</i></td><td class="n"><i>58,3%</i></td></tr>
 </table>
 <h3>5.5.3. Đọc tay hai người</h3>
-<p>Hai thành viên nhóm chấm độc lập 47 ca trong <code>final/MANUAL_REVIEW.md</code> (6 tầng, mỗi tầng 10 ca, tầng nhỏ hơn thì lấy hết; 4 ca nằm ở hai tầng nên có 51 mục). Mỗi ca nhận một trong ba nhãn HỢP_LÝ, KHÔNG_HỢP_LÝ, KHÔNG_RÕ và một lớp lỗi. Hai người gán cùng nhãn ở 43/47 ca (91,5%). Đồng thuận ngẫu nhiên tính từ phân bố nhãn của hai người là 0,362, nên Cohen’s κ = 0,87 (CI 95% bootstrap theo ca: 0,72–0,97). Tính theo 51 mục thì κ = 0,88; bỏ 15 ca có nhãn KHÔNG_RÕ ở ít nhất một người thì κ = 0,86 trên 32 ca. Lớp lỗi khớp ở 40/47 ca (κ = 0,80). Các số đồng thuận này tính trên lượt chấm độc lập; Bảng 5.12b và phân tích bên dưới dùng nhãn cuối cùng của hai người. Với nhãn cuối cùng, hai người còn khác nhau ở 2 ca, đều lệch giữa HỢP_LÝ và KHÔNG_RÕ: một ca disagree_ok (javaparser) và một ca A_fail_move (guava). Cả hai ca inline_mis (toàn bộ tầng) được hai người gán HỢP_LÝ: LLM inline ở mọi chỗ gọi, lời giải qua build, test và RefactoringMiner, chỉ khác tập chỗ gọi của developer. SiteMatch tính AS = 0 cho cả hai ca, nên ở tầng này AS của Inline bỏ sót 2/2 lời giải hợp lý.</p>
+<p>Hai thành viên nhóm chấm độc lập 47 ca trong <code>final/MANUAL_REVIEW.md</code> (6 tầng, mỗi tầng 10 ca, tầng nhỏ hơn thì lấy hết; 4 ca nằm ở hai tầng nên có 51 mục). Mỗi ca nhận một trong ba nhãn HỢP_LÝ, KHÔNG_HỢP_LÝ, KHÔNG_RÕ và một lớp lỗi. Hai người gán cùng nhãn ở 43/47 ca (91,5%). Đồng thuận ngẫu nhiên tính từ phân bố nhãn của hai người là 0,362, nên Cohen’s κ [59] = 0,87 (CI 95% bootstrap theo ca: 0,72–0,97). Tính theo 51 mục thì κ = 0,88; bỏ 15 ca có nhãn KHÔNG_RÕ ở ít nhất một người thì κ = 0,86 trên 32 ca. Lớp lỗi khớp ở 40/47 ca (κ = 0,80). Các số đồng thuận này tính trên lượt chấm độc lập; Bảng 5.12b và phân tích bên dưới dùng nhãn cuối cùng của hai người. Với nhãn cuối cùng, hai người còn khác nhau ở 2 ca, đều lệch giữa HỢP_LÝ và KHÔNG_RÕ: một ca disagree_ok (javaparser) và một ca A_fail_move (guava). Cả hai ca inline_mis (toàn bộ tầng) được hai người gán HỢP_LÝ: LLM inline ở mọi chỗ gọi, lời giải qua build, test và RefactoringMiner, chỉ khác tập chỗ gọi của developer. SiteMatch tính AS = 0 cho cả hai ca, nên ở tầng này AS của Inline bỏ sót 2/2 lời giải hợp lý.</p>
 <p class="tcap" id="t512b">Bảng 5.12b. Đọc tay hai người theo tầng (nhãn cuối cùng)</p>
 <table>
 <tr><th>Tầng</th><th>Nội dung</th><th class="n">Số ca đọc / tổng</th><th class="n">HỢP_LÝ (người 1 / người 2)</th><th class="n">Cả hai HỢP_LÝ</th></tr>
@@ -704,6 +751,21 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <tr><td class="n">3</td><td>+136 / −17 (n = 1.095, p &lt; 10⁻⁴)</td><td>+17 / −36 (n = 429, p = 0,013)</td><td>+42 / −31 (n = 417, p = 0,24)</td></tr>
 </table>
 
+<h3 id="s588">5.8.8. Mở rộng sang model khác (KB11)</h3>
+<p>Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA [1, 2]. Để xem kết luận về engine có phụ thuộc model hay không, nhóm chạy các nhánh A, Acand và C với ba model đại diện ba nhóm: <b>Qwen2.5-Coder-7B-Instruct</b> (model mở cỡ 7B, yếu hơn gpt-4o-mini), <b>gpt-4o-2024-08-06</b> (bản lớn cùng họ, giữ nguyên prompt và định dạng đầu ra) và <b>o3-mini</b> (model suy luận, gọi qua OpenRouter, dùng mức suy luận mặc định vì model không nhận tham số temperature). Z không gọi model nên giữ nguyên. Mã chạy: <code>restep_pilot/models.py</code>, <code>restep_work/run_kb7_models.sh</code>, <code>restep_work/kb7_table.py</code>. Mỗi model được chạy nhiều lần cho mỗi nhánh; Bảng 5.15i ghi mức thấp–cao qua các lần chạy, lấy từ tệp tổng hợp <code>restep_work/kb7_results.json</code>.</p>
+<p class="tcap" id="t515i">Bảng 5.15i. Số bài đạt (official, giao ước gốc) theo model; với ba model thêm, ô là mức thấp–cao qua các lần chạy</p>
+<table style="width:100%">
+<tr><th>Nhánh và tập</th><th class="n">gpt-4o-mini</th><th class="n">Qwen2.5-Coder-7B</th><th class="n">GPT-4o</th><th class="n">o3-mini</th></tr>
+<tr><td>A, 1.099 bài</td><td class="n">116</td><td class="n">46–81</td><td class="n">171–237</td><td class="n">195–261</td></tr>
+<tr><td>C: ReStep, 1.099 bài</td><td class="n">276</td><td class="n">186–243</td><td class="n">321–375</td><td class="n">341–397</td></tr>
+<tr><td>A, Move (431)</td><td class="n">20</td><td class="n">8–14</td><td class="n">34–50</td><td class="n">39–55</td></tr>
+<tr><td>Acand, Move</td><td class="n">78</td><td class="n">31–55</td><td class="n">105–138</td><td class="n">115–152</td></tr>
+<tr><td>C: ReStep, Move</td><td class="n">178</td><td class="n">146–175</td><td class="n">183–189</td><td class="n">185–192</td></tr>
+<tr><td>Z: heuristic, Move</td><td class="n">197</td><td class="n">197</td><td class="n">197</td><td class="n">197</td></tr>
+</table>
+<p>Bốn quan sát. (1) <b>Engine vẫn có lợi với mọi model:</b> ở cả bốn model, C cao hơn Acand trên Move, nên hướng của lợi ích engine khi cùng thông tin không đổi. (2) <b>Model mạnh chỉ thu hẹp lợi thế:</b> khoảng cách C − Acand trên Move giảm từ +100 bài (gpt-4o-mini) còn +51 đến +78 (GPT-4o) và +40 đến +70 (o3-mini). (3) <b>Model yếu ít ảnh hưởng ReStep:</b> với Qwen2.5-Coder-7B, C trên Move giữ 146–175 bài trong khi Acand tụt từ 78 còn 31–55, vì ở đường engine model chỉ phải xếp hạng chứ không viết mã. (4) <b>Giao ước đầu ra vẫn là nút thắt:</b> simple prompt trên Move với GPT-4o chỉ tăng từ 4,7% lên 7,9–11,6%.</p>
+<p><b>Phạm vi.</b> Kho dữ liệu hiện chỉ lưu số tổng hợp của các lượt chạy này, chưa lưu bản ghi từng instance, nên mục này không có kiểm định McNemar, khoảng tin cậy theo cụm hay Aligned Success theo model. Bảng chỉ dùng để trả lời câu hỏi lợi ích của engine có còn khi đổi model hay không, không dùng cho so sánh ghép cặp với gpt-4o-mini.</p>
+
 <h2 id="s59">5.9. Đối chiếu giả thuyết đã đăng ký</h2>
 <p class="tcap" id="t516">Bảng 5.16. Đối chiếu giả thuyết H1–H5 (PREREGISTRATION, mục 1; 1.099 bài, metric official)</p>
 <table style="width:100%">
@@ -765,20 +827,65 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <!-- ================= TÀI LIỆU THAM KHẢO ================= -->
 <section class="ref">
 <h1 id="refs">Tài liệu tham khảo</h1>
-<p>[1] Y. Xu, Y. Yang, and T.-H. Chen, “SWE-Refactor: A repository-level benchmark for real-world LLM-based code refactoring,” arXiv:2602.03712, 2026. Dữ liệu: Zenodo, doi:10.5281/zenodo.23194601 (v4).</p>
-<p>[2] A. Ben Amor và cộng sự, “RefactorPlatform: An open-source harness for controlled evaluation of repository-scale refactoring agents,” in <i>Proceedings of EMNLP 2026: System Demonstrations</i>, 2026, arXiv:2609.04898.</p>
-<p>[3] Y. Xu và cộng sự, “MANTRA: Enhancing automated method-level refactoring with contextual RAG and multi-agent LLM collaboration,” arXiv:2503.14340, 2025.</p>
-<p>[4] A. Thillen và cộng sự, “CodeTaste: Can LLMs generate human-level code refactorings?,” in <i>Proceedings of ICML 2026</i>, 2026, arXiv:2603.04177.</p>
-<p>[5] B. Liu và cộng sự, “An empirical study on the potential of LLMs in automated software refactoring,” arXiv:2411.04444, 2024.</p>
-<p>[6] “Multi-agent coordinated rename refactoring,” arXiv:2601.00482, 2026.</p>
-<p>[7] D. Pomian và cộng sự, “Next-generation refactoring: Combining LLM insights and IDE capabilities for Extract Method,” in <i>Proceedings of ICSME 2024</i>, Flagstaff, AZ, USA, 2024.</p>
-<p>[8] F. Batole và cộng sự, “Leveraging LLMs, IDEs, and semantic embeddings for automated Move Method refactoring,” in <i>Proceedings of ICSME 2025</i>, 2025, arXiv:2503.20934.</p>
-<p>[9] N. Tsantalis, A. Ketkar, and D. Dig, “RefactoringMiner 2.0,” <i>IEEE Transactions on Software Engineering</i>, vol. 48, no. 3, pp. 930–950, Mar. 2022.</p>
-<p>[10] “A differential fuzzing-based evaluation of functional equivalence in LLM-generated code refactorings,” arXiv:2602.15761, 2026.</p>
-<p>[11] M. Fowler, <i>Refactoring: Improving the Design of Existing Code</i>, 2nd ed. Boston, MA, USA: Addison-Wesley, 2018.</p>
-<p>[12] Q. McNemar, “Note on the sampling error of the difference between correlated proportions or percentages,” <i>Psychometrika</i>, vol. 12, no. 2, pp. 153–157, Jun. 1947.</p>
-<p>[13] E. B. Wilson, “Probable inference, the law of succession, and statistical inference,” <i>Journal of the American Statistical Association</i>, vol. 22, no. 158, pp. 209–212, Jun. 1927.</p>
-<p>[14] S. Holm, “A simple sequentially rejective multiple test procedure,” <i>Scandinavian Journal of Statistics</i>, vol. 6, no. 2, pp. 65–70, 1979.</p>
+<p>[1] Yisen Xu, Jinqiu Yang, Tse-Hsun (Peter) Chen. <i>SWE-Refactor: A Repository-Level Benchmark for Real-World LLM-Based Code Refactoring.</i> arXiv:2602.03712, 2026. Dữ liệu: Zenodo 10.5281/zenodo.23194601 (v4). <span class="url">https://arxiv.org/abs/2602.03712</span></p>
+<p>[2] Yisen Xu, Feng Lin, Jinqiu Yang, Tse-Hsun (Peter) Chen, Nikolaos Tsantalis. <i>MANTRA: Enhancing Automated Method-Level Refactoring with Contextual RAG and Multi-Agent LLM Collaboration.</i> arXiv:2503.14340, 2025. <span class="url">https://arxiv.org/abs/2503.14340</span></p>
+<p>[3] Bo Liu, Yanjie Jiang, Yuxia Zhang, Nan Niu, Guangjie Li, Hui Liu. <i>An Empirical Study on the Potential of LLMs in Automated Software Refactoring</i> (RefactoringMirror). Automated Software Engineering 32(1), 2025; arXiv:2411.04444. <span class="url">https://arxiv.org/abs/2411.04444</span></p>
+<p>[4] Dorin Pomian, Abhiram Bellur, Malinda Dilhara, Zarina Kurbatova, Egor Bogomolov, Timofey Bryksin, Danny Dig. <i>Together We Go Further: LLMs and IDE Static Analysis for Extract Method Refactoring.</i> arXiv:2401.15298, 2024. <span class="url">https://arxiv.org/abs/2401.15298</span></p>
+<p>[5] Dorin Pomian et al. <i>EM-Assist: Safe Automated ExtractMethod Refactoring with LLMs.</i> FSE Companion (Demonstrations) 2024, DOI 10.1145/3663529.3663803; arXiv:2405.20551. <span class="url">https://arxiv.org/abs/2405.20551</span></p>
+<p>[6] Abhiram Bellur, Fraol Batole, Mohammed Raihan Ullah, Malinda Dilhara, Yaroslav Zharov, Timofey Bryksin, Kai Ishikawa, Haifeng Chen, Masaharu Morimoto, Shota Motoura, Takeo Hosomi, Tien N. Nguyen, Hridesh Rajan, Nikolaos Tsantalis, Danny Dig. <i>Leveraging LLMs, IDEs, and Semantic Embeddings for Automated Move Method Refactoring</i> (MM-assist; bản v2: <i>Together We Are Better: LLM, IDE and Semantic Embedding to Assist Move Method Refactoring</i>). ICSME 2025; arXiv:2503.20934. <span class="url">https://arxiv.org/abs/2503.20934</span></p>
+<p>[7] Abhiram Bellur, Mohammed Raihan Ullah, Dima Golubenko, Fraol Batole, Mohit Kansara, Masaharu Morimoto, Kai Ishikawa, Haifeng Chen, Yaroslav Zharov, Timofey Bryksin, Tien N. Nguyen, Hridesh Rajan, Danny Dig. <i>Multi-Agent Coordinated Rename Refactoring</i> (CoRenameAgent). arXiv:2601.00482, 2026. <span class="url">https://arxiv.org/abs/2601.00482</span></p>
+<p>[8] Nikolaos Tsantalis, Ameya Ketkar, Danny Dig. <i>RefactoringMiner 2.0.</i> IEEE Transactions on Software Engineering 48(3), 2022, DOI 10.1109/TSE.2020.3007722.</p>
+<p>[9] Nikolaos Tsantalis, Matin Mansouri, Laleh Eshkevari, Davood Mazinanian, Danny Dig. <i>Accurate and Efficient Refactoring Detection in Commit History.</i> ICSE 2018. Số liệu độ chính xác hiện hành: RefactoringMiner, <code>documentation/accuracy.md</code>. <span class="url">https://github.com/tsantalis/RefactoringMiner/blob/master/documentation/accuracy.md</span></p>
+<p>[10] Dristi, Dwyer. <i>A Differential Fuzzing-Based Evaluation of Functional Equivalence in LLM-Generated Code Refactorings.</i> arXiv:2602.15761, 2026. <span class="url">https://arxiv.org/abs/2602.15761</span></p>
+<p>[11] Alex Thillen, Niels Mündler, Veselin Raychev, Martin Vechev. <i>CodeTaste: Can LLMs Generate Human-Level Code Refactorings?</i> arXiv:2603.04177, 2026. <span class="url">https://arxiv.org/abs/2603.04177</span></p>
+<p>[12] Dhruv Gautam, Spandan Garg, Jinu Jang, Neel Sundaresan, Roshanak Zilouchian Moghaddam. <i>RefactorBench: Evaluating Stateful Reasoning in Language Agents Through Code.</i> ICLR 2025; arXiv:2503.07832. <span class="url">https://arxiv.org/abs/2503.07832</span></p>
+<p>[13] Aziz Ben Amor, Drish Mali, Mann Acharya, Vijayasri Iyer, Sébastien Bratières. <i>RefactorPlatform: An Open-Source Harness for Controlled Evaluation of Repository-Scale Refactoring Agents.</i> EMNLP 2026 System Demonstrations; arXiv:2609.04898. <span class="url">https://arxiv.org/abs/2609.04898</span></p>
+<p>[14] Wang, Pradel, Liu. <i>Are "Solved Issues" in SWE-bench Really Solved Correctly? An Empirical Study.</i> ICSE 2026; arXiv:2503.15223. <span class="url">https://arxiv.org/abs/2503.15223</span></p>
+<p>[15] Boxi Yu, Yang Cao, et al., Pinjia He, Lionel Briand. <i>SWE-ABS: Adversarial Benchmark Strengthening Exposes Inflated Success Rates on Test-based Benchmark.</i> arXiv:2603.00520, 2026. <span class="url">https://arxiv.org/abs/2603.00520</span></p>
+<p>[16] Reem Aleithan et al. <i>SWE-Bench+: Enhanced Coding Benchmark for LLMs.</i> arXiv:2410.06992, 2024. <span class="url">https://arxiv.org/abs/2410.06992</span></p>
+<p>[17] Boxi Yu et al. <i>UTBoost: Rigorous Evaluation of Coding Agents on SWE-Bench.</i> ACL 2025; arXiv:2506.09289. <span class="url">https://arxiv.org/abs/2506.09289</span></p>
+<p>[18] OpenAI. <i>Introducing SWE-bench Verified.</i> 2024. <span class="url">https://openai.com/index/introducing-swe-bench-verified/</span></p>
+<p>[19] Zichao Qi, Fan Long, Sara Achour, Martin Rinard. <i>An Analysis of Patch Plausibility and Correctness for Generate-and-Validate Patch Generation Systems.</i> ISSTA 2015.</p>
+<p>[20] Edward K. Smith, Earl T. Barr, Claire Le Goues, Yuriy Brun. <i>Is the Cure Worse Than the Disease? Overfitting in Automated Program Repair.</i> ESEC/FSE 2015, pp. 532–543.</p>
+<p>[21] Shayanfar, Gallaba. <i>Before You Score the Model, Score the Benchmark.</i> Centre for Software Excellence (blog, chưa bình duyệt), 2026. <span class="url">https://centre-for-software-excellence.github.io/docs/blog/before-you-score-the-model-score-the-benchmark/</span></p>
+<p>[22] Michele Tufano et al. <i>There and Back Again: Can You Compile That Snapshot?</i> Journal of Software: Evolution and Process, 2017, DOI 10.1002/smr.1838.</p>
+<p>[23] Tam et al. <i>Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models.</i> EMNLP 2024 Industry Track; arXiv:2408.02442. <span class="url">https://arxiv.org/abs/2408.02442</span></p>
+<p>[24] Carlos E. Jimenez et al. <i>SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</i> ICLR 2024; arXiv:2310.06770. <span class="url">https://arxiv.org/abs/2310.06770</span></p>
+<p>[25] John Yang et al. <i>SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.</i> NeurIPS 2024; arXiv:2405.15793. <span class="url">https://arxiv.org/abs/2405.15793</span></p>
+<p>[26] Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, Lingming Zhang. <i>Agentless: Demystifying LLM-based Software Engineering Agents.</i> FSE 2025; arXiv:2407.01489. <span class="url">https://arxiv.org/abs/2407.01489</span></p>
+<p>[27] Ramakrishna Bairi et al. <i>CodePlan: Repository-level Coding using LLMs and Planning.</i> FSE 2024; arXiv:2309.12499. <span class="url">https://arxiv.org/abs/2309.12499</span></p>
+<p>[28] Aider. <i>Unified diffs make GPT-4 Turbo 3X less lazy</i> (blog kỹ thuật). <span class="url">https://aider.chat/docs/unified-diffs.html</span></p>
+<p>[29] Zhao et al. <i>Beyond Localization: Recoverable Headroom and Residual Frontier in Repository-Level RAG-APR.</i> arXiv:2603.29067, 2026. <span class="url">https://arxiv.org/abs/2603.29067</span></p>
+<p>[30] Zhang et al. <i>Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems</i> (Who&amp;When). ICML 2025; arXiv:2505.00212. <span class="url">https://arxiv.org/abs/2505.00212</span></p>
+<p>[31] Zhang et al. <i>AgenTracer: Who Is Inducing Failure in the LLM Agentic Systems?</i> ICLR 2026; arXiv:2509.03312. <span class="url">https://arxiv.org/abs/2509.03312</span></p>
+<p>[32] Theo X. Olausson, Jeevana Priya Inala, Chenglong Wang, Jianfeng Gao, Armando Solar-Lezama. <i>Is Self-Repair a Silver Bullet for Code Generation?</i> ICLR 2024; arXiv:2306.09896. <span class="url">https://arxiv.org/abs/2306.09896</span></p>
+<p>[33] Xinyun Chen, Maxwell Lin, Nathanael Schärli, Denny Zhou. <i>Teaching Large Language Models to Self-Debug.</i> arXiv:2304.05128, 2023. <span class="url">https://arxiv.org/abs/2304.05128</span></p>
+<p>[34] Khouloud Oueslati, Maxime Lamothe, Foutse Khomh. <i>RefAgent: A Multi-agent LLM-based Framework for Automatic Software Refactoring.</i> ICSE 2026; arXiv:2511.03153. <span class="url">https://arxiv.org/abs/2511.03153</span></p>
+<p>[35] Di Wu, Fangwen Mu, Lin Shi, et al. <i>iSMELL: Assembling LLMs with Expert Toolsets for Code Smell Detection and Refactoring.</i> ASE 2024, DOI 10.1145/3691620.3695508.</p>
+<p>[36] Atsushi Shirafuji, Yusuke Oda, Jun Suzuki, Makoto Morishita, Yutaka Watanobe. <i>Refactoring Programs Using Large Language Models with Few-Shot Examples.</i> APSEC 2023, pp. 151–160; arXiv:2311.11690. <span class="url">https://arxiv.org/abs/2311.11690</span></p>
+<p>[37] Jonathan Cordeiro, Shayan Noei, Ying Zou. <i>An Empirical Study on the Code Refactoring Capability of Large Language Models.</i> arXiv:2411.02320, 2024. <span class="url">https://arxiv.org/abs/2411.02320</span></p>
+<p>[38] Kosei Horikawa, Hao Li, Yutaro Kashiwa, Bram Adams, Hajimu Iida, Ahmed E. Hassan. <i>Agentic Refactoring: An Empirical Study of AI Coding Agents.</i> ACM TOSEM (đã nhận đăng); arXiv:2511.04824. <span class="url">https://arxiv.org/abs/2511.04824</span></p>
+<p>[39] Lukas Ottenhof, Daniel Penner, Abram Hindle, Thibaud Lutellier. <i>How do Agents Refactor: An Empirical Study.</i> MSR 2026; arXiv:2601.20160. <span class="url">https://arxiv.org/abs/2601.20160</span></p>
+<p>[40] Uber Engineering. <i>AI code cleanup</i> (AutoClean, blog kỹ thuật). <span class="url">https://www.uber.com/ph/en/blog/ai-code-cleanup/</span></p>
+<p>[41] Daniel Ramos et al. <i>MELT: Mining Effective Lightweight Transformations from Pull Requests.</i> ASE 2023; arXiv:2308.14687. <span class="url">https://arxiv.org/abs/2308.14687</span></p>
+<p>[42] Malinda Dilhara et al. <i>Unprecedented Code Change Automation: The Fusion of LLMs and Transformation by Example</i> (PyCraft). FSE 2024; arXiv:2402.07138. <span class="url">https://arxiv.org/abs/2402.07138</span></p>
+<p>[43] Celal Ziftci et al. <i>Migrating Code At Scale With LLMs At Google.</i> FSE 2025 Industry; arXiv:2504.09691. <span class="url">https://arxiv.org/abs/2504.09691</span></p>
+<p>[44] Napol Rachatasumrit, Miryung Kim. <i>An Empirical Investigation into the Impact of Refactoring on Regression Testing.</i> ICSM 2012.</p>
+<p>[45] Gustavo Soares, Rohit Gheyi, Tiago Massoni. <i>Automated Behavioral Testing of Refactoring Engines.</i> IEEE TSE 39(2):147–162, 2013, DOI 10.1109/TSE.2012.19.</p>
+<p>[46] Wang, Xu, Zhang, Tsantalis, Tan. <i>An Empirical Study of Refactoring Engine Bugs.</i> arXiv:2409.14610, 2024. <span class="url">https://arxiv.org/abs/2409.14610</span></p>
+<p>[47] Ricardo Terra, Marco Tulio Valente, Sergio Miranda, Vitor Sales. <i>JMove: A Novel Heuristic and Tool to Detect Move Method Refactoring Opportunities.</i> Software: Practice and Experience, 2018, DOI 10.1002/spe.2591.</p>
+<p>[48] Nikolaos Tsantalis, Alexander Chatzigeorgiou. <i>Identification of Move Method Refactoring Opportunities.</i> IEEE TSE 35(3), 2009.</p>
+<p>[49] Gabriele Bavota, Rocco Oliveto, Malcom Gethers, Denys Poshyvanyk, Andrea De Lucia. <i>Methodbook: Recommending Move Method Refactorings via Relational Topic Models.</i> IEEE TSE, 2014.</p>
+<p>[50] Zarina Kurbatova et al. <i>Recommendation of Move Method Refactoring Using Path-Based Representation of Code</i> (PathMove). arXiv:2002.06392, 2020. <span class="url">https://arxiv.org/abs/2002.06392</span></p>
+<p>[51] Hui Liu, Zhifeng Xu, Yanzhen Zou. <i>Deep Learning Based Feature Envy Detection.</i> ASE 2018, pp. 385–396, DOI 10.1145/3238147.3238166.</p>
+<p>[52] Liu et al. <i>Deep Learning Based Feature Envy Detection Boosted by Real-World Examples</i> (feTruth). ESEC/FSE 2023, DOI 10.1145/3611643.3616353.</p>
+<p>[53] Di Cui et al. <i>Three Heads Are Better Than One: Suggesting Move Method Refactoring Opportunities with Inter-class Code Entity Dependency Enhanced Hybrid Hypergraph Neural Network</i> (HMove). ASE 2024.</p>
+<p>[54] Xu et al. <i>GEMS: An Extract Method Refactoring Recommender.</i> ISSRE 2017.</p>
+<p>[55] M. Fowler, <i>Refactoring: Improving the Design of Existing Code</i>, 2nd ed. Boston, MA, USA: Addison-Wesley, 2018.</p>
+<p>[56] Q. McNemar, “Note on the sampling error of the difference between correlated proportions or percentages,” <i>Psychometrika</i>, vol. 12, no. 2, pp. 153–157, Jun. 1947.</p>
+<p>[57] E. B. Wilson, “Probable inference, the law of succession, and statistical inference,” <i>Journal of the American Statistical Association</i>, vol. 22, no. 158, pp. 209–212, Jun. 1927.</p>
+<p>[58] S. Holm, “A simple sequentially rejective multiple test procedure,” <i>Scandinavian Journal of Statistics</i>, vol. 6, no. 2, pp. 65–70, 1979.</p>
+<p>[59] J. Cohen, “A coefficient of agreement for nominal scales,” <i>Educational and Psychological Measurement</i>, vol. 20, no. 1, pp. 37–46, 1960.</p>
 </section>
 
 <!-- ================= PHỤ LỤC ================= -->
@@ -802,5 +909,39 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <li>Bảng 5.15 và Hình 5.3, 5.6 được tính trực tiếp từ <code>runs/full_original/results.jsonl</code> (bản ghi cuối cùng cho mỗi cặp instance × nhánh).</li>
 </ul>
 </section>
+
+<section>
+<h1 id="appC">Phụ lục C. Đối chiếu với yêu cầu của Thông báo lần 2 (IT5440, kỳ 2026.1)</h1>
+<p>Tiểu luận theo <b>hướng nghiên cứu khoa học</b>. Với hướng này, môi trường triển khai thực nghiệm (“công ty Z” trong thông báo) là benchmark công khai SWE-Refactor gồm 1.099 refactoring thật lấy từ 18 dự án Java mã nguồn mở; toàn bộ thực nghiệm được chạy lại trên mã nguồn thật của các dự án này. Bảng C.1 chỉ vị trí đáp ứng từng nội dung của thông báo.</p>
+<p class="tcap" id="tC1">Bảng C.1. Vị trí đáp ứng các nội dung của Thông báo lần 2</p>
+<table style="width:100%">
+<tr><th style="width:34%">Nội dung yêu cầu</th><th>Vị trí trong báo cáo và kho GitHub</th></tr>
+<tr><td>(1) Nghiên cứu tài liệu, xác định từ khóa chính; tìm thêm tài liệu liên quan</td><td>Mục 2.1 (cơ sở dữ liệu, bốn nhóm từ khóa ở Bảng 2.0, chuỗi truy vấn, tiêu chí chọn/loại); mục 2.2–2.8 (54 tài liệu chuyên ngành theo sáu chủ đề); danh mục 59 tài liệu; thư mục <code>Reference/</code></td></tr>
+<tr><td>(2) Ít nhất 03 RQ; khảo sát hiện trạng; quy trình thực hiện</td><td>Mục 1.2 (năm câu hỏi RQ1–RQ5); mục 2.2 và 5.2 (hiện trạng benchmark, kiểm toán oracle); Chương 4 (quy trình bốn đóng góp C0–C3, pipeline ReStep); Phụ lục B (quy trình tái lập)</td></tr>
+<tr><td>(3) Trình bày mục tiêu theo cấu trúc của các RQ; thử nghiệm với công cụ nhóm thông thạo</td><td>Chương 5 tổ chức theo RQ1–RQ5 (mục 5.2–5.7), mỗi mục kết thúc bằng khung “Trả lời RQ”; công cụ: Python, Java/JavaParser, Gradle/Maven, RefactoringMiner, gpt-4o-mini qua OpenRouter (mục 5.1)</td></tr>
+<tr><td>(4) Đóng góp khoa học; triết lý khoa học; phương pháp đo lường/đánh giá</td><td>Mục 1.3 và Chương 4 (đóng góp C0–C3); mục 1.4 (triết lý: tính có thể bác bỏ, đo bằng can thiệp có đối chứng, tiền đăng ký); mục 3.4, 4.5, 5.1.2 (McNemar chính xác, Holm, Wilson, khoảng tin cậy theo cụm dự án, Aligned Success, Cohen’s κ)</td></tr>
+<tr><td>(5) Báo cáo thực nghiệm đủ thấy hiệu quả; đủ công bố trên arXiv</td><td>Chương 5 (kết quả, độ vững, đối chiếu giả thuyết, đe dọa tính hợp lệ); bản bài báo tiếng Anh theo khuôn arXiv cs.SE trong <code>reports/bai_bao_3_noi_2026-12-09/arxiv/</code> (kèm bản khuôn ICSME 2027 và JSS)</td></tr>
+<tr><td>I.2. Kho GitHub có các thư mục Reference, Code, Paper, Presentation</td><td><code>github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code</code>: <code>Reference/</code> (quy trình tìm tài liệu, danh mục), <code>Code/</code> (chỉ dẫn tới mã <code>restep_pilot/</code>, <code>restep_work/</code>), <code>Paper/</code> (báo cáo tiểu luận, bài báo), <code>Presentation/</code> (slide tiến độ lần 1–4)</td></tr>
+<tr><td>II.1. Mức độ đóng góp của từng học viên</td><td>Phụ lục D; lịch sử commit trên kho GitHub</td></tr>
+</table>
+</section>
+
+<section>
+<h1 id="appD">Phụ lục D. Phân công và đóng góp của thành viên</h1>
+<p>Bảng D.1 tổng hợp phần việc từng thành viên phụ trách (theo bảng phân công ngày 08/12/2026, <code>Paper/PHAN_CONG_BAO_CAO.md</code>) và các đóng góp được ghi nhận trong lịch sử commit của kho GitHub tính đến ngày 09/12/2026.</p>
+<p class="tcap" id="tD1">Bảng D.1. Phân công và đóng góp của các thành viên nhóm KHMT01</p>
+<table style="width:100%; font-size:10.5pt">
+<tr><th>Thành viên (MSHV)</th><th>Phần phụ trách</th><th>Đóng góp ghi nhận trong kho</th></tr>
+<tr><td>Nguyễn Nho Trung (20261235M), nhóm trưởng</td><td>Bìa, Tóm tắt, Chương 1 (RQ, đóng góp, triết lý), Kết luận; hợp nhất bản cuối</td><td>Mã nguồn ReStep, harness và bản bài báo cuối 25/11 (kết quả v5, engine Extract); khôi phục dữ liệu chạy; đưa KB11 vào bài báo; slide tiến độ lần 4; bảng phân công; bản thảo tiếng Anh</td></tr>
+<tr><td>Nguyễn Nho Dũng (20261236M)</td><td>Chương 2 (công trình liên quan), danh mục tài liệu, thư mục <code>Reference/</code></td><td>—</td></tr>
+<tr><td>Lê Đình Quân (20261225M)</td><td>Kiểm toán oracle (mục 5.2), Thảo luận và khuyến nghị (mục 5.10)</td><td>Thư nháp gửi nhóm tác giả SWE-Refactor về lệnh build và các lỗi oracle (<code>Paper/EMAIL_DRAFTS.md</code>); cập nhật nội dung báo cáo</td></tr>
+<tr><td>Dương Tiến Đạt (20261265M)</td><td>Thiết kế hoán đổi, ReStep, Aligned Success, thiết lập (Chương 4, mục 5.1)</td><td>Script <code>restep_work/make_tables.py</code> sinh mọi bảng của bài báo và đối chiếu số; dọn các bản báo cáo cũ để chỉ còn một phiên bản</td></tr>
+<tr><td>Nguyễn Thu Tươi (20261230M)</td><td>Aligned Success, nới giao ước (mục 5.5–5.6); đọc tay</td><td>Tiêu chí dừng thí nghiệm; engine Extract/Inline và metric Inline; script các thí nghiệm bổ sung và công cụ đọc tay; nhãn đọc tay người chấm 1; tính Cohen’s κ; bài báo theo khuôn ICSME 2027, JSS và arXiv</td></tr>
+<tr><td>Nguyễn Phúc Nguyên (20261222M)</td><td>Kết quả chính (mục 5.3, 5.4, 5.7, 5.8)</td><td>Hợp nhất số Chương 5 và Tóm tắt về bản cuối 25/11; Bảng 5.15b (CI 95% theo cụm dự án); nhãn đọc tay người chấm 2 (51 mục, 6 tầng)</td></tr>
+<tr><td>Phạm Duy Khánh (20261087M)</td><td>KB11 (mục 5.8.8), đe dọa tính hợp lệ, hướng phát triển</td><td>Hỗ trợ chạy thí nghiệm với model khác: Qwen2.5-Coder-7B, GPT-4o, o3-mini (PR #4)</td></tr>
+</table>
+<p>Theo hướng dẫn của học phần, nhóm dùng công cụ AI (trợ lý LLM, trong đó có Claude của Anthropic) để hỗ trợ tìm tài liệu, viết mã thực nghiệm và biên tập văn bản. Mọi con số trong báo cáo sinh từ các lượt chạy thật được lưu trong kho; người phụ trách từng phần đọc lại và kiểm số.</p>
+</section>
+
 </body>
 </html>

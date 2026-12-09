@@ -82,11 +82,10 @@ but loses badly on AS: the oracle accepts many extractions that differ from the 
 D picks the feasible snippet closest to the developer's (Jaccard $\ge 0.5$), not the exact
 one.
 
-\sevietsau{Nhánh dùng LLM với engine Extract (C, Acand trên 441 bài Extract Method). Lượt
-\texttt{extract\_v5} mới có 112/441 bài vì OpenRouter trả lỗi HTTP 400 cho 328 lời gọi; 112 bài
-đó không phải mẫu ngẫu nhiên. Kết quả sơ bộ (C 31 so với Acand 18, $+14/{-}1$) chỉ để định
-hướng. Cần chạy lại 328 bài còn thiếu (chi phí ước tính dưới \$1) rồi viết đoạn so sánh
-C $-$ Acand cho Extract.}
+We do not report the LLM arms (C, Acand) with the Extract engine. The corresponding run
+completed only 112 of the 441 Extract items because the API returned HTTP~400 errors on the
+remaining calls; these 112 items are not a random sample, so the comparison C$-$Acand on
+Extract is left to future work.
 
 \paragraph{Answer to RQ2.}
 On Move, at equal information, replacing the writer by the engine raises success under both
@@ -505,10 +504,9 @@ pairs with an infrastructure error on the first attempt, 377 (93\%) obtained a v
 within three attempts, and a fourth attempt would add 17 pairs (0.2\%).
 \fi
 
-\sevietsau{Ngân sách vòng lặp cho BoN và cho $k > 3$. Log của lượt BoN trên Full đang ở máy
-chạy, chưa có trong bản sao dữ liệu, nên \texttt{budget\_ablation.py} chưa tính được BoN ở
-$k = 1, 2$. Khi có log, thêm một cột BoN vào phân tích này; sau đó chạy CFL và BoN với $k = 5$ và
-$k = 10$ trên tập 271 bài kiểm chứng được.}
+Two limits apply to this budget analysis. The per-attempt logs of the Best-of-N run on the
+full set are not in the archived data, so BoN could not be recomputed at $k = 1, 2$; and we did
+not run budgets above $k = 3$. Both are left to future work.
 
 \subsection{Other models}
 \label{sec:models}
@@ -546,10 +544,9 @@ keeps 146--175 Move items while Acand falls to 31--55, because on the engine pat
 only ranks. The output contract stays a bottleneck: simple prompting on Move with GPT-4o rises
 only from 4.7\% to 7.9--11.6\%. These are aggregate ranges, not paired tests.
 
-\sevietsau{So sánh ghép cặp (McNemar, cluster bootstrap) cho KB11 và AS theo từng model. Hiện
-repo chỉ có số tổng hợp trong \texttt{restep\_work/kb7\_results.json}; thư mục từng-instance
-\texttt{runs/kb7\_*} còn ở máy chạy. Khôi phục xong thì chạy \texttt{kb7\_table.py} và
-\texttt{summarize.py} rồi viết đoạn so sánh C $-$ Acand và C $-$ Z theo từng model.}
+Per-instance records of these model runs are not part of the current artifact (only the
+aggregate ranges are), so we run no paired test (McNemar, cluster bootstrap) and report no AS
+per model; these results support the direction of the engine effect only.
 
 \section{Discussion}
 \label{sec:discussion}
