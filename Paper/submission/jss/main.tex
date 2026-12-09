@@ -1,0 +1,84 @@
+% Journal of Systems and Software (Elsevier), regular research paper.
+% Guide for authors: sciencedirect.com/journal/journal-of-systems-and-software/publish/guide-for-authors
+%   - single-anonymized review: author names stay on the manuscript
+%   - full papers encouraged under 36 single-column pages (or 18 double-column)
+%   - highlights in a separate file (see highlights.txt): 3-5 bullets, <= 85 characters each
+%   - submit via Editorial Manager
+%   python3 ../sync_from_draft.py jss && latexmk -pdf main.tex
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}               % line numbers help reviewers; remove if the editor objects
+\newcommand{\pp}{\,pp}
+\newcommand{\pval}[1]{\textit{p}\,{=}\,#1}
+
+\journal{Journal of Systems and Software}
+
+\begin{document}
+\linenumbers
+
+\begin{frontmatter}
+
+\title{Decision or Execution? A Controlled Swap Study and Oracle Audit of LLM-Based
+Refactoring on SWE-Refactor}
+
+% Author order must match the order entered in Editorial Manager.
+\author[hust]{Nguyễn Nho Trung\corref{cor1}}
+\ead{corresponding-author-email}
+\author[hust]{Nguyễn Nho Dũng}
+\author[hust]{Lê Đình Quân}
+\author[hust]{Dương Tiến Đạt}
+\author[hust]{Nguyễn Thu Tươi}
+\author[hust]{Nguyễn Phúc Nguyên}
+\author[hust]{Phạm Duy Khánh}
+\cortext[cor1]{Corresponding author.}
+\affiliation[hust]{organization={Hanoi University of Science and Technology},
+  city={Hanoi}, country={Vietnam}}
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\begin{keyword}
+\input{keywords.txt}
+\end{keyword}
+
+\end{frontmatter}
+
+\input{body}
+
+\section*{CRediT authorship contribution statement}
+% One line per author with CRediT roles, e.g. "Nguyễn Thu Tươi: Investigation, Validation."
+% Roles: Conceptualization, Data curation, Formal analysis, Investigation, Methodology,
+% Software, Validation, Visualization, Writing - original draft, Writing - review & editing.
+List each author with their CRediT roles.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal
+relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+Code, per-instance records and the pre-registration are archived at
+\url{https://doi.org/10.5281/zenodo.XXXXXXX}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+% Elsevier policy section; check the exact wording in the JSS guide before submitting.
+During the preparation of this work the authors used [tool] in order to [purpose].
+After using this tool, the authors reviewed and edited the content as needed and take
+full responsibility for the content of the publication.
+
+\section*{Acknowledgements}
+Funding sources, or a statement that the work received no specific grant.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

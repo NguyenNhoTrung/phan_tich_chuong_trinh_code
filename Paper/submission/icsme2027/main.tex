@@ -1,0 +1,60 @@
+% ICSME 2027 Research Track submission.
+% CFP: conf.researchr.org/track/icsme-2027/icsme-2027-papers
+%   - IEEE two-column conference format, \documentclass[conference]{IEEEtran}
+%   - at most 10 pages including figures and appendices, plus up to 2 pages of references only
+%   - double-anonymous: no author names or affiliations, own work cited in third person,
+%     title must differ from any arXiv preprint, artifact links anonymized
+%   - PDF via EasyChair, abstract 19 Feb 2027, paper 26 Feb 2027 (23:59 AoE)
+%   python3 ../sync_from_draft.py icsme2027 && latexmk -pdf main.tex
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\pp}{\,pp}
+\newcommand{\pval}[1]{\textit{p}\,{=}\,#1}
+
+\begin{document}
+
+% Must NOT match the arXiv title, and must not be used publicly during review.
+\title{What Does a Refactoring Benchmark Reward? Separating Decision from Execution
+in LLM Refactoring on SWE-Refactor}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Anonymous Institution}}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+\input{keywords.txt}
+\end{IEEEkeywords}
+
+\input{body}
+
+\section*{Data Availability}
+% ICSME open science policy: make data available to the PC via an archive (Zenodo, figshare,
+% OSF) or explain why not. Use an anonymized link, e.g. anonymous.4open.science.
+The replication package (harness, per-instance records, pre-registration) is available at
+\url{https://anonymous.4open.science/r/XXXX} (anonymized for review).
+
+\section*{Use of AI-Generated Content}
+% IEEE policy: identify the AI system, the sections that use AI-generated content,
+% and the level of AI involvement.
+Name the AI system, list the sections where it produced text, code, figures or tables,
+and describe how much of each it produced.
+
+% IEEE style for SE venues; the 2 extra pages may contain ONLY references.
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
