@@ -1,0 +1,52 @@
+% ICSME 2027 Research Track -- full paper built from the current results.
+% Format (CFP, see Paper/submission/icsme2027/README.md):
+%   IEEEtran conference, <= 10 pages incl. figures/appendices + <= 2 pages of references only;
+%   double-anonymous (no names, own work in third person, title differs from arXiv,
+%   anonymized artifact link); PDF via EasyChair; abstract 19 Feb 2027, paper 26 Feb 2027 AoE.
+% Build:  cd .. && ./dong_bo.sh icsme2027      (copies shared/ files here, then latexmk -pdf)
+\documentclass[conference]{IEEEtran}
+
+\input{preamble}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\LONGfalse
+
+\begin{document}
+
+% Must NOT match the arXiv title, and must not be used publicly during review.
+\title{What Does a Refactoring Benchmark Reward? Separating Decision from Execution
+in LLM Refactoring on SWE-Refactor}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Anonymous Institution}}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+automated refactoring, large language models, Move Method, oracle validity, counterfactual
+failure attribution, benchmark evaluation, pre-registration
+\end{IEEEkeywords}
+
+\input{body1}
+\input{body2}
+
+\section*{Data Availability}
+The replication package (harness, per-instance records, pre-registration and change log) is
+available for review at an anonymized link.
+\sevietsau{Link ẩn danh (anonymous.4open.science) trỏ tới bản sao repo đã bỏ tên nhóm và tên
+thành viên; không dùng link GitHub có tên tác giả. Đồng thời chọn một trong ba cách chia sẻ dữ
+liệu theo Open Science Policy của ICSME (khuyên dùng kho lưu trữ có DOI).}
+
+\section*{Use of AI-Generated Content}
+\sevietsau{Khai báo theo chính sách IEEE: tên hệ thống AI đã dùng, các mục có văn bản, mã, hình
+hoặc bảng do AI tạo, và mức độ tham gia của AI. Nội dung khai báo phải do nhóm thống nhất.}
+
+\label{endofbody}% page where the body ends (refs-only pages follow)
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kịch bản bắt buộc</title>
+<style>
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #5b6270;
+  --line: #e3e1db;
+  --accent: #2f5d8a;
+  --accent-soft: #e6eef6;
+  --good: #2e6b3f;
+  --good-soft: #e5f1e8;
+  --warn: #8a5a12;
+  --warn-soft: #f7ecd9;
+  --bad: #8a2f2f;
+  --bad-soft: #f6e3e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a;
+    --surface: #1d2024;
+    --text: #e6e8eb;
+    --muted: #9aa3ae;
+    --line: #2f343a;
+    --accent: #8fb6dd;
+    --accent-soft: #22303d;
+    --good: #8fcf9f;
+    --good-soft: #1f3226;
+    --warn: #e2b66b;
+    --warn-soft: #3a2f1c;
+    --bad: #e39a9a;
+    --bad-soft: #3b2222;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a;
+  --surface: #1d2024;
+  --text: #e6e8eb;
+  --muted: #9aa3ae;
+  --line: #2f343a;
+  --accent: #8fb6dd;
+  --accent-soft: #22303d;
+  --good: #8fcf9f;
+  --good-soft: #1f3226;
+  --warn: #e2b66b;
+  --warn-soft: #3a2f1c;
+  --bad: #e39a9a;
+  --bad-soft: #3b2222;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+header { margin-bottom: 28px; }
+.eyebrow { color: var(--muted); font-size: 14px; margin: 0 0 6px; }
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 10px; }
+h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em;
+  background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; word-break: break-word; }
+a { color: var(--accent); }
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+nav.toc ol { margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 14px 0; }
+.card.pick { border-color: var(--good); box-shadow: inset 4px 0 0 var(--good); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.tag { font-size: 13px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.label { color: var(--muted); font-size: 14px; margin: 12px 0 4px; }
+.table-wrap { overflow-x: auto; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat .v { font-size: 24px; font-weight: 650; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 14px; color: var(--muted); }
+footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) {
+  h1 { font-size: 25px; }
+  .card { padding: 14px 14px; }
+  th, td { padding: 8px 9px; font-size: 14px; }
+}
+@media print {
+  body { background: #fff; }
+  .card, nav.toc, .table-wrap, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">ReStep · IT5440 · cập nhật 02/12/2026</p>
+  <h1>Kịch bản thí nghiệm bắt buộc và chi phí</h1>
+  <p>Danh sách các kịch bản phải có trong báo cáo, kịch bản nào đã xong, kịch bản nào còn phải làm trước ngày đóng băng số liệu 14/12, và ước tính tiền API, giờ máy, công người cho phần còn lại.</p>
+</header>
+
+<nav class="toc" aria-label="Mục lục">
+  <ol>
+    <li><a href="#tieu-chi">Tiêu chí bắt buộc</a></li>
+    <li><a href="#da-lam">Đã làm, phải trình bày trong báo cáo</a></li>
+    <li><a href="#chua-xong">Chưa xong, phải làm trước 14/12</a></li>
+    <li><a href="#guava">Riêng S6: guava bật test</a></li>
+    <li><a href="#tong">Tổng chi phí</a></li>
+    <li><a href="#thu-tu">Thứ tự làm</a></li>
+    <li><a href="#khong-bat-buoc">Kịch bản không bắt buộc</a></li>
+    <li><a href="#cach-tinh">Cách ước tính và giới hạn</a></li>
+  </ol>
+</nav>
+
+<div class="stats">
+  <div class="stat"><div class="v">15</div><div class="k">kịch bản bắt buộc: 9 đã làm, 6 còn phải làm</div></div>
+  <div class="stat"><div class="v">$1 đến $3</div><div class="k">tiền API cho phần còn lại</div></div>
+  <div class="stat"><div class="v">160 đến 200 giờ</div><div class="k">giờ máy chạy tuần tự (S6 lấy mẫu 100 bài)</div></div>
+  <div class="stat"><div class="v">5 đến 7</div><div class="k">ngày người, chia cho 7 thành viên</div></div>
+</div>
+<p class="note">Với 4 tiến trình build chạy song song, phần giờ máy còn khoảng 2 ngày, kịp hạn 14/12.</p>
+
+<h2 id="tieu-chi">1. Tiêu chí bắt buộc</h2>
+<p>Một kịch bản được xếp là bắt buộc khi có ít nhất một trong ba điều sau:</p>
+<ul>
+  <li>Một kết luận chính trong paper dựa vào nó.</li>
+  <li>Phản biện đã hỏi thẳng về nó: làm giống bài gốc, so sánh, điểm dừng 3 lần.</li>
+  <li>Đã biết có lỗi làm sai số liệu mà phản biện có thể phát hiện.</li>
+</ul>
+<p>Mã S1 đến S25 là mã trong chuỗi kịch bản đầy đủ; mã KB1 đến KB10 là mã trong Bảng 8a của paper hiện tại.</p>
+
+<h2 id="da-lam">2. Đã làm, phải trình bày trong báo cáo</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Mã</th><th>Kịch bản</th><th>Vì sao bắt buộc</th><th>Trong paper</th></tr></thead>
+  <tbody>
+    <tr><td>S1</td><td>Tái lập simple prompt của bài gốc</td><td>Phản biện yêu cầu "làm giống bài gốc"</td><td>KB1, A đạt 116/1.099</td></tr>
+    <tr><td>S3</td><td>Độ tất định của harness</td><td>Không có thì không tin được số liệu nào</td><td>Mỗi bài build 3 lần trong P1</td></tr>
+    <tr><td>S4</td><td>Lời giải developer qua cổng</td><td>Kết quả chính của RQ1</td><td>KB2, 49,2%</td></tr>
+    <tr><td>S9</td><td>Hoán đổi quyết định và thực thi trên Move</td><td>Thiết kế trung tâm của RQ2</td><td>KB3, mục 9.1</td></tr>
+    <tr><td>S12</td><td>So với CFL và BoN cùng ngân sách</td><td>Phản biện yêu cầu "so sánh"; kết quả chính của RQ3</td><td>KB4, mục 9.2</td></tr>
+    <tr><td>S14</td><td>Ngân sách vòng lặp k = 1, 2, 3</td><td>Phản biện hỏi "vì sao 3 lần"</td><td>KB10, mục 9.11 (còn thiếu dòng BoN)</td></tr>
+    <tr><td>S16</td><td>Aligned Success</td><td>Đóng góp metric của bài (RQ4)</td><td>KB5, mục 9.3</td></tr>
+    <tr><td>S17</td><td>Nới giao ước đầu ra</td><td>Không có thì không giải thích được vì sao heuristic thắng</td><td>KB6, mục 9.4</td></tr>
+    <tr><td>S20</td><td>Chi phí</td><td>RQ5</td><td>KB7, mục 9.5</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="chua-xong">3. Chưa xong, phải làm trước 14/12</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Mã</th><th>Việc còn lại</th><th>Vì sao bắt buộc</th><th>API</th><th>Giờ máy</th><th>Công người</th></tr></thead>
+  <tbody>
+    <tr><td>S23</td><td>Script bỏ lần lượt từng commit và bootstrap theo dự án cho mọi so sánh chính</td><td>Một commit guava (23 bài) làm đổi kết luận C so với Z; phản biện kiểm tra theo commit sẽ thấy ngay</td><td class="num">$0</td><td class="num">Vài phút</td><td>1 đến 2 ngày, 1 người</td></tr>
+    <tr><td>S14</td><td>Chạy <code>budget_ablation.py</code> trên log BoN ở máy chủ</td><td>Bảng trả lời phản biện về điểm dừng còn trống dòng BoN</td><td class="num">$0</td><td class="num">Vài phút</td><td>1 giờ</td></tr>
+    <tr><td>S24</td><td>Chạy lại C ở 666 bài ngoài Move với bộ nhớ đệm build tắt</td><td>Số của C trên 1.099 bài có thể sai vì lỗi khóa bộ nhớ đệm đã biết</td><td class="num">$0 nếu dùng lại phản hồi LLM đã lưu, khoảng $1,4 nếu gọi lại</td><td class="num">Khoảng 37 giờ</td><td>0,5 ngày theo dõi</td></tr>
+    <tr><td>S24</td><td>Chấm lại 69 bản ghi nghi lỗi hạ tầng với <code>RESTEP_NO_BUILD_CACHE=1</code></td><td>Cùng lý do</td><td class="num">$0</td><td class="num">Khoảng 6 giờ</td><td>Vài giờ</td></tr>
+    <tr><td>S6</td><td>Guava bật test (bỏ <code>-DskipTests</code>)</td><td>Mục 9.8 nói phần lớn lợi thế của ReStep nằm ở guava, dự án không chạy test</td><td class="num">$0</td><td class="num">Xem mục 4</td><td>1 ngày</td></tr>
+    <tr><td>S2</td><td>P4b: chấm lại đầu ra đã công bố trên mẫu 300 bài</td><td>Phản biện yêu cầu so sánh với bài gốc; hiện số công bố chỉ được nhắc để định hướng</td><td class="num">$0</td><td class="num">Khoảng 40 đến 60 giờ</td><td>1 ngày</td></tr>
+    <tr><td>S10</td><td>Extract: 328 bài còn lại × 2 nhánh (C, Acand)</td><td>Chỉ bắt buộc nếu giữ kết luận về ReStep trên Extract; nếu không thì để ở Phụ lục C và ghi là sơ bộ</td><td class="num">Khoảng $1 đến $1,5</td><td class="num">Khoảng 25 đến 55 giờ</td><td>0,5 ngày</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Tình trạng P4b trên mẫu 300 bài: cổng lenient đã chấm xong đầu ra A và C của nhóm, đầu ra công bố mới chấm 235/300 bài; cổng strict chưa chạy. Ở S24, lỗi nằm ở khóa bộ nhớ đệm build, không nằm ở bộ nhớ đệm LLM, nên phản hồi LLM dùng lại được.</p>
+
+<h2 id="guava">4. Riêng S6: guava bật test</h2>
+<p>Khi tắt test, guava build mất trung vị 74 giây. Khi bật test, thời gian chưa đo được. Bảng dưới tính theo hai giả định 10 và 30 phút mỗi lần build.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Phạm vi</th><th>Số lần build</th><th>10 phút/lần</th><th>30 phút/lần</th></tr></thead>
+  <tbody>
+    <tr><td>Đủ tập: 300 lời giải developer và 537 đầu ra đã đạt</td><td class="num">Khoảng 840</td><td class="num">Khoảng 140 giờ</td><td class="num">Khoảng 420 giờ</td></tr>
+    <tr><td>Mẫu 100 bài (giữ tỷ lệ Move và Extract)</td><td class="num">Khoảng 280</td><td class="num">Khoảng 47 giờ</td><td class="num">Khoảng 140 giờ</td></tr>
+  </tbody>
+</table></div>
+<p>Việc đầu tiên: build thử 5 bài với test bật để đo thời gian, rồi mới chọn chạy đủ tập hay lấy mẫu.</p>
+
+<h2 id="tong">5. Tổng chi phí</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Khoản</th><th>Ước tính</th></tr></thead>
+  <tbody>
+    <tr><td>API</td><td class="num">$1 đến $3</td></tr>
+    <tr><td>Giờ máy, S6 lấy mẫu 100 bài ở 10 phút mỗi lần build</td><td class="num">Khoảng 160 đến 200 giờ tuần tự</td></tr>
+    <tr><td>Công người</td><td class="num">Khoảng 5 đến 7 ngày người</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="thu-tu">6. Thứ tự làm</h2>
+<p>Nếu thiếu thời gian, làm theo thứ tự dưới đây. Ba việc đầu gần như không tốn API và sửa đúng những chỗ phản biện dễ bắt lỗi nhất.</p>
+<ol>
+  <li>S23: thống kê theo cụm commit và dự án.</li>
+  <li>S24: chạy lại C ngoài Move và 69 bản ghi nghi lỗi.</li>
+  <li>S14: dòng BoN của bảng ngân sách.</li>
+  <li>S6: guava bật test, bắt đầu bằng 5 bài đo thời gian.</li>
+  <li>S2: P4b trên mẫu 300 bài.</li>
+  <li>S10: Extract, nếu nhóm giữ kết luận về Extract.</li>
+</ol>
+<p>Ngày 14/12 đóng băng số liệu. Việc nào chưa xong khi đó chuyển vào mục hạn chế.</p>
+
+<h2 id="khong-bat-buoc">7. Kịch bản không bắt buộc</h2>
+<p>Các kịch bản này ghi vào mục hạn chế và hướng phát triển nếu không kịp. Chi phí API tính theo giá gpt-4o-mini.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Mã</th><th>Việc</th><th>API</th><th>Giờ máy</th><th>Công người</th></tr></thead>
+  <tbody>
+    <tr><td>S5</td><td>Gán nhãn nguyên nhân trượt, 100 bài × 2 người, tính κ</td><td class="num">$0</td><td class="num">0</td><td>Khoảng 30 giờ người</td></tr>
+    <tr><td>S19</td><td>Đọc tay 51 ca đã lấy mẫu × 2 người</td><td class="num">$0</td><td class="num">0</td><td>Khoảng 17 giờ người</td></tr>
+    <tr><td>S13</td><td>Ablation bỏ đường dự phòng của ReStep</td><td class="num">$0</td><td class="num">0</td><td>0,5 ngày, tính từ log</td></tr>
+    <tr><td>S18</td><td>Độ nhạy theo ngưỡng Jaccard 0,6 đến 0,9</td><td class="num">$0</td><td class="num">0</td><td>0,5 ngày, tính từ log</td></tr>
+    <tr><td>S11</td><td>Inline, 71 bài × 6 nhánh</td><td class="num">Dưới $1</td><td class="num">Khoảng 20 đến 40 giờ</td><td>1 ngày</td></tr>
+    <tr><td>S15</td><td>CFL và BoN với k tới 10 trên 271 bài kiểm chứng được</td><td class="num">Tối đa khoảng $11</td><td class="num">Có thể tới vài trăm giờ</td><td>1 ngày</td></tr>
+    <tr><td>S25</td><td>Model khác, 431 bài Move × các nhánh LLM</td><td class="num">Khoảng $7 với model cùng giá</td><td class="num">Khoảng 100 giờ trở lên</td><td>1 đến 2 ngày</td></tr>
+    <tr><td>S21</td><td>Chạy lại toàn bộ Full lần 2</td><td class="num">Khoảng $15 đến $20</td><td class="num">Khoảng 200 giờ</td><td>2 ngày theo dõi</td></tr>
+    <tr><td>S7</td><td>Kiểm thử vi sai bằng Randoop trên 1 dự án</td><td class="num">$0</td><td class="num">Chưa ước tính được</td><td>3 đến 5 ngày, rủi ro với JDK cũ</td></tr>
+    <tr><td>S8</td><td>Nhiều đáp án chấp nhận được cho Move</td><td class="num">$0</td><td class="num">Ít</td><td>Khoảng 40 giờ người</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="cach-tinh">8. Cách ước tính và giới hạn</h2>
+<ul>
+  <li>Giá mỗi lời gọi LLM: tổng $26,9 chia cho 12.607 lời gọi thật của toàn bộ thực nghiệm, khoảng $0,002.</li>
+  <li>Thời gian build: trung vị build không dùng bộ nhớ đệm của từng dự án trong log <code>full_original</code>, từ khoảng 1 phút (guava, pmd, zxing) đến 11 phút (hibernate-orm).</li>
+  <li>Chỉ tính build cho những đầu ra qua được tầng RefactoringMiner, vì đầu ra trượt trước đó không được build.</li>
+  <li>Giờ máy là thời gian chạy tuần tự; chạy song song bao nhiêu tiến trình thì chia cho bấy nhiêu.</li>
+  <li>Chưa tính lần build quá thời hạn và lần chạy lại vì lỗi hạ tầng; nên cộng thêm khoảng 20% dự phòng.</li>
+  <li>Dự án nặng như hibernate-orm hoặc junit5 có thể kéo tổng giờ máy của P4b và Extract lên cao hơn.</li>
+  <li>Prompt ở Extract ngắn hơn trung bình, nên paper ước tính chi phí S10 dưới $1, thấp hơn con số ở đây.</li>
+</ul>
+
+<footer>Nguồn: <code>final/PAPER_ReStep_final.md</code> và log trong <code>restep_work/runs/</code> của repo, trạng thái ngày 02/12/2026.</footer>
+</main>
+</body>
+</html>

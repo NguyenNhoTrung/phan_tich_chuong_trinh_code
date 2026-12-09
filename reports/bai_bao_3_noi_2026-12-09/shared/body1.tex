@@ -1,0 +1,538 @@
+% Shared body, part 1 (Sections 1-8). \ifLONG blocks appear only in the long versions
+% (arXiv, JSS); ICSME sets \LONGfalse to stay within 10 pages.
+% Every number is taken from final/PAPER_ReStep_final.md (25 Nov 2026 + kappa 09 Dec 2026).
+
+\section{Introduction}
+\label{sec:intro}
+
+Refactoring, changing the structure of code without changing its behavior, is one of the
+tasks most often given to large language models (LLMs) and coding agents. An empirical
+study of agent pull requests counts 51{,}412 refactorings in 12{,}256 agent-authored pull
+requests, but most of them are low-level edits such as renames and type changes rather
+than design refactorings such as Move Method~\cite{ref38}; a study of five commercial
+agents reaches a similar picture~\cite{ref39}. Structural refactorings, which require
+choosing \emph{where} a method should live and rewriting its call sites, remain hard.
+
+To measure progress, the community has built benchmarks with execution oracles:
+RefactorBench for multi-file Python~\cite{ref12}, CodeTaste for large multi-language
+refactorings~\cite{ref11}, and SWE-Refactor for method-level Java~\cite{ref1}. SWE-Refactor
+contains 1{,}099 ``pure'' refactorings mined from 18 Java projects and counts an output as
+successful when it compiles, passes the tests, \emph{and} RefactoringMiner confirms the
+requested refactoring type~\cite{ref1}. Move Method is a consistent weak spot: on the
+703-item dataset of MANTRA, raw prompting of gpt-4o-mini solves no Move Method item at
+all~\cite{ref2}.
+
+The gate ``right type $\wedge$ build $\wedge$ test'' assumes that \emph{passing the gate}
+means \emph{a correct refactoring}. Independent evidence casts doubt on this assumption in
+three ways. First, test-based oracles over-count success: on SWE-bench Verified, 29.6\% of
+plausible patches behave differently from the reference patch~\cite{ref14}, and
+adversarially strengthened tests reject 19.71\% of previously accepted patches~\cite{ref15};
+plausible-but-wrong patches have been documented in program repair for a
+decade~\cite{ref19,ref20}. Second, tests are weak at certifying behavior preservation for
+refactorings: differential fuzzing finds that 21.65\% of non-equivalent LLM refactorings
+still pass the existing tests~\cite{ref10}, and regression tests reach only about 22\% of
+refactored code in real projects~\cite{ref44}. Third, and less noticed, an oracle can
+\emph{reject correct} solutions: SWE-bench Verified removed tasks whose tests ``filter out
+valid solutions''~\cite{ref18}. For refactoring, the gate also includes an \emph{output
+contract}, the format the LLM must return so that the harness can splice it into the
+repository. To our knowledge no prior work asks whether that contract can represent the
+developer's own solution.
+
+\paragraph{Decision or execution?}
+When an LLM fails a Move Method item, it either \emph{chose} the wrong target class or
+chose well but \emph{wrote} the code wrongly (forgot a call site, an import, or access to a
+private member). The two explanations point to different remedies: better decisions
+(retrieval, ranking, multiple agents) or a deterministic tool for execution. Prior work
+answers the question either by manual or LLM-as-judge failure classification, which is
+unreliable (the best automatic method identifies the failing step in 14.2\% of cases on
+Who\&When~\cite{ref30}), or by architectural assumption: assistants such as EM-Assist,
+MM-assist and RefactoringMirror let the LLM propose and the IDE execute~\cite{ref4,ref6,ref3}
+without measuring what the split contributes. We measure it directly with a
+counterfactual swap: on the same item we exchange the decider (LLM $\leftrightarrow$
+developer) and the executor (LLM $\leftrightarrow$ deterministic engine), and we add a
+heuristic arm that uses no LLM.
+
+\paragraph{Research questions.}
+While building the harness we found three properties that change how every number on the
+benchmark should be read: the Move contract cannot express most developer decisions, the
+developers' own solutions fail the gate about half of the time, and the largest project
+skips its tests. We therefore ask:
+\textbf{RQ1} What does the oracle accept and reject?
+\textbf{RQ2} Do LLMs fail at deciding or at executing?
+\textbf{RQ3} How does an ``LLM decides, engine executes'' pipeline (ReStep) compare with
+baselines of equal budget?
+\textbf{RQ4} How many successes match the developer's decision?
+\textbf{RQ5} What does each arm cost?
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{C0, oracle audit (main contribution).} We measure contract
+representability, the developer pass rate on all 1{,}099 items, and the real scope of the
+test gate, and derive a 271-item verifiable subset (Section~\ref{sec:audit}).
+\item \textbf{C1, swap attribution.} A factorial design with arms A, Acand, B, C, D and Z on
+the same items, for both Move and Extract Method (Section~\ref{sec:swap}).
+\item \textbf{C2, ReStep as a measuring instrument.} The LLM only ranks precondition-checked
+candidates and a deterministic engine executes; fair baselines get the same candidates
+(Acand) or the same call and verification budget (compiler feedback, Best-of-N)
+(Section~\ref{sec:restep}).
+\item \textbf{C3, Aligned Success.} A metric that requires both the official gate and
+agreement with the developer's decision, validated on the developers' own solutions and
+applied to every arm (Section~\ref{sec:as}).
+\end{itemize}
+The study was pre-registered: hypotheses H1--H5, rejection criteria, metrics and exclusion
+rules were locked and sha256-hashed before any LLM arm was graded. Every later change is
+logged with its reason and the direction of its bias. All comparisons are paired, and
+per-instance records are released.
+
+\section{Background: SWE-Refactor}
+\label{sec:background}
+
+SWE-Refactor mines refactoring commits with RefactoringMiner, keeps pure method-level
+refactorings with PurityChecker, adds repository context with Eclipse JDT, and keeps only
+commits whose refactored code is covered by at least one test~\cite{ref1}. The 1{,}099
+items comprise Extract Method 441, Move Method 410, Extract And Move Method 142, Inline
+Method 71, Move And Rename Method 21 and Move And Inline Method 14. Each item stores the
+code before and after the developer's refactoring, a build command
+(\texttt{compileCommand}) and a JDK version. Move-flavored types make up more than half of
+the benchmark, and the project distribution is skewed: \textbf{guava alone contributes 300
+items}, including 250 of the 410 Move Method items, and its stored build command carries
+\texttt{-DskipTests} for all 300.
+
+\paragraph{Success criterion.}
+An output succeeds when it compiles and passes the tests \emph{and} RefactoringMiner
+detects the requested type; CodeBLEU against the developer's code is reported but not part
+of the criterion~\cite{ref1}. RefactoringMiner is highly accurate at deciding \emph{whether}
+a refactoring happened~\cite{ref8}; it does not decide whether the refactoring is the one
+the developer intended.
+
+\paragraph{The Move output contract.}
+For Move, the prompt requires three blocks: the target file path, the moved method declared
+\texttt{public static}, and the original method rewritten to delegate to the target
+(\emph{static-delegate} contract)~\cite{ref1}. The harness inserts the method before the
+last closing brace of the target file and \textbf{rejects a target equal to the source
+file}.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Refactoring benchmarks and oracle validity.}
+Refactoring benchmarks grade with tests plus an AST check of the refactoring type
+(RefactorBench~\cite{ref12}, SWE-Refactor~\cite{ref1}), with tests plus static rules for the
+intended pattern (CodeTaste~\cite{ref11}), or by detecting and re-applying refactorings with
+an engine (RefactoringMirror~\cite{ref3}). A growing line of work questions test oracles on
+SWE-bench-style benchmarks: differential patch testing~\cite{ref14}, adversarial test
+strengthening~\cite{ref15}, and reports of weak tests and solution
+leakage~\cite{ref16,ref17}; program repair documented overfitting patches early
+on~\cite{ref19,ref20}. Newer SWE-bench-style benchmarks treat running the reference patch
+through the harness as a mandatory construction step~\cite{ref21}, and historical Java
+snapshots are often not buildable as-is~\cite{ref22}. Almost all of this work measures
+\emph{false positives}. We additionally measure \emph{false negatives} (developer solutions
+rejected by the gate) and \emph{representability} (whether the contract can hold the
+developer's decision). The closest precedents are the ``tests filter out valid solutions''
+criterion of SWE-bench Verified~\cite{ref18} and CodeTaste's remark that one human choice
+does not cover all valid decisions~\cite{ref11}.
+
+\paragraph{LLM-based refactoring.}
+Approaches range from single prompts with candidate filtering~\cite{ref36,ref37}, through
+tool-guided prompting such as iSMELL~\cite{ref35}, to multi-agent systems with long repair
+loops such as RefAgent (up to 20 rounds)~\cite{ref34}. MANTRA is the closest setup to ours:
+same model, Java, six method-level types and the same gate; it reaches 582/703 versus 61/703
+for raw prompting, and its ablation attributes most of the gain to the reviewer and repair
+agents~\cite{ref2}. Repair loops are costly; at small budgets self-repair often does not
+beat independent sampling~\cite{ref32,ref33}. We therefore compare against a compiler
+feedback loop and Best-of-N at the same small budget as ReStep.
+
+\paragraph{LLM decides, tool executes.}
+EM-Assist lets the LLM propose Extract Method candidates, filters them with IDE static
+analysis and lets IntelliJ execute~\cite{ref4,ref5}; \textbf{MM-assist} does the same for
+Move Method, after observing that up to 80\% of raw LLM suggestions are
+hallucinated~\cite{ref6}; CoRenameAgent extends the idea to coordinated
+renames~\cite{ref7}. RefactoringMirror goes the other way, letting the LLM refactor freely
+and re-applying the detected refactorings with IntelliJ, which reproduces 94.3\% of them and
+avoids all buggy outputs~\cite{ref3}. Outside refactoring, MELT, PyCraft and Uber's
+AutoClean delegate deterministic rewrites to tools~\cite{ref41,ref42,ref40}, and CodePlan and
+Google's migration system combine static planning with LLM edits~\cite{ref27,ref43}.
+MM-assist is the direct precedent for ReStep's recipe ``precondition-filtered candidates +
+LLM ranking''. ReStep differs in three ways: its engine is written for the benchmark's
+contract rather than taken from an IDE; it is evaluated end to end under the benchmark's
+gate; and, most importantly, we \emph{measure} the split by swapping both sides on the same
+items instead of assuming it helps.
+
+\ifLONG
+\paragraph{Failure attribution.}
+Software engineering studies usually attribute failures by giving one stage an oracle,
+e.g.\ oracle retrieval on SWE-bench~\cite{ref24} or perfect localization for RAG-based
+repair~\cite{ref29}. Edit interfaces matter: in SWE-agent, cascading failed edits explain
+23.4\% of unresolved tasks~\cite{ref25}, and Aider's refactoring benchmark tripled its score
+by changing the edit format~\cite{ref28}. In multi-agent systems, Who\&When shows that
+automatic attribution is unreliable~\cite{ref30} and AgenTracer uses counterfactual
+replay~\cite{ref31}. Our swap is an interventional, factorial variant at the level of stages:
+both stages, both directions, each with a deterministic oracle.
+
+\paragraph{Behavior preservation and developer agreement.}
+Refactoring engines themselves have bugs, including behavior-changing
+ones~\cite{ref45,ref46}, and RefactoringMiner's recall for Extract And Move Method is only
+0.701 on its own benchmark~\cite{ref9}. Agreement with the developer is usually measured
+against one human choice: EM-Assist allows a 1--3\% line tolerance~\cite{ref4}, MANTRA reports
+that only 18\% of its successes are identical to the developer's refactoring~\cite{ref2}, and
+CodeTaste's alignment drops to 7.9--20.6\% without explicit instructions~\cite{ref11}.
+Aligned Success requires both the official gate and a structural decision match, and we
+compute it for every arm, including arms without an LLM.
+
+\paragraph{Move Method recommendation.}
+Classic recommenders use distance or dependency sets~\cite{ref48,ref47}, topic
+models~\cite{ref49}, path representations~\cite{ref50} or deep learning for feature
+envy~\cite{ref51,ref52,ref53}; precision on real developer moves is much lower than on
+synthetic ones. Our heuristic ranker is not a contribution; it is baseline Z and the source
+of candidates.
+\else
+\paragraph{Attribution, preservation, agreement.}
+Failure attribution in SE usually gives one stage an oracle~\cite{ref24,ref29}; edit
+interfaces explain many agent failures~\cite{ref25,ref28}, and automatic attribution in
+multi-agent systems is unreliable~\cite{ref30,ref31}. Our swap intervenes on both stages in
+both directions. Tests miss many non-equivalent refactorings~\cite{ref10,ref44}, engines have
+bugs~\cite{ref45,ref46}, and agreement is usually measured against one human
+choice~\cite{ref4,ref2,ref11}; Aligned Success adds the official gate and is computed for every
+arm. Classic Move Method recommenders~\cite{ref47,ref48,ref49,ref50,ref51,ref52,ref53} motivate
+our heuristic baseline Z, which is not a contribution.
+\fi
+
+\ifLONG
+Our survey relied on targeted searches rather than a systematic review, so every claim that
+something has not been done means ``to our knowledge''. The search protocol is in
+Appendix~\ref{app:search}.
+\fi
+
+\section{Oracle Audit (RQ1)}
+\label{sec:audit}
+
+\subsection{Re-implemented harness}
+Our harness follows Section~3.2 of the original paper~\cite{ref1} and ports the splicing
+logic of the published grading script. (1) The output is assembled into the repository at
+the pre-refactoring commit; for Move the last three blocks are the target path, the moved
+method and the rewritten original. (2) RefactoringMiner~3.0.10 (JDK~21, 300\,s timeout) must
+detect the requested type. (3) The project is built and tested with the item's
+\texttt{compileCommand} and JDK (3{,}600\,s timeout); Gradle gets
+\texttt{--no-daemon --no-build-cache --max-workers=4}, and 93 commons-io commands with a
+missing closing quote are patched at that spot. Results are recorded on a four-tier ladder
+parse $\rightarrow$ structure $\rightarrow$ RefactoringMiner $\rightarrow$ build, stopping at
+the first failing tier; \emph{official} success is RefactoringMiner $\wedge$ build. Failures
+at any tier stay in the denominator.
+
+Infrastructure errors are recognized from build logs by six pattern groups (locks, network,
+caches, crashed child JVMs, resource exhaustion, workspace) and retried up to three times;
+pairs still failing are excluded, which affects less than 1\% of each arm. Logs with a real
+compile error or a Checkstyle/Spotless violation always count as genuine failures. The same
+rules apply to every arm.
+
+\subsection{The contract cannot represent the developer}
+In \textbf{317 of 431 Move items (74\%)}, 308 Move Method and 9 Move And Rename, the
+developer moves the method to a type \emph{in the same file} (a nested or enclosing class).
+The static-delegate contract forbids a target equal to the source file, so under the
+original contract no method can reproduce the developer's decision on these items. LLMs
+often try: on these 317 items simple prompting picks the source file as target in 173 cases
+and is rejected at the structural tier. The developer's target class passes the engine's
+preconditions in 313/431 items, but it is in the contract-valid candidate set in only
+\textbf{67/431 (15.5\%)}, which caps every candidate-selecting arm. On most Move items,
+benchmark ``success'' must therefore be a solution that differs from the developer's.
+
+\subsection{Developer solutions through the gate}
+We ran each developer commit through the full gate three times. An item passes when
+RefactoringMiner detects the type and every build without an infrastructure error is green;
+11 items failed for infrastructure reasons in all three builds and are excluded, and 22
+items have flaky tests.
+
+\begin{table}[t]
+\centering\small
+\caption{Developer solutions through the benchmark's own gate (1{,}088 decidable items).}
+\label{tab:p1}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Group & $n$ & Pass & \% \\
+\midrule
+Extract Method & 438 & 229 & 52 \\
+Move Method, same file & 306 & 228 & 75 \\
+Move Method, other file & 101 & 12 & 12 \\
+Extract And Move Method & 142 & 5 & 4 \\
+Inline Method & 70 & 54 & 77 \\
+Move And Rename Method & 17 & 7 & 41 \\
+Move And Inline Method & 14 & 0 & 0 \\
+\midrule
+\textbf{Total} & \textbf{1{,}088} & \textbf{535} & \textbf{49.2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only \textbf{535/1{,}088 = 49.2\%} (Wilson 95\%: 46.2--52.1\%) of developer solutions pass
+(Table~\ref{tab:p1}). Two contrasts stand out: same-file Move passes 75\% when the real
+commit is run, although the contract forbids that solution, while cross-file Move, the only
+Move group the contract can express, has the lowest pass rate (12\%). The original paper
+checks that developer commits compile and pass tests during mining but, as far as we can
+tell, does not run them through the output-grading gate~\cite{ref1}.
+
+\subsection{The test gate does not run tests on guava}
+All 300 guava items carry \texttt{-DskipTests}, so for them the gate is ``RefactoringMiner
+$+$ compile''. guava is 27\% of the benchmark, 61\% of Move Method and 69\% of same-file
+Move. We keep the benchmark's command in the main tables for fidelity and report guava and
+the remaining projects separately (Section~\ref{sec:guava}). Combining the two findings, the
+\textbf{verifiable subset}, items where the developer passes and tests actually run, has
+only \textbf{271 items}: 222 Extract, 19 Inline, 21 Move Method, 4 Move And Rename and 5
+Extract And Move. The Move part of the benchmark is almost unverifiable by tests.
+
+\subsection{Why we do not compare with the published numbers}
+Our replayed simple prompt scores 116/1{,}099, whereas the original paper reports 438 for
+the same model~\cite{ref1}. We do not treat this as a like-for-like comparison: the published
+grading code builds Gradle projects with \texttt{-x test}, while our gate runs the stored
+command including tests; we call the model through OpenRouter; and we rebuild the prompt for
+about 28\% of items whose prompt was not stored. All comparisons in this paper are therefore
+\emph{paired, same gate, same model}, between arms we run ourselves.
+
+\sevietsau{P4b -- chấm lại đầu ra đã công bố của SWE-Refactor dưới cùng cổng strict và
+lenient. Lượt \texttt{p4b} mới chạy trên mẫu 300/1.099 bài, chưa đủ tập, nên theo nguyên tắc
+số liệu chưa được báo cáo. Khi xong, thêm một bảng đặt số công bố (438) cạnh số chấm lại để
+giải thích chênh lệch 438 so với 116.}
+
+\paragraph{Answer to RQ1.}
+The oracle accepts solutions that differ from the developer's decision, the output contract
+blocks the developer's solution on 74\% of Move items, only 49.2\% of developer solutions
+pass the gate, and 27\% of the benchmark runs no tests. Only 271 items qualify for
+``success'' to mean ``the developer's refactoring, tested''.
+
+\section{Swap Design (RQ2)}
+\label{sec:swap}
+
+A refactoring solution has a \emph{decider}, who chooses the target class or the snippet to
+extract, and an \emph{executor}, who writes the code. Exchanging each role between LLM,
+developer, heuristic and deterministic engine on the same item attributes success without
+manual labeling. Table~\ref{tab:arms} lists the arms. B and D use the answer and are
+diagnostic only.
+
+\begin{table*}[t]
+\centering\small
+\caption{Arms of the swap design. In-loop checks never compile or test; the final gate is the
+same for every arm.}
+\label{tab:arms}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllcll@{}}
+\toprule
+Arm & Decider & Executor & LLM calls & In-loop checks & Role \\
+\midrule
+\textbf{A} & LLM & LLM & 1 & none & simple prompt of~\cite{ref1}, stored prompt text \\
+Acand & LLM, given C's candidate list & LLM & 1 & none & information-matched control for C \\
+\textbf{B} & developer & LLM & 1 & none & can the LLM execute a correct decision? \\
+\textbf{C} & LLM ranks candidates & engine & 1 (+1 fallback) & $\le 3$, up to RefactoringMiner & \textbf{ReStep} \\
+\textbf{D} & developer & engine & 0 & none & engine ceiling (diagnostic) \\
+\textbf{Z} & heuristic ranker & engine & 0 & $\le 3$, up to RefactoringMiner & no-LLM baseline \\
+CFL & LLM & LLM + error feedback & $\le 3$ & $\le 3$, up to RefactoringMiner & repair-loop baseline \\
+BoN & LLM, $T = 0.8$ & LLM & $\le 3$ & $\le 3$, up to RefactoringMiner & sampling baseline \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+The pre-registration defines the attribution quantities: the \emph{engine effect at equal
+information} $S(\mathrm{C}) - S(\mathrm{Acand})$, the \emph{effect of candidate information}
+$S(\mathrm{Acand}) - S(\mathrm{A})$, the \emph{effect of a perfect decision when the LLM
+writes} $S(\mathrm{B}) - S(\mathrm{A})$, the \emph{pure LLM execution error}
+$1 - S(\mathrm{B})$, the \emph{LLM decision cost} $S(\mathrm{D}) - S(\mathrm{C})$ and the
+\emph{value of the LLM over the heuristic} $S(\mathrm{C}) - S(\mathrm{Z})$. Acand receives
+exactly C's candidate list, so $S(\mathrm{C}) - S(\mathrm{Acand})$, not
+$S(\mathrm{C}) - S(\mathrm{A})$, is the clean execution effect. It still changes two things,
+the writer and up to three retries; Section~\ref{sec:robust} separates them by removing
+RefactoringMiner from C's loop. Five hypotheses were registered with rejection criteria:
+H1 (a different executor raises success at equal information), H2 (candidate information
+alone does not explain most of the gain), H3 (a perfect decision helps little while the LLM
+writes the code), H4 (the engine is not worse than an equal-budget feedback loop) and H5
+(the LLM adds value over the heuristic).
+
+\section{ReStep}
+\label{sec:restep}
+
+ReStep lets the LLM choose only among precondition-checked candidates and return JSON
+(\texttt{ranking}, \texttt{new\_name}, \texttt{rationale}); a deterministic engine executes,
+and each step passes the check ladder (Fig.~\ref{fig:pipeline}).
+
+\begin{figure}[t]
+\centering
+\ifLONG\else\resizebox{\linewidth}{!}{\fi
+\input{fig_pipeline}
+\ifLONG\else}\fi
+\caption{ReStep on Move Method: the LLM only ranks; the engine writes the code and tries at
+most three candidates.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Move engine (static-delegate).}
+\emph{Candidates} are Java files in the same module, other than the source file, never moving
+main code into test code, with at least one relatedness signal. The score is a weighted sum
+of 11 signals fixed a priori, not tuned on the benchmark\ifLONG\ (calls into the class 2.5;
+parameter type 2.0; superclass 2.0; used field type 1.5; subclass 1.5; name mentions in the
+body, up to 5, 1.0; return type 0.8; same package 0.7; utility-type name 0.6; test pair 0.5;
+test class of a mentioned class 3.0)\fi.
+\emph{Precondition filter:} the engine dry-runs the top 15 candidates and keeps at most
+$k = 5$ feasible ones; the same list goes to C and Acand. The engine rejects constructors,
+abstract methods, methods using \texttt{super} or \texttt{this(...)}, methods writing fields
+not accessible from the target, and targets that already declare a method with the same name
+and arity.
+\emph{Transformation:} the method is copied into the target as \texttt{public static};
+instance members of the old class are rewritten through a leading \texttt{self} parameter;
+inaccessible fields that are only read become parameters; private helpers are passed as
+method references; the original body becomes a fully qualified delegating call. No call site
+in the project is edited.
+\emph{Loop and fallback:} the engine follows the LLM's ranking and stops at the first
+candidate that reaches the RefactoringMiner tier, with at most three checks; candidates the
+engine refuses cost no try. If none passes, the LLM writes the code itself with the original
+prompt plus its top-ranked target (one extra call); fallback output is not checked in the
+loop.
+\emph{Extended contract:} the target may be a nested, enclosing or sibling type in the same
+file, named by the \texttt{class X \{...\}} shell of the code block; the ranker gains two
+same-file signals (weight 1.0, fixed a priori).
+
+\paragraph{Extract engine.}
+Candidates are contiguous statement sequences inside one block, up to 60 statements, other
+than the whole body. A snippet is feasible when no \texttt{break}/\texttt{continue} leaves it,
+a \texttt{return} appears only if the snippet is the tail of the body, every input variable has
+a known type, and it has at most one output value. The engine creates a \texttt{private}
+method (also \texttt{static} if the original is static) after the original and replaces the
+snippet with a call. Z prefers snippets covering about 60\% of the body with few parameters
+and more than one statement. The developer's snippet is feasible in 324/441 items; the rest
+mostly fail on a mid-snippet \texttt{return} (28) or several outputs (12).
+
+\paragraph{Consequences for reading the results.}
+On 1{,}099 items under the original contract with the Extract engine off, C takes the engine
+path 346 times, the fallback 85 times and has no engine for the type 668 times. (i) On the
+engine path the LLM never writes Move code, so broken-edit failures~\cite{ref25} are removed
+by construction, not by repair. (ii) For types without an engine C sends A's prompt, and
+because the LLM call cache shares keys, C receives \textbf{A's exact answer} on 618/668 such
+items; differences between C and A outside Move are noise. (iii) Engine output always has a
+shape RefactoringMiner recognizes; part of the A$\to$C gain reflects fitting the grader's
+contract plus retries, not better code in general.
+
+\section{Aligned Success}
+\label{sec:as}
+
+\begin{table*}[t]
+\centering\small
+\caption{Decision-match rules of Aligned Success (AS) and their check on the developers' own
+solutions.}
+\label{tab:asdef}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}p{3.1cm}p{8.6cm}p{4.2cm}@{}}
+\toprule
+Type & Match condition & Check on developer solutions \\
+\midrule
+Move, Move And Rename & same target file \emph{and} same target type (nested types included);
+new name ignored & -- \\
+Extract Method & Jaccard $\ge 0.8$ between the statement sets removed from the original method
+in the output and in the developer's commit; at least one statement removed & 433/441 match;
+unchanged code 0/441 \\
+Extract And Move & same target class \emph{and} Jaccard $\ge 0.8$ between new method bodies &
+answer available for 141/142 \\
+Inline (SiteMatch) & the set of methods whose calls to the inlined method decrease equals the
+developer's set & 63/63 decidable; 8/71 undecidable, AS $= 0$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+A statement is a token string between \texttt{;}, \texttt{\{} and \texttt{\}}, whitespace
+removed, compared as sets. \textbf{Aligned Success} is official success \emph{and} a decision
+match (Table~\ref{tab:asdef}). AS is recomputed from stored outputs without LLM calls, for
+every arm. An earlier draft compared Extract against the developer's \emph{new} method body;
+on the developers' own solutions it matched only 88/441, because developers often rename
+variables, so we replaced it before the final analysis and applied the change to all arms. AS
+measures agreement with the developer, not correctness: a different target can still be a
+reasonable design~\cite{ref6,ref11,ref49}. It is therefore a lower bound on acceptable
+solutions and a complement to, not a replacement for, official success. The 0.8 threshold is
+our choice, in the spirit of EM-Assist's line tolerance~\cite{ref4}.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Data and model.}
+All 1{,}099 items (Zenodo v4) for main results; the 431 Move items for the extended contract
+and robustness runs; the 441 Extract Method items for the Extract engine. Variance uses a
+200-item pilot stratified by type and 85 Move items under the extended contract. The model is
+\texttt{gpt-4o-mini-2024-07-18} via OpenRouter, temperature 0, seed 7, at most 4{,}096 output
+tokens; BoN uses temperature 0.8; C's decision step uses JSON mode. This is the model of the
+main experiments of SWE-Refactor and MANTRA~\cite{ref1,ref2}. Four hibernate-orm prompts exceed
+OpenRouter's 128k limit; for them we truncate the project-structure block, keeping the files
+closest to the source file.
+
+\paragraph{Data principle.}
+Result tables contain only runs we executed end to end ourselves on the full intended data
+set. We do not use the original paper's self-reported numbers as results, nor the published
+outputs on Zenodo, nor unfinished runs. From the benchmark package we use only inputs: the
+items, the stored prompt text (about 72\% of items; the rest is rebuilt from the paper's
+template), the splicing code and RefactoringMiner. Model answers, success flags and other
+result fields in the published files are never read.
+
+\ifLONG
+\paragraph{Budget and fairness.}
+C, CFL and BoN share a cap of three LLM calls and three in-loop checks per item; in practice
+C uses at most two calls. Mean LLM calls per item on the full set are A 1.00, C 1.04, CFL
+1.96, BoN 1.99, and 0 for D and Z. Acand receives exactly C's candidate list; under the
+extended contract, the LLM-writing arms receive one extra instruction so that they can express
+the same targets as the engine. The final gate is identical for all arms, and in-loop checks
+never compile or test. Arm A is re-run rather than taken from published numbers, and no item
+is excluded on the basis of one arm's result.
+\else
+\paragraph{Budget and fairness.}
+C, CFL and BoN share a cap of three LLM calls and three in-loop checks; mean calls per item
+are A 1.00, C 1.04, CFL 1.96, BoN 1.99 and 0 for D and Z. Acand receives exactly C's
+candidates, the final gate is identical for all arms, and in-loop checks never compile or test.
+\fi
+
+\paragraph{Statistics.}
+Two-sided exact McNemar tests on paired items, Holm correction over the eight registered
+comparisons, Wilson 95\% intervals; we report discordant pairs (wins/losses), not only
+rates. Subgroup analyses (guava, verifiable subset, cross-file Move) were not registered and
+carry unadjusted $p$. Because items of one project share a build command, test suite and code
+structure, we add a project-cluster bootstrap (18 projects resampled with replacement, 5{,}000
+times, fixed seed) for every main comparison; this analysis was added after the lock and is
+exploratory.
+
+\paragraph{Pre-registration and change log.}
+The plan was locked on 15 November 2026, before any LLM arm was graded, and hashed with
+sha256. Every later change is logged with date, change, reason and affected arms, including
+the \emph{direction of bias}. Examples: a prompt-rebuild fix for the 28\% of items without a
+stored prompt (the old version made A fail all 19 rebuilt items it met; the bug weakened every
+arm using the original prompt but not the engine path, i.e.\ it was \emph{biased toward
+ReStep}; all LLM results were archived and re-run); a fix of the infrastructure classifier,
+which had turned genuine failures into retried-and-excluded network errors, a bias toward arms
+that produce broken code; a fix of B's Extract prompt (338/440 old B records failed
+RefactoringMiner because the LLM put the new method in the last block, an implementation error
+of the arm); the AS revision above; and a supplementary round of robustness runs, planned in
+writing before its results existed.
+
+\ifLONG
+\paragraph{Experiment scenarios.}
+Table~\ref{tab:kb} maps the eleven scenarios to research questions and result sections.
+KB1--KB7 were in the registered plan; KB8 was planned before its results; KB9 and KB10 are
+exploratory; KB11 (other models) was added after the main results.
+
+\begin{table*}[t]
+\centering\small
+\caption{Experiment scenarios.}
+\label{tab:kb}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lp{3.3cm}p{2.6cm}p{4.1cm}p{2.0cm}@{}}
+\toprule
+ID & Question & Data & Arms / conditions & Section \\
+\midrule
+KB1 & Replay the benchmark's simple prompt & 1{,}099 & A, original prompt and gate & \ref{sec:audit}, \ref{sec:rq3} \\
+KB2 & What does the oracle accept? & 1{,}099 $\times$ 3 builds & developer commits; contract; build commands & \ref{sec:audit} \\
+KB3 & Decision or execution? & 431 Move; 441 Extract & A, Acand, B, C, D, Z & \ref{sec:rq2} \\
+KB4 & Equal-budget baselines & 1{,}099 & C, CFL, BoN, A & \ref{sec:rq3} \\
+KB5 & Agreement with developers & 1{,}099 & all arms & \ref{sec:rq4} \\
+KB6 & Relaxed contract & 431 Move & A, Acand, B, C, D, Z, CFL & \ref{sec:relax} \\
+KB7 & Cost and variance & 1{,}099; pilot 200 $\times$ 3 & all arms & \ref{sec:cost}, \ref{sec:variance} \\
+KB8 & Robustness & 431 Move; 88 format failures & C, Z without in-loop RefactoringMiner; formatter & \ref{sec:robust} \\
+KB9 & Subgroups & guava 300; verifiable 271 & all arms & \ref{sec:guava}, \ref{sec:verifiable} \\
+KB10 & Loop budget & 1{,}099; 431 Move & C, Z, CFL at $k = 1, 2, 3$ & \ref{sec:budget} \\
+KB11 & Other models & 1{,}099; 431 Move & A, Acand, C with three more models & \ref{sec:models} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+\fi

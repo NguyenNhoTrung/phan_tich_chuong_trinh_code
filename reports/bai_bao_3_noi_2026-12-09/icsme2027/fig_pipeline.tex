@@ -1,0 +1,25 @@
+% ReStep Move pipeline (English redraw of ReStep_Engine_Pipeline.png). Needs \usepackage{tikz}
+% and \usetikzlibrary{positioning,arrows.meta,shapes.geometric}.
+\begin{tikzpicture}[
+  node distance=4mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+              text width=40mm, inner sep=3pt},
+  llm/.style={box, fill=blue!8, draw=blue!60, thick},
+  dec/.style={draw, diamond, aspect=2.2, align=center, font=\footnotesize, inner sep=1pt},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[box] (enum) {\textbf{1. Enumerate and score candidates}\\ 11 signals, no LLM};
+\node[box, below=of enum] (pre) {\textbf{2. Precondition filter}\\ dry-run top 15, keep $k \le 5$};
+\node[llm, below=of pre] (rank) {\textbf{3. LLM ranks (1 call, JSON)}\\ ranking + new name, no code};
+\node[box, below=of rank] (eng) {\textbf{4. Engine applies next candidate}\\ static-delegate move, no LLM};
+\node[dec, below=5mm of eng] (chk) {parse, structure,\\ RefactoringMiner?};
+\node[box, below=5mm of chk] (fin) {\textbf{6. Final grading}\\ RefactoringMiner $\wedge$ build $\wedge$ test, AS};
+\node[box, right=8mm of chk, text width=27mm] (fb) {\textbf{5. Fallback}\\ LLM writes code with its top target};
+\draw[arr] (enum) -- (pre);
+\draw[arr] (pre) -- (rank);
+\draw[arr] (rank) -- (eng);
+\draw[arr] (eng) -- (chk);
+\draw[arr] (chk) -- node[right, font=\scriptsize] {pass} (fin);
+\draw[arr] (chk.west) -- ++(-5mm,0) |- node[pos=0.25, left, font=\scriptsize, align=right] {fail,\\ tries left\\ ($\le 3$)} (eng.west);
+\draw[arr] (chk.east) -- node[above, font=\scriptsize] {no tries} (fb.west);
+\draw[arr] (fb.south) |- (fin.east);
+\end{tikzpicture}

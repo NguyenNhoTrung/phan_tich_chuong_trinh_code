@@ -1,0 +1,26 @@
+% Packages and macros shared by the three venue versions (pdfLaTeX).
+\usepackage[T5]{fontenc}          % Vietnamese diacritics under pdfLaTeX (vntex)
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{url}
+\newcommand{\pp}{\,pp}
+\newcommand{\pval}[1]{\textit{p}\,{=}\,#1}
+
+% Long version (arXiv, JSS) or short version (ICSME, 10 pages). Each main.tex sets it.
+\newif\ifLONG
+
+% Visible placeholder for parts that cannot be written yet with the current results.
+% Remove every \sevietsau before submission: grep -n sevietsau *.tex
+\newcommand{\sevietsau}[1]{\par\smallskip\noindent
+  \fcolorbox{red!70!black}{yellow!12}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \small\textbf{[SẼ VIẾT SAU]} #1}}\par\smallskip}
+
+% Let long code names and paths break lines instead of overflowing the margin.
+\setlength{\emergencystretch}{3em}

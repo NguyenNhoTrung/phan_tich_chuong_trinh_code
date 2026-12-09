@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dự đoán theo model</title>
+<style>
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #5b6270;
+  --line: #e3e1db;
+  --accent: #2f5d8a;
+  --accent-soft: #e6eef6;
+  --good: #2e6b3f;
+  --good-soft: #e5f1e8;
+  --warn: #8a5a12;
+  --warn-soft: #f7ecd9;
+  --bad: #8a2f2f;
+  --bad-soft: #f6e3e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a;
+    --surface: #1d2024;
+    --text: #e6e8eb;
+    --muted: #9aa3ae;
+    --line: #2f343a;
+    --accent: #8fb6dd;
+    --accent-soft: #22303d;
+    --good: #8fcf9f;
+    --good-soft: #1f3226;
+    --warn: #e2b66b;
+    --warn-soft: #3a2f1c;
+    --bad: #e39a9a;
+    --bad-soft: #3b2222;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a;
+  --surface: #1d2024;
+  --text: #e6e8eb;
+  --muted: #9aa3ae;
+  --line: #2f343a;
+  --accent: #8fb6dd;
+  --accent-soft: #22303d;
+  --good: #8fcf9f;
+  --good-soft: #1f3226;
+  --warn: #e2b66b;
+  --warn-soft: #3a2f1c;
+  --bad: #e39a9a;
+  --bad-soft: #3b2222;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+header { margin-bottom: 28px; }
+.eyebrow { color: var(--muted); font-size: 14px; margin: 0 0 6px; }
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 10px; }
+h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em;
+  background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; word-break: break-word; }
+a { color: var(--accent); }
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+nav.toc ol { margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 14px 0; }
+.card.pick { border-color: var(--good); box-shadow: inset 4px 0 0 var(--good); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.tag { font-size: 13px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.label { color: var(--muted); font-size: 14px; margin: 12px 0 4px; }
+.table-wrap { overflow-x: auto; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat .v { font-size: 24px; font-weight: 650; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 14px; color: var(--muted); }
+footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) {
+  h1 { font-size: 25px; }
+  .card { padding: 14px 14px; }
+  th, td { padding: 8px 9px; font-size: 14px; }
+}
+@media print {
+  body { background: #fff; }
+  .card, nav.toc, .table-wrap, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">ReStep · IT5440 · cập nhật 02/12/2026</p>
+  <h1>Dự đoán kết quả với model khác</h1>
+  <p>Ước tính số bài thành công của từng nhánh nếu thay gpt-4o-mini bằng một model yếu hơn, mạnh hơn, hoặc một model suy luận. Đây là ước tính theo kịch bản, tính từ phân bố lỗi của gpt-4o-mini trong log <code>full_original</code>, chưa chạy model nào khác. Mỗi ô là khoảng từ kịch bản bi quan đến lạc quan.</p>
+</header>
+
+<nav class="toc" aria-label="Mục lục">
+  <ol>
+    <li><a href="#khong-doi">Phần không phụ thuộc model</a></li>
+    <li><a href="#bang-so">Số bài thành công dự đoán</a></li>
+    <li><a href="#so-sanh">So sánh dự đoán</a></li>
+    <li><a href="#nhan-xet">Nhận xét</a></li>
+    <li><a href="#gia-thuyet">Ba giả thuyết để kiểm chứng khi chạy S25</a></li>
+    <li><a href="#gia-dinh">Giả định của mô hình</a></li>
+    <li><a href="#gioi-han">Giới hạn</a></li>
+  </ol>
+</nav>
+
+<div class="stats">
+  <div class="stat"><div class="v">276</div><div class="k">C với gpt-4o-mini trên 1.099 bài (thực đo)</div></div>
+  <div class="stat"><div class="v">321 đến 375</div><div class="k">C với model mạnh (dự đoán)</div></div>
+  <div class="stat"><div class="v">+100 → +51 đến +78</div><div class="k">lợi ích engine trên Move, từ gpt-4o-mini sang model mạnh</div></div>
+  <div class="stat"><div class="v">197</div><div class="k">Z trên Move, không đổi vì không gọi LLM</div></div>
+</div>
+
+<h2 id="khong-doi">1. Phần không phụ thuộc model</h2>
+<p>Các kết quả sau đo bằng commit của developer hoặc bằng nhánh không gọi LLM, nên đổi model thì không đổi:</p>
+<ul>
+  <li>49,2% lời giải developer qua cổng.</li>
+  <li>74% bài Move bị giao ước đầu ra chặn.</li>
+  <li>300 bài guava build với <code>-DskipTests</code>.</li>
+  <li>Tập 271 bài kiểm chứng được.</li>
+  <li>Kết quả của Z (heuristic + engine) và D (developer + engine).</li>
+</ul>
+<p>Đây là đóng góp chính của bài (RQ1), nên phần lõi vẫn đứng được với mọi model.</p>
+
+<h2 id="bang-so">2. Số bài thành công dự đoán</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Nhánh</th><th>Tập</th><th>n</th><th>gpt-4o-mini (thực đo)</th><th>Model yếu (mở, cỡ 7B)</th><th>Model mạnh (GPT-4o, Claude Sonnet)</th><th>Model suy luận</th></tr></thead>
+  <tbody>
+    <tr><td>A</td><td>1.099 bài</td><td class="num">1.098</td><td class="num">116 (10,6%)</td><td class="num">46 đến 81</td><td class="num">171 đến 237</td><td class="num">195 đến 261</td></tr>
+    <tr><td>CFL</td><td>1.099 bài</td><td class="num">1.098</td><td class="num">157 (14,3%)</td><td class="num">63 đến 110</td><td class="num">221 đến 296</td><td class="num">248 đến 324</td></tr>
+    <tr><td>C (ReStep)</td><td>1.099 bài</td><td class="num">1.095</td><td class="num">276 (25,2%)</td><td class="num">186 đến 243</td><td class="num">321 đến 375</td><td class="num">341 đến 397</td></tr>
+    <tr><td>A</td><td>Move</td><td class="num">431</td><td class="num">20</td><td class="num">8 đến 14</td><td class="num">34 đến 50</td><td class="num">39 đến 55</td></tr>
+    <tr><td>Acand</td><td>Move</td><td class="num">430</td><td class="num">78</td><td class="num">31 đến 55</td><td class="num">105 đến 138</td><td class="num">115 đến 152</td></tr>
+    <tr><td>CFL</td><td>Move</td><td class="num">431</td><td class="num">57</td><td class="num">23 đến 40</td><td class="num">84 đến 113</td><td class="num">92 đến 123</td></tr>
+    <tr><td>C</td><td>Move</td><td class="num">429</td><td class="num">178</td><td class="num">146 đến 175</td><td class="num">183 đến 189</td><td class="num">185 đến 192</td></tr>
+    <tr><td>Z</td><td>Move</td><td class="num">430</td><td class="num">197</td><td class="num">197</td><td class="num">197</td><td class="num">197</td></tr>
+    <tr><td>D</td><td>Move</td><td class="num">430</td><td class="num">27</td><td class="num">27</td><td class="num">27</td><td class="num">27</td></tr>
+    <tr><td>A, giao ước mở rộng</td><td>Move</td><td class="num">429</td><td class="num">73</td><td class="num">29 đến 51</td><td class="num">112 đến 153</td><td class="num">127 đến 169</td></tr>
+    <tr><td>C, giao ước mở rộng</td><td>Move</td><td class="num">428</td><td class="num">212</td><td class="num">175 đến 208</td><td class="num">218 đến 225</td><td class="num">220 đến 228</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="so-sanh">3. So sánh dự đoán</h2>
+<p>Mỗi khoảng ghép kịch bản bi quan với bi quan và lạc quan với lạc quan cho cả hai nhánh.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>So sánh</th><th>gpt-4o-mini</th><th>Model yếu</th><th>Model mạnh</th><th>Model suy luận</th></tr></thead>
+  <tbody>
+    <tr><td>C so với A, 1.099 bài</td><td class="num">+160 (2,4 lần)</td><td class="num">+140 đến +162 (3 đến 4 lần)</td><td class="num">+138 đến +150 (1,6 đến 1,9 lần)</td><td class="num">+136 đến +146 (1,5 đến 1,7 lần)</td></tr>
+    <tr><td>C so với CFL, 1.099 bài</td><td class="num">+119</td><td class="num">+123 đến +133</td><td class="num">+79 đến +100</td><td class="num">+73 đến +93</td></tr>
+    <tr><td>C so với Acand, Move (lợi ích engine)</td><td class="num">+100</td><td class="num">+115 đến +120</td><td class="num">+51 đến +78</td><td class="num">+40 đến +70</td></tr>
+    <tr><td>C so với Z, Move</td><td class="num">−19</td><td class="num">−51 đến −22</td><td class="num">−14 đến −8</td><td class="num">−12 đến −5</td></tr>
+    <tr><td>A, Move, giao ước gốc</td><td class="num">4,6%</td><td class="num">1,9% đến 3,2%</td><td class="num">7,9% đến 11,6%</td><td class="num">9,0% đến 12,8%</td></tr>
+    <tr><td>C so với A, Move, giao ước mở rộng</td><td class="num">+139</td><td class="num">+146 đến +157</td><td class="num">+72 đến +106</td><td class="num">+59 đến +93</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="nhan-xet">4. Nhận xét</h2>
+<ol>
+  <li>Với mọi loại model, C vẫn hơn A, CFL và Acand. Điều thay đổi là mức chênh: model mạnh thu hẹp mức chênh tới khoảng một nửa, model yếu nới rộng ra.</li>
+  <li>Lợi ích engine trên Move (C so với Acand) giảm mạnh nhất, từ +100 xuống còn +40 đến +78. Lý do: Acand đang trượt 173 bài ở tầng RefactoringMiner do LLM viết mã Move sai, và model mạnh sẽ sửa được một phần.</li>
+  <li>Z vẫn hơn C ở Move với mọi model, nhưng khoảng cách nhỏ lại khi model mạnh lên.</li>
+  <li>Ở giao ước gốc, A trên Move chỉ lên khoảng 8% đến 13% dù model mạnh, vì 189 bài LLM chọn đích cùng file và bị giao ước chặn. Ở giao ước mở rộng, A tăng gần gấp đôi.</li>
+  <li>Ở 666 bài không phải Move, ReStep không có engine nên chỉ còn LLM tự làm. Phần này lên xuống theo model giống hệt A, nên mức chênh C so với A trên toàn bộ benchmark chủ yếu đến từ Move.</li>
+</ol>
+
+<h2 id="gia-thuyet">5. Ba giả thuyết để kiểm chứng khi chạy S25</h2>
+<p>Nên ghi các giả thuyết này vào kế hoạch đăng ký trước khi chạy, để kết quả không bị cho là giả thuyết viết sau khi thấy số.</p>
+<ol>
+  <li>Model mạnh làm giảm lợi ích engine C − Acand trên Move, nhưng hiệu vẫn dương.</li>
+  <li>Ở giao ước gốc, A trên Move vẫn dưới khoảng 12% dù model mạnh; ở giao ước mở rộng, A trên Move tăng mạnh. Nếu đúng, đây là bằng chứng giao ước đầu ra, không phải model, là nút thắt.</li>
+  <li>Với model mạnh, Aligned Success của C tăng trong khi số thành công chính thức trên Move gần như đứng yên. Điều này cho thấy metric chính thức không đo được việc quyết định đúng hơn.</li>
+</ol>
+
+<h2 id="gia-dinh">6. Giả định của mô hình</h2>
+<p>Mỗi đầu ra của gpt-4o-mini trượt ở một tầng. Model khác sửa được lỗi ở tầng đó với một xác suất cho trước. Đầu ra đã sửa vẫn phải qua các tầng sau, với tỷ lệ qua bằng tỷ lệ quan sát được của chính nhánh đó.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Loại lỗi (số bài của A)</th><th>Model mạnh</th><th>Model suy luận</th></tr></thead>
+  <tbody>
+    <tr><td>Đầu ra không parse được (61)</td><td>Sửa 50% đến 90%</td><td>60% đến 95%</td></tr>
+    <tr><td>Bịa file đích không tồn tại (123)</td><td>40% đến 80%</td><td>50% đến 90%</td></tr>
+    <tr><td>Lỗi cấu trúc khác (40)</td><td>20% đến 40%</td><td>30% đến 50%</td></tr>
+    <tr><td>Chọn đích cùng file (202)</td><td colspan="2">0% ở giao ước gốc; như lỗi bịa file ở giao ước mở rộng</td></tr>
+    <tr><td>RefactoringMiner không nhận ra (139)</td><td>15% đến 35%</td><td>20% đến 45%</td></tr>
+    <tr><td>Lỗi build hoặc test (417)</td><td>20% đến 45%</td><td>30% đến 55%</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Tỷ lệ sửa lỗi build được nhân thêm tỷ lệ lời giải developer qua cổng theo loại refactoring (Extract 0,52, Inline 0,77, Extract And Move 0,04, Move And Rename 0,41, Move And Inline 0, Move 0,5). Lý do: khi chính lời giải developer cũng trượt cổng thì phần lớn lỗi nằm ở dự án hoặc oracle, model nào cũng không sửa được.</li>
+  <li>Model yếu mất 30% đến 60% số thành công của phần do LLM tự viết mã. Ở các bài ReStep đi đường engine, model yếu chỉ mất 0% đến 15%, vì engine vẫn viết mã và LLM chỉ chọn ứng viên.</li>
+  <li>Ở các bài ReStep đi đường engine, model mạnh được giả định không làm đổi kết quả, vì lớp đích của developer chỉ nằm trong danh sách ứng viên khả thi ở 67/429 bài.</li>
+</ul>
+<p>Script tính bảng: <code>restep_work/model_projection.py</code>. Các tỷ lệ được khai báo ở đầu file để nhóm chỉnh lại. Chạy bằng lệnh <code>python -I restep_work/model_projection.py</code> từ thư mục gốc của repo.</p>
+
+<h2 id="gioi-han">7. Giới hạn</h2>
+<ul>
+  <li>Các tỷ lệ sửa là giả định, không đo từ model nào. Đổi tỷ lệ thì số đổi.</li>
+  <li>Mô hình coi lỗi ở các tầng là độc lập. Thực tế, model mạnh có thể sửa lỗi ở một tầng nhưng làm phát sinh lỗi ở tầng khác.</li>
+  <li>Chưa có BoN, vì log BoN nằm trên máy chủ. Chưa có Aligned Success, vì mô hình không dự đoán được model sẽ chọn lớp đích nào.</li>
+  <li>Model suy luận có thể viết đầu ra dài hoặc đổi định dạng, nên có thể trượt ở bước parse nhiều hơn mô hình giả định.</li>
+  <li>Không đưa các con số này vào phần kết quả của paper. Chỉ dùng làm giả thuyết trong kế hoạch đăng ký trước khi chạy S25, rồi so với số thật sau khi chạy.</li>
+</ul>
+
+<footer>Nguồn: log <code>restep_work/runs/full_original</code>, <code>full_extended</code>, Bảng 0 của <code>final/PAPER_ReStep_final.md</code>, trạng thái ngày 02/12/2026.</footer>
+</main>
+</body>
+</html>
