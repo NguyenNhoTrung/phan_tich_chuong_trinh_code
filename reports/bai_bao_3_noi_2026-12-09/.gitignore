@@ -1,0 +1,10 @@
+# Tệp tạm của LaTeX (giữ main.pdf để xem nhanh)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.spl

@@ -1,0 +1,5 @@
+The Move contract cannot express 74% of developer decisions on SWE-Refactor.
+Developer commits pass the benchmark's own gate in only 49.2% of items.
+With the same candidates, an engine writer lifts Move success from 18.1% to 41.5%.
+On Extract Method the decision, not the execution, is the bottleneck.
+Only 20-39% of successful LLM solutions match the developer's decision.

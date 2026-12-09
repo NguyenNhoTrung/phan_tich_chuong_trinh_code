@@ -1,0 +1,58 @@
+% arXiv preprint (cs.SE) -- full paper built from the current results.
+% Format (see Paper/submission/arxiv/README.md): pdfLaTeX, 10-14 pt, single spacing,
+% margins >= 1 inch, no line numbers / watermarks / margin notes, no \today, no course code.
+% Title must differ from the ICSME submission. Upload the TeX sources, not the PDF.
+% Build:  cd .. && ./dong_bo.sh arxiv
+\documentclass[11pt]{article}
+
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype}
+\input{preamble}
+\usepackage[hidelinks]{hyperref}
+\LONGtrue
+
+\title{Decision or Execution? A Controlled Swap Study and Oracle Audit\\
+of LLM-Based Refactoring on SWE-Refactor}
+
+% arXiv: no "et al.", list every author; affiliation only.
+\author{Nguyễn Nho Trung \and Nguyễn Nho Dũng \and Lê Đình Quân \and Dương Tiến Đạt \and
+Nguyễn Thu Tươi \and Nguyễn Phúc Nguyên \and Phạm Duy Khánh\\[4pt]
+Hanoi University of Science and Technology, Hanoi, Vietnam}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+
+\medskip\noindent\textbf{Keywords:} automated refactoring, large language models, Move Method,
+oracle validity, counterfactual failure attribution, benchmark evaluation, pre-registration.
+\end{abstract}
+
+\sevietsau{Thống nhất cách viết tên tác giả (form arXiv chỉ nhận ASCII), có thêm giảng viên làm
+đồng tác giả hay không, và người endorse cho mục cs.SE.}
+
+\input{body1}
+\input{body2}
+
+\section*{Data Availability}
+Code, per-instance records, the pre-registration and its change log are archived in a public
+repository.
+\sevietsau{DOI Zenodo (\texttt{10.5281/zenodo.XXXXXXX}): chỉ tạo sau khi khôi phục đủ các lượt
+chạy còn ở ngoài repo (xem Phụ lục~\ref{app:repro}). arXiv yêu cầu link phải trỏ tới kho công
+khai.}
+
+\section*{Use of Generative AI}
+\sevietsau{arXiv yêu cầu khai báo khi dùng AI tạo văn bản ở mức đáng kể: công cụ nào, cho mục
+nào, nhóm đã kiểm tra đầu ra ra sao. AI không được ghi là tác giả.}
+
+\appendix
+\input{appendix}
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}}
+
+\end{document}

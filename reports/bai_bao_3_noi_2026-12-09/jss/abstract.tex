@@ -1,0 +1,22 @@
+% Shared abstract (about 250 words, no citations: fits JSS <= 250 words,
+% IEEE 150-250 words, and the arXiv form limit of 1920 characters once plain-texted).
+% Source of every number: final/PAPER_ReStep_final.md and final/SUMMARY.md.
+Benchmarks for LLM-based refactoring count a solution as successful when a refactoring
+detector confirms the requested operation and the project still builds and passes its
+tests. We examine what this gate rewards on SWE-Refactor (1{,}099 method-level
+refactorings from 18 Java projects), using a re-implemented grading harness and outputs we
+generate ourselves. An oracle audit finds three structural defects: the Move output
+contract cannot express the developer's decision in 317 of 431 Move items (74\%); the
+developer's own commit passes the gate in only 535 of 1{,}088 items (49.2\%); and all 300
+guava items are built with tests skipped. Only 271 items are both developer-passable and
+actually tested. A pre-registered counterfactual swap, which exchanges the decider (LLM,
+developer or heuristic) and the executor (LLM or deterministic engine) on the same item,
+shows that on Move, with an identical candidate list, an engine writer raises success from
+18.1\% to 41.5\%, whereas on Extract Method the decision is the bottleneck: giving the LLM
+the developer's snippet raises its success from 19.1\% to 33.1\%. ReStep, in which the LLM
+only ranks candidates and an engine executes, solves 276 items against 116 for simple
+prompting at about one LLM call per item, but 151 of its 169 wins are in guava, and
+outside guava Best-of-N beats it. Only 20--39\% of successes match the developer's
+decision, and two coders ($\kappa = 0.87$) judged most sampled ReStep solutions that differ
+from the developer unreasonable. We propose four checks for refactoring benchmarks and
+release the 271-item verifiable subset.

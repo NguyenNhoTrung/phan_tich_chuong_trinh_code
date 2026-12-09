@@ -1,0 +1,85 @@
+% Journal of Systems and Software (Elsevier) -- full research paper built from the current results.
+% Format (see Paper/submission/jss/README.md): elsarticle preprint 12pt, single-anonymized
+% (names stay), encouraged < 36 single-column pages, abstract <= 250 words without citations,
+% 1-7 keywords, highlights in a separate file (highlights.txt), submit via Editorial Manager.
+% Do not submit while the ICSME version is under review.
+% Build:  cd .. && ./dong_bo.sh jss
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{lmodern}
+\input{preamble}
+\usepackage{lineno}               % line numbers help reviewers; remove if the editor objects
+\usepackage[hidelinks]{hyperref}
+\LONGtrue
+
+\journal{Journal of Systems and Software}
+
+\begin{document}
+\linenumbers
+
+\begin{frontmatter}
+
+\title{Decision or Execution? A Controlled Swap Study and Oracle Audit of LLM-Based
+Refactoring on SWE-Refactor}
+
+% Author order must match the order entered in Editorial Manager.
+\author[hust]{Nguyễn Nho Trung\corref{cor1}}
+\author[hust]{Nguyễn Nho Dũng}
+\author[hust]{Lê Đình Quân}
+\author[hust]{Dương Tiến Đạt}
+\author[hust]{Nguyễn Thu Tươi}
+\author[hust]{Nguyễn Phúc Nguyên}
+\author[hust]{Phạm Duy Khánh}
+\cortext[cor1]{Corresponding author.}
+\affiliation[hust]{organization={Hanoi University of Science and Technology},
+  city={Hanoi}, country={Vietnam}}
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\begin{keyword}
+automated refactoring \sep large language models \sep Move Method \sep oracle validity \sep
+counterfactual failure attribution \sep benchmark evaluation \sep pre-registration
+\end{keyword}
+
+\end{frontmatter}
+
+\sevietsau{Email của tác giả liên hệ (\texttt{\textbackslash ead}), thứ tự tác giả chốt cuối
+cùng và việc giảng viên có đứng tên hay không.}
+
+\input{body1}
+\input{body2}
+
+\section*{CRediT authorship contribution statement}
+\sevietsau{Mỗi tác giả một dòng, liệt kê vai trò CRediT (Conceptualization, Data curation,
+Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Writing --
+original draft, Writing -- review \& editing). Lấy theo bảng phân công thực tế của nhóm.}
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal
+relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+Code, per-instance records, the pre-registration and its change log are archived in a public
+repository.
+\sevietsau{DOI Zenodo; JSS khuyến khích nộp gói tái lập ngay khi nộp bài (Open Science Board
+có thể kiểm tra sau khi bài được nhận).}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+\sevietsau{Theo mẫu Elsevier: ``During the preparation of this work the authors used [tool] in
+order to [purpose]. After using this tool, the authors reviewed and edited the content as needed
+and take full responsibility for the content of the publication.'' Nhóm điền tên công cụ và mục
+đích.}
+
+\section*{Acknowledgements}
+\sevietsau{Nguồn tài trợ, hoặc câu ``This research did not receive any specific grant from
+funding agencies in the public, commercial, or not-for-profit sectors.'' nếu không có.}
+
+\appendix
+\input{appendix}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

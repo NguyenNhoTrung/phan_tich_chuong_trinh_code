@@ -1,0 +1,706 @@
+% Shared body, part 2 (Sections 9-13). Same conventions as body1.tex.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ2: attribution by swapping}
+\label{sec:rq2}
+
+\begin{table*}[t]
+\centering\small
+\caption{Move: success rate per arm (429 items with all arms; 427 under the extended contract)
+and attribution quantities.}
+\label{tab:swap}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & A: LLM--LLM & Acand & B: Dev--LLM & \textbf{C: LLM--Engine} & D: Dev--Engine & Z: Heur.--Engine \\
+\midrule
+Original contract & 0.047 & 0.181 & 0.044 & \textbf{0.415} & 0.063 & 0.459 \\
+Extended contract & 0.171 & 0.381 & 0.316 & \textbf{0.495} & 0.500 & 0.469 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\medskip
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Quantity & Original & Extended & Reading \\
+\midrule
+Candidate information, $S(\mathrm{Acand}) - S(\mathrm{A})$ & $+0.135$ & $+0.212$ & the filtered list cures most invented targets \\
+Engine at equal information, $S(\mathrm{C}) - S(\mathrm{Acand})$ & $\mathbf{+0.233}$ & $\mathbf{+0.112}$ & execution is a bottleneck under both contracts \\
+Perfect decision, LLM writes, $S(\mathrm{B}) - S(\mathrm{A})$ & $-0.002$ & $\mathbf{+0.148}$ & knowing the answer helps only if it is expressible \\
+Pure LLM execution error, $1 - S(\mathrm{B})$ & 0.956 & 0.684 & \\
+LLM decision cost, $S(\mathrm{D}) - S(\mathrm{C})$ & $-0.352$ & $+0.005$ & extended: the LLM chooses almost as well as the developer \\
+LLM over heuristic, $S(\mathrm{C}) - S(\mathrm{Z})$ & $-0.044$ (\pval{0.013}) & $+0.026$ (\pval{0.24}) & by the official metric the LLM does not beat the heuristic \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\paragraph{Where simple prompting fails on Move.}
+Of 431 Move items under the original contract, A fails at the structural tier 278 times: 189
+because it picks the source file as target (forbidden by the contract) and 89 because the
+target file does not exist (an invented class). The rest are build failures 53,
+RefactoringMiner failures 47, parse failures 33, and 20 passes. Most failures of A are
+therefore grounding and contract failures rather than \emph{writing} failures. We split the
+A$\to$C gap into A$\to$Acand ($+13.5$\pp, mostly grounding: the LLM sees real classes) and
+Acand$\to$C ($+23.3$\pp, the clean execution effect: same list, different writer)
+(Table~\ref{tab:swap}). Acand fails mainly at RefactoringMiner and build, the tiers that
+reflect code quality.
+
+\paragraph{Extract Method.}
+With the corrected prompt, B reaches \textbf{146/441 = 33.1\%} against 84/440 = 19.1\% for A
+($+79/{-}17$, $p < 10^{-10}$), and its AS is 79 against 37. Unlike Move, knowing the snippet
+clearly helps the LLM on Extract. The Extract engine completes the non-LLM side of the swap
+(Table~\ref{tab:extract}; D has 418 and Z 427 decidable items, the rest hit Gradle cache-lock
+errors in hibernate-orm and jadx).
+
+\begin{table}[t]
+\centering\small
+\caption{Extract Method, non-LLM arms with the Extract engine (paired).}
+\label{tab:extract}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Comparison & $n$ & Success & $+/-$ & $p$ & AS \\
+\midrule
+Z vs A & 427 & 129 vs 84 & $+72/{-}27$ & $<10^{-5}$ & 11 vs 37 \\
+D vs A & 418 & 111 vs 80 & $+58/{-}27$ & 0.001 & 75 vs 35 \\
+D vs B (same decision) & 418 & 111 vs 136 & $+25/{-}50$ & 0.005 & 75 vs 78 \\
+D vs Z (same engine) & 409 & 108 vs 124 & $+17/{-}33$ & 0.033 & 73 vs 11 \\
+Z vs BoN & 425 & 128 vs 122 & $+42/{-}36$ & 0.57 & 11 vs 48 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+With the decision fixed, the engine does \emph{not} beat the LLM writer on Extract (D loses to
+B), the opposite of Move. The heuristic plus engine beats simple prompting on official success
+but loses badly on AS: the oracle accepts many extractions that differ from the developer's.
+D picks the feasible snippet closest to the developer's (Jaccard $\ge 0.5$), not the exact
+one.
+
+\sevietsau{Nhánh dùng LLM với engine Extract (C, Acand trên 441 bài Extract Method). Lượt
+\texttt{extract\_v5} mới có 112/441 bài vì OpenRouter trả lỗi HTTP 400 cho 328 lời gọi; 112 bài
+đó không phải mẫu ngẫu nhiên. Kết quả sơ bộ (C 31 so với Acand 18, $+14/{-}1$) chỉ để định
+hướng. Cần chạy lại 328 bài còn thiếu (chi phí ước tính dưới \$1) rồi viết đoạn so sánh
+C $-$ Acand cho Extract.}
+
+\paragraph{Answer to RQ2.}
+On Move, at equal information, replacing the writer by the engine raises success under both
+contracts ($+23.3$ and $+11.2$\pp), but most of the A$\to$C gap under the original contract
+comes from grounding and from the contract. Once the contract can express the right decision,
+knowing it already closes almost half of the A$\to$C gap ($+0.148$ against $+0.324$). On
+Extract, the decision is the bottleneck. Only the combination of both contracts and the Acand
+control lets us state ``execution is the bottleneck on Move'' at the right strength; comparing
+C with A under the original contract alone would blame execution for everything.
+
+\subsection{RQ3: ReStep against equal-budget baselines}
+\label{sec:rq3}
+
+\begin{table*}[t]
+\centering\small
+\caption{Full set (1{,}099 items), strict gate (build $+$ test). Italic rows are diagnostic arms
+that use the answer.}
+\label{tab:main}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Method & Success & \% & Extract & Move & Extract\&Move & Inline & Move\&Rename & AS \\
+\midrule
+A: simple prompt (replayed) & 116 & 10.6 & 84 & 20 & 3 & 9 & 0 & 45 \\
+Acand (Move only) & -- & -- & -- & 76 & -- & -- & 2 & 9 \\
+CFL (compiler feedback) & 158 & 14.4 & 89 & 56 & 3 & 9 & 1 & 49 \\
+BoN ($\le 3$ samples) & 166 & 15.2 & 123 & 22 & 7 & 11 & 3 & 58 \\
+Z (no LLM, Move only) & -- & -- & -- & 197 & -- & -- & 0 & 5 \\
+\textbf{C: ReStep} & \textbf{276} & \textbf{25.2} & 86 & \textbf{174} & 3 & 9 & 4 & 54 \\
+\emph{B: Dev--LLM} & \emph{175} & \emph{15.9} & \emph{146} & \emph{18} & \emph{3} & \emph{7} & \emph{1} & \emph{102} \\
+\emph{D: Dev--Engine (Move only)} & -- & -- & -- & \emph{22} & -- & -- & \emph{5} & \emph{26} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\caption{Paired comparisons on the full set (exact McNemar, Holm over the 8 registered
+comparisons; the last two rows are outside the registration).}
+\label{tab:paired}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparison & $n$ & Win/loss & $\Delta$ (\pp) & $p$ (Holm) \\
+\midrule
+C vs A & 1{,}095 & $+169/{-}9$ & \textbf{+14.6} & $<10^{-4}$ \\
+C vs CFL & 1{,}095 & $+135/{-}17$ & \textbf{+10.8} & $<10^{-4}$ \\
+C vs BoN & 1{,}090 & $+178/{-}67$ & \textbf{+10.2} & $<10^{-4}$ \\
+C vs Acand (Move) & 429 & $+116/{-}16$ & \textbf{+23.3} & $<10^{-4}$ \\
+Acand vs A (Move) & 430 & $+70/{-}12$ & +13.5 & $<10^{-4}$ \\
+C vs Z (Move) & 429 & $+17/{-}36$ & $-4.4$ & 0.013 \\
+BoN vs A & 1{,}092 & $+79/{-}29$ & +4.6 & $<10^{-4}$ \\
+CFL vs A & 1{,}098 & $+44/{-}2$ & +3.8 & $<10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Denominators after excluding infrastructure errors are A 1{,}098, C 1{,}095, CFL 1{,}098, BoN
+1{,}092 and B 1{,}098. Move And Inline (14 items) passes in no arm, because the harness, like
+the original one, does not support that output format. On the full set ReStep beats A, CFL and
+BoN with only 0.04 extra LLM calls per item (Tables~\ref{tab:main} and~\ref{tab:paired}). The
+whole advantage is on Move (174 against 20--56); on other types C returns A's output
+(Section~\ref{sec:restep}). BoN is strongest on Extract (123 against 84--89) but barely helps
+Move (22 against 20): more samples do not fix contract and grounding errors.
+
+\paragraph{Answer to RQ3.}
+Under the same gate and model, ReStep solves 2.4 times as many items as simple prompting and
+1.7 times as many as compiler feedback or Best-of-N, at the lowest LLM cost. The advantage
+comes almost entirely from Move in guava, where tests do not run and most items are same-file
+Moves (Sections~\ref{sec:rq4} and~\ref{sec:guava}); outside guava Best-of-N is better.
+
+\subsection{RQ4: oracle gaming and Aligned Success}
+\label{sec:rq4}
+
+\begin{table}[t]
+\centering\small
+\caption{Success (AS) by the location of the developer's target, original contract.}
+\label{tab:split}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Arm & Non-Move (668) & Same-file Move (317) & Cross-file Move (114) \\
+\midrule
+A & 96 (42) & 12 (0) & 8 (3) \\
+CFL & 101 (45) & 47 (0) & 10 (4) \\
+BoN & 141 (53) & 13 (0) & 12 (5) \\
+Acand & -- & 62 (0) & 16 (9) \\
+Z & -- & 153 (0) & 44 (5) \\
+\textbf{C} & 98 (42) & \textbf{152 (0)} & \textbf{26 (12)} \\
+D & -- & 0 & 27 (26) \\
+B & 156 (84) & 0 & 19 (18) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textbf{142 of the 169 items where C beats A are same-file Moves}, where AS is 0 for
+\emph{every} method: the oracle accepts moving the method to a class in another file although
+the developer kept it in the same file (Table~\ref{tab:split}). On cross-file Move, where the
+comparison is meaningful, C beats A by $+15.9$\pp\ ($+24/{-}6$, \pval{0.0014}) with AS 12
+against 3, and beats Acand by $+8.8$\pp\ ($+14/{-}4$, \pval{0.031}). Z passes more often than
+C there (44 against 26) but has AS 5 against 12: \textbf{the heuristic wins the official
+metric, the LLM wins agreement with the developer}.
+
+\begin{table}[t]
+\centering\small
+\caption{Aligned Success on the full set, strict gate.}
+\label{tab:as}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Success & AS & AS / success \\
+\midrule
+A: simple prompt & 116 & 45 & 38.8\% \\
+CFL & 158 & 49 & 31.0\% \\
+BoN & 166 & 58 & 34.9\% \\
+\textbf{C: ReStep} & \textbf{276} & 54 & \textbf{19.6\%} \\
+\emph{B: Dev--LLM} & \emph{175} & \emph{102} & \emph{58.3\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+C's AS beats A on 12 items and loses on 3 (\pval{0.035}, not significant once corrected with
+the other AS comparisons), and does not differ from CFL ($+12/{-}7$) or BoN ($+20/{-}24$)
+(Table~\ref{tab:as}). Almost all of the 160 extra solutions of ReStep over A differ from the
+developer's decision.
+
+\paragraph{Manual review.}
+Two team members independently labeled 47 sampled cases (six strata, up to 10 per stratum; 4
+cases sit in two strata, giving 51 items) as \textsc{reasonable}, \textsc{unreasonable} or
+\textsc{unclear}, plus an error class. They agreed on 43/47 cases (91.5\%); chance agreement
+was 0.362, so Cohen's $\kappa = 0.87$ (case-bootstrap 95\% CI 0.72--0.97). Over the 51 items
+$\kappa = 0.88$; without the 15 cases either coder marked \textsc{unclear}, $\kappa = 0.86$ on
+32 cases; error classes agree on 40/47 ($\kappa = 0.80$). These figures come from the
+independent round; the analysis below uses the final labels, on which the coders still differ
+on 2 cases, each between \textsc{reasonable} and \textsc{unclear}.
+
+\ifLONG
+\begin{table}[t]
+\centering\small
+\caption{Manual review per stratum (final labels): \textsc{reasonable} per coder and by both.}
+\label{tab:manual}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Stratum & Content & Read/total & Coder 1 / 2 & Both \\
+\midrule
+disagree\_ok & C passes, target differs (cross-file) & 10/14 & 2 / 3 & 2 \\
+agree\_fail & C picks the developer's class, fails & 10/41 & 7 / 7 & 7 \\
+C\_win & C passes, A fails (cross-file) & 10/24 & 4 / 4 & 4 \\
+C\_loss & A passes, C fails & 9/9 & 7 / 7 & 7 \\
+A\_fail\_move & A fails on Move & 10/411 & 1 / 0 & 0 \\
+inline\_mis & Inline passes, SiteMatch fails & 2/2 & 2 / 2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+\fi
+
+Of 10 of the 14 ReStep successes on cross-file Move that differ from the developer, both
+coders judged 6 \textsc{unreasonable}: the chosen class is functionally unrelated to the method
+(4 labeled grounding hallucination by both, e.g.\ moving a test about
+\texttt{UncheckedIOException} into \texttt{ByteOrderMarkTest}). \textsc{Reasonable} was 2/10
+for coder~1 and 3/10 for coder~2 (Wilson 95\% CI for 2/10: 6--51\%). This is an upper bound:
+the review cards show the LLM's chosen class, while the engine falls back to another candidate
+when the first fails its in-loop check, and the two differ on 2/10 of these cases. Among the
+10 sampled cases where ReStep passes and simple prompting fails on cross-file Move, the coders
+agree on all 10: 4 clean wins (all from one guava commit) and 5 passes with a functionally
+wrong target. Where ReStep picked the developer's class and still failed, 7/10 cases (one guava
+commit) failed because RefactoringMiner does not report a move into a subclass. Both
+\texttt{inline\_mis} cases were judged reasonable, so SiteMatch misses 2/2 reasonable Inline
+solutions in that stratum.
+
+\paragraph{Answer to RQ4.}
+Only 20--39\% of LLM-arm successes match the developer's decision, and ReStep is lowest. The
+official metric rewards contract gaming: most of ReStep's gain moves the method to a class
+other than the developer's, on items where the contract forbids the right answer. The manual
+review confirms this on a small sample: at most 3/10 sampled ReStep solutions that differ from
+the developer were judged reasonable.
+
+\subsection{Relaxing the contract}
+\label{sec:relax}
+
+\begin{table}[t]
+\centering\small
+\caption{431 Move items, original versus extended contract (nested or same-file targets
+allowed). BoN was not run under the extended contract.}
+\label{tab:relax}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Arm & Orig.\ success & Orig.\ AS & \textbf{Ext.\ success} & \textbf{Ext.\ AS} \\
+\midrule
+D: Dev--Engine & 27 (6.3\%) & 26 & \textbf{215 (50.0\%)} & \textbf{215} \\
+Z: Heuristic--Engine & 197 & 5 & 201 (46.9\%) & 42 \\
+\textbf{C: ReStep} & 178 & 12 & \textbf{212 (49.5\%)} & \textbf{146} \\
+Acand & 78 & 9 & 164 (38.1\%) & 110 \\
+B: Dev--LLM & 19 & 18 & 136 (31.6\%) & 128 \\
+CFL & 57 & 4 & 136 (31.8\%) & 65 \\
+A: simple prompt & 20 & 3 & 73 (17.0\%) & 46 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+When the contract can express the developer's decision, D rises eightfold, from 6.3\% to
+50.0\% (Table~\ref{tab:relax}); the ranker's Recall@1 rises from 0.10 to 0.20 and Recall@5
+from 0.17 to 0.66. The number of gaming successes of Z stays the same while its AS rises from
+5 to 42, confirming that the contract, not the difficulty of the items, blocked correct
+solutions. Under the extended contract:
+\begin{itemize}
+\item \textbf{Official success:} C and Z tie (212/428 against 201/429; paired $+42/{-}31$,
+\pval{0.24}); the significant gap in Z's favor under the original contract disappears.
+\item \textbf{AS:} C beats Z clearly, 146 against 42 ($+117/{-}13$, $p \approx 4\cdot10^{-22}$).
+This is the strongest evidence in the paper that the LLM chooses the developer's target better
+than the heuristic, and the official metric cannot see it.
+\item \textbf{C against Acand (H1):} $+74/{-}26$ in success ($+11.2$\pp, $p < 10^{-4}$) and
+$+78/{-}42$ in AS ($+8.4$\pp, \pval{0.0013}); the engine still helps at equal information,
+but by less than half of the original-contract effect.
+\item \textbf{B (Dev--LLM):} knowing the developer's decision lifts the LLM from 73 to 136
+successes and from 46 to 128 AS; B's AS is close to C's (128 against 146, \pval{0.13}) but its
+success is much lower (136 against 212, $p < 10^{-4}$): writing the code remains the
+bottleneck.
+\end{itemize}
+\ifLONG
+C against CFL gives $+97/{-}21$ in success and $+104/{-}23$ in AS (both $p < 10^{-4}$). C's AS
+concentrates on same-file Move (142/146): on cross-file items its AS drops from 12 to 4 while
+its success stays at 26, because once allowed, the LLM also picks nested or same-file types
+where the developer moved the method to another file.
+\fi
+
+\subsection{RQ5: cost}
+\label{sec:cost}
+
+LLM calls per item and per success are A 1.00 and 9.5, CFL 1.96 and 13.6, BoN 1.99 and 13.1,
+and \textbf{C 1.04 and 4.1}; D and Z use no LLM. The whole study cost about \$26.9 in API fees
+(12{,}607 real calls at gpt-4o-mini prices); the dominant cost is build and test time, 3 to 25
+minutes per grading depending on the project. Outside guava the ranking of solved items
+changes (BoN 140/792 at 1.99 calls per item, C 106/795 at about 1 call), but C remains cheaper
+per success (about 7.8 against 11 calls).
+
+\paragraph{Answer to RQ5.}
+Per successful solution, ReStep is the cheapest LLM arm. The two repair-style baselines use
+almost twice A's calls for 42--50 extra solutions.
+
+\ifLONG
+\subsection{Pre-registered hypotheses}
+\label{sec:hyp}
+
+\begin{table*}[t]
+\centering\small
+\caption{Hypotheses H1--H5 on the full set, official metric.}
+\label{tab:hyp}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lp{3.0cm}p{6.6cm}p{4.4cm}@{}}
+\toprule
+ID & Comparison & Result & Verdict \\
+\midrule
+H1 & C vs Acand (Move) & original $+23.3$\pp, extended $+11.2$\pp, both $p<10^{-4}$; without in-loop RefactoringMiner $+22.1$ and $+9.3$; outside guava $+5.2$ (\pval{0.035}); pilot 3/3 runs (original), 0/3 (extended) & supported, also without the check loop; much smaller outside guava and under the extended contract \\
+H2 & Acand $-$ A vs C $-$ Acand & original $+13.5 < +23.3$; extended $+21.2 > +11.2$ & supported under the original contract, \textbf{reversed} under the extended one \\
+H3 & B $-$ A vs C $-$ Acand & Move: $-0.2 < +23.3$; Extract: B $-$ A $= +14.1$ ($p<10^{-10}$) and D $<$ B & not rejected on Move; \textbf{rejected on Extract} \\
+H4 & C vs CFL, C vs BoN & full set $+10.8$ and $+10.2$, both $p<10^{-4}$; outside guava C beats CFL $+1.4$ (\pval{0.035}) but \textbf{loses to BoN $-4.2$ (\pval{0.0007})} & supported on the full set, not outside guava \\
+H5 & C vs Z (Move), official and AS & official original $-4.4$ (\pval{0.013}); AS original $+8/{-}1$ (\pval{0.039}); AS extended $+117/{-}13$ ($p<10^{-20}$) & not rejected by the locked criterion; the LLM's value appears only in AS \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+Table~\ref{tab:hyp} summarizes the registered hypotheses.
+
+\subsection{Run-to-run variance}
+\label{sec:variance}
+
+The pilot (200 items stratified by type, original contract, eight arms; 85 Move items,
+extended contract) ran every LLM arm three times. Mean official success (min--max) under the
+original contract is A 7.2\% (6.5--8.5), Acand 12.6\% (10.7--15.3), B 10.9\% (10.6--11.1), CFL
+9.6\% (7.6--11.1), BoN 11.5\% (9.1--13.2) and \textbf{C 17.0\% (16.1--17.6)}; under the
+extended contract A 11.0\%, Acand 27.5\%, B 24.6\%, CFL 22.6\%, BoN 23.4\% and C 29.9\%. Pilot
+rates are lower than on the full set because the pilot over-represents Extract And Move and
+Move And Inline. Variance between runs is small relative to the main effects: the paired C$-$A
+gap is 9.0--10.7\pp, and the ranking C $>$ \{BoN, B, CFL\} $>$ A holds in all three runs. C $>$ A
+is significant in 3/3 runs under both contracts and in AS; C $>$ Acand in 3/3 runs under the
+original contract. Every non-significant pilot comparison points in the same direction as on
+the full set. The one exception: under the extended contract Z beats C on official success in
+2/3 pilot runs (\pval{0.02}, 0.04), whereas the full set gives a tie; in AS, C is always ahead.
+\else
+\subsection{Run-to-run variance}
+\label{sec:variance}
+On a 200-item pilot run three times per LLM arm, C ranges 16.1--17.6\% while the paired C$-$A
+gap is 9.0--10.7\pp; the ranking C $>$ \{BoN, B, CFL\} $>$ A holds in all runs, and every
+comparison points in the same direction as on the full set.
+\fi
+
+\subsection{guava: most of ReStep's advantage sits where tests do not run}
+\label{sec:guava}
+
+\begin{table}[t]
+\centering\small
+\caption{Original contract, guava (300 items, \texttt{-DskipTests}) versus the rest.}
+\label{tab:guava}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & A & C & CFL & BoN \\
+\midrule
+guava (300) & 25 & \textbf{170} & 63 & 26 \\
+Other projects ($\approx$795) & 91 & 106 & 95 & \textbf{140} \\
+\midrule
+C vs A, guava & \multicolumn{4}{l}{$+151/{-}6$ ($+48.3$\pp)} \\
+C vs A, other & \multicolumn{4}{l}{$+18/{-}3$ ($+1.9$\pp, \pval{0.0015})} \\
+C vs CFL, other & \multicolumn{4}{l}{$+17/{-}6$ ($+1.4$\pp, \pval{0.035})} \\
+C vs BoN, other & \multicolumn{4}{l}{$\mathbf{+29/{-}62}$ ($\mathbf{-4.2}$\pp, \pval{0.0007})} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+151 of the 169 items where C beats A are in guava (Table~\ref{tab:guava}). Outside guava the
+Move part is small (176 items) and every arm is low (A 3, Acand 8, C 17, Z 14, BoN 10); the
+engine still helps at equal information (C vs Acand $+12/{-}3$, \pval{0.035}) but by a few
+items. The non-guava part is mostly Extract, where C returns A's output and BoN has a real
+advantage. ``The engine removes the execution bottleneck on Move'' survives when measured by
+C$-$Acand, but it is measured mainly on guava, where the gate only compiles. ``ReStep is the
+best method on SWE-Refactor'' does not survive: it holds on the full set because of the
+benchmark's structure and fails outside guava.
+
+\paragraph{Project-cluster confidence intervals.}
+Resampling the projects themselves gives the intervals in Table~\ref{tab:cluster}. Directions
+never change, but three conclusions lose significance: ReStep over Best-of-N on the full set,
+the effect of the candidate list alone (Acand$-$A) on Move, and LLM against heuristic on Move
+under both contracts. The core results, namely the oracle audit, C$-$Acand, B$-$A on Extract
+and BoN over C outside guava, hold under both analyses.
+
+\begin{table}[t]
+\centering\small
+\caption{Project-cluster bootstrap 95\% CIs (18 projects, 5{,}000 resamples).}
+\label{tab:cluster}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Comparison & $\Delta$ (\pp) & McNemar $p$ & Cluster CI & Holds \\
+\midrule
+C $-$ A, full & +14.6 & 2e-39 & $[+0.9; +30.9]$ & yes \\
+C $-$ CFL, full & +10.8 & 6e-24 & $[+0.6; +22.8]$ & yes \\
+C $-$ BoN, full & +10.2 & 9e-13 & $[-7.2; +27.7]$ & \textbf{no} \\
+C $-$ A, no guava & +1.9 & 0.0015 & $[+0.5; +3.6]$ & yes \\
+C $-$ CFL, no guava & +1.4 & 0.035 & $[+0.3; +2.8]$ & yes \\
+BoN $-$ C, no guava & +4.2 & 0.0007 & $[+1.0; +8.8]$ & yes \\
+C $-$ Acand, Move & +23.3 & 7e-20 & $[+1.6; +33.2]$ & yes \\
+Acand $-$ A, Move & +13.5 & 4e-11 & $[0.0; +19.3]$ & \textbf{no} \\
+C $-$ Z, Move & $-4.4$ & 0.013 & $[-7.5; +5.9]$ & \textbf{no} \\
+B $-$ A, Extract & +14.1 & 1e-10 & $[+6.3; +22.2]$ & yes \\
+C $-$ Acand, Move, ext. & +11.2 & 2e-6 & $[+1.3; +15.6]$ & yes \\
+C $-$ Z, Move, ext. & +2.6 & 0.24 & $[-1.4; +4.0]$ & \textbf{no} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{The verifiable subset}
+\label{sec:verifiable}
+
+Restricted to the 535 items where the developer passes, ReStep still beats every baseline (C
+248, A 102, CFL 143, BoN 143; C vs BoN $+160/{-}54$), because most guava same-file Moves are in
+this set. On the 271-item verifiable subset (developer passes, tests run), C does not differ
+from A (89 against 82, $+9/{-}2$, \pval{0.065}) or CFL (87, $+8/{-}6$), and \textbf{BoN beats
+C} (121, $+51/{-}20$, \pval{0.0003}); B reaches 141. We propose this subset as the main
+evaluation set for future work, noting that it contains almost no Move items.
+
+\subsection{Robustness: check loop and formatting}
+\label{sec:robust}
+
+\paragraph{ReStep without RefactoringMiner in the loop.}
+A natural objection is that C and Z have an oracle in their loop and A and Acand do not. We
+re-ran C and Z on the 431 Move items with in-loop checks only up to the structural tier and a
+single try. C loses only 5 items (original contract, 178 to 173) and 8 (extended, 212 to 204),
+and its gain over Acand is almost unchanged ($+113/{-}18$, $+22.1$\pp, $p < 10^{-17}$ original;
+$+9.3$\pp\ extended). The loop helps the heuristic more (Z loses 21 items), so without loops C
+also beats Z on official success under the extended contract ($+37/{-}13$, \pval{0.0009}; AS
+141 against 42). The objection does not explain H1.
+
+\paragraph{Formatting before build.}
+88 items (73 in junit5) failed the build on formatting (Spotless). Running the formatter
+before the build for \emph{every} arm adds about 5 items to each LLM arm and nothing to D and
+Z, so it changes no conclusion.
+
+\ifLONG
+\paragraph{Re-grading suspected infrastructure errors.}
+A log scan found 58 ``build failed'' records in the original-contract run and 11 in the
+extended run whose logs match infrastructure patterns. Re-grading changed no arm's count, but
+the re-grading reused the build cache, so most of these records were not actually rebuilt. We
+keep the original numbers and list this as residual noise (Section~\ref{sec:threats}).
+\fi
+
+\subsection{Loop budget: one, two or three tries}
+\label{sec:budget}
+
+The cap of three calls and three checks was fixed in the registration. Because every loop
+stops at the first try that passes the in-loop check, results at $k = 1$ and $k = 2$ can be
+derived from the $k = 3$ logs without new calls: exact for Z and CFL, and an interval for C
+(whose fallback output does not exist when the engine would have needed more tries).\ifLONG C hardly
+uses a second try: 165 of its 167 engine-path successes pass on the first check, and moving
+from $k = 3$ to $k = 1$ changes C by $-2$ to $+6$ items. CFL gains most from the second round
+(115, 150 and 157 on the full set; 20, 52 and 57 on Move), in line with the diminishing returns
+of self-repair at small budgets~\cite{ref32}; at $k = 1$ CFL equals A (115 against 116), a
+sanity check. \fi
+C beats CFL at every $k$ (net $+159$, $+125$, $+119$). The verdict on H5,
+however, depends on the budget: at $k = 1$ and 2, C and Z tie under the original contract
+($+17/{-}17$) and C beats Z under the extended one ($+42/{-}12$, \pval{0.0001}); only at $k = 3$
+does Z win (original) or tie (extended). The ``heuristic wins or ties the LLM'' result thus
+comes from the heuristic's extra candidate tries. AS does not depend on $k$ (C 146, Z 42).
+\ifLONG
+Infrastructure retries were checked on the 7{,}693 item--arm pairs of the original run: of 404
+pairs with an infrastructure error on the first attempt, 377 (93\%) obtained a valid result
+within three attempts, and a fourth attempt would add 17 pairs (0.2\%).
+\fi
+
+\sevietsau{Ngân sách vòng lặp cho BoN và cho $k > 3$. Log của lượt BoN trên Full đang ở máy
+chạy, chưa có trong bản sao dữ liệu, nên \texttt{budget\_ablation.py} chưa tính được BoN ở
+$k = 1, 2$. Khi có log, thêm một cột BoN vào phân tích này; sau đó chạy CFL và BoN với $k = 5$ và
+$k = 10$ trên tập 271 bài kiểm chứng được.}
+
+\subsection{Other models}
+\label{sec:models}
+
+\ifLONG
+\begin{table}[t]
+\centering\small
+\caption{Solved items (official, original contract) by model. For the three added models, each
+cell is the low--high range over runs.}
+\label{tab:models}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Arm and set & 4o-mini & Qwen2.5-C-7B & GPT-4o & o3-mini \\
+\midrule
+A, 1{,}099 & 116 & 46--81 & 171--237 & 195--261 \\
+C, 1{,}099 & 276 & 186--243 & 321--375 & 341--397 \\
+A, Move (431) & 20 & 8--14 & 34--50 & 39--55 \\
+Acand, Move & 78 & 31--55 & 105--138 & 115--152 \\
+C, Move & 178 & 146--175 & 183--189 & 185--192 \\
+Z, Move & 197 & 197 & 197 & 197 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+\fi
+
+We ran A, Acand and C with Qwen2.5-Coder-7B-Instruct (a weaker open 7B model),
+\texttt{gpt-4o-2024-08-06} (a larger model of the same family, same prompt and format) and
+o3-mini (a reasoning model at its default effort)\ifLONG\ (Table~\ref{tab:models})\fi. The engine still
+helps with every model: C is above Acand on Move in all four. Stronger models only narrow the
+gap: C$-$Acand on Move shrinks from $+100$ items with gpt-4o-mini to $+51$--$78$ with GPT-4o
+and $+40$--$70$ with o3-mini. A weaker model barely affects ReStep: with Qwen2.5-Coder-7B, C
+keeps 146--175 Move items while Acand falls to 31--55, because on the engine path the model
+only ranks. The output contract stays a bottleneck: simple prompting on Move with GPT-4o rises
+only from 4.7\% to 7.9--11.6\%. These are aggregate ranges, not paired tests.
+
+\sevietsau{So sánh ghép cặp (McNemar, cluster bootstrap) cho KB11 và AS theo từng model. Hiện
+repo chỉ có số tổng hợp trong \texttt{restep\_work/kb7\_results.json}; thư mục từng-instance
+\texttt{runs/kb7\_*} còn ở máy chạy. Khôi phục xong thì chạy \texttt{kb7\_table.py} và
+\texttt{summarize.py} rồi viết đoạn so sánh C $-$ Acand và C $-$ Z theo từng model.}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{The official metric measures contract fit, not decisions.}
+On Move under the original contract, the gap between simple prompting and ReStep has three
+sources: grounding (invented targets; the candidate list cures them, $+13.5$\pp), execution
+(same list, engine beats LLM writing, $+23.3$\pp, still $+22.1$ without the check loop), and the
+contract (the LLM often wants the developer's same-file target, 173/317 items, and is rejected,
+while the engine is built to always pick another file). Once the contract can express the
+developer's decision, the right decision starts to pay off ($+14.8$\pp\ for B over A) and the
+engine effect at equal information falls to $+11.2$\pp. For tool builders this means that for
+refactorings with a well-defined mechanism such as Move Method, the mechanical part should go to
+an engine and the LLM should be used where it has an edge, choosing the developer's target (AS
+146 against 42 for the heuristic). For Extract Method it is the other way round: our engine does
+not execute better than the LLM once the snippet is known, and knowing the snippet nearly
+doubles success. ``LLM decides, engine executes'' pays off only when the engine covers the
+developer's solution space; our Extract engine covers 324/441 developer snippets.
+
+\paragraph{The output contract and the build command are part of the oracle.}
+Any benchmark that forces a fixed answer format for splicing implicitly defines the space of
+allowed solutions; if the developer's solution is outside it, ``success'' measures something
+other than its name. Likewise, stored build commands must be checked for whether they run tests.
+Output formats are known to affect reasoning~\cite{ref23} and code editing~\cite{ref28}; we add
+\emph{representability of the reference answer} and \emph{the real scope of the test gate}.
+
+\paragraph{Recommendations for benchmark builders.}
+(i) Run the developer's solution through the output gate and drop items that fail; this is
+standard in SWE-bench-style benchmarks~\cite{ref21} but not yet in refactoring benchmarks.
+(ii) Use a contract that can express every developer decision, e.g.\ our extended contract or a
+free-form patch checked by RefactoringMiner. (iii) Run the tests for every project, or report
+compile-only items separately. (iv) Report Aligned Success next to official success, per
+project; it costs nothing because it is computed from stored outputs. Applying (i) and (iii) to
+SWE-Refactor yields the 271-item subset.
+
+\ifLONG
+\paragraph{Relation to prior findings.}
+MM-assist reports that up to 80\% of raw Move suggestions are hallucinated~\cite{ref6}; we see
+the same (89/431 invented targets) and find that a filtered list alone adds $+13.5$\pp; after
+filtering, the LLM decides almost as well as the developer under the extended contract
+($S(\mathrm{D}) - S(\mathrm{C}) = +0.005$) and execution is what remains. RefactoringMirror
+shows that the LLM's \emph{intent} can be recovered even when its edit is unsafe~\cite{ref3}; our
+C $\gg$ Acand (41.5\% against 18.1\% with the same list) is a controlled measurement of the
+same phenomenon on Move. Evidence from general coding agents agrees: edit interfaces cost
+SWE-agent 7.7 points and broken edit chains explain 23.4\% of its unresolved
+tasks~\cite{ref25}, and BoN barely helps Move here (22 against 20). Our conclusion is
+task-specific: SWE-agent also attributes about half of its failures to reasoning~\cite{ref25},
+and on Extract we see the decision dominate. Giving one stage an oracle on SWE-bench raises
+success only from 1.96\% to 4.80\%~\cite{ref24}, and perfect localization keeps RAG-based
+repair under 50\%~\cite{ref29}; our arm B shows the same pattern on Move (0.044 and 0.316), but
+because we also swap the executor we can say where the rest goes. Reference patches of
+SWE-bench Verified pass their harness in 90.8\% of tasks at first build and about 96--98\%
+after environment fixes, according to a non-peer-reviewed report~\cite{ref21}; the 49.2\% of
+SWE-Refactor is far lower, which environment problems of historical Java~\cite{ref22} explain
+only in part. Finally, our AS ratio of 20--39\% is of the same order as MANTRA's 18\% identical
+solutions~\cite{ref2} and CodeTaste's 7.9--20.6\% alignment~\cite{ref11}, although the
+definitions differ; MANTRA's 82.8\% cannot be placed next to ReStep's 25.2\% because the data,
+repair budget and type mix differ.
+
+\paragraph{Cost of repair loops.}
+CFL and BoN use almost the same number of calls (1.96 and 1.99), and outside guava sampling (BoN
+140) clearly beats repair (CFL 95), consistent with~\cite{ref32}. We do not conclude that repair
+loops are useless; MANTRA's repair agent matters with up to 20 rounds~\cite{ref2}. The narrower
+claim is that deterministic execution removes the need to spend a repair budget on the part of
+the transformation that has an engine.
+\fi
+
+\ifLONG
+\paragraph{Implications.}
+Benchmark designers should audit and report the output contract, the build commands and the
+reference pass rate, and split results by project. Tool builders get controlled evidence that
+``LLM decides, engine executes'' contributes on Move Method at low LLM cost but does not
+automatically help on Extract. Researchers get a cheap, annotation-free attribution design,
+the factorial swap with an information-matched control, that applies to any pipeline with
+separable decision and execution stages.
+\fi
+
+\section{Threats to Validity}
+\label{sec:threats}
+
+\paragraph{Internal validity.}
+Our harness follows the published description and grading code but may differ in details;
+all arms share it, so this affects absolute levels more than paired comparisons. A check that
+sequential and parallel grading agree failed on 3/40 pairs (2 items), all environmental
+(an uncleaned \texttt{target/} directory, JVM thread exhaustion); this noise hits all arms
+alike but small differences of a few points need care. After three tries each arm keeps 1--7
+infrastructure errors, excluded from the pairs, and most of the 58 records whose logs match
+infrastructure patterns were not actually rebuilt. Post-lock changes are logged with their bias; the one with
+the clearest bias favored ReStep and was fixed before the official results. Outside Move, C
+reuses A's cached answer on 618/668 items. On Move And Rename, C's fallback prompt uses the
+developer's new name when the LLM returns none (21 items, at most a few successes). Engines can
+be wrong~\cite{ref45,ref46}; ours pass the same gate as every arm, but behavior changes that the
+tests miss affect engine and LLM alike.
+
+\paragraph{External validity.}
+All tests use one model, chosen to match SWE-Refactor and MANTRA; three more models give the
+same direction in aggregate. Conclusions are about one Java benchmark with a skewed project
+distribution: Move results rest mainly on guava (255/431 Move items). The Move engine handles
+only static-delegate moves, the Extract engine covers 324/441 developer snippets, and Inline
+has no engine.
+
+\paragraph{Construct validity.}
+Official success is not behavior preservation~\cite{ref10,ref44}, and guava runs no tests, so
+every success rate is an upper bound on behavior-preserving refactorings. AS measures agreement,
+not correctness; the 0.8 threshold is our choice, and 8/71 Inline items are undecidable. The
+manual review covers 10 of 14 cases, has 2 unadjudicated disagreements, uses team members who
+saw arm names, and shows the LLM's choice instead of the engine's final target, so its 2--3/10
+reasonable rate is an upper bound. RefactoringMiner's recall for Extract And Move is
+0.701~\cite{ref9}, consistent with only 5/142 developer passes. The developer pass rate mixes
+environment failures with contract and detector failures. D on Extract approximates the
+developer's snippet.
+
+\paragraph{Statistical conclusion validity.}
+The full set was run once; variance comes from the pilot. Subgroup analyses carry unadjusted
+$p$, although the smallest ones (BoN vs C outside guava, \pval{0.0007}; on the verifiable
+subset, \pval{0.0003}) survive a Bonferroni correction for a few dozen tests. McNemar treats
+items as independent; the cluster bootstrap shows which conclusions survive project correlation
+(Section~\ref{sec:guava}). Cross-file Move (114 items), non-guava Move (176) and the extended
+pilot (85) are small.
+
+\ifLONG
+\section{Scope and Future Work}
+\label{sec:future}
+Budget (about \$26.9 in API fees) and time limited the study. Planned extensions: re-run the
+swap with another model on the 431 Move items and the verifiable subset, and repeat the full
+run twice on a stratified sample; complete the Extract engine with LLM arms on all 441 items;
+re-grade the suspected infrastructure records with the build cache disabled and isolate each
+grading in its own container; fit a mixed-effects logistic model with a random effect per
+project and run leave-one-project-out analyses; study AS sensitivity to the Jaccard threshold
+(0.6--0.9), read all 14 ``success but different'' cases with cards showing the engine's actual
+target, and run a small user study; add differential testing or fuzzing~\cite{ref10} for
+solutions that pass the gate, especially in guava; build an Inline engine and an IDE-based
+Extract engine~\cite{ref4}; run BoN under the extended contract and a long repair baseline of up
+to 20 rounds~\cite{ref2,ref34}.
+\fi
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The oracle audit shows that SWE-Refactor's ``success'' is dominated by the benchmark's own
+structure: the output contract cannot express 74\% of the developers' Move decisions, only
+49.2\% of developer solutions pass the gate, and 27\% of the items only compile. Within that
+frame the swap design gives a controlled result: on Move, at equal information, letting an
+engine write the code instead of the LLM adds $+23.3$ points, robust to removing the check
+loop; on Extract, the decision is the bottleneck. ReStep solves 276 items against 116 for
+simple prompting at about one LLM call per item, but 151 of its 169 wins are in guava, only
+about a fifth of its successes match the developer, and outside guava Best-of-N is better. When
+the contract is relaxed so that the right answer can be expressed, heuristic and LLM tie on the
+official metric while the LLM matches the developer three times as often: the real value of the
+LLM lies in deciding, and it shows only when the oracle lets the correct answer through. A
+success number on a refactoring benchmark is meaningful only with four facts: whether reference
+solutions pass the gate, whether the contract can express them, whether the gate really runs
+tests, and how many successes match the real decision. We recommend reporting all four and
+release the 271-item verifiable subset of SWE-Refactor.
