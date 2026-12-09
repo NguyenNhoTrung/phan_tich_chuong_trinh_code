@@ -62,7 +62,7 @@ Trong lúc dựng harness, chúng tôi gặp ba hiện tượng làm thay đổi
 2. Lời giải của chính developer chỉ qua được cổng ở khoảng một nửa số bài.
 3. Với dự án lớn nhất của benchmark (guava, 300 bài), chính lệnh build của benchmark bỏ qua test.
 
-Ba hiện tượng này biến câu hỏi "LLM chọn sai hay viết sai?" thành một câu hỏi rộng hơn: *benchmark đang thưởng cho điều gì?* Chúng tôi trả lời bằng năm câu hỏi nghiên cứu: RQ1 (oracle chấp nhận và từ chối điều gì), RQ2 (quy kết lỗi quyết định/thực thi), RQ3 (hiệu quả của ReStep so với các baseline cùng ngân sách), RQ4 (bao nhiêu "thành công" khớp với developer) và RQ5 (chi phí).
+Ba hiện tượng này biến câu hỏi "LLM chọn sai hay viết sai?" thành một câu hỏi rộng hơn: *benchmark đang thưởng cho điều gì?* Chúng tôi trả lời bằng năm câu hỏi nghiên cứu: RQ1 (gồm RQ1a về tái lập kết quả và RQ1b về tính hợp lệ cấu trúc của oracle), RQ2 (quy kết lỗi quyết định/thực thi), RQ3 (hiệu quả của ReStep so với các baseline cùng ngân sách), RQ4 (bao nhiêu "thành công" khớp với developer) và RQ5 (chi phí).
 
 ### 1.4. Đóng góp
 
@@ -143,7 +143,14 @@ Khuyến nghị Move Method có lịch sử dài. JDeodorant dùng khoảng các
 
 ---
 
-## 4. Kiểm toán oracle (RQ1)
+## 4. Tái lập và kiểm toán tính hợp lệ cấu trúc của oracle (RQ1)
+
+RQ1 gồm hai câu hỏi con:
+
+- **RQ1a — Tái lập:** Khi chạy lại simple prompt của SWE-Refactor bằng harness của chúng tôi, kết quả thu được là gì và có những khác biệt điều kiện nào so với nghiên cứu gốc?
+- **RQ1b — Tính hợp lệ cấu trúc:** Cổng đánh giá phản ánh đến đâu khái niệm "refactoring thành công", xét khả năng biểu diễn quyết định của developer, khả năng chấp nhận lời giải developer và việc thực sự chạy test?
+
+Phần tái lập mô tả harness (mục 4.1) và giới hạn so sánh với số đã công bố (mục 4.5). Phần kiểm toán tính hợp lệ cấu trúc xem xét oracle chấp nhận và từ chối điều gì, qua giao ước đầu ra, lời giải developer và phạm vi chạy test (mục 4.2–4.4).
 
 ### 4.1. Harness tái lập
 
@@ -159,11 +166,13 @@ Kết quả được ghi theo thang bốn tầng parse → cấu trúc → Refac
 
 ### 4.2. Giao ước không biểu diễn được quyết định của developer
 
+Việc tái lập cho biết kết quả thu được khi áp dụng cổng đánh giá trong điều kiện của nghiên cứu này. Tuy nhiên, tỷ lệ qua cổng chưa tự nó cho biết một lời giải có khớp với quyết định của developer hay đã được kiểm tra hành vi đầy đủ. Vì vậy, chúng tôi tiếp tục xem xét tính hợp lệ cấu trúc của oracle: cổng đang đo những khía cạnh nào của một refactoring thành công và còn giới hạn nào khi diễn giải kết quả.
+
 - **317/431 bài Move (74%)**, gồm 308/410 Move Method và 9/21 Move And Rename, là developer chuyển method sang một kiểu nằm **trong cùng file** (lớp lồng hoặc lớp bao ngoài). Giao ước static-delegate cấm file đích trùng file nguồn, nên với giao ước gốc, không phương pháp nào làm đúng ý developer được ở các bài này.
 - **LLM thường muốn làm đúng như developer.** Trên 317 bài Move cùng file, simple prompt chọn chính file nguồn làm đích ở 173 bài và bị harness từ chối ngay ở tầng cấu trúc.
 - Kiểm tra precondition của engine trên lớp đích của developer: 313/431 khả thi về mặt cơ học. Tuy vậy, lớp đó chỉ nằm trong tập ứng viên hợp lệ theo giao ước ở **67/431** bài (15,5%), và đó là trần của mọi nhánh chọn trong tập ứng viên.
 
-Hệ quả là trên phần lớn bài Move, "thành công" theo benchmark *bắt buộc* phải là một lời giải khác với developer. Đây là một dạng âm tính giả mang tính cấu trúc: oracle không chỉ có thể chấp nhận lời giải sai, mà còn không có chỗ cho lời giải đúng.
+Hệ quả là trên phần lớn bài Move, "thành công" theo benchmark *bắt buộc* phải là một lời giải khác với developer. Đây là giới hạn về khả năng biểu diễn của giao ước: quyết định của developer bị loại khỏi không gian lời giải được phép. Một quyết định khác developer vẫn có thể hợp lý; việc khác developer tự nó chưa chứng minh lời giải sai hoặc không bảo toàn hành vi.
 
 ### 4.3. Lời giải của developer qua cổng (P1)
 
@@ -182,7 +191,7 @@ Chúng tôi chạy chính commit của developer qua cổng (RefactoringMiner + 
 | Move And Inline Method | 14 | 0 | 0% |
 | **Tổng** | **1.088** | **535** | **49,2% (Wilson 95%: 46,2–52,1%)** |
 
-Khoảng một nửa benchmark không thể giải "đúng như developer" dưới chính cổng của nó. Kết quả mẫu 100 bài trong bản nháp (47,3%, khoảng tin cậy 37,5–57,4%) khớp với lượt đủ tập ở 97/100 bài. Hai điểm đáng chú ý: Move *khác file*, nhóm duy nhất trong Move mà giao ước gốc biểu diễn được, lại có tỷ lệ developer qua cổng thấp nhất (12%); còn Move cùng file qua 75% khi chạy commit thật, nhưng giao ước gốc không cho phép lời giải đó.
+Trong thiết lập của chúng tôi, khoảng một nửa số commit developer xác định được kết quả không qua cổng. Kết quả mẫu 100 bài trong bản nháp (47,3%, khoảng tin cậy 37,5–57,4%) khớp với lượt đủ tập ở 97/100 bài. Hai điểm đáng chú ý: Move *khác file*, nhóm duy nhất trong Move mà giao ước gốc biểu diễn được, lại có tỷ lệ developer qua cổng thấp nhất (12%); còn Move cùng file qua 75% khi chạy commit thật, nhưng giao ước gốc không cho phép lời giải đó. Thất bại của commit developer có thể liên quan đến môi trường dựng lại hoặc cơ chế chấm; phép kiểm tra này chưa tách được hết các nguyên nhân đó (mục 11.3).
 
 Paper gốc kiểm tra commit của developer ở bước khai thác (compile và chạy test) nhưng, theo chúng tôi đọc, không cho lời giải developer đi qua toàn bộ cổng chấm đầu ra của LLM [1]. P1 chính là phép kiểm tra đó.
 
@@ -196,7 +205,9 @@ Gộp mục 4.3 và 4.4, **tập kiểm chứng được** (developer qua cổng
 
 Simple prompt tái lập của chúng tôi đạt 116/1.099, trong khi paper gốc báo cáo 438/1.099 cho cùng model [1]. Chúng tôi **không** coi đây là một phép so sánh cùng điều kiện, và cũng không dùng số công bố làm baseline. Theo mã chấm đã công bố, các dự án Gradle được build với `-x test`, tức bỏ qua bước chạy test, còn cổng strict của chúng tôi chạy đúng `compileCommand` của benchmark gồm cả test; ngoài ra chúng tôi gọi model qua OpenRouter và phải dựng lại prompt cho khoảng 28% instance không có prompt lưu (mục 8.4). Vì vậy toàn bộ so sánh trong bài là so sánh **ghép cặp, cùng cổng, cùng model** giữa các nhánh do chính chúng tôi chạy. Phép chấm lại đầu ra đã công bố dưới cổng của chúng tôi (P4b) chưa hoàn tất trên đủ tập nên theo nguyên tắc số liệu (mục 8.1) không được báo cáo.
 
-**Trả lời RQ1.** Oracle chấp nhận lời giải khác quyết định của developer, giao ước đầu ra chặn lời giải đúng ở 74% bài Move, chỉ 49,2% lời giải developer qua cổng, và 27% benchmark không chạy test. Trần của benchmark dưới giao ước gốc thấp hơn nhiều so với 100%, và chỉ 271 bài đủ điều kiện để "thành công" có nghĩa là "refactoring của developer, đã được test".
+**Trả lời RQ1a — Tái lập.** Simple prompt đạt 116/1.099 bài trong thiết lập của chúng tôi. Khác biệt về việc chạy test, kênh gọi model và prompt được dựng lại khiến kết quả này chưa thể so trực tiếp với 438/1.099 của paper gốc hoặc quy chênh lệch cho chất lượng phương pháp. Vì vậy, các so sánh phương pháp trong bài dùng các nhánh do chúng tôi chạy dưới cùng cổng và cùng model.
+
+**Trả lời RQ1b — Tính hợp lệ cấu trúc.** Oracle có thể chấp nhận lời giải khác quyết định của developer, trong khi giao ước đầu ra không biểu diễn được quyết định đó ở 74% bài Move. Trong thiết lập kiểm tra commit developer, 49,2% lời giải xác định được kết quả qua cổng; ngoài ra, 27% benchmark không chạy test theo lệnh được lưu. Tập 271 bài thỏa cả hai điều kiện developer qua cổng và dự án thực sự chạy test cung cấp phạm vi đánh giá có kiểm chứng rõ hơn. Những phát hiện này giới hạn cách diễn giải nhãn "thành công": qua cổng chưa bảo đảm khớp developer hoặc bảo toàn hành vi đầy đủ, còn developer trượt cổng chưa đủ để quy lỗi hoàn toàn cho oracle.
 
 ---
 
@@ -717,7 +728,7 @@ Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA
 
 ## 10. Thảo luận
 
-### 10.1. Metric chính thức đo việc khớp giao ước, không đo quyết định
+### 10.1. Metric chính thức phản ánh mức độ khớp giao ước nhưng chưa trực tiếp đo sự đồng thuận với quyết định của developer
 
 Với Move dưới giao ước gốc, khoảng cách lớn giữa simple prompt và ReStep có ba nguồn. Một phần là grounding (LLM bịa lớp đích; danh sách ứng viên chữa được, +13,5 điểm %). Một phần là thực thi (cùng danh sách, engine hơn LLM tự viết mã, +23,3 điểm %, và vẫn +22,1 khi bỏ vòng kiểm tra). Phần còn lại là giao ước: LLM thường muốn làm đúng như developer (chọn đích cùng file ở 173/317 bài), bị từ chối, còn engine thì được thiết kế để luôn chọn một file khác. Khi giao ước cho phép biểu diễn quyết định của developer, quyết định đúng mới bắt đầu có giá trị (B − A = +14,8 điểm %), và lợi ích engine khi cùng thông tin giảm còn +11,2.
 
@@ -725,18 +736,20 @@ Kết quả này có hai hệ quả cho người xây công cụ. Với các ref
 
 ### 10.2. Giao ước đầu ra và lệnh build là một phần của oracle
 
-74% bài Move không thể làm đúng ý developer dưới giao ước static-delegate khác file, nhưng vẫn được chấm "thành công" nếu chuyển đi đâu đó. Thêm vào đó, 27% benchmark (guava) chỉ được compile chứ không chạy test, và đó lại là nơi tập trung gần như toàn bộ lợi thế của ReStep. Hai đặc điểm cấu trúc này của benchmark, chứ không phải chất lượng của phương pháp, quyết định phần lớn thứ hạng trên toàn tập: ngoài guava, thứ hạng giữa ReStep và Best-of-N đảo ngược.
+RQ1a xác định kết quả tái lập và giới hạn so sánh với nghiên cứu gốc; RQ1b xem xét ý nghĩa của nhãn "thành công" dưới cổng đánh giá. Các nhận định dưới đây dựa trên kiểm toán giao ước, commit developer và lệnh build ở RQ1b; chênh lệch giữa số tái lập và số công bố ở RQ1a chưa đủ để kết luận về tính hợp lệ của oracle.
 
-Rộng hơn, bất kỳ benchmark nào buộc LLM trả lời theo một định dạng cố định để harness ghép vào repository đều ngầm định nghĩa *không gian lời giải được phép*; nếu không gian đó không chứa lời giải của developer, mọi số "thành công" đo một thứ khác với cái tên của nó. Tương tự, lệnh build lưu kèm mỗi instance cần được kiểm tra xem có thật sự chạy test không. Bằng chứng rằng định dạng đầu ra ảnh hưởng mạnh tới kết quả đã có ở mức suy luận [23] và mức chỉnh sửa mã [28]; bài này bổ sung mức *tính biểu diễn được của đáp án* và mức *phạm vi thật của cổng test*.
+Trong 431 bài Move được phân tích, 317 bài (74%) có quyết định của developer không biểu diễn được dưới giao ước static-delegate khác file; một lời giải vẫn có thể được chấm "thành công" nếu đáp ứng cổng chính thức với một đích khác. Thêm vào đó, lệnh build được lưu cho guava (27% benchmark) chứa `-DskipTests`, và đây cũng là nơi tập trung phần lớn lợi thế của ReStep so với simple prompt. Những đặc điểm này có thể ảnh hưởng đáng kể đến kết quả toàn tập: ngoài guava, thứ hạng giữa ReStep và Best-of-N đảo ngược.
+
+Rộng hơn, một benchmark yêu cầu LLM trả lời theo định dạng cố định để harness ghép vào repository cũng xác định một *không gian lời giải được phép*. Nếu không gian đó không chứa lời giải của developer, tỷ lệ thành công theo giao ước có thể không phản ánh đầy đủ mức độ trùng khớp với quyết định của developer. Tương tự, lệnh build lưu kèm mỗi instance cần được kiểm tra xem có thật sự chạy test không. Bằng chứng rằng định dạng đầu ra ảnh hưởng mạnh tới kết quả đã có ở mức suy luận [23] và mức chỉnh sửa mã [28]; bài này bổ sung mức *tính biểu diễn được của đáp án* và mức *phạm vi thật của cổng test*.
 
 ### 10.3. Khuyến nghị cho benchmark
 
-- (i) chạy lời giải developer qua cổng và loại các bài không qua;
+- (i) chạy lời giải developer qua cổng, kiểm tra nguyên nhân lỗi môi trường và cân nhắc loại các bài vẫn không qua;
 - (ii) dùng giao ước biểu diễn được mọi quyết định của developer;
 - (iii) chạy test cho mọi dự án, hoặc báo cáo riêng các bài chỉ compile;
 - (iv) báo cáo Aligned Success cạnh success chính thức, và báo cáo theo dự án.
 
-Khuyến nghị (i) đã là thực hành chuẩn ở các benchmark sửa lỗi kiểu SWE-bench, nơi bản vá chuẩn được chạy lại (thường nhiều lần) để loại bài không tất định [21]; nó chưa phổ biến ở benchmark refactoring. Khuyến nghị (ii) có thể thực hiện bằng giao ước mở rộng như của chúng tôi, hoặc cho phép đầu ra là một bản vá tự do rồi dùng RefactoringMiner kiểm tra loại. Khuyến nghị (iii) đòi bỏ `-DskipTests` khỏi lệnh của guava; nếu test của guava quá chậm, ít nhất phải tách guava ra khi báo cáo. Khuyến nghị (iv) chi phí gần như bằng 0 vì AS tính được từ đầu ra đã có. Áp dụng (i) và (iii) cho SWE-Refactor cho ra tập 271 bài ở mục 9.9.
+Khuyến nghị (i) tương tự việc chạy lại bản vá chuẩn trong các benchmark sửa lỗi kiểu SWE-bench để phát hiện bài không tất định [21]; việc kiểm tra này cũng hữu ích cho benchmark refactoring. Khuyến nghị (ii) có thể thực hiện bằng giao ước mở rộng như của chúng tôi, hoặc cho phép đầu ra là một bản vá tự do rồi dùng RefactoringMiner kiểm tra loại. Với khuyến nghị (iii), có thể kiểm tra việc bỏ `-DskipTests` khỏi lệnh của guava; nếu không thể chạy test trong điều kiện đánh giá, nên báo cáo riêng các bài chỉ compile. Khuyến nghị (iv) có thể tận dụng đầu ra đã có để tính AS, với chi phí phụ thuộc vào cách đối chiếu và xác minh. Tập 271 bài ở mục 9.9 gồm các bài có lời giải developer qua cổng và thực sự chạy test theo thiết lập của chúng tôi.
 
 ### 10.4. Đối chiếu với các công trình liên quan
 
@@ -750,13 +763,13 @@ Khuyến nghị (i) đã là thực hành chuẩn ở các benchmark sửa lỗi
 
 **Thay oracle cho một khâu cho mẫu hình tương tự.** Trên SWE-bench, cho đúng các file cần sửa chỉ nâng thành công từ 1,96% lên 4,80% [24], và ngay cả với định vị hoàn hảo, các hệ RAG-APR vẫn dưới 50% [29]. Nhánh B của chúng tôi (quyết định hoàn hảo, LLM thực thi) cho cùng mẫu hình ở Move: 0,044 dưới giao ước gốc, 0,316 dưới giao ước mở rộng, vẫn thấp xa C. Điểm khác là chúng tôi thay cả bên thực thi, nên đo được phần còn lại đó thuộc về đâu.
 
-**Lời giải chuẩn qua cổng: 49,2% so với 90–98%.** Theo một báo cáo kỹ thuật chưa bình duyệt, bản vá chuẩn của SWE-bench Verified qua harness ở 90,8% bài trong lần dựng đầu và khoảng 96–98% sau khi sửa môi trường [21]. Tỷ lệ 49,2% của commit developer trên SWE-Refactor thấp hơn rất xa. Một phần chắc chắn do môi trường (dự án Java lịch sử vốn khó dựng lại [22], 11 bài lỗi hạ tầng ở mọi lần chạy, 22 bài test chập chờn), nhưng khoảng cách lớn tới vậy, nhất là 4% ở Extract And Move và 12% ở Move khác file, gợi ý rằng phần còn lại đến từ chính cổng (RefactoringMiner phân loại khác loại được gán) và giao ước. Hai thiết lập khác nhau về ngôn ngữ, hệ build và định nghĩa cổng, nên đây là đối chiếu định hướng chứ không phải so sánh trực tiếp.
+**Lời giải chuẩn qua cổng: 49,2% so với 90–98%.** Theo một báo cáo kỹ thuật chưa bình duyệt, bản vá chuẩn của SWE-bench Verified qua harness ở 90,8% bài trong lần dựng đầu và khoảng 96–98% sau khi sửa môi trường [21]. Tỷ lệ commit developer qua cổng trong thiết lập của chúng tôi trên SWE-Refactor là 49,2%. Các vấn đề môi trường là một yếu tố cần xem xét: dự án Java lịch sử có thể khó dựng lại [22], 11 bài gặp lỗi hạ tầng ở mọi lần chạy và 22 bài có test chập chờn. Sự khác biệt giữa loại do RefactoringMiner phát hiện và loại được gán, cũng như giao ước đầu ra, là những yếu tố khác cần được khảo sát thêm. Hai thiết lập khác nhau về ngôn ngữ, hệ build và định nghĩa cổng, nên đây là đối chiếu định hướng chứ không phải so sánh trực tiếp.
 
 **Đồng thuận với developer: AS 20–39% so với 18% của MANTRA và 7,9–20,6% của CodeTaste.** MANTRA báo cáo 18% thành công giống hệt refactoring của developer [2]; CodeTaste thấy Alignment ở chế độ mở chỉ 7,9–20,6% [11]. Tỷ lệ AS / thành công 20–39% của chúng tôi cùng bậc, và ba nghiên cứu độc lập cùng chỉ ra một điều: phần lớn "thành công" của LLM không phải là refactoring mà developer đã làm. Tuy vậy các con số không cùng định nghĩa: MANTRA đo giống hệt mã, CodeTaste đo bằng luật tĩnh, còn AS đo khớp quyết định cấu trúc và đòi cả cổng chính thức. Tương tự, **82,8% của MANTRA** không thể đặt cạnh 25,2% của ReStep: MANTRA dùng tập 703 refactoring từ 10 dự án, cho phép tới 20 lần sửa, và có phân bố loại khác [2]; còn số 438 của SWE-Refactor được chấm bằng cổng không chạy test cho dự án Gradle (mục 4.5).
 
 **Chi phí của vòng sửa.** Olausson và cộng sự cho thấy khi tính chi phí, self-repair thường không hơn lấy mẫu độc lập ở ngân sách nhỏ [32]. Kết quả của chúng tôi khớp với nhận định này: CFL và BoN dùng số lời gọi gần như bằng nhau (1,96 và 1,99), và ngoài guava, lấy mẫu (BoN 140) hơn rõ vòng sửa (CFL 95). Chúng tôi không kết luận rằng vòng sửa vô dụng: ablation của MANTRA cho thấy agent Repair đóng góp lớn với tới 20 lượt sửa [2]. Luận điểm hẹp hơn là *thực thi tất định loại bỏ nhu cầu dùng vòng sửa cho phần biến đổi mã có engine*, nên ngân sách vòng sửa có thể dành cho những phần chưa có engine.
 
-**Heuristic so với LLM trong chọn lớp đích.** Các bộ khuyến nghị Move Method cổ điển có precision thấp trên dữ liệu thật [47, 50], và MM-assist cho thấy LLM có ích ở khâu xếp hạng [6]. Kết quả của chúng tôi thêm một sắc thái: theo metric chính thức, heuristic Z thắng hoặc hòa LLM, nhưng theo AS thì LLM thắng rõ, ở cả Move (146 so với 42) lẫn Extract (37 của A so với 11 của Z). Một benchmark chỉ báo cáo metric chính thức sẽ kết luận sai rằng LLM không mang lại giá trị cho quyết định.
+**Heuristic so với LLM trong chọn lớp đích.** Các bộ khuyến nghị Move Method cổ điển có precision thấp trên dữ liệu thật [47, 50], và MM-assist cho thấy LLM có ích ở khâu xếp hạng [6]. Kết quả của chúng tôi thêm một sắc thái: theo metric chính thức, heuristic Z thắng hoặc hòa LLM, nhưng theo AS thì LLM thắng rõ, ở cả Move (146 so với 42) lẫn Extract (37 của A so với 11 của Z). Nếu chỉ báo cáo metric chính thức, đánh giá có thể bỏ sót đóng góp của LLM đối với việc lựa chọn quyết định phù hợp với developer.
 
 ### 10.5. Ý nghĩa
 
