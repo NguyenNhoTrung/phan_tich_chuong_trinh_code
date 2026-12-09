@@ -6,357 +6,357 @@
       "stratum": "disagree_ok",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "grounding_hallucination",
-      "note": "A bịa file không tồn tại ExceptionAssertions.java (target file does not exist); C/Z chọn đích sai ngữ nghĩa ByteOrderMarkTest không liên quan UncheckedIOException."
+      "note": ""
     },
     "disagree_ok::guava::07eed063f9dd2b6b6b121f76d9656f8e61fb61c7_2066_2069__72_75": {
       "instance_id": "guava::07eed063f9dd2b6b6b121f76d9656f8e61fb61c7_2066_2069__72_75",
       "stratum": "disagree_ok",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "grounding_hallucination",
-      "note": "A bịa file không tồn tại FutureUtils.java (target file does not exist); C/Z chọn sai ngữ nghĩa sang file super-source production CountDownLatch của GWT."
+      "note": ""
     },
     "disagree_ok::guava::12af215974de4b1db65e226270f7bd82be58d3ac_110_116__102_108": {
       "instance_id": "guava::12af215974de4b1db65e226270f7bd82be58d3ac_110_116__102_108",
       "stratum": "disagree_ok",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Xét toàn bộ thẻ, nhánh CFL chọn đúng đích developer InvokableTest và qua cổng (official=True, aligned=True), dù C/Z chọn sang AbstractInvocationHandlerTest."
+      "note": ""
     },
     "disagree_ok::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_67_72__157_162": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_67_72__157_162",
       "stratum": "disagree_ok",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Theo thông tin hiển thị trên thẻ, C chọn đúng đích developer ConfigurableSimpleUndirectedGraphTest và qua cổng (official=True, RM detected Move Method)."
+      "note": ""
     },
     "disagree_ok::hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_109_114__83_88": {
       "instance_id": "hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_109_114__83_88",
       "stratum": "disagree_ok",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "other",
-      "note": "Chuyển phương thức teardown @After của EntityReaderComponentIT sang test component khác không liên quan (HibernateSearchPartitionMapperComponentIT)."
+      "note": ""
     },
     "disagree_ok::hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_92_94__90_92": {
       "instance_id": "hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_92_94__90_92",
       "stratum": "disagree_ok",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "rm_miss_or_mismatch",
-      "note": "Đích developer (EntityManagerFactoryRetrievalIT) có trong top-2 của C nhưng RM không nhận Move Method (đẩy xuống lớp con), nên engine rơi sang ứng viên thứ 3 MassIndexingJobWithCompositeIdIT (lớp con đặc thù, tạo phụ thuộc ngược từ lớp cha)."
+      "note": ""
     },
     "disagree_ok::hibernate-search::60720a3723b836213b0e663b71fcbdbb3ce58d36_79_98__325_344": {
       "instance_id": "hibernate-search::60720a3723b836213b0e663b71fcbdbb3ce58d36_79_98__325_344",
       "stratum": "disagree_ok",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "grounding_hallucination",
-      "note": "Không nhánh nào chọn đúng FieldBaseIT: C chọn đích sai miền chức năng AbstractFieldContainerExtractorIT, A chọn lại file nguồn, CFL lỗi invalid target path."
+      "note": ""
     },
     "disagree_ok::javaparser::da6302311ef508f830434a997a9b61f24750c6a1_110_129__81_100": {
       "instance_id": "javaparser::da6302311ef508f830434a997a9b61f24750c6a1_110_129__81_100",
       "stratum": "disagree_ok",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "grounding_hallucination",
-      "note": "CFL bịa file không tồn tại ValidationUtils.java (target file does not exist); C/Z đều chọn sai đích (Java1_0ValidatorTest/CompilationUnitTest) thay vì Java5ValidatorTest."
+      "note": ""
     },
     "disagree_ok::javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147__102_118": {
       "instance_id": "javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147__102_118",
       "stratum": "disagree_ok",
       "label": "KHÔNG_RÕ",
       "error_class": "contract_mismatch",
-      "note": "A và CFL đều bị chặn bởi ràng buộc giao ước moved/extracted method must be public static; C/Z qua cổng nhưng chọn đích khác developer (Java1_0ValidatorTest/CompilationUnitTest)."
+      "note": ""
     },
     "disagree_ok::javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__644_653": {
       "instance_id": "javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__644_653",
       "stratum": "disagree_ok",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "getParamPos(Node) là hàm tiện ích tĩnh thuần thao tác AST trong cùng package declarations; đặt vào AstResolutionUtils là phương án thay thế sạch và hợp lý."
+      "note": ""
     },
     "agree_fail::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_108_114__198_204": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_108_114__198_204",
       "stratum": "agree_fail",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleUndirectedGraphTest (aligned=True) và không có lỗi biên dịch (chỉ trượt RM khi đẩy xuống lớp con), Z qua cổng."
+      "note": ""
     },
     "agree_fail::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_116_127__206_217": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_116_127__206_217",
       "stratum": "agree_fail",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleUndirectedGraphTest (aligned=True) và không có lỗi biên dịch (chỉ trượt RM khi đẩy xuống lớp con), Z qua cổng."
+      "note": ""
     },
     "agree_fail::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_127_142__217_233": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_127_142__217_233",
       "stratum": "agree_fail",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleDirectedGraphTest (aligned=True) và không có lỗi biên dịch (chỉ trượt RM khi đẩy xuống lớp con), Z qua cổng."
+      "note": ""
     },
     "agree_fail::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_42_48__132_138": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_42_48__132_138",
       "stratum": "agree_fail",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleDirectedGraphTest (aligned=True) và không có lỗi biên dịch (chỉ trượt RM khi đẩy xuống lớp con), Z qua cổng."
+      "note": ""
     },
     "agree_fail::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_52_57__142_147": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_52_57__142_147",
       "stratum": "agree_fail",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleUndirectedGraphTest (aligned=True) và không có lỗi biên dịch (chỉ trượt RM khi đẩy xuống lớp con), Z qua cổng."
+      "note": ""
     },
     "agree_fail::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_59_65__149_155": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_59_65__149_155",
       "stratum": "agree_fail",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleUndirectedGraphTest (aligned=True) và không có lỗi biên dịch (chỉ trượt RM khi đẩy xuống lớp con), Z qua cổng."
+      "note": ""
     },
     "agree_fail::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_80_84__170_174": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_80_84__170_174",
       "stratum": "agree_fail",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleDirectedGraphTest (aligned=True) và không có lỗi biên dịch (chỉ trượt RM khi đẩy xuống lớp con), Z qua cổng."
+      "note": ""
     },
     "agree_fail::pmd::d5b3478c8a5d06ab221c2a8d31d976a508beb0a8_166_168__61_63": {
       "instance_id": "pmd::d5b3478c8a5d06ab221c2a8d31d976a508beb0a8_166_168__61_63",
       "stratum": "agree_fail",
       "label": "KHÔNG_RÕ",
       "error_class": "execution_compile",
-      "note": "Cả 4 nhánh đều chọn đúng DummyLanguageModule (aligned=True) nhưng gặp lỗi build/biên dịch Maven (PMD language module testing utilities); chưa đủ căn cứ xác nhận refactor thành công."
+      "note": ""
     },
     "agree_fail::pmd::e2866bebf86e86892860dd0e3a01492797fd8ea6_51_67__51_67": {
       "instance_id": "pmd::e2866bebf86e86892860dd0e3a01492797fd8ea6_51_67__51_67",
       "stratum": "agree_fail",
       "label": "KHÔNG_RÕ",
       "error_class": "execution_compile",
-      "note": "C chọn đúng GlobalAnalysisListenerTest (aligned=True) nhưng cả các nhánh đều trượt lỗi thực thi/biên dịch (lớp đích package-private khác package); chưa đủ căn cứ xác nhận refactor thành công."
+      "note": ""
     },
     "agree_fail::pmd::e2866bebf86e86892860dd0e3a01492797fd8ea6_69_82__69_82": {
       "instance_id": "pmd::e2866bebf86e86892860dd0e3a01492797fd8ea6_69_82__69_82",
       "stratum": "agree_fail",
       "label": "KHÔNG_RÕ",
       "error_class": "execution_compile",
-      "note": "C chọn đúng GlobalAnalysisListenerTest (aligned=True) nhưng gặp lỗi biên dịch do visibility khác package; chưa đủ căn cứ xác nhận refactor thành công."
+      "note": ""
     },
     "C_win::commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_46_51__51_56": {
       "instance_id": "commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_46_51__51_56",
       "stratum": "C_win",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "grounding_hallucination",
-      "note": "A bịa file không tồn tại ExceptionAssertions.java (target file does not exist); C/Z chọn đích sai ngữ nghĩa ByteOrderMarkTest không liên quan UncheckedIOException."
+      "note": ""
     },
     "C_win::commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_53_55__67_69": {
       "instance_id": "commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_53_55__67_69",
       "stratum": "C_win",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "rm_miss_or_mismatch",
-      "note": "A và CFL trượt RM (RM did not detect Move Method); C/Z qua cổng nhưng chọn đích sai ngữ nghĩa ByteOrderMarkTest thay vì UncheckTest."
+      "note": ""
     },
     "C_win::guava::07eed063f9dd2b6b6b121f76d9656f8e61fb61c7_2066_2069__72_75": {
       "instance_id": "guava::07eed063f9dd2b6b6b121f76d9656f8e61fb61c7_2066_2069__72_75",
       "stratum": "C_win",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "grounding_hallucination",
-      "note": "A bịa file không tồn tại FutureUtils.java (target file does not exist); C/Z chọn sai ngữ nghĩa sang file super-source production CountDownLatch của GWT."
+      "note": ""
     },
     "C_win::guava::12af215974de4b1db65e226270f7bd82be58d3ac_126_134__118_126": {
       "instance_id": "guava::12af215974de4b1db65e226270f7bd82be58d3ac_126_134__118_126",
       "stratum": "C_win",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Thắng sạch: C chọn đúng InvokableTest (khớp developer) và engine thực thi qua cổng; A trượt do chọn lại file nguồn ElementTest."
+      "note": ""
     },
     "C_win::guava::12af215974de4b1db65e226270f7bd82be58d3ac_136_145__128_137": {
       "instance_id": "guava::12af215974de4b1db65e226270f7bd82be58d3ac_136_145__128_137",
       "stratum": "C_win",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Thắng sạch: C chọn đúng InvokableTest (khớp developer) và engine thực thi qua cổng; A trượt do chọn lại file nguồn ElementTest."
+      "note": ""
     },
     "C_win::guava::12af215974de4b1db65e226270f7bd82be58d3ac_147_154__139_146": {
       "instance_id": "guava::12af215974de4b1db65e226270f7bd82be58d3ac_147_154__139_146",
       "stratum": "C_win",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Thắng sạch: C chọn đúng InvokableTest (khớp developer) và engine thực thi qua cổng; A trượt do chọn lại file nguồn ElementTest."
+      "note": ""
     },
     "C_win::guava::12af215974de4b1db65e226270f7bd82be58d3ac_162_165__154_157": {
       "instance_id": "guava::12af215974de4b1db65e226270f7bd82be58d3ac_162_165__154_157",
       "stratum": "C_win",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Thắng sạch: C chọn đúng InvokableTest (khớp developer) và engine thực thi qua cổng; A trượt do chọn lại file nguồn ElementTest."
+      "note": ""
     },
     "C_win::hibernate-search::2b1681e3aa7954b7bc13ca4a75761f30d915b03a_60_66__72_78": {
       "instance_id": "hibernate-search::2b1681e3aa7954b7bc13ca4a75761f30d915b03a_60_66__72_78",
       "stratum": "C_win",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "grounding_hallucination",
-      "note": "Không nhánh nào chọn đúng StandalonePojoEntryPointsIT: C/Z chuyển phương thức test vào lớp entity POJO Associate.java (sai đích ngữ nghĩa)."
+      "note": ""
     },
     "C_win::hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_92_94__90_92": {
       "instance_id": "hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_92_94__90_92",
       "stratum": "C_win",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "rm_miss_or_mismatch",
-      "note": "C thắng A nhưng không sạch: đích đúng EntityManagerFactoryRetrievalIT trượt RM nên engine lấy ứng viên thứ 3 MassIndexingJobWithCompositeIdIT (lớp con đặc thù)."
+      "note": ""
     },
     "C_win::javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147__102_118": {
       "instance_id": "javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147__102_118",
       "stratum": "C_win",
       "label": "KHÔNG_RÕ",
       "error_class": "contract_mismatch",
-      "note": "A và CFL bị chặn bởi ràng buộc giao ước moved/extracted method must be public static; C/Z qua cổng nhưng chọn đích sai phiên bản ngôn ngữ (Java1_0ValidatorTest)."
+      "note": ""
     },
     "C_loss::commons-io::d18e81487493ae6eedd03dbe27ff699f7f410523_67_69__53_60": {
       "instance_id": "commons-io::d18e81487493ae6eedd03dbe27ff699f7f410523_67_69__53_60",
       "stratum": "C_loss",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Xét toàn bộ thẻ, các nhánh A, Z và CFL đều chọn đúng đích developer CharsetsTest và qua cổng (official=True, aligned=True); chỉ riêng C xếp hạng nhầm sang AbstractInputStreamTest."
+      "note": ""
     },
     "C_loss::commons-io::e3cac4756acac4a961955f0312ad545ccd569e63_150_202__255_307": {
       "instance_id": "commons-io::e3cac4756acac4a961955f0312ad545ccd569e63_150_202__255_307",
       "stratum": "C_loss",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Xét toàn bộ thẻ, A và CFL đều chọn đúng PathUtilsTest và qua cổng (official=True, aligned=True); C cũng chọn đúng đích PathUtilsTest dù trượt thực thi."
+      "note": ""
     },
     "C_loss::guava::186f982cb2104de37ead32971ba717f9730157f5_53_70__424_441": {
       "instance_id": "guava::186f982cb2104de37ead32971ba717f9730157f5_53_70__424_441",
       "stratum": "C_loss",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Xét toàn bộ thẻ, A và CFL đều chọn đúng đích developer ToStringHelperTest và qua cổng (official=True, aligned=True); chỉ C/Z trượt build do chọn AbstractIteratorTest."
+      "note": ""
     },
     "C_loss::guava::a0dba15e5e700e12f474cd5fad12f728c8d1107f_705_715__530_540": {
       "instance_id": "guava::a0dba15e5e700e12f474cd5fad12f728c8d1107f_705_715__530_540",
       "stratum": "C_loss",
       "label": "KHÔNG_RÕ",
       "error_class": "execution_compile",
-      "note": "Bài Move cùng file; C chọn nhầm module guava-tests/ImmutableSortedMapTest.java và lỗi biên dịch [ERROR], trong khi A/CFL/Z qua cổng nhưng đều không khớp đích developer."
+      "note": ""
     },
     "C_loss::guava::a0dba15e5e700e12f474cd5fad12f728c8d1107f_789_801__614_626": {
       "instance_id": "guava::a0dba15e5e700e12f474cd5fad12f728c8d1107f_789_801__614_626",
       "stratum": "C_loss",
       "label": "KHÔNG_RÕ",
       "error_class": "execution_compile",
-      "note": "Bài Move cùng file; C và Z chọn nhầm module guava-tests/ImmutableSortedMapTest.java và lỗi biên dịch [ERROR], trong khi A/CFL qua cổng nhưng không khớp đích developer."
+      "note": ""
     },
     "C_loss::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_106_112__196_202": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_106_112__196_202",
       "stratum": "C_loss",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleDirectedGraphTest (aligned=True, chỉ trượt RM khi đẩy xuống lớp con), đồng thời A/Z/CFL đều qua cổng (official=True)."
+      "note": ""
     },
     "C_loss::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_144_156__235_247": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_144_156__235_247",
       "stratum": "C_loss",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleDirectedGraphTest (aligned=True, chỉ trượt RM khi đẩy xuống lớp con), đồng thời A/Z/CFL đều qua cổng (official=True)."
+      "note": ""
     },
     "C_loss::guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_95_104__185_194": {
       "instance_id": "guava::b03067f2c78b2352cba8f5136c9aa0be667068a5_95_104__185_194",
       "stratum": "C_loss",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "C chọn đúng đích developer ConfigurableSimpleDirectedGraphTest (aligned=True, chỉ trượt RM khi đẩy xuống lớp con), đồng thời A/Z/CFL đều qua cổng (official=True)."
+      "note": ""
     },
     "C_loss::javaparser::ca3ca0cbd889d07977095289d24591f282157bd8_185_214_208_222_185_202": {
       "instance_id": "javaparser::ca3ca0cbd889d07977095289d24591f282157bd8_185_214_208_222_185_202",
       "stratum": "C_loss",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Xét toàn bộ thẻ, Extract Method ở nhánh A đã qua cổng (official=True, RM detected Extract Method); C/CFL chỉ trượt vì lỗi hạ tầng JVM pthread_create EAGAIN."
+      "note": ""
     },
     "A_fail_move::checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_250_258__653_662": {
       "instance_id": "checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_250_258__653_662",
       "stratum": "A_fail_move",
       "label": "KHÔNG_RÕ",
       "error_class": "execution_test_fail",
-      "note": "A chuyển sang TokenUtil (cùng package utils với CheckUtil của developer), qua RM và 4.195/4.196 test; chỉ trượt duy nhất CommitValidationTest.testHasCommits do lỗi môi trường git."
+      "note": ""
     },
     "A_fail_move::guava::a9c3d3ac68223c83a98022eb88bbcf0f14a66863_409_424__410_425": {
       "instance_id": "guava::a9c3d3ac68223c83a98022eb88bbcf0f14a66863_409_424__410_425",
       "stratum": "A_fail_move",
       "label": "KHÔNG_RÕ",
       "error_class": "contract_mismatch",
-      "note": "Bài Move cùng file; A và CFL chọn đúng file developer AbstractScheduledServiceTest (aligned=True) nhưng bị chặn do giao ước target file equals source file nên chưa xác nhận được kết quả thực thi."
+      "note": ""
     },
     "A_fail_move::guava::bb209490cd2eeced82b4c435083588af04448b95_175_186__163_172": {
       "instance_id": "guava::bb209490cd2eeced82b4c435083588af04448b95_175_186__163_172",
       "stratum": "A_fail_move",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "contract_mismatch",
-      "note": "Bài Move cùng file nhưng A/CFL đều chọn sai đường dẫn module android/guava-tests/.../TableCollectorsTest.java (target file does not exist / invalid target path), còn C/Z chọn đích không khớp."
+      "note": ""
     },
     "A_fail_move::guava::ceee251339806a7c06274708c93ae15cd2c2f05c_862_874__705_717": {
       "instance_id": "guava::ceee251339806a7c06274708c93ae15cd2c2f05c_862_874__705_717",
       "stratum": "A_fail_move",
       "label": "KHÔNG_RÕ",
       "error_class": "contract_mismatch",
-      "note": "Bài Move cùng file; A và CFL chọn đúng ImmutableMapTest (aligned=True) nhưng bị chặn bởi giao ước target file equals source file (tương tự ca a9c3d3ac). Giữ quan điểm không chấm HỢP_LÝ vì C/Z chuyển hàm test vào file super-source production GWT ImmutableMap.java."
+      "note": ""
     },
     "A_fail_move::junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1113_1116__1313_1316": {
       "instance_id": "junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1113_1116__1313_1316",
       "stratum": "A_fail_move",
       "label": "KHÔNG_RÕ",
       "error_class": "other",
-      "note": "Cả 4 nhánh đều thất bại trên junit5: C/Z gặp lỗi Spotless (:platform-tests:spotlessJavaCheck FAILED), A/CFL bịa đường dẫn ReflectionUtils.java không tồn tại; chưa có bằng chứng lỗi compile."
+      "note": ""
     },
     "A_fail_move::junit5::926e03c7ce9b4a88fce274ca24102f913d747108_121_131__370_381": {
       "instance_id": "junit5::926e03c7ce9b4a88fce274ca24102f913d747108_121_131__370_381",
       "stratum": "A_fail_move",
       "label": "KHÔNG_RÕ",
       "error_class": "other",
-      "note": "Cả 4 nhánh đều thất bại trên junit5: C/Z lỗi Spotless (:platform-tests:spotlessJavaCheck FAILED, không phải lỗi compile), A lỗi target file does not exist và CFL lỗi target file equals source file."
+      "note": ""
     },
     "A_fail_move::junit5::926e03c7ce9b4a88fce274ca24102f913d747108_604_607__764_767": {
       "instance_id": "junit5::926e03c7ce9b4a88fce274ca24102f913d747108_604_607__764_767",
       "stratum": "A_fail_move",
       "label": "KHÔNG_RÕ",
       "error_class": "other",
-      "note": "Cả 4 nhánh đều thất bại trên junit5: C/Z lỗi Spotless (:platform-tests:spotlessJavaCheck FAILED, không phải lỗi compile), A lỗi target file does not exist và CFL lỗi target file equals source file."
+      "note": ""
     },
     "A_fail_move::junit5::bd733b57007a4330393ea1de5236f50aca76ca2f_189_206__208_225": {
       "instance_id": "junit5::bd733b57007a4330393ea1de5236f50aca76ca2f_189_206__208_225",
       "stratum": "A_fail_move",
       "label": "KHÔNG_RÕ",
       "error_class": "execution_test_fail",
-      "note": "A chuyển sang ClasspathResourceSelectorTests.java (developer chuyển vào lớp lồng cùng file), qua RM nhưng trượt :documentation:test; junit5 có 0 thành công ở mọi nhánh và lỗi này gặp ở cả C/CFL/Z/BoN nên là lỗi môi trường, như ca checkstyle."
+      "note": ""
     },
     "A_fail_move::junit5::bd733b57007a4330393ea1de5236f50aca76ca2f_578_587__658_667": {
       "instance_id": "junit5::bd733b57007a4330393ea1de5236f50aca76ca2f_578_587__658_667",
       "stratum": "A_fail_move",
       "label": "KHÔNG_RÕ",
       "error_class": "other",
-      "note": "Cả 4 nhánh đều thất bại trên junit5: CFL lỗi Spotless, C lỗi test môi trường (:documentation:test FAILED), A bị chặn bởi target file equals source file."
+      "note": ""
     },
     "A_fail_move::pmd::ff2f5ef93c1b3150583e9611b2a8fd8159e3aa66_48_50__156_158": {
       "instance_id": "pmd::ff2f5ef93c1b3150583e9611b2a8fd8159e3aa66_48_50__156_158",
       "stratum": "A_fail_move",
       "label": "KHÔNG_HỢP_LÝ",
       "error_class": "grounding_hallucination",
-      "note": "Không nhánh nào chọn đúng đích developer PmdRunnableTest: A/CFL chọn lại file nguồn DummyLanguageModule, C chọn nhầm BaseLanguageModule và trượt RM."
+      "note": ""
     },
     "inline_mis::commons-io::a43d2fa2f74211881eaeb4188dfe330f905c8342_49_51__44_46_45_47": {
       "instance_id": "commons-io::a43d2fa2f74211881eaeb4188dfe330f905c8342_49_51__44_46_45_47",
       "stratum": "inline_mis",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Hàm private getTestDirectory() được gọi ở cả getLocalTestDirectory và tearDown; LLM inline đầy đủ tại cả hai chỗ gọi để xóa hoàn toàn hàm helper và qua đủ build/test/RM."
+      "note": ""
     },
     "inline_mis::hibernate-search::7340d5e3553f69f655aa71a003f99f5d05abbeec_69_74__60_65_76_80": {
       "instance_id": "hibernate-search::7340d5e3553f69f655aa71a003f99f5d05abbeec_69_74__60_65_76_80",
       "stratum": "inline_mis",
       "label": "HỢP_LÝ",
       "error_class": "none",
-      "note": "Hàm private doAfter() được gọi ở cả afterAll và afterEach; LLM inline đầy đủ tại cả hai chỗ gọi, giữ nguyên hành vi và qua đủ build/test/RM (chỉ khác SiteMatch do developer chỉ inline ở afterEach)."
+      "note": ""
     }
   }
 }
