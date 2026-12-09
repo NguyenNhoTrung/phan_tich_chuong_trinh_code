@@ -62,6 +62,24 @@ def strata(rs, by):
     return out
 
 
+def _choice_text(r) -> str:
+    """Đích LLM chọn và đích thực sự nộp (fields.target_file_path, là cái được chấm official/aligned).
+
+    Nhánh route=engine rơi sang ứng viên kế tiếp khi lựa chọn của LLM trượt kiểm tra trong vòng, nên hai
+    đích có thể khác nhau. Bản MANUAL_REVIEW.md ngày 09/12 chỉ in lựa chọn của LLM; người đọc khi đó không
+    thấy đích đã nộp ở 2/10 ca disagree_ok (xem PAPER mục 9.3)."""
+    f = r.get("fields") or {}
+    sub = f.get("target_file_path")
+    sub_s = f"{sub}::{f['target_type']}" if sub and f.get("target_type") else sub
+    llm = r.get("llm_choice")
+    llm_path = llm[0] if isinstance(llm, (list, tuple)) and llm else llm
+    if not llm_path or llm_path == sub:
+        return f"chọn `{sub_s or llm}`"
+    if not sub:
+        return f"LLM chọn `{llm}` · không nộp đích nào"
+    return f"LLM chọn `{llm_path}` · **nộp `{sub_s}`** (engine rơi sang ứng viên khác)"
+
+
 def card(i, x, rs) -> list[str]:
     d = bench.parse_decision(x)
     L = [f"### `{i}`", "", f"- Loại: **{x['type']}** · dự án `{x['projectName']}` · "
@@ -73,11 +91,10 @@ def card(i, x, rs) -> list[str]:
         if not r:
             continue
         al = r.get("align") or {}
-        choice = r.get("llm_choice") or (r.get("fields") or {}).get("target_file_path")
         extra = ""
         if al.get("inline_sites") is not None:
             extra = f" · sites {al.get('inline_sites')} vs dev {al.get('inline_sites_dev')}"
-        L.append(f"- **{arm}**: official={_off(r)} aligned={r.get('aligned')} · chọn `{choice}` · route={r.get('route')}"
+        L.append(f"- **{arm}**: official={_off(r)} aligned={r.get('aligned')} · {_choice_text(r)} · route={r.get('route')}"
                  f"{extra} · msg: `{(r.get('message') or '')[:160]}`")
         if r.get("rationale"):
             L.append(f"  - lý do LLM: _{r['rationale'][:300]}_")

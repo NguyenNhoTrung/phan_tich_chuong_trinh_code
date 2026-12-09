@@ -16,6 +16,7 @@ import html
 import json
 import math
 import pathlib
+import random
 import re
 import sys
 from collections import Counter, defaultdict
@@ -228,15 +229,76 @@ def _save_annotations(
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _index_by_instance(
+    ann: dict[str, dict[str, str]], independent: bool = True
+) -> dict[str, dict[str, dict[str, str]]]:
+    """instance_id -> {tầng: nhãn}. Nhận cả khóa `tầng::instance_id` (CLI/parse) lẫn khóa
+    `instance_id` trần (bản xuất từ manual_review_app.html gộp ca trùng giữa hai tầng).
+
+    Nhãn đổi sau khi đối chiếu giữ nhãn chấm độc lập ở `label_independent` / `error_class_independent`.
+    independent=True lấy nhãn độc lập (dùng cho κ); False lấy nhãn sau đối chiếu."""
+    out: dict[str, dict[str, dict[str, str]]] = defaultdict(dict)
+    for k, v in ann.items():
+        if not v.get("label"):
+            continue
+        st = v.get("stratum", "")
+        iid = v.get("instance_id") or (k[len(st) + 2 :] if st and k.startswith(st + "::") else k)
+        e = {**v, "stratum": st, "instance_id": iid}
+        if independent:
+            e["label"] = v.get("label_independent", v["label"])
+            e["error_class"] = v.get("error_class_independent", v.get("error_class", "none"))
+        out[iid][st] = e
+    return out
+
+
+def _lookup(idx: dict[str, dict[str, dict[str, str]]], iid: str, st: str) -> dict[str, str] | None:
+    """Nhãn của một người cho (tầng, ca). Nếu người đó chỉ chấm ca ở tầng khác thì dùng nhãn đó,
+    miễn là mọi nhãn của họ cho ca này giống nhau."""
+    by_st = idx.get(iid, {})
+    if st in by_st:
+        return by_st[st]
+    if by_st and len({e["label"] for e in by_st.values()}) == 1:
+        return {**next(iter(by_st.values())), "stratum": st}
+    return None
+
+
+def _align(
+    ann1: dict[str, dict[str, str]], ann2: dict[str, dict[str, str]], independent: bool = True
+) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]]]:
+    """Đưa nhãn hai người về cùng khóa `tầng::instance_id` trên hợp các mục (tầng, ca)."""
+    i1, i2 = _index_by_instance(ann1, independent), _index_by_instance(ann2, independent)
+    items = dict.fromkeys((st, iid) for idx in (i2, i1) for iid, d in idx.items() for st in d)
+    out1: dict[str, dict[str, str]] = {}
+    out2: dict[str, dict[str, str]] = {}
+    for st, iid in items:
+        e1, e2 = _lookup(i1, iid, st), _lookup(i2, iid, st)
+        if e1 and e2:
+            out1[f"{st}::{iid}"], out2[f"{st}::{iid}"] = e1, e2
+    return out1, out2
+
+
+def bootstrap_kappa_ci(
+    pairs: list[tuple[str, str]], n_boot: int = 10000, seed: int = 0
+) -> tuple[float, float]:
+    """CI 95% percentile cho κ, lấy mẫu lại theo ca."""
+    rng = random.Random(seed)
+    ks = sorted(
+        cohens_kappa(*map(list, zip(*[rng.choice(pairs) for _ in pairs])))["kappa"]
+        for _ in range(n_boot)
+    )
+    return ks[int(0.025 * n_boot)], ks[int(0.975 * n_boot)]
+
+
 def cmd_score(args: argparse.Namespace) -> None:
     d1 = json.loads(pathlib.Path(args.a1).read_text(encoding="utf-8"))
     d2 = json.loads(pathlib.Path(args.a2).read_text(encoding="utf-8"))
     a1_name = d1.get("annotator", "Annotator1")
     a2_name = d2.get("annotator", "Annotator2")
-    ann1: dict[str, dict[str, str]] = d1.get("annotations", {})
-    ann2: dict[str, dict[str, str]] = d2.get("annotations", {})
+    raw1: dict[str, dict[str, str]] = d1.get("annotations", {})
+    raw2: dict[str, dict[str, str]] = d2.get("annotations", {})
+    ann1, ann2 = _align(raw1, raw2)
 
-    common_ids = [k for k in ann1 if k in ann2 and ann1[k].get("label") and ann2[k].get("label")]
+    common_ids = list(ann1)
     if not common_ids:
         print("Không có ca nào được cả hai người chấm!", file=sys.stderr)
         sys.exit(1)
@@ -252,15 +314,42 @@ def cmd_score(args: argparse.Namespace) -> None:
     lines: list[str] = []
     lines.append("# Báo cáo Đọc tay (Manual Review & Inter-Rater Agreement)")
     lines.append("")
-    lines.append(f"- **Người chấm 1:** {a1_name} ({len(ann1)} ca)")
-    lines.append(f"- **Người chấm 2:** {a2_name} ({len(ann2)} ca)")
-    lines.append(f"- **Số ca chấm chung:** {overall['n']}")
+    lines.append(f"- **Người chấm 1:** {a1_name} ({len(raw1)} mục)")
+    lines.append(f"- **Người chấm 2:** {a2_name} ({len(raw2)} mục)")
+    lines.append(f"- **Số mục (tầng × ca) chấm chung:** {overall['n']}")
     lines.append(
         f"- **Đồng thuận thô:** {overall['agree']}/{overall['n']} ({overall['po']*100:.1f}%)"
     )
     lines.append(
         f"- **Cohen's κ toàn tập:** **{overall['kappa']:.3f}** ({interpret_kappa(overall['kappa'])})"
     )
+    # Một ca nằm ở hai tầng chỉ được đếm một lần (nếu nhãn của mỗi người giống nhau ở cả hai tầng).
+    per_case: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    for k in common_ids:
+        per_case[ann1[k]["instance_id"]].add((ann1[k]["label"], ann2[k]["label"]))
+    if all(len(v) == 1 for v in per_case.values()):
+        pairs = [next(iter(v)) for v in per_case.values()]
+        uk = cohens_kappa([a for a, _ in pairs], [b for _, b in pairs])
+        lo, hi = bootstrap_kappa_ci(pairs)
+        lines.append(
+            f"- **Theo ca duy nhất:** {uk['agree']}/{uk['n']} ({uk['po']*100:.1f}%), "
+            f"p_e = {uk['pe']:.3f}, κ = **{uk['kappa']:.3f}** "
+            f"(CI 95% bootstrap theo ca, 10000 lần, seed 0: {lo:.2f}–{hi:.2f})"
+        )
+        no_ro = [p for p in pairs if "KHÔNG_RÕ" not in p]
+        if no_ro:
+            nk = cohens_kappa([a for a, _ in no_ro], [b for _, b in no_ro])
+            lines.append(
+                f"- **Bỏ ca có KHÔNG_RÕ:** {nk['agree']}/{nk['n']} ({nk['po']*100:.1f}%), κ = {nk['kappa']:.3f}"
+            )
+        ec = [
+            (ann1[k].get("error_class", "none"), ann2[k].get("error_class", "none"))
+            for k in {ann1[k]["instance_id"]: k for k in common_ids}.values()
+        ]
+        ek = cohens_kappa([a for a, _ in ec], [b for _, b in ec])
+        lines.append(
+            f"- **Lớp lỗi (theo ca duy nhất):** {ek['agree']}/{ek['n']} ({ek['po']*100:.1f}%), κ = {ek['kappa']:.3f}"
+        )
     lines.append("")
     lines.append("## 1. Thống kê theo tầng")
     lines.append("")
@@ -296,7 +385,7 @@ def cmd_score(args: argparse.Namespace) -> None:
 
     discordant = [k for k in common_ids if ann1[k]["label"] != ann2[k]["label"]]
     lines.append("")
-    lines.append(f"## 3. Các ca bất đồng cần phân xử ({len(discordant)} ca)")
+    lines.append(f"## 3. Các ca bất đồng khi chấm độc lập ({len(discordant)} mục)")
     lines.append("")
     if discordant:
         lines.append(f"| Tầng | Instance ID | {a1_name} | {a2_name} |")
@@ -319,6 +408,37 @@ def cmd_score(args: argparse.Namespace) -> None:
         lines.append("")
         for ec, cnt in err_counts.most_common():
             lines.append(f"- `{ec}`: {cnt}")
+
+    # Sau đối chiếu: nhãn hiện tại (có thể đã đổi); κ ở trên vẫn tính trên nhãn độc lập.
+    fin1, fin2 = _align(raw1, raw2, independent=False)
+    changed = [
+        (who, k, a[k]["label"], f[k]["label"])
+        for who, a, f in ((a1_name, ann1, fin1), (a2_name, ann2, fin2))
+        for k in common_ids
+        if a[k]["label"] != f[k]["label"]
+    ]
+    if changed:
+        still = [k for k in common_ids if fin1[k]["label"] != fin2[k]["label"]]
+        lines.append("")
+        lines.append("## 5. Sau đối chiếu (không dùng để tính κ)")
+        lines.append("")
+        lines.append("| Người chấm | Tầng | Instance ID | Nhãn độc lập | Nhãn sau đối chiếu |")
+        lines.append("|---|---|---|---|---|")
+        for who, k, old, new in changed:
+            lines.append(f"| {who} | {fin1[k]['stratum']} | `{fin1[k]['instance_id']}` | {old} | {new} |")
+        lines.append("")
+        lines.append(f"- Còn bất đồng: {len(still)} mục" + (
+            ": " + ", ".join(f"`{k}`" for k in still) if still else ""))
+        lines.append("")
+        lines.append("| Tầng | n | HỢP_LÝ (A1) | HỢP_LÝ (A2) | Cả hai HỢP_LÝ |")
+        lines.append("|---|---|---|---|---|")
+        for strat, ids in by_stratum.items():
+            f1 = [fin1[k]["label"] for k in ids]
+            f2 = [fin2[k]["label"] for k in ids]
+            hb = sum(1 for a, b in zip(f1, f2) if a == b == "HỢP_LÝ")
+            lines.append(
+                f"| {strat} | {len(ids)} | {f1.count('HỢP_LÝ')}/{len(ids)} | {f2.count('HỢP_LÝ')}/{len(ids)} | {hb}/{len(ids)} |"
+            )
 
     report_text = "\n".join(lines) + "\n"
     if args.output:

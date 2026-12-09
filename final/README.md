@@ -11,7 +11,8 @@ Thư mục này gom các file markdown bản cuối. Các file gốc ở thư m�
 | `DAC_TA_THEO_CODE.md` | Đặc tả từng nhánh, engine, giao ước, thang kiểm tra, metric, thống kê, có trích `file:dòng`, cùng danh sách điểm dễ mô tả sai và lỗi tiềm ẩn trong code |
 | `ReStep_Engine_Pipeline.md` + `.png` | Pipeline engine và cách chạy, đã bổ sung engine Extract và các lưu ý từ code |
 | `PREREGISTRATION.md` | Kế hoạch đăng ký trước, thêm 3 dòng nhật ký thay đổi cho 24–25/11 |
-| `MANUAL_REVIEW.md` | Mẫu đọc tay (6 tầng, có ô ghi nhãn), **chưa chấm** |
+| `MANUAL_REVIEW.md` | Mẫu đọc tay (6 tầng, có ô ghi nhãn), đã được 2 người chấm độc lập |
+| `MANUAL_REVIEW_SCORE.md` | Kết quả đọc tay: κ = 0,87 trên 47 ca, số theo tầng, nhãn cuối cùng; sinh bằng `experiments/manual_review_tool.py score` |
 | `tham_khao/` | Ghi chú công trình liên quan (4 file) và ghi chú mở rộng engine sang loại khác |
 
 ## Nguồn gốc số liệu
@@ -54,5 +55,5 @@ Không con số kết quả nào lấy từ kết quả chạy của paper SWE-R
 - **`extract_v5` chưa xong cho C và Acand:** 328/441 bài mỗi nhánh lỗi OpenRouter HTTP 400 ("Request path cannot be relayed"). Paper chỉ đưa vào Phụ lục C như kết quả sơ bộ. Chạy lại lệnh `run_v5_phase2b.sh` (bỏ qua bài đã xong) sẽ lấp phần thiếu.
 - **37 bản ghi D/Z của `extract_v5` lỗi khóa Gradle** (hibernate-orm, jadx). Một tiến trình Gradle daemon từ 24/11 (PID 4094916) vẫn còn chạy; nên dừng nó trước khi chạy lại.
 - **Chấm lại lỗi hạ tầng chưa có tác dụng:** cần `RESTEP_NO_BUILD_CACHE=1` để build lại thật 69 bản ghi.
-- **Đọc tay** `MANUAL_REVIEW.md` (2 người, tính κ).
+- **Đọc tay:** phân xử 2 ca bất đồng. Thẻ trong `MANUAL_REVIEW.md` (bản đã chấm, giữ nguyên) chỉ hiển thị lớp LLM chọn, khác lớp engine nộp ở 2/10 ca disagree_ok; `restep_work/manual_review.py` đã sửa để in cả hai cho lượt đọc sau.
 - **Slide và kịch bản trình bày** (`ReStep_KichBan_TrinhBay.md`, `.pptx`, `.html` ở thư mục cha) vẫn dùng số ngày 18/11 (ví dụ 47,3%, AS 10–16%) và chưa có phần guava. Chúng không được chép vào đây vì đã lỗi thời.

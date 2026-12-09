@@ -66,7 +66,9 @@ Best-of-N is no longer significant.
 developer's decision) is only 20--39\% of successes; ReStep is lowest (19.6\%). When the
 contract is relaxed so the developer's decision is representable, executing it rises from
 6.3\% to 50.0\%; ReStep and the heuristic tie on official success but ReStep's Aligned
-Success is $3\times$ higher. The benchmark's official metric measures \emph{contract-fit
+Success is $3\times$ higher. Two independent coders ($\kappa = 0.87$, 47 cases) judged
+6/10 sampled ReStep successes that differ from the developer unreasonable, and at most 3/10
+reasonable. The benchmark's official metric measures \emph{contract-fit
 and compilation} more than \emph{correct} refactoring; we propose four fixes and a
 271-item verifiable subset.
 
@@ -261,6 +263,31 @@ AS is 20--39\% of successes across LLM arms; ReStep is lowest (54/276 = 19.6\%),
 prompting highest (45/116 = 38.8\%). The gap concentrates on same-file Move, where AS is 0
 for every arm: the official metric rewards solutions that \emph{cannot} match the developer.
 
+\paragraph{Manual review.} Two team members independently labeled 47 sampled cases (six
+strata, up to 10 per stratum; 4 cases sit in two strata, giving 51 items) as
+\textsc{reasonable}, \textsc{unreasonable} or \textsc{unclear}, plus an error class. They
+agreed on 43/47 (91.5\%); chance agreement was 0.362, so Cohen's $\kappa = 0.87$ (case
+bootstrap 95\% CI 0.72--0.97). Over the 51 items $\kappa = 0.88$; dropping the 15 cases
+either coder marked \textsc{unclear}, $\kappa = 0.86$ on 32 cases; error classes agree on
+40/47 ($\kappa = 0.80$). These agreement figures come from the independent round; the
+analysis below uses the final labels. On the final labels the coders still differ on 2
+cases, each between \textsc{reasonable} and \textsc{unclear} (one \texttt{disagree\_ok}, one
+\texttt{A\_fail\_move}). Both coders judge both \texttt{inline\_mis} cases (the whole stratum)
+reasonable: the LLM inlined at every call site and passed build, tests and RefactoringMiner,
+differing from the developer only in the set of call sites. SiteMatch scores AS = 0 for both.
+Of 10 of the 14
+ReStep successes on cross-file Move that differ from the developer, both coders judged 6
+unreasonable: the chosen class is functionally unrelated to the method (4 labeled grounding
+hallucination by both). \textsc{Reasonable} was 2/10 for coder~1 and 3/10 for coder~2
+(Wilson 95\% CI for 2/10: 6--51\%). This is an upper bound: the review cards show the
+LLM's chosen class, while the engine falls back to another candidate when the first fails
+its in-loop check, and the two differ on 2/10 of these cases, including one that both coders
+marked reasonable. Among 10 cases where ReStep passes and simple prompting fails on
+cross-file Move, coders agreed on all 10: 4 clean wins (all from one guava commit) and 5
+passes with a functionally wrong target. Where ReStep picked the developer's class and still
+failed, 7/10 cases (one guava commit) failed because RefactoringMiner does not report a move
+into a subclass. Full numbers: \texttt{final/MANUAL\_REVIEW\_SCORE.md}.
+
 \subsection{Relaxing the contract}
 Allowing nested/same-file targets, executing the developer's own decision rises from 6.3\%
 to \textbf{50.0\%}. ReStep and the heuristic then tie on official success (212 vs.\ 201,
@@ -288,8 +315,10 @@ design is a reusable, controlled failure-attribution tool for code-transformatio
 \emph{Internal:} 3/40 sequential-vs-parallel pairs differed (environment). Arm C reuses A's
 cached answer on 618/668 non-Move items, so off-Move C$-$A is noise. \emph{External:} one
 primary model, one full run (variance estimated on pilot $200\times3$; KB11 adds three
-models). \emph{Construct:} AS uses a Jaccard threshold; the manual-review study (two coders,
-Cohen's $\kappa$) is scaffolded but not yet scored. \emph{Statistical conclusion:}
+models). \emph{Construct:} AS uses a Jaccard threshold; the manual review ($\kappa = 0.87$, 47 cases) covers
+only 10/14 ReStep successes that differ from the developer, has 2 unadjudicated disagreements, uses coders
+from the team who saw arm names, and shows the LLM's choice rather than the engine's final
+target on review cards, so its 2--3/10 \textsc{reasonable} rate is an upper bound. \emph{Statistical conclusion:}
 McNemar treats items as independent; cluster bootstrap shows the full-set C$-$BoN advantage,
 Acand$-$A on Move, and C$-$Z on Move do not survive clustering, while the oracle audit,
 C$-$Acand, B$-$A on Extract, and BoN$-$C outside guava do.
@@ -300,7 +329,8 @@ decisions are not representable, only 49.2\% of developer solutions pass, and 27
 skip tests. Within that frame, the swap gives a controlled result: on Move, with fixed
 information, the engine adds $+23.3\pp$ (robust to removing the check loop); on Extract the
 decision is the bottleneck. ReStep's apparent dominance is a benchmark artifact (mostly
-guava); the real value of the LLM is in \emph{deciding}, and shows up only when the oracle
+guava), and manual review finds most sampled ReStep solutions that differ from the developer
+unreasonable; the real value of the LLM is in \emph{deciding}, and shows up only when the oracle
 allows the correct answer to be expressed.
 
 \section*{Data Availability}
