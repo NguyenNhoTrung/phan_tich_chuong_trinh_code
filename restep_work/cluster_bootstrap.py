@@ -106,17 +106,13 @@ def compare(rs: dict, base: str, new: str, keep, n_boot: int, rng: random.Random
             "fav_new": fav_new, "fav_base": fav_base}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--boot", type=int, default=5000)
-    ap.add_argument("--seed", type=int, default=20261208)
-    a = ap.parse_args()
-    rng = random.Random(a.seed)
+def plan():
+    """Danh sách so sánh (run, base, new, lọc, nhãn). Thứ tự quyết định chuỗi số ngẫu nhiên: đổi thứ tự là đổi CI."""
     allr = lambda r: True  # noqa: E731
     noguava = lambda r: r["project"] != "guava"  # noqa: E731
     move = lambda r: r["type"] in MOVE  # noqa: E731
     move_ng = lambda r: r["type"] in MOVE and r["project"] != "guava"  # noqa: E731
-    plan = [
+    return [
         ("full_original", "A", "C", allr, "C − A, toàn tập (ReStep vs simple prompt)"),
         ("full_original", "CFL", "C", allr, "C − CFL, toàn tập"),
         ("full_original", "BoN", "C", allr, "C − BoN, toàn tập"),
@@ -131,7 +127,24 @@ def main():
         ("full_extended", "Acand", "C", move, "C − Acand, Move, giao ước mở rộng"),
         ("full_extended", "Z", "C", move, "C − Z, Move, giao ước mở rộng"),
     ]
-    cache = {}
+
+
+def run_plan(n_boot: int = 5000, seed: int = 20261208) -> list[tuple[str, dict | None]]:
+    """Chạy mọi so sánh trong plan() theo đúng thứ tự, trả về [(nhãn, kết quả compare hoặc None)]."""
+    rng = random.Random(seed)
+    cache, out = {}, []
+    for run, base, new, keep, lab in plan():
+        if run not in cache:
+            cache[run] = latest(run)
+        out.append((lab, compare(cache[run], base, new, keep, n_boot, rng)))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--boot", type=int, default=5000)
+    ap.add_argument("--seed", type=int, default=20261208)
+    a = ap.parse_args()
     print("# Khoảng tin cậy theo cụm dự án (bootstrap)\n")
     print(f"Lấy mẫu lại dự án có hoàn lại, {a.boot} lần, seed {a.seed}. Δ = hiệu tỷ lệ thành công official "
           "(new − base) trên các cặp có kết quả ở cả hai nhánh. p là McNemar chính xác, coi instance độc lập "
@@ -139,10 +152,7 @@ def main():
     print("| So sánh | n cặp | base | new | new+ / new− | Δ (điểm %) | p McNemar | CI 95% theo dự án | "
           "Số dự án: new hơn / base hơn (trên tổng) | Kết luận còn đứng? |")
     print("|---|---|---|---|---|---|---|---|---|---|")
-    for run, base, new, keep, lab in plan:
-        if run not in cache:
-            cache[run] = latest(run)
-        s = compare(cache[run], base, new, keep, a.boot, rng)
+    for lab, s in run_plan(a.boot, a.seed):
         if s is None:
             print(f"| {lab} | _(không có dữ liệu)_ |||||||||")
             continue

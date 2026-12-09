@@ -113,6 +113,18 @@ Lưu ý khi đọc kết quả:
   thấp–cao qua các lần chạy của cùng nhánh); trong repo này ghi lại các số tổng hợp dưới đây, và chỉ dùng được cho
   `--summary`, không cho so sánh ghép cặp.
 
+## 7. Sinh mọi bảng của bài báo và đối chiếu số
+
+Không gọi LLM, không build. Cần venv ở mục 0 và gói dữ liệu SWE-Refactor (`SWEREF_PAPER`).
+
+```bash
+$PY -I restep_work/make_tables.py            # ghi restep_work/reports/TABLES.md, in các ô lệch với bài
+$PY -I restep_work/make_tables.py --strict   # mã thoát 1 nếu bài còn số không khớp dữ liệu
+```
+
+Bảng nào thiếu lượt chạy từng bài (extract_v5, fair_noRM_*, fmt_*, pilot_extended, kb7_*) được ghi "THIẾU DỮ LIỆU";
+khôi phục theo `final/DATA_AVAILABILITY.md` rồi chạy lại.
+
 ## Tiêu chí dừng (mục 9, 24/11/2026)
 
 `run` dừng nhận việc mới, dừng các việc đang chạy ở lời gọi LLM kế tiếp, và thoát với mã 3 khi gặp một trong các điều kiện:
