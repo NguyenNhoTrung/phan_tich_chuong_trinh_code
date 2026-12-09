@@ -32,7 +32,7 @@ Quy ước: mỗi người tự commit phần mình (để thầy thấy đóng 
 - [ ] CI theo cụm dự án cạnh McNemar cho các so sánh chính
 - [ ] "Nhân quả" thay bằng "hiệu can thiệp"; Δexec = C − Acand
 - [x] Ít nhất 2 model (mục 9.12, KB11)
-- [ ] Đọc tay có κ cho lời giải "thành công nhưng khác developer"
+- [x] Đọc tay có κ cho lời giải "thành công nhưng khác developer" (κ = 0,87, mục 9.3)
 - [ ] Đủ dữ liệu các lượt chạy được dẫn; xóa đường dẫn tuyệt đối trong log
 - [ ] Quy trình tìm tài liệu, bảng từ khóa, sơ đồ lọc; bổ sung công trình 2026
 - [ ] Đã liên hệ tác giả SWE-Refactor

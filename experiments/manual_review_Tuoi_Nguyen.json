@@ -141,15 +141,19 @@
     },
     "hibernate-search::7340d5e3553f69f655aa71a003f99f5d05abbeec_69_74__60_65_76_80": {
       "stratum": "inline_mis",
-      "label": "KHÔNG_HỢP_LÝ",
-      "error_class": "rm_miss_or_mismatch",
-      "note": ""
+      "label": "HỢP_LÝ",
+      "error_class": "none",
+      "note": "Đổi sau đối chiếu với người chấm 2 (09/12/2026): LLM inline ở mọi chỗ gọi, qua build/test/RM; chỉ khác tập chỗ gọi của developer.",
+      "label_independent": "KHÔNG_HỢP_LÝ",
+      "error_class_independent": "rm_miss_or_mismatch"
     },
     "commons-io::a43d2fa2f74211881eaeb4188dfe330f905c8342_49_51__44_46_45_47": {
       "stratum": "inline_mis",
-      "label": "KHÔNG_HỢP_LÝ",
-      "error_class": "rm_miss_or_mismatch",
-      "note": ""
+      "label": "HỢP_LÝ",
+      "error_class": "none",
+      "note": "Đổi sau đối chiếu với người chấm 2 (09/12/2026): LLM inline ở mọi chỗ gọi, qua build/test/RM; chỉ khác tập chỗ gọi của developer.",
+      "label_independent": "KHÔNG_HỢP_LÝ",
+      "error_class_independent": "rm_miss_or_mismatch"
     },
     "hibernate-search::314cff098d6147b783fa091ce3ebcc54a87522aa_92_94__90_92": {
       "stratum": "C_win",

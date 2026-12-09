@@ -10,6 +10,7 @@ sinh từ `restep_work/runs/<tên lượt>/results.jsonl` bằng:
 - `restep_work/summarize.py` — mọi bảng tỷ lệ thành công và so sánh ghép cặp (McNemar/Holm/Wilson).
 - `restep_work/cluster_bootstrap.py` — khoảng tin cậy theo cụm dự án (mục 8.3, 9.8, 11.4).
 - `restep_work/kb7_table.py` — bảng đa model (mục 9.12), đọc `restep_work/runs/kb7_*`.
+- `experiments/manual_review_tool.py score` — κ và Bảng 5b của đọc tay (mục 9.3), đọc `experiments/manual_review_Tuoi_Nguyen.json` và `experiments/manual_review_Nguyen.json`, ghi `final/MANUAL_REVIEW_SCORE.md`.
 
 Đường dẫn tuyệt đối của máy chạy đã được thay bằng đường dẫn tương đối trong mọi tệp văn bản
 đã commit (không còn chuỗi `/mnt/...`), nên artifact không lộ thông tin máy.

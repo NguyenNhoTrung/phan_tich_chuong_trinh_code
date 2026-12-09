@@ -12,7 +12,7 @@ Cập nhật: phiên làm việc 08/12/2026. Ký hiệu: ✅ xong · ◻ cần n
 | 4 | CI theo cụm dự án (GLMM/bootstrap) cạnh McNemar | ✅ **Đã làm và kiểm chứng.** `cluster_bootstrap.py` → `reports/CLUSTER_BOOTSTRAP.md`; đưa vào paper §8.3, §9.8 (Bảng 11b), §11.4, §12 |
 | 5 | "Nhân quả" → "hiệu can thiệp"; Δexec = C − Acand | ✅ Tiêu đề đã bỏ "nhân quả"; `final/` dùng Δexec = C − Acand (+23,3); `tieuluan.html` đã softening thuật ngữ |
 | 6 | ≥ 2 model, có lặp lại | ◻/⚠ KB11 (3 model) là **kết quả thật ngoài repo**; nhóm khôi phục `runs/kb7_*` (xem DATA_AVAILABILITY) |
-| 7 | Đọc tay có κ cho lời giải "thành công nhưng khác developer" | ◻ `MANUAL_REVIEW.md` có mẫu + giao thức 2 người; **cần người chấm** (Claude không thay người chấm) |
+| 7 | Đọc tay có κ cho lời giải "thành công nhưng khác developer" | ✅ Tươi + Nguyên chấm độc lập 47 ca: đồng thuận 43/47 (91,5%), **κ = 0,87** (CI 0,72–0,97); `MANUAL_REVIEW_SCORE.md`; đưa vào paper §9.3 (Bảng 5b), §11.3, §12, tóm tắt, kết luận; `tieuluan.html` §5.5.3; `Paper/en/main.tex`. ◻ phân xử 2 ca bất đồng; ◻ đọc nốt 4/14 ca disagree_ok (`manual_review.py` đã sửa để thẻ in cả lớp engine nộp) |
 | 8 | Đủ dữ liệu các lượt chạy; DOI Zenodo; xóa đường dẫn tuyệt đối | ✅ **Đường dẫn tuyệt đối đã xóa** (20 tệp); ◻ khôi phục lượt ngoài repo + tạo DOI |
 | 9 | Quy trình tìm tài liệu, bảng từ khóa, sơ đồ lọc; bổ sung 2026 | ✅ `Reference/README.md` (từ khóa, chuỗi truy vấn, PRISMA); ◻ nhóm điền số N1–N5 thật và **xác minh** các bài 2026 trước khi trích |
 | 10 | Liên hệ tác giả SWE-Refactor; giọng xây dựng | ◻ Việc ngoài (nhóm gửi email cho tác giả) |
@@ -53,6 +53,6 @@ Cập nhật: phiên làm việc 08/12/2026. Ký hiệu: ✅ xong · ◻ cần n
 
 - Điền **MSHV** của 7 thành viên và **họ tên giảng viên** (bìa + `Paper/en/main.tex`).
 - Khôi phục các thư mục `runs/` còn ngoài repo (KB11, fair_noRM, fmt, extract_v5, pilot_extended) → `DATA_AVAILABILITY.md`.
-- Hoàn thành **đọc tay** (2 người, κ) theo `MANUAL_REVIEW.md`.
+- Phân xử 2 ca bất đồng của **đọc tay** (xem `MANUAL_REVIEW_SCORE.md`, mục 5).
 - Tạo **DOI Zenodo**; **liên hệ tác giả** SWE-Refactor.
 - Tạo repo/chia sẻ cho giảng viên và **gửi email** (nhóm trưởng), **push** mã lên GitHub.
