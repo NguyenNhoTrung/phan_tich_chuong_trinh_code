@@ -34,7 +34,7 @@ Không con số kết quả nào lấy từ kết quả chạy của paper SWE-R
 
 **Phải cập nhật trước khi trình bày (đang dùng số ngày 18/11, chưa chép vào đây):** slide `ReStep_PhuongPhapLuan.pptx` / `ReStep_PhuongPhapLuan_slides.html`, kịch bản `ReStep_KichBan_TrinhBay.md`, `ReStep_Script_10phut.html`, `ReStep_Script_15phut.html`, `ReStep_ChenhLech_va_CauHoi.html`. Các số cần sửa: 47,3% → 49,2%; AS 10–16% → 20–39%; thêm phần guava (mục 9.8) và tập 271 bài (mục 9.9).
 
-**Không dùng cho báo cáo:** `PAPER_ReStep_v4_draft.md` và `PAPER_ReStep_final.md` ở thư mục cha (bản 18/11, đã được thay bằng bản trong đây), `restep_work/reports/SUMMARY.md` (bản 24/11, chưa có v5), `reports/PAPER_backup_*.md`.
+**Không dùng cho báo cáo:** `PAPER_ReStep_v4_draft.md` và `PAPER_ReStep_final.md` ở thư mục cha (bản 18/11, đã được thay bằng bản trong đây; đã xóa khỏi repo, xem lại bằng `git show 4dcea3b:<tên file>`), `restep_work/reports/SUMMARY.md` (bản 24/11, chưa có v5), `reports/PAPER_backup_*.md`.
 
 ## Thay đổi chính so với bản 18/11
 

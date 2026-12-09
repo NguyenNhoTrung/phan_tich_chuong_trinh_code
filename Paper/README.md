@@ -19,17 +19,18 @@ trạng "hai phiên bản mâu thuẫn" mà giảng viên đã nêu.
 **Tiêu đề bản cuối:** *Quyết định hay thực thi? Thí nghiệm hoán đổi có đối chứng và kiểm toán
 oracle cho refactoring bằng LLM trên SWE-Refactor.*
 
-## Các tệp đã bị thay thế (chỉ giữ làm lịch sử — KHÔNG nộp)
+## Các tệp đã bị thay thế (đã xóa khỏi repo — KHÔNG nộp)
 
-- `../PAPER_ReStep_final.md` (bản gốc ở thư mục ngoài), `../PAPER_ReStep_v4_draft.md`,
-  `../TieuLuan_ReStep_IT5440.pdf` (bản 16/11) và các slide cũ: **lỗi thời** so với bản cuối
-  25/11. Số liệu khác nhau (AS, xếp hạng AS của ReStep, BoN, tỷ lệ P1) — chỉ dùng bản `final/`.
+- `PAPER_ReStep_final.md` (bản gốc ở thư mục gốc), `PAPER_ReStep_v4_draft.md` và
+  `TieuLuan_ReStep_IT5440.pdf` (bản 16/11) **đã bị xóa** khỏi thư mục gốc vì lỗi thời so với bản cuối 25/11
+  (khác số AS, xếp hạng AS của ReStep, BoN, tỷ lệ P1). Muốn xem lại: `git show 4dcea3b:<tên file>`.
+  Chỉ dùng bản trong `final/`. Các slide tiến độ cũ trong `Presentation/` cũng dùng số cũ.
 - Bản tiểu luận PDF chính thức sẽ được **dựng lại** từ `../tieuluan_src/tieuluan.html` (WeasyPrint)
   sau khi cập nhật số 25/11 và điền trang bìa; xem phần dưới.
 
 ## Việc còn phải làm trước khi nộp (tóm tắt; chi tiết trong báo cáo của Claude)
 
 - [ ] Điền **trang bìa**: tên nhóm (KHMT01), 7 thành viên + **MSHV**, **họ tên giảng viên**, học phần IT5440 kỳ 2026.1.
-- [ ] Dựng lại `TieuLuan_ReStep_IT5440.pdf` từ `tieuluan.html` đã cập nhật (WeasyPrint) — máy nhóm có môi trường này.
+- [ ] Dựng `Paper/TieuLuan_ReStep_IT5440_v2.pdf` từ `tieuluan.html` đã cập nhật (WeasyPrint) — máy nhóm có môi trường này.
 - [ ] Biên dịch `en/main.tex` thành `en/main.pdf` (xelatex/latexmk).
 - [ ] Khôi phục các lượt chạy ngoài repo (xem `DATA_AVAILABILITY.md`) rồi tạo DOI Zenodo.
