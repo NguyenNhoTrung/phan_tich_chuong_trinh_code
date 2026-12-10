@@ -27,6 +27,14 @@ sinh từ `restep_work/runs/<tên lượt>/results.jsonl` bằng:
 | `p4b` | 8.935 | Chấm lại đầu ra đã công bố ở hai cổng (P4b, báo cáo rời) |
 | `equiv_seq` / `equiv_par` | 40 / 41 | Cổng 0: tuần tự = song song |
 | `cio6`, `linux_cio12_DZ_build`, `or_cio12`, `or_1sample`, `mock_cio` | nhỏ | Kiểm tra hạ tầng / smoke |
+| `extract_v5` | 2.649 | Phụ lục C (engine Extract) — khôi phục 10/12 từ `origin/final-v5` |
+| `fair_noRM_original` / `fair_noRM_extended` | 865 / 867 | 9.10 (bỏ RefactoringMiner khỏi vòng) — khôi phục 10/12 |
+| `fmt_original` / `fmt_extended` | 754 / 662 | 9.10 (formatter trước build) — khôi phục 10/12 |
+| `pilot_extended` | 2.057 (rep 0, 1, 2) | 9.7 (phương sai, giao ước mở rộng) — khôi phục 10/12 |
+
+Kiểm tra 10/12: chạy lại `summarize.py` trên các lượt trên cho ra đúng từng dòng bảng của
+`final/SUMMARY.md`. Chỉ dòng "Chi phí" khác (0 lời gọi), vì dòng này đọc `restep_work/llm_cache/`,
+thư mục không nằm trong repo; số $26,85 / 12.607 lời gọi lấy từ máy chạy.
 
 Ngoài `runs/`: `restep_work/p1_full3/results.jsonl` (P1 — lời giải developer qua cổng, đủ
 1.099 bài × 3 lần build, mục 4.3) và `restep_work/prewarm.jsonl` (build trước).
@@ -50,10 +58,6 @@ khi nộp Zenodo**; khi có mặt, `summarize.py` và `kb7_table.py` tự sinh l
 | `runs/kb7_qwen7b_move`, `kb7_qwen7b_full` | 9.12 (Bảng 13) | `kb7_results.json`, `run_kb7_models.sh` |
 | `runs/kb7_gpt4o_move`, `kb7_gpt4o_full` | 9.12 | như trên |
 | `runs/kb7_o3mini_move`, `kb7_o3mini_full` | 9.12 | như trên |
-| `runs/extract_v5` | Phụ lục C (engine Extract) | `v5_extract.log` |
-| `runs/fair_noRM_original`, `fair_noRM_extended` | 9.10 (bỏ RefactoringMiner khỏi vòng) | `v5_fair_original.log`, `v5_fair_extended.log` |
-| `runs/fmt_original`, `fmt_extended` | 9.10 (formatter trước build) | `v5_fmt_original.log`, `v5_fmt_extended.log` |
-| `runs/pilot_extended` | 9.7 (phương sai, giao ước mở rộng) | `pilot_extended.log` |
 
 Hiện tại `restep_work/kb7_results.json` chỉ lưu **số tổng hợp** (mức thấp–cao qua các lần
 chạy) cho KB11; vì vậy mục 9.12 chỉ dùng để trả lời "lợi ích engine có đổi khi đổi model
