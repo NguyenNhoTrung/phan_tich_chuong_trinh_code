@@ -14,7 +14,7 @@ Cập nhật: phiên làm việc 08/12/2026. Ký hiệu: ✅ xong · ◻ cần n
 | 6 | ≥ 2 model, có lặp lại | ◻ **Chưa đạt.** KB11 (3 model) **chưa chạy**: chỉ có mã và bảng dự phóng; tiểu luận và bài báo đã ghi rõ (14/12). Muốn đạt: chạy `run_kb7_models.sh` |
 | 7 | Đọc tay có κ cho lời giải "thành công nhưng khác developer" | ✅ Tươi + Nguyên chấm độc lập 47 ca: đồng thuận 43/47 (91,5%), **κ = 0,87** (CI 0,72–0,97); `MANUAL_REVIEW_SCORE.md`; đưa vào paper §9.3 (Bảng 5b), §11.3, §12, tóm tắt, kết luận; `tieuluan.html` §5.5.3; `Paper/en/main.tex`. ◻ phân xử 2 ca bất đồng; ◻ đọc nốt 4/14 ca disagree_ok (`manual_review.py` đã sửa để thẻ in cả lớp engine nộp) |
 | 8 | Đủ dữ liệu các lượt chạy; DOI Zenodo; xóa đường dẫn tuyệt đối | ✅ **Đường dẫn tuyệt đối đã xóa** (20 tệp); ✅ lượt độ vững đã khôi phục; ◻ tạo DOI (KB11 chưa chạy, không có dữ liệu) |
-| 9 | Quy trình tìm tài liệu, bảng từ khóa, sơ đồ lọc; bổ sung 2026 | ✅ `Reference/README.md` (từ khóa, chuỗi truy vấn, PRISMA); ◻ nhóm điền số N1–N5 thật và **xác minh** các bài 2026 trước khi trích |
+| 9 | Quy trình tìm tài liệu, bảng từ khóa, sơ đồ lọc; bổ sung 2026 | ✅ `Reference/README.md` (từ khóa, chuỗi truy vấn, PRISMA); ✅ 7 công trình 2026 thầy gợi ý đã xác minh trên arXiv và trích dẫn (bài báo [55]–[61], tiểu luận [60]–[66]), bổ sung đủ tác giả cho các mục thiếu (14/12, Dũng); ◻ số N1–N5 thật: chưa có nhật ký tìm kiếm |
 | 10 | Liên hệ tác giả SWE-Refactor; giọng xây dựng | ◻ Việc ngoài (nhóm gửi email cho tác giả) |
 | + | Khai báo công cụ AI; giảng viên đồng ý đứng tên | ✅ có khai báo AI trong lời cam kết; ◻ xác nhận giảng viên |
 

@@ -55,9 +55,14 @@ oracle validity:} most work measures \emph{false positives} (wrong solutions
 accepted)~\cite{ref14,ref15,ref16,ref17,ref19,ref20,ref21}; SWE-bench Verified's
 ``tests filter out valid solutions'' criterion~\cite{ref18} and CodeTaste's admission that
 one human choice does not cover all valid decisions~\cite{ref11} are closest to our
-false-negative and representability measures. \emph{LLM refactoring:} from simple
+false-negative and representability measures. Refactoring-specific scrutiny is recent: SWE-Bench ProMax
+hand-reviews tests to remove overly narrow and overly broad ones~\cite{ref55}, FrontierRefactor
+checks functional equivalence with held-out tests and differential probes~\cite{ref56},
+foundation models have been tested as oracles for refactoring-engine bugs~\cite{ref57}, and
+BetterBench and the ABC checklist audit benchmark practice in general~\cite{ref58,ref59}. \emph{LLM refactoring:} from simple
 prompting~\cite{ref36,ref37} and tool-guided prompting~\cite{ref35} to multi-agent repair
-loops~\cite{ref34}; MANTRA is our closest setup (same model, Java, six types, same
+loops~\cite{ref34}, test-guided agentic repair~\cite{ref60} and static-analysis-guided
+multi-agent refactoring~\cite{ref61}; MANTRA is our closest setup (same model, Java, six types, same
 gate)~\cite{ref2}, reaching 582/703 but mostly via the review/repair loop. \emph{LLM
 decides, tool executes:} EM-Assist~\cite{ref4}, MM-assist~\cite{ref6} and
 CoRenameAgent~\cite{ref7} --- MM-assist is the direct precedent for our
