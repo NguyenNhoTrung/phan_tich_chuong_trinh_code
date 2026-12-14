@@ -5,8 +5,9 @@ của tiểu luận ReStep. Mục tiêu là đáp ứng Tiêu chí 1 của giả
 truy vấn, cơ sở dữ liệu, ngày tìm, tiêu chí chọn/loại* để người đọc biết 61 tài liệu được
 chọn ra sao.
 
-> **TLTK dạng PDF.** Theo thông báo, các file PDF đã lấy về nên đặt tại đây (`Reference/pdf/…`).
-> Repo không chứa PDF bản quyền; mỗi mục trong danh mục đều có DOI/arXiv để tải lại từ nguồn.
+> **TLTK dạng PDF.** Theo thông báo, các file PDF đã lấy về đặt tại [`pdf/`](pdf/): 32 tài liệu có
+> giấy phép CC BY hoặc CC BY-SA trên arXiv (danh sách và giấy phép từng bài ở `pdf/README.md`).
+> Repo không chứa PDF bản quyền; mỗi mục còn lại đều có DOI/arXiv để tải lại từ nguồn.
 
 ## 1. Danh mục chính thức
 
@@ -50,20 +51,23 @@ refactoring bằng LLM. *Ngày tìm chính: nhóm điền từ nhật ký tìm k
 ## 4. Sơ đồ lọc (kiểu PRISMA)
 
 ```
-Tìm được (tất cả CSDL + snowballing)        N1 = [nhóm điền]
-  → loại trùng                              N2 = [nhóm điền]
-  → sàng theo tiêu đề                        N3 = [nhóm điền]
-  → sàng theo tóm tắt                        N4 = [nhóm điền]
-  → đọc toàn văn                             N5 = [nhóm điền]
+Tìm được (tất cả CSDL + snowballing)        N1 = không ghi nhận
+  → loại trùng                              N2 = không ghi nhận
+  → sàng theo tiêu đề                        N3 = không ghi nhận
+  → sàng theo tóm tắt                        N4 = không ghi nhận
+  → đọc toàn văn                             N5 = không ghi nhận
   → giữ lại và trích dẫn                     N6 = 61 (54 + 7 bổ sung ở mục 7)
 ```
 
 Tìm xuôi/ngược trích dẫn (snowballing) xuất phát từ: SWE-Refactor [1], MANTRA [2],
 MM-assist [6], CodeTaste [11], PatchDiff/SWE-ABS [14, 15].
 
-> Các ô `N1…N5` phải điền bằng **số thật** từ nhật ký tìm kiếm của nhóm (xuất từ ACM/IEEE/Scopus).
-> Không điền số ước lượng. `N6 = 61` là danh mục cuối đã trích dẫn. Nếu không còn nhật ký
-> tìm kiếm thì giữ nguyên ô trống và ghi rõ là không có, như tiểu luận đã ghi ở mục 2.1.
+> **Vì sao N1–N5 để "không ghi nhận".** Việc tìm tài liệu là tìm có chủ đích (vài chục truy
+> vấn và snowballing), không phải tổng quan hệ thống, và nhóm không lưu số bản ghi ở từng bước
+> sàng lọc. Nhóm không điền số ước lượng hay số dựng lại sau. Đây là một giới hạn của phần tổng
+> quan, đã nêu ở tiểu luận mục 2.1, bài báo mục 3 và phụ lục quy trình tìm kiếm của bản tiếng Anh;
+> nó không ảnh hưởng đến các thực nghiệm. `N6 = 61` là danh mục cuối đã trích dẫn.
+> Riêng 7 công trình ở mục 7 có nguồn gốc rõ: do giảng viên gợi ý, nhóm xác minh từng bài.
 
 ## 5. Tiêu chí chọn / loại
 
