@@ -296,13 +296,12 @@ $\pval{<}1e{-}20$). At a 1-try budget ReStep also beats the heuristic on officia
 ($+42/{-}12$, \pval{0.0001}); the tie at budget 3 comes from the heuristic getting extra
 candidate tries.
 
-\subsection{Generalization across models (KB11)}
-We ran A, Acand and C with three further models. Per-run ranges (official, original
-contract): on Move, C $-$ Acand stays positive for all models, shrinking from $+100$ items
-(gpt-4o-mini) to $+40$--$78$ for stronger models; weaker Qwen2.5-Coder-7B keeps C high
-because the engine path only ranks. This answers ``does the engine benefit survive a model
-change?'' (yes, direction-wise); it is not a paired comparison. Per-instance data for these
-runs is being restored to the artifact (see \texttt{DATA\_AVAILABILITY.md}).
+\subsection{Other models (KB11): planned, not run}
+We prepared runs of A, Acand and C with three further models (Qwen2.5-Coder-7B-Instruct,
+GPT-4o, o3-mini); the code is in the artifact and tested with a mock backend, but
+\emph{these runs have not been executed}. We therefore report no results for other models:
+whether the engine benefit holds for weaker, stronger and reasoning models is open, and every
+conclusion in this paper rests on gpt-4o-mini.
 
 \section{Discussion}
 The official metric measures contract-fit and compilation more than correctness. We
@@ -314,8 +313,8 @@ design is a reusable, controlled failure-attribution tool for code-transformatio
 \section{Threats to Validity}
 \emph{Internal:} 3/40 sequential-vs-parallel pairs differed (environment). Arm C reuses A's
 cached answer on 618/668 non-Move items, so off-Move C$-$A is noise. \emph{External:} one
-primary model, one full run (variance estimated on pilot $200\times3$; KB11 adds three
-models). \emph{Construct:} AS uses a Jaccard threshold; the manual review ($\kappa = 0.87$, 47 cases) covers
+primary model, one full run (variance estimated on pilot $200\times3$; KB11, which would
+add three models, has not been run). \emph{Construct:} AS uses a Jaccard threshold; the manual review ($\kappa = 0.87$, 47 cases) covers
 only 10/14 ReStep successes that differ from the developer, has 2 unadjudicated disagreements, uses coders
 from the team who saw arm names, and shows the LLM's choice rather than the engine's final
 target on review cards, so its 2--3/10 \textsc{reasonable} rate is an upper bound. \emph{Statistical conclusion:}
@@ -335,9 +334,10 @@ allows the correct answer to be expressed.
 
 \section*{Data Availability}
 Code, per-instance records and the pre-registration are released
-(\texttt{restep\_pilot/}, \texttt{restep\_work/runs/}, \texttt{PREREGISTRATION.md}). Some
-runs (multi-model KB11; robustness variants) are being restored to the artifact before a
-Zenodo DOI is minted; see \texttt{final/DATA\_AVAILABILITY.md}. AI tools assisted the
+(\texttt{restep\_pilot/}, \texttt{restep\_work/runs/}, \texttt{PREREGISTRATION.md}). The
+robustness-variant runs are included; the multi-model runs (KB11) were not executed, so no
+data exists for them. A Zenodo DOI will be minted before publication; see
+\texttt{final/DATA\_AVAILABILITY.md}. AI tools assisted the
 research and writing, as permitted by the course.
 
 {\small

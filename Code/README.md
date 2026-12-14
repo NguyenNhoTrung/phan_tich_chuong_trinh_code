@@ -26,7 +26,7 @@ nhanh, không nhân bản mã (tránh hai phiên bản lệch nhau). Cách chạ
 - `runs/<tên lượt>/results.jsonl` — bản ghi từng-instance (xem [`../final/DATA_AVAILABILITY.md`](../final/DATA_AVAILABILITY.md)).
 - `summarize.py` — sinh mọi bảng tỷ lệ/so sánh (→ `../final/SUMMARY.md`).
 - `cluster_bootstrap.py` — khoảng tin cậy theo cụm dự án (mục 9.8/11.4). **Chỉ dùng thư viện chuẩn.**
-- `kb7_table.py`, `run_kb7_models.sh`, `kb7_results.json` — thí nghiệm đa model (mục 9.12).
+- `kb7_table.py`, `run_kb7_models.sh`, `kb7_projection.json` — thí nghiệm đa model (mục 9.12): mã sẵn sàng, **chưa chạy**; file JSON chỉ là dự phóng.
 - `budget_ablation.py` — ngân sách vòng lặp k = 1, 2, 3 (mục 9.11).
 - `replay_stops.py` — phát lại tiêu chí dừng trên log đã lưu.
 - `run_*.sh` — kịch bản chạy từng cổng; `setup_linux.sh` — cài JDK/Maven + clone 18 repo.

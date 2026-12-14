@@ -56,7 +56,7 @@ Mọi số trong bài lấy từ `final/PAPER_ReStep_final.md` (bản 25/11, c�
 | guava, khoảng tin cậy theo cụm dự án, tập kiểm chứng được | Có | Có |
 | Độ vững (bỏ RefactoringMiner khỏi vòng, formatter) | Có | Có, thêm phần chấm lại lỗi hạ tầng |
 | Ngân sách vòng lặp k = 1, 2, 3 | Rút gọn | Đầy đủ |
-| KB11: 3 model khác (số tổng hợp) | Một đoạn, không bảng | Có bảng |
+| KB11: 3 model khác (chưa chạy) | Một đoạn: chưa chạy, không có số | Một đoạn: chưa chạy, không có số |
 | Thảo luận, khuyến nghị cho benchmark | Có | Có, thêm đối chiếu với công trình liên quan |
 | Đe dọa tính hợp lệ, kết luận | Có | Có |
 | Phạm vi và hướng phát triển | Không | Có |
@@ -67,7 +67,7 @@ Mọi số trong bài lấy từ `final/PAPER_ReStep_final.md` (bản 25/11, c�
 
 > **Cập nhật 09/12/2026 (bản hoàn thiện):** các ô trong `shared/` và `arxiv/main.tex` đã được thay
 > bằng văn bản nêu rõ giới hạn (không thêm số mới): P4b chỉ có mẫu 300 bài, nhánh LLM với engine
-> Extract chưa đủ tập, BoN theo k và k > 3 chưa chạy, KB11 chỉ có số tổng hợp, không có số PRISMA
+> Extract chưa đủ tập, BoN theo k và k > 3 chưa chạy, KB11 chưa chạy, không có số PRISMA
 > từng bước. Bản arXiv có link GitHub, tác giả liên hệ và khai báo dùng AI. Còn lại: link ẩn danh
 > (ICSME), CRediT và tài trợ (JSS). Máy không có TeX Live thì `dong_bo.sh` dùng Tectonic
 > (`TECTONIC=/đường/dẫn/tectonic ./dong_bo.sh`). Bảng dưới là danh sách gốc, giữ để biết việc cần
@@ -82,9 +82,9 @@ Mỗi chỗ dưới đây đã có ô [SẼ VIẾT SAU] đúng vị trí trong b
 | Mục 4.5, cạnh số công bố 438 | P4b (chấm lại đầu ra đã công bố dưới cổng của nhóm) mới chạy trên mẫu 300/1.099 bài | Chạy P4b đủ tập ở hai cổng strict và lenient, thêm bảng đối chiếu |
 | Mục 9.1, sau bảng Extract | Lượt `extract_v5` của nhánh C và Acand chỉ có 112/441 bài (OpenRouter lỗi HTTP 400 ở 328 lời gọi) | Chạy lại 328 bài (ước tính dưới $1), viết so sánh C − Acand cho Extract |
 | Mục 9 (ngân sách vòng lặp) | Log BoN của lượt Full chưa có trong bản sao dữ liệu | Chạy `budget_ablation.py` cho BoN; nếu kịp thì chạy CFL, BoN với k = 5 và 10 trên tập 271 bài |
-| Mục 9 (model khác) | Repo chỉ có số tổng hợp `kb7_results.json`; thư mục `runs/kb7_*` còn ở máy chạy | Khôi phục `runs/kb7_*`, chạy `kb7_table.py` và `summarize.py`, viết so sánh ghép cặp theo từng model |
+| Mục 9 (model khác) | KB11 chưa chạy; `kb7_projection.json` chỉ là dự phóng, không dùng trong bài | Chạy `run_kb7_models.sh`, rồi viết bảng đo được và so sánh ghép cặp theo từng model |
 | Phụ lục A (chỉ JSS, arXiv) | Số PRISMA N1 đến N5 và ngày tìm chưa có | Xuất số thật từ nhật ký tìm kiếm ACM, IEEE, Scopus. Không điền số ước lượng |
-| Phụ lục B (chỉ JSS, arXiv) | Các lượt `kb7_*`, `extract_v5`, `fair_noRM_*`, `fmt_*`, `pilot_extended` còn ở ngoài repo | Khôi phục vào `restep_work/runs/`, chạy lại 4 script, xác nhận số khớp |
+| Phụ lục B (chỉ JSS, arXiv) | Các lượt độ vững đã khôi phục (14/12); KB11 chưa chạy nên không có `kb7_*` | Chạy lại 4 script, xác nhận số khớp |
 
 ### Cần nhóm quyết định hoặc điền thông tin
 
