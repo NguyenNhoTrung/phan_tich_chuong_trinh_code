@@ -14,7 +14,8 @@ trạng "hai phiên bản mâu thuẫn" mà giảng viên đã nêu.
 | Tóm tắt kết quả (mọi bảng từ dữ liệu) | [`../final/SUMMARY.md`](../final/SUMMARY.md) | Sinh bằng `summarize.py` |
 | Đăng ký trước | [`../final/PREREGISTRATION.md`](../final/PREREGISTRATION.md) | Chốt 15/11, có sha256 |
 | Đối chiếu phương pháp ↔ mã | [`../final/DAC_TA_THEO_CODE.md`](../final/DAC_TA_THEO_CODE.md) | |
-| Đọc tay (mẫu + giao thức κ) | [`../final/MANUAL_REVIEW.md`](../final/MANUAL_REVIEW.md) | Đã chấm 2 người |
+| Đọc tay (mẫu + giao thức κ) | [`../final/MANUAL_REVIEW.md`](../final/MANUAL_REVIEW.md) | Đã chấm 2 người; 2 ca bất đồng đã phân xử (14/12) |
+| Đọc tay bổ sung 4 ca disagree_ok | [`../final/MANUAL_REVIEW_DISAGREE_OK_BO_SUNG.md`](../final/MANUAL_REVIEW_DISAGREE_OK_BO_SUNG.md) | Đã đọc đủ 14/14; 2 ca javaparser chỉ người 1 chấm |
 | Kết quả đọc tay (κ = 0,87) | [`../final/MANUAL_REVIEW_SCORE.md`](../final/MANUAL_REVIEW_SCORE.md) | Sinh bằng `experiments/manual_review_tool.py score` |
 | Tính sẵn có của dữ liệu | [`../final/DATA_AVAILABILITY.md`](../final/DATA_AVAILABILITY.md) | |
 | Phân công báo cáo | [`PHAN_CONG_BAO_CAO.md`](PHAN_CONG_BAO_CAO.md) | |
@@ -35,6 +36,8 @@ oracle cho refactoring bằng LLM trên SWE-Refactor.*
 
 - [x] Bìa: giảng viên, nhóm KHMT01, 7 thành viên + MSHV (09/12).
 - [x] Dựng PDF báo cáo và PDF bài báo arXiv (09/12); bản arXiv không còn ô [SẼ VIẾT SAU].
+- [x] Phân xử 2 ca đọc tay bất đồng (14/12, theo nhãn Nguyên); đã sửa bài và dựng lại PDF arXiv/ICSME/JSS.
+- [ ] Dựng lại PDF tiểu luận sau khi sửa mục 5.5.3 (cần WeasyPrint: `tieuluan_src/build_pdf.sh`).
 - [ ] Cả nhóm đọc lại Phụ lục D (phân công, đóng góp) trong báo cáo và mục khai báo dùng AI của bài báo.
 - [x] Khôi phục các lượt độ vững (extract_v5, fair_noRM_*, fmt_*, pilot_extended), gộp 14/12.
 - [x] KB11 (3 model) **chưa từng chạy**: đã sửa tiểu luận 5.8.8, bài báo 9.12 và ba bản thảo tiếng Anh thành dự phóng / chưa chạy (14/12); `kb7_results.json` đổi lại thành `kb7_projection.json`.
