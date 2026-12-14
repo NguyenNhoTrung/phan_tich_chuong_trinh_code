@@ -1,6 +1,6 @@
 # Báo cáo Đọc tay (Manual Review & Inter-Rater Agreement)
 
-- **Người chấm 1:** Tuoi Nguyen (47 mục)
+- **Người chấm 1:** Tuoi Nguyen (49 mục)
 - **Người chấm 2:** Nguyen (51 mục)
 - **Số mục (tầng × ca) chấm chung:** 51
 - **Đồng thuận thô:** 47/51 (92.2%)
@@ -46,16 +46,18 @@
 
 | Người chấm | Tầng | Instance ID | Nhãn độc lập | Nhãn sau đối chiếu |
 |---|---|---|---|---|
+| Tuoi Nguyen | disagree_ok | `javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__644_653` | KHÔNG_RÕ | HỢP_LÝ |
+| Tuoi Nguyen | A_fail_move | `guava::ceee251339806a7c06274708c93ae15cd2c2f05c_862_874__705_717` | HỢP_LÝ | KHÔNG_RÕ |
 | Tuoi Nguyen | inline_mis | `commons-io::a43d2fa2f74211881eaeb4188dfe330f905c8342_49_51__44_46_45_47` | KHÔNG_HỢP_LÝ | HỢP_LÝ |
 | Tuoi Nguyen | inline_mis | `hibernate-search::7340d5e3553f69f655aa71a003f99f5d05abbeec_69_74__60_65_76_80` | KHÔNG_HỢP_LÝ | HỢP_LÝ |
 
-- Còn bất đồng: 2 mục: `disagree_ok::javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__644_653`, `A_fail_move::guava::ceee251339806a7c06274708c93ae15cd2c2f05c_862_874__705_717`
+- Còn bất đồng: 0 mục
 
 | Tầng | n | HỢP_LÝ (A1) | HỢP_LÝ (A2) | Cả hai HỢP_LÝ |
 |---|---|---|---|---|
-| disagree_ok | 10 | 2/10 | 3/10 | 2/10 |
+| disagree_ok | 10 | 3/10 | 3/10 | 3/10 |
 | C_win | 10 | 4/10 | 4/10 | 4/10 |
 | agree_fail | 10 | 7/10 | 7/10 | 7/10 |
 | C_loss | 9 | 7/9 | 7/9 | 7/9 |
-| A_fail_move | 10 | 1/10 | 0/10 | 0/10 |
+| A_fail_move | 10 | 0/10 | 0/10 | 0/10 |
 | inline_mis | 2 | 2/2 | 2/2 | 2/2 |
