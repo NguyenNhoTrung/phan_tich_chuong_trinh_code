@@ -1,0 +1,10 @@
+{
+ "calls": 0,
+ "cached": 6,
+ "prompt_tokens": 50101,
+ "completion_tokens": 2175,
+ "usd": 0.0088,
+ "usd_real": 0.0,
+ "seconds": 0.0,
+ "served_models": []
+}

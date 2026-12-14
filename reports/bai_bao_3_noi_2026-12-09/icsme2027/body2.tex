@@ -510,41 +510,15 @@ Two limits apply to this budget analysis. The per-attempt logs of the Best-of-N 
 full set are not in the archived data, so BoN could not be recomputed at $k = 1, 2$; and we did
 not run budgets above $k = 3$. Both are left to future work.
 
-\subsection{Other models}
+\subsection{Other models (planned, not run)}
 \label{sec:models}
 
-\ifLONG
-\begin{table}[t]
-\centering\small
-\caption{Solved items (official, original contract) by model. For the three added models, each
-cell is the low--high range over runs.}
-\label{tab:models}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Arm and set & 4o-mini & Qwen2.5-C-7B & GPT-4o & o3-mini \\
-\midrule
-A, 1{,}099 & 116 & 46--81 & 171--237 & 195--261 \\
-C, 1{,}099 & 276 & 186--243 & 321--375 & 341--397 \\
-A, Move (431) & 20 & 8--14 & 34--50 & 39--55 \\
-Acand, Move & 78 & 31--55 & 105--138 & 115--152 \\
-C, Move & 178 & 146--175 & 183--189 & 185--192 \\
-Z, Move & 197 & 197 & 197 & 197 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-\fi
-
-We ran A, Acand and C with Qwen2.5-Coder-7B-Instruct (a weaker open 7B model),
+We prepared runs of A, Acand and C with Qwen2.5-Coder-7B-Instruct (a weaker open 7B model),
 \texttt{gpt-4o-2024-08-06} (a larger model of the same family, same prompt and format) and
-o3-mini (a reasoning model at its default effort)\ifLONG\ (Table~\ref{tab:models})\fi. The engine still
-helps with every model: C is above Acand on Move in all four. Stronger models only narrow the
-gap: C$-$Acand on Move shrinks from $+100$ items with gpt-4o-mini to $+51$--$78$ with GPT-4o
-and $+40$--$70$ with o3-mini. A weaker model barely affects ReStep: with Qwen2.5-Coder-7B, C
-keeps 146--175 Move items while Acand falls to 31--55, because on the engine path the model
-only ranks. The output contract stays a bottleneck: simple prompting on Move with GPT-4o rises
-only from 4.7\% to 7.9--11.6\%. These are aggregate ranges, not paired tests.
+o3-mini (a reasoning model). The code is released and tested with a mock backend, but
+\emph{these runs have not been executed}, so we report no results for other models. Whether the
+engine benefit holds for weaker, stronger and reasoning models is left to future work; every
+conclusion in this paper rests on gpt-4o-mini.
 
 Per-instance records of these model runs are not part of the current artifact (only the
 aggregate ranges are), so we run no paired test (McNemar, cluster bootstrap) and report no AS
@@ -644,8 +618,8 @@ be wrong~\cite{ref45,ref46}; ours pass the same gate as every arm, but behavior 
 tests miss affect engine and LLM alike.
 
 \paragraph{External validity.}
-All tests use one model, chosen to match SWE-Refactor and MANTRA; three more models give the
-same direction in aggregate. Conclusions are about one Java benchmark with a skewed project
+All tests use one model, chosen to match SWE-Refactor and MANTRA; runs with three more models are
+prepared but have not been executed. Conclusions are about one Java benchmark with a skewed project
 distribution: Move results rest mainly on guava (255/431 Move items). The Move engine handles
 only static-delegate moves, the Extract engine covers 324/441 developer snippets, and Inline
 has no engine.

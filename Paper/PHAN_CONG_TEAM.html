@@ -207,12 +207,12 @@
 
     <div class="card">
       <h3><span class="who">Phạm Duy Khánh</span></h3>
-      <div class="role">Chủ trì Chương 5 § 9.12 (KB11 — 3 model) + <b>khôi phục dữ liệu</b></div>
+      <div class="role">Chủ trì Chương 5 § 9.12 (KB11 — 3 model: thiết kế, mã, dự phóng; <b>chưa chạy</b>)</div>
       <ul>
-        <li><span class="pri p1">P0</span> <b>Khôi phục dữ liệu per-instance</b> của 3 model KB11 từ máy thuê về repo: thư mục <code>runs/kb7_qwen7b_move</code>, <code>runs/kb7_qwen7b_full</code>, tương tự cho <code>kb7_gpt4o_*</code> và <code>kb7_o3mini_*</code>. Chi tiết ở <code>final/DATA_AVAILABILITY.md</code>. Khi có, chạy <code>python3 restep_work/kb7_table.py</code> và kiểm số khớp Bảng 13 trong bài.</li>
-        <li><span class="pri p2">P1</span> Khôi phục các lượt độ vững (nếu có): <code>runs/extract_v5</code>, <code>runs/fair_noRM_*</code>, <code>runs/fmt_*</code>, <code>runs/pilot_extended</code>. Chạy lại <code>summarize.py</code> xác nhận trùng <code>final/SUMMARY.md</code>.</li>
+        <li><span class="pri p1">P0</span> <b>KB11 chưa chạy, không có dữ liệu để khôi phục.</b> Ngày 14/12 đã sửa mục 9.12, tiểu luận 5.8.8 và ba bản thảo tiếng Anh về đúng trạng thái dự phóng; <code>kb7_results.json</code> đổi lại thành <code>kb7_projection.json</code>. Nếu nhóm muốn có số thật: chạy <code>bash restep_work/run_kb7_models.sh</code> rồi thay bảng dự phóng bằng đầu ra <code>kb7_table.py</code>.</li>
+        <li>✅ Đã khôi phục các lượt độ vững (14/12): <code>runs/extract_v5</code>, <code>runs/fair_noRM_*</code>, <code>runs/fmt_*</code>, <code>runs/pilot_extended</code>. Chạy lại <code>summarize.py</code> xác nhận trùng <code>final/SUMMARY.md</code>.</li>
         <li><span class="pri p2">P1</span> Tạo <b>DOI Zenodo</b> cho mã + dữ liệu (dùng chính account GitHub cá nhân, link vào Zenodo). Điền DOI vào Phụ lục B của bài báo.</li>
-        <li><span class="pri p2">P1</span> Lưu ý: tên file đã đổi <code>restep_work/kb7_projection.json</code> → <code>restep_work/kb7_results.json</code>. Rà slide tiến độ lần 3 nếu còn tham chiếu tên cũ.</li>
+        <li><span class="pri p2">P1</span> Slide tiến độ lần 3 (slide 27–28): ghi rõ các cột model mới là dự phóng, chưa chạy.</li>
       </ul>
       <div class="files">File liên quan: <code>final/DATA_AVAILABILITY.md</code> · <code>restep_work/kb7_table.py</code> · <code>restep_work/run_kb7_models.sh</code> · <code>final/PAPER_ReStep_final.md</code> § 9.12</div>
     </div>
@@ -263,7 +263,7 @@
     <li><span class="pri p1">P0</span> Mọi số sinh từ script: <b>chờ Đạt</b>.</li>
     <li>✅ CI theo cụm dự án cạnh McNemar — <b>đã xong trong phiên 08/12</b>.</li>
     <li>✅ "Nhân quả" → "hiệu can thiệp"; Δexec = C − Acand — <b>đã xong</b> trong bài báo bản cuối (Đạt rà lại trong <code>tieuluan.html</code>).</li>
-    <li><span class="pri p2">P1</span> ≥ 2 model (KB11): <b>đã có 3 model thật, chờ Khánh khôi phục dữ liệu per-instance</b>.</li>
+    <li><span class="pri p2">P1</span> ≥ 2 model (KB11): <b>chưa đạt — KB11 chưa chạy</b>, chỉ có mã và bảng dự phóng (đã ghi rõ trong bài, 14/12).</li>
     <li>✅ Đọc tay κ — <b>đã xong</b>: κ = 0,87, đồng thuận 43/47 (Mục 9.3, Bảng 5b); còn phân xử 2 ca bất đồng.</li>
     <li>✅ Xóa đường dẫn tuyệt đối — <b>đã xong</b>.</li>
     <li><span class="pri p1">P0</span> Quy trình tìm tài liệu + bổ sung công trình 2026: <b>chờ Dũng</b>.</li>

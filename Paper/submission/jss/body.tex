@@ -193,13 +193,12 @@ $\pval{<}1e{-}20$). At a 1-try budget ReStep also beats the heuristic on officia
 ($+42/{-}12$, \pval{0.0001}); the tie at budget 3 comes from the heuristic getting extra
 candidate tries.
 
-\subsection{Generalization across models (KB11)}
-We ran A, Acand and C with three further models. Per-run ranges (official, original
-contract): on Move, C $-$ Acand stays positive for all models, shrinking from $+100$ items
-(gpt-4o-mini) to $+40$--$78$ for stronger models; weaker Qwen2.5-Coder-7B keeps C high
-because the engine path only ranks. This answers ``does the engine benefit survive a model
-change?'' (yes, direction-wise); it is not a paired comparison. Per-instance data for these
-runs is being restored to the artifact (see \texttt{DATA\_AVAILABILITY.md}).
+\subsection{Other models (KB11): planned, not run}
+We prepared runs of A, Acand and C with three further models (Qwen2.5-Coder-7B-Instruct,
+GPT-4o, o3-mini); the code is in the artifact and tested with a mock backend, but
+\emph{these runs have not been executed}. We therefore report no results for other models:
+whether the engine benefit holds for weaker, stronger and reasoning models is open, and every
+conclusion in this paper rests on gpt-4o-mini.
 
 \section{Discussion}
 The official metric measures contract-fit and compilation more than correctness. We
@@ -211,8 +210,8 @@ design is a reusable, controlled failure-attribution tool for code-transformatio
 \section{Threats to Validity}
 \emph{Internal:} 3/40 sequential-vs-parallel pairs differed (environment). Arm C reuses A's
 cached answer on 618/668 non-Move items, so off-Move C$-$A is noise. \emph{External:} one
-primary model, one full run (variance estimated on pilot $200\times3$; KB11 adds three
-models). \emph{Construct:} AS uses a Jaccard threshold; the manual-review study (two coders,
+primary model, one full run (variance estimated on pilot $200\times3$; KB11, which would
+add three models, has not been run). \emph{Construct:} AS uses a Jaccard threshold; the manual-review study (two coders,
 Cohen's $\kappa$) is scaffolded but not yet scored. \emph{Statistical conclusion:}
 McNemar treats items as independent; cluster bootstrap shows the full-set C$-$BoN advantage,
 Acand$-$A on Move, and C$-$Z on Move do not survive clustering, while the oracle audit,
