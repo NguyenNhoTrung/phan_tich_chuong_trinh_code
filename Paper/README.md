@@ -7,8 +7,8 @@ trạng "hai phiên bản mâu thuẫn" mà giảng viên đã nêu.
 
 | Sản phẩm | Vị trí | Trạng thái |
 |---|---|---|
-| **PDF báo cáo tiểu luận (nộp chấm)** | [`TieuLuan_ReStep_KHMT01_IT5440.pdf`](TieuLuan_ReStep_KHMT01_IT5440.pdf) | **09/12/2026**, 66 trang; dựng từ `../tieuluan_src/tieuluan.html` bằng `../tieuluan_src/build_pdf.sh` |
-| **PDF bài báo (khuôn arXiv cs.SE, tiếng Anh)** | [`BaiBao_ReStep_arXiv.pdf`](BaiBao_ReStep_arXiv.pdf) | **09/12/2026**, 24 trang; nguồn TeX ở `../reports/bai_bao_3_noi_2026-12-09/arxiv/` (dựng bằng `dong_bo.sh arxiv`) |
+| **PDF báo cáo tiểu luận (nộp chấm)** | [`TieuLuan_ReStep_KHMT01_IT5440.pdf`](TieuLuan_ReStep_KHMT01_IT5440.pdf) | **09/12/2026**, 66 trang; dựng từ `../tieuluan_src/tieuluan.html` bằng `../tieuluan_src/build_pdf.sh`. ⚠ **Lỗi thời từ 14/12:** mục 5.8.8 trong PDF còn trình bày KB11 như kết quả đã chạy; nguồn HTML đã sửa thành dự phóng, phải dựng lại PDF |
+| **PDF bài báo (khuôn arXiv cs.SE, tiếng Anh)** | [`BaiBao_ReStep_arXiv.pdf`](BaiBao_ReStep_arXiv.pdf) | **09/12/2026**, 24 trang; nguồn TeX ở `../reports/bai_bao_3_noi_2026-12-09/arxiv/` (dựng bằng `dong_bo.sh arxiv`). ⚠ **Lỗi thời từ 14/12:** mục "Other models" trong PDF còn bảng KB11 như kết quả; nguồn TeX đã sửa thành "chưa chạy", phải dựng lại PDF |
 | Bài báo / tiểu luận bản cuối (tiếng Việt, markdown) | [`../final/PAPER_ReStep_final.md`](../final/PAPER_ReStep_final.md) | **Chuẩn.** 25/11/2026, đã hợp nhất; mọi số từ script |
 | Bản thảo tiếng Anh (LaTeX, cho arXiv/hội nghị) | [`en/`](en/) | Bản thảo đang hoàn thiện |
 | Tóm tắt kết quả (mọi bảng từ dữ liệu) | [`../final/SUMMARY.md`](../final/SUMMARY.md) | Sinh bằng `summarize.py` |
@@ -36,5 +36,9 @@ oracle cho refactoring bằng LLM trên SWE-Refactor.*
 - [x] Bìa: giảng viên, nhóm KHMT01, 7 thành viên + MSHV (09/12).
 - [x] Dựng PDF báo cáo và PDF bài báo arXiv (09/12); bản arXiv không còn ô [SẼ VIẾT SAU].
 - [ ] Cả nhóm đọc lại Phụ lục D (phân công, đóng góp) trong báo cáo và mục khai báo dùng AI của bài báo.
-- [ ] Khôi phục các lượt chạy ngoài repo (xem `DATA_AVAILABILITY.md`) rồi tạo DOI Zenodo.
+- [x] Khôi phục các lượt độ vững (extract_v5, fair_noRM_*, fmt_*, pilot_extended), gộp 14/12.
+- [x] KB11 (3 model) **chưa từng chạy**: đã sửa tiểu luận 5.8.8, bài báo 9.12 và ba bản thảo tiếng Anh thành dự phóng / chưa chạy (14/12); `kb7_results.json` đổi lại thành `kb7_projection.json`.
+- [ ] **Dựng lại 3 PDF** (`TieuLuan_ReStep_KHMT01_IT5440.pdf`, `BaiBao_ReStep_arXiv.pdf`, `en/main.pdf`): bản 09/12 còn KB11 như kết quả thật. Máy dựng cần WeasyPrint + pango (tiểu luận) và XeLaTeX/pdfLaTeX (bài báo).
+- [ ] **Báo giảng viên** nếu PDF 09/12 đã nộp: mục KB11 trong bản đó là dự phóng, không phải kết quả chạy.
+- [ ] Tạo DOI Zenodo (sau khi dựng lại PDF).
 - [ ] Trước khi nộp ICSME/JSS: link ẩn danh (ICSME), CRediT và tài trợ (JSS) — còn ô [SẼ VIẾT SAU].

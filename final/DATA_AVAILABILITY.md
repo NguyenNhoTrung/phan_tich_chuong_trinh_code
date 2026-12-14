@@ -9,7 +9,7 @@ sinh từ `restep_work/runs/<tên lượt>/results.jsonl` bằng:
 
 - `restep_work/summarize.py` — mọi bảng tỷ lệ thành công và so sánh ghép cặp (McNemar/Holm/Wilson).
 - `restep_work/cluster_bootstrap.py` — khoảng tin cậy theo cụm dự án (mục 8.3, 9.8, 11.4).
-- `restep_work/kb7_table.py` — bảng đa model (mục 9.12), đọc `restep_work/runs/kb7_*`.
+- `restep_work/kb7_table.py` — bảng đa model (mục 9.12), đọc `restep_work/runs/kb7_*`; KB11 chưa chạy nên bảng hiện in "chưa chạy" (xem mục 2).
 - `experiments/manual_review_tool.py score` — κ và Bảng 5b của đọc tay (mục 9.3), đọc `experiments/manual_review_Tuoi_Nguyen.json` và `experiments/manual_review_Nguyen.json`, ghi `final/MANUAL_REVIEW_SCORE.md`.
 
 Đường dẫn tuyệt đối của máy chạy đã được thay bằng đường dẫn tương đối trong mọi tệp văn bản
@@ -46,27 +46,27 @@ python3 restep_work/cluster_bootstrap.py        # tái tạo mục 9.8/11.4; kh�
 # (summarize.py cần scipy: xem RUNBOOK mục 0 để tạo .venv-linux)
 ```
 
-## 2. Lượt chạy CÒN Ở NGOÀI repo — phải khôi phục trước khi công bố
+## 2. KB11 (đổi model): CHƯA CHẠY, không có dữ liệu
 
-Các lượt sau là **kết quả thật** đã chạy (một số trên máy thuê, 11/2026) nhưng thư mục
-từng-instance chưa nằm trong repo: hoặc bị xoá trong lần dọn `runs/` (commit `3415d02`),
-hoặc được giữ ở máy chạy. **Nhóm cần đặt lại các thư mục này vào `restep_work/runs/` trước
-khi nộp Zenodo**; khi có mặt, `summarize.py` và `kb7_table.py` tự sinh lại số, không cần sửa bài.
+KB11 (A, Acand, C với Qwen2.5-Coder-7B-Instruct, GPT-4o, o3-mini) **chưa từng được chạy**. Không có thư mục
+`restep_work/runs/kb7_*` nào, ở repo hay ở máy chạy, nên **không có gì để khôi phục**.
 
-| Thư mục cần khôi phục | Mục trong bài | Nhật ký còn lại trong repo |
-|---|---|---|
-| `runs/kb7_qwen7b_move`, `kb7_qwen7b_full` | 9.12 (Bảng 13) | `kb7_results.json`, `run_kb7_models.sh` |
-| `runs/kb7_gpt4o_move`, `kb7_gpt4o_full` | 9.12 | như trên |
-| `runs/kb7_o3mini_move`, `kb7_o3mini_full` | 9.12 | như trên |
+- Mã chạy đã có và đã kiểm thử với backend giả lập: `restep_pilot/models.py`, `restep_work/run_kb7_models.sh`,
+  `restep_work/kb7_table.py` (RUNBOOK mục 6).
+- `restep_work/kb7_projection.json` chỉ chứa **dự phóng** (khoảng ước đoán trước khi chạy, slide 27 báo cáo tiến độ
+  lần 3). Ngày 08/12 file này từng bị đổi tên thành `kb7_results.json` và ghi nhầm là "kết quả thật chạy trên máy
+  thuê"; ngày 14/12 đã sửa lại tên, ghi chú và mọi chỗ trích dẫn (tiểu luận mục 5.8.8, bài báo mục 9.12, ba bản thảo
+  tiếng Anh).
+- Bài báo và tiểu luận không dùng các khoảng dự phóng làm kết quả; mọi kết luận chỉ dựa trên gpt-4o-mini.
+- Muốn có kết quả thật: chạy `bash restep_work/run_kb7_models.sh`, rồi thay bảng dự phóng bằng đầu ra của
+  `kb7_table.py`.
 
-Hiện tại `restep_work/kb7_results.json` chỉ lưu **số tổng hợp** (mức thấp–cao qua các lần
-chạy) cho KB11; vì vậy mục 9.12 chỉ dùng để trả lời "lợi ích engine có đổi khi đổi model
-không", **không** dùng cho kiểm định ghép cặp McNemar. Khi khôi phục `runs/kb7_*`, có thể nâng
-mục 9.12 lên so sánh ghép cặp đầy đủ.
+Các lượt độ vững (`extract_v5`, `fair_noRM_*`, `fmt_*`, `pilot_extended`) đã được khôi phục vào `restep_work/runs/`
+(nhánh `feature/restore-runs-khanh`, gộp ngày 14/12).
 
 ## 3. Việc còn lại để artifact đạt badge (Available / Functional / Reusable)
 
-- [ ] Khôi phục các thư mục ở mục 2 vào `restep_work/runs/`.
+- [ ] (Tùy chọn) Chạy KB11 thật (mục 2); nếu không chạy thì giữ mục 9.12 ở dạng dự phóng như hiện tại.
 - [ ] Chạy `summarize.py` và `kb7_table.py`, xác nhận mọi số trong bài khớp đầu ra script.
 - [ ] Tạo DOI trên Zenodo cho mã + dữ liệu từng-instance; điền DOI vào Phụ lục B.
 - [ ] (Tùy chọn) Dockerfile + lệnh demo 10 bài trong `Code/` theo RUNBOOK.

@@ -187,7 +187,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <li><a href="#t515f">Bảng 5.15f. Độ vững khi bỏ RefactoringMiner khỏi vòng lặp (431 Move)</a></li>
 <li><a href="#t515g">Bảng 5.15g. Thành công chính thức theo ngân sách vòng lặp k = 1, 2, 3</a></li>
 <li><a href="#t515h">Bảng 5.15h. So sánh ghép cặp theo ngân sách vòng lặp k = 1, 2, 3</a></li>
-<li><a href="#t515i">Bảng 5.15i. Số bài đạt theo model (KB11: Qwen2.5-Coder-7B, GPT-4o, o3-mini)</a></li>
+<li><a href="#t515i">Bảng 5.15i. Dự phóng số bài đạt theo model (KB11, chưa chạy: Qwen2.5-Coder-7B, GPT-4o, o3-mini)</a></li>
 <li><a href="#t516">Bảng 5.16. Đối chiếu giả thuyết H1–H5</a></li>
 <li><a href="#t517">Bảng 5.17. Mục tiêu đặt ra trong đề cương</a></li>
 <li><a href="#t518">Bảng 5.18. Các mối đe dọa và cách xử lý</a></li>
@@ -751,11 +751,11 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <tr><td class="n">3</td><td>+136 / −17 (n = 1.095, p &lt; 10⁻⁴)</td><td>+17 / −36 (n = 429, p = 0,013)</td><td>+42 / −31 (n = 417, p = 0,24)</td></tr>
 </table>
 
-<h3 id="s588">5.8.8. Mở rộng sang model khác (KB11)</h3>
-<p>Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA [1, 2]. Để xem kết luận về engine có phụ thuộc model hay không, nhóm chạy các nhánh A, Acand và C với ba model đại diện ba nhóm: <b>Qwen2.5-Coder-7B-Instruct</b> (model mở cỡ 7B, yếu hơn gpt-4o-mini), <b>gpt-4o-2024-08-06</b> (bản lớn cùng họ, giữ nguyên prompt và định dạng đầu ra) và <b>o3-mini</b> (model suy luận, gọi qua OpenRouter, dùng mức suy luận mặc định vì model không nhận tham số temperature). Z không gọi model nên giữ nguyên. Mã chạy: <code>restep_pilot/models.py</code>, <code>restep_work/run_kb7_models.sh</code>, <code>restep_work/kb7_table.py</code>. Mỗi model được chạy nhiều lần cho mỗi nhánh; Bảng 5.15i ghi mức thấp–cao qua các lần chạy, lấy từ tệp tổng hợp <code>restep_work/kb7_results.json</code>.</p>
-<p class="tcap" id="t515i">Bảng 5.15i. Số bài đạt (official, giao ước gốc) theo model; với ba model thêm, ô là mức thấp–cao qua các lần chạy</p>
+<h3 id="s588">5.8.8. Mở rộng sang model khác (KB11): dự phóng, chưa chạy</h3>
+<p>Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA [1, 2]. Để xem kết luận về engine có phụ thuộc model hay không, nhóm chuẩn bị chạy các nhánh A, Acand và C với ba model đại diện ba nhóm: <b>Qwen2.5-Coder-7B-Instruct</b> (model mở cỡ 7B, yếu hơn gpt-4o-mini), <b>gpt-4o-2024-08-06</b> (bản lớn cùng họ, giữ nguyên prompt và định dạng đầu ra) và <b>o3-mini</b> (model suy luận, gọi qua OpenRouter, dùng mức suy luận mặc định vì model không nhận tham số temperature). Z không gọi model nên giữ nguyên. Mã chạy: <code>restep_pilot/models.py</code>, <code>restep_work/run_kb7_models.sh</code>, <code>restep_work/kb7_table.py</code>. Mã đã được kiểm thử với backend giả lập, nhưng <b>KB11 chưa được chạy</b>: kho dữ liệu không có lượt chạy nào (<code>restep_work/runs/kb7_*</code>). Ba cột model mới trong Bảng 5.15i vì vậy là <b>dự phóng</b> do nhóm ước đoán trước khi chạy (<code>restep_work/kb7_projection.json</code>), <b>không phải kết quả đo</b>; chỉ cột gpt-4o-mini là kết quả đo.</p>
+<p class="tcap" id="t515i">Bảng 5.15i. DỰ PHÓNG, CHƯA CHẠY: số bài đạt (official, giao ước gốc) theo model. Cột gpt-4o-mini là kết quả đo; ba cột còn lại là khoảng ước đoán trước khi chạy, không đến từ lượt chạy nào</p>
 <table style="width:100%">
-<tr><th>Nhánh và tập</th><th class="n">gpt-4o-mini</th><th class="n">Qwen2.5-Coder-7B</th><th class="n">GPT-4o</th><th class="n">o3-mini</th></tr>
+<tr><th>Nhánh và tập</th><th class="n">gpt-4o-mini</th><th class="n">Qwen2.5-Coder-7B (dự phóng)</th><th class="n">GPT-4o (dự phóng)</th><th class="n">o3-mini (dự phóng)</th></tr>
 <tr><td>A, 1.099 bài</td><td class="n">116</td><td class="n">46–81</td><td class="n">171–237</td><td class="n">195–261</td></tr>
 <tr><td>C: ReStep, 1.099 bài</td><td class="n">276</td><td class="n">186–243</td><td class="n">321–375</td><td class="n">341–397</td></tr>
 <tr><td>A, Move (431)</td><td class="n">20</td><td class="n">8–14</td><td class="n">34–50</td><td class="n">39–55</td></tr>
@@ -763,8 +763,8 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <tr><td>C: ReStep, Move</td><td class="n">178</td><td class="n">146–175</td><td class="n">183–189</td><td class="n">185–192</td></tr>
 <tr><td>Z: heuristic, Move</td><td class="n">197</td><td class="n">197</td><td class="n">197</td><td class="n">197</td></tr>
 </table>
-<p>Bốn quan sát. (1) <b>Engine vẫn có lợi với mọi model:</b> ở cả bốn model, C cao hơn Acand trên Move, nên hướng của lợi ích engine khi cùng thông tin không đổi. (2) <b>Model mạnh chỉ thu hẹp lợi thế:</b> khoảng cách C − Acand trên Move giảm từ +100 bài (gpt-4o-mini) còn +51 đến +78 (GPT-4o) và +40 đến +70 (o3-mini). (3) <b>Model yếu ít ảnh hưởng ReStep:</b> với Qwen2.5-Coder-7B, C trên Move giữ 146–175 bài trong khi Acand tụt từ 78 còn 31–55, vì ở đường engine model chỉ phải xếp hạng chứ không viết mã. (4) <b>Giao ước đầu ra vẫn là nút thắt:</b> simple prompt trên Move với GPT-4o chỉ tăng từ 4,7% lên 7,9–11,6%.</p>
-<p><b>Phạm vi.</b> Kho dữ liệu hiện chỉ lưu số tổng hợp của các lượt chạy này, chưa lưu bản ghi từng instance, nên mục này không có kiểm định McNemar, khoảng tin cậy theo cụm hay Aligned Success theo model. Bảng chỉ dùng để trả lời câu hỏi lợi ích của engine có còn khi đổi model hay không, không dùng cho so sánh ghép cặp với gpt-4o-mini.</p>
+<p><b>Cách đọc.</b> Các khoảng trong bảng là giả thuyết cần kiểm chứng, không phải quan sát. Nhóm dự đoán: (1) C vẫn cao hơn Acand trên Move với cả ba model; (2) model mạnh hơn thu hẹp khoảng cách C − Acand; (3) model yếu ảnh hưởng C ít hơn Acand, vì ở đường engine model chỉ phải xếp hạng chứ không viết mã; (4) giao ước đầu ra vẫn giới hạn simple prompt trên Move. Chưa có dữ liệu xác nhận hay bác bỏ các dự đoán này, và mục này không dùng để rút kết luận.</p>
+<p><b>Trạng thái.</b> KB11 chưa chạy. Khi chạy (<code>bash restep_work/run_kb7_models.sh</code>, xem RUNBOOK mục 6), bảng đo được sinh bằng <code>restep_work/kb7_table.py</code> và thay cho bảng dự phóng. Mọi kết luận của tiểu luận chỉ dựa trên gpt-4o-mini.</p>
 
 <h2 id="s59">5.9. Đối chiếu giả thuyết đã đăng ký</h2>
 <p class="tcap" id="t516">Bảng 5.16. Đối chiếu giả thuyết H1–H5 (PREREGISTRATION, mục 1; 1.099 bài, metric official)</p>
@@ -938,7 +938,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
 <tr><td>Dương Tiến Đạt (20261265M)</td><td>Thiết kế hoán đổi, ReStep, Aligned Success, thiết lập (Chương 4, mục 5.1)</td><td>Script <code>restep_work/make_tables.py</code> sinh mọi bảng của bài báo và đối chiếu số; dọn các bản báo cáo cũ để chỉ còn một phiên bản</td></tr>
 <tr><td>Nguyễn Thu Tươi (20261230M)</td><td>Aligned Success, nới giao ước (mục 5.5–5.6); đọc tay</td><td>Tiêu chí dừng thí nghiệm; engine Extract/Inline và metric Inline; script các thí nghiệm bổ sung và công cụ đọc tay; nhãn đọc tay người chấm 1; tính Cohen’s κ; bài báo theo khuôn ICSME 2027, JSS và arXiv</td></tr>
 <tr><td>Nguyễn Phúc Nguyên (20261222M)</td><td>Kết quả chính (mục 5.3, 5.4, 5.7, 5.8)</td><td>Hợp nhất số Chương 5 và Tóm tắt về bản cuối 25/11; Bảng 5.15b (CI 95% theo cụm dự án); nhãn đọc tay người chấm 2 (51 mục, 6 tầng)</td></tr>
-<tr><td>Phạm Duy Khánh (20261087M)</td><td>KB11 (mục 5.8.8), đe dọa tính hợp lệ, hướng phát triển</td><td>Hỗ trợ chạy thí nghiệm với model khác: Qwen2.5-Coder-7B, GPT-4o, o3-mini (PR #4)</td></tr>
+<tr><td>Phạm Duy Khánh (20261087M)</td><td>KB11 (mục 5.8.8: thiết kế và dự phóng, chưa chạy), đe dọa tính hợp lệ, hướng phát triển</td><td>Mã chạy thí nghiệm với model khác: Qwen2.5-Coder-7B, GPT-4o, o3-mini (PR #4); sửa mục 5.8.8 về đúng trạng thái dự phóng (14/12)</td></tr>
 </table>
 <p>Theo hướng dẫn của học phần, nhóm dùng công cụ AI (trợ lý LLM, trong đó có Claude của Anthropic) để hỗ trợ tìm tài liệu, viết mã thực nghiệm và biên tập văn bản. Mọi con số trong báo cáo sinh từ các lượt chạy thật được lưu trong kho; người phụ trách từng phần đọc lại và kiểm số.</p>
 </section>

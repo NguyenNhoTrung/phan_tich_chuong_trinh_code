@@ -109,9 +109,9 @@ Lưu ý khi đọc kết quả:
 - **Model không có giá thì `run` từ chối chạy** khi có `--max-usd`/`--total-usd` (trước đây trần chi phí lặng lẽ vô
   hiệu). Thêm giá, hoặc `--allow-unpriced` nếu chấp nhận.
 - **Bảng chỉ có số khi có lượt chạy ở `restep_work/runs/`.** `kb7_table.py` in "chưa chạy" cho model chưa có bản ghi
-  từng bài và "dở x/n" cho lượt chạy dở. Các khoảng trong `restep_work/kb7_results.json` là **kết quả thật** (mức
-  thấp–cao qua các lần chạy của cùng nhánh); trong repo này ghi lại các số tổng hợp dưới đây, và chỉ dùng được cho
-  `--summary`, không cho so sánh ghép cặp.
+  từng bài và "dở x/n" cho lượt chạy dở. Các khoảng trong `restep_work/kb7_projection.json` là **dự phóng đặt ra
+  trước khi chạy** (slide báo cáo lần 3), không phải kết quả đo; KB11 chưa chạy. Chúng chỉ in ra với
+  `--with-projection`, trong bảng riêng có nhãn.
 
 ## 7. Sinh mọi bảng của bài báo và đối chiếu số
 
@@ -122,8 +122,8 @@ $PY -I restep_work/make_tables.py            # ghi restep_work/reports/TABLES.md
 $PY -I restep_work/make_tables.py --strict   # mã thoát 1 nếu bài còn số không khớp dữ liệu
 ```
 
-Bảng nào thiếu lượt chạy từng bài (extract_v5, fair_noRM_*, fmt_*, pilot_extended, kb7_*) được ghi "THIẾU DỮ LIỆU";
-khôi phục theo `final/DATA_AVAILABILITY.md` rồi chạy lại.
+Bảng nào thiếu lượt chạy từng bài được ghi "THIẾU DỮ LIỆU". Các lượt độ vững đã khôi phục (14/12); Bảng 13 (KB11)
+là dự phóng vì KB11 chưa chạy (`final/DATA_AVAILABILITY.md` mục 2).
 
 ## Tiêu chí dừng (mục 9, 24/11/2026)
 
