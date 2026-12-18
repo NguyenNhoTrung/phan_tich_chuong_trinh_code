@@ -109,8 +109,19 @@ Làm bước này trước khi gọi model, để biết sớm máy có chấm �
    bash restep_work/setup_linux.sh
    ```
 
-4. Tải gói dữ liệu SWE-Refactor (Zenodo v4) vào `data/SWE-Refactor_paper/`. Nếu để chỗ khác, ghi đường dẫn vào biến
-   `SWEREF_PAPER` trong file `.env`.
+4. Tải dữ liệu SWE-Refactor v4 từ Zenodo: https://zenodo.org/records/23194601 (file `SWE-Refactor.zip`, 233 MB, giải nén
+   khoảng 2 GB). File này có sẵn RefactoringMiner.
+
+   ```bash
+   curl -L -o SWE-Refactor.zip https://zenodo.org/records/23194601/files/SWE-Refactor.zip
+   echo "1490e8c840c52a26355d701831f32baf  SWE-Refactor.zip" | md5sum -c
+   mkdir -p data
+   unzip -q SWE-Refactor.zip -x "__MACOSX/*" -d data
+   mv data/SWE-Refactor data/SWE-Refactor_paper
+   ```
+
+   Lệnh `md5sum` phải báo `OK`. Dùng đúng v4, vì các bản khác trên Zenodo có nội dung khác. Nếu để dữ liệu ở chỗ khác, ghi
+   đường dẫn vào biến `SWEREF_PAPER` trong file `.env`.
 5. Kiểm tra máy:
 
    ```bash
