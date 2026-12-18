@@ -131,11 +131,15 @@ rejected by the gate) and \emph{representability} (whether the contract can hold
 developer's decision). The closest precedents are the ``tests filter out valid solutions''
 criterion of SWE-bench Verified~\cite{ref18} and CodeTaste's remark that one human choice
 does not cover all valid decisions~\cite{ref11}.
+\ifLONG Refactoring-specific scrutiny is recent: SWE-Bench ProMax hand-reviews tests to remove
+overly narrow ones before release~\cite{ref55}, whereas we measure the gate's false negatives on
+an already released benchmark; see also~\cite{ref56,ref57,ref58,ref59}.\else See also~\cite{ref55,ref56,ref57,ref58,ref59}.\fi
 
 \paragraph{LLM-based refactoring.}
 Approaches range from single prompts with candidate filtering~\cite{ref36,ref37}, through
 tool-guided prompting such as iSMELL~\cite{ref35}, to multi-agent systems with long repair
-loops such as RefAgent (up to 20 rounds)~\cite{ref34}. MANTRA is the closest setup to ours:
+loops such as RefAgent (up to 20 rounds)~\cite{ref34}, test-guided agentic repair~\cite{ref60} and static-analysis-guided
+multi-agent refactoring~\cite{ref61}. MANTRA is the closest setup to ours:
 same model, Java, six method-level types and the same gate; it reaches 582/703 versus 61/703
 for raw prompting, and its ablation attributes most of the gain to the reviewer and repair
 agents~\cite{ref2}. Repair loops are costly; at small budgets self-repair often does not

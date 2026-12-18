@@ -2,15 +2,16 @@
 
 Thư mục này gom (1) **quy trình tìm kiếm tài liệu** có hệ thống và (2) **danh mục tham khảo**
 của tiểu luận ReStep. Mục tiêu là đáp ứng Tiêu chí 1 của giảng viên: ghi rõ *từ khóa, chuỗi
-truy vấn, cơ sở dữ liệu, ngày tìm, tiêu chí chọn/loại* để người đọc biết 54 tài liệu được
+truy vấn, cơ sở dữ liệu, ngày tìm, tiêu chí chọn/loại* để người đọc biết 61 tài liệu được
 chọn ra sao.
 
-> **TLTK dạng PDF.** Theo thông báo, các file PDF đã lấy về nên đặt tại đây (`Reference/pdf/…`).
-> Repo không chứa PDF bản quyền; mỗi mục trong danh mục đều có DOI/arXiv để tải lại từ nguồn.
+> **TLTK dạng PDF.** Theo thông báo, các file PDF đã lấy về đặt tại [`pdf/`](pdf/): 32 tài liệu có
+> giấy phép CC BY hoặc CC BY-SA trên arXiv (danh sách và giấy phép từng bài ở `pdf/README.md`).
+> Repo không chứa PDF bản quyền; mỗi mục còn lại đều có DOI/arXiv để tải lại từ nguồn.
 
 ## 1. Danh mục chính thức
 
-Danh mục 54 tài liệu (có DOI/arXiv, đã kiểm từng liên kết) nằm trong bài báo bản cuối:
+Danh mục 61 tài liệu (54 tài liệu ban đầu và 7 công trình bổ sung ở mục 7; có DOI/arXiv, đã kiểm từng liên kết) nằm trong bài báo bản cuối:
 [`../final/PAPER_ReStep_final.md`](../final/PAPER_ReStep_final.md) → mục **Tài liệu tham khảo**.
 Bốn ghi chú tổng quan theo chủ đề: [`../final/tham_khao/`](../final/tham_khao/).
 
@@ -50,19 +51,23 @@ refactoring bằng LLM. *Ngày tìm chính: nhóm điền từ nhật ký tìm k
 ## 4. Sơ đồ lọc (kiểu PRISMA)
 
 ```
-Tìm được (tất cả CSDL + snowballing)        N1 = [nhóm điền]
-  → loại trùng                              N2 = [nhóm điền]
-  → sàng theo tiêu đề                        N3 = [nhóm điền]
-  → sàng theo tóm tắt                        N4 = [nhóm điền]
-  → đọc toàn văn                             N5 = [nhóm điền]
-  → giữ lại và trích dẫn                     N6 = 54
+Tìm được (tất cả CSDL + snowballing)        N1 = không ghi nhận
+  → loại trùng                              N2 = không ghi nhận
+  → sàng theo tiêu đề                        N3 = không ghi nhận
+  → sàng theo tóm tắt                        N4 = không ghi nhận
+  → đọc toàn văn                             N5 = không ghi nhận
+  → giữ lại và trích dẫn                     N6 = 61 (54 + 7 bổ sung ở mục 7)
 ```
 
 Tìm xuôi/ngược trích dẫn (snowballing) xuất phát từ: SWE-Refactor [1], MANTRA [2],
 MM-assist [6], CodeTaste [11], PatchDiff/SWE-ABS [14, 15].
 
-> Các ô `N1…N5` phải điền bằng **số thật** từ nhật ký tìm kiếm của nhóm (xuất từ ACM/IEEE/Scopus).
-> Không điền số ước lượng. `N6 = 54` là danh mục cuối đã trích dẫn.
+> **Vì sao N1–N5 để "không ghi nhận".** Việc tìm tài liệu là tìm có chủ đích (vài chục truy
+> vấn và snowballing), không phải tổng quan hệ thống, và nhóm không lưu số bản ghi ở từng bước
+> sàng lọc. Nhóm không điền số ước lượng hay số dựng lại sau. Đây là một giới hạn của phần tổng
+> quan, đã nêu ở tiểu luận mục 2.1, bài báo mục 3 và phụ lục quy trình tìm kiếm của bản tiếng Anh;
+> nó không ảnh hưởng đến các thực nghiệm. `N6 = 61` là danh mục cuối đã trích dẫn.
+> Riêng 7 công trình ở mục 7 có nguồn gốc rõ: do giảng viên gợi ý, nhóm xác minh từng bài.
 
 ## 5. Tiêu chí chọn / loại
 
@@ -72,26 +77,44 @@ ablation; (d) khuyến nghị Move/Extract Method cổ điển làm nền.
 **Loại:** không liên quan refactoring/đánh giá; trùng bản (giữ bản mới nhất, ghi cả hội nghị
 lẫn arXiv); blog/chưa bình duyệt chỉ giữ làm tài liệu phụ và ghi rõ.
 
-## 6. Tổ chức 54 tài liệu theo 6 chủ đề
+## 6. Tổ chức 61 tài liệu theo 6 chủ đề
 
 Khớp mục 3 của bài báo:
 
-1. Benchmark refactoring và tính hợp lệ của oracle — SWE-bench Verified, SWE-Bench+, UTBoost, SWE-ABS, PatchDiff.
-2. Refactoring bằng LLM — MANTRA, RefactoringMirror, RefAgent, iSMELL, CodeTaste, RefactorBench.
+1. Benchmark refactoring và tính hợp lệ của oracle — SWE-bench Verified, SWE-Bench+, UTBoost, SWE-ABS, PatchDiff; bổ sung 2026: SWE-Bench ProMax, FrontierRefactor, Foundation Models as Oracles, BetterBench, ABC.
+2. Refactoring bằng LLM — MANTRA, RefactoringMirror, RefAgent, iSMELL, CodeTaste, RefactorBench; bổ sung 2026: RefactorAssist, REFINE.
 3. LLM đề xuất + công cụ thực thi — EM-Assist, MM-assist, CoRenameAgent, AutoClean, MELT/PyCraft.
 4. Quy kết lỗi và thay thế oracle — Who&When, AgenTracer, oracle-retrieval SWE-bench.
 5. Bảo toàn hành vi và metric đồng thuận developer — fuzzing vi sai, Soares 2013, Rachatasumrit 2012.
 6. Khuyến nghị Move Method — Tsantalis/JMove, MethodBook, feTruth, HMove, PathMove.
 
-## 7. Công trình giảng viên gợi ý bổ sung — CHƯA trích dẫn, cần xác minh
+## 7. Công trình giảng viên gợi ý bổ sung — đã xác minh và trích dẫn (14/12/2026)
 
-Giảng viên nêu một số công trình 2026 rất gần chủ đề để sàng thêm. **Nhóm phải tự tìm, đọc
-toàn văn và xác minh từng công trình (DOI/arXiv có thật, đúng nội dung) trước khi đưa vào
-danh mục** — không trích dẫn khi chưa kiểm được bản gốc:
+Mỗi công trình dưới đây đã được đối chiếu với bản gốc: tên, tác giả và ngày nộp lấy từ API arXiv,
+nơi đăng lấy từ trang hội nghị hoặc trang proceedings. Nội dung trích dẫn trong bài lấy từ tóm tắt
+gốc; riêng chi tiết test ẩn và bộ thăm dò vi sai của FrontierRefactor được đối chiếu thêm với
+toàn văn (arxiv.org/html/2610.25834v1, mục 3). Số thứ tự là số trong `final/PAPER_ReStep_final.md` / `Paper/en/refs.bib`; tiểu luận
+`tieuluan.html` đánh số cộng thêm 5 (vì có 5 tài liệu nền [55]–[59]).
 
-- "Foundation Models as Oracles for Refactoring Correctness Detection" (trực tiếp cùng chủ đề oracle).
-- REFINE; RefactorAssist; FrontierRefactor; SWE-Bench ProMax (refactoring đa ngôn ngữ quy mô lớn).
-- Cập nhật nơi đăng: SWE-ABS (ICML 2026, PMLR v306); fuzzing vi sai (workshop LLMTrust@FSE 2026).
-- Mảng phương pháp luận đánh giá benchmark: BetterBench (NeurIPS 2024), checklist ABC cho agent benchmark.
+| # (bài báo / tiểu luận) | Công trình | Nguồn đã kiểm | Trích ở |
+|---|---|---|---|
+| 55 / 60 | SWE-Bench ProMax (Shi và cộng sự), COLM 2026 | arXiv:2608.09802 | §3.1 / mục 2.3 |
+| 56 / 61 | FrontierRefactor (Wang và cộng sự) | arXiv:2610.25834 | §3.1 / mục 2.3 |
+| 57 / 62 | Foundation Models as Oracles for Refactoring Correctness Detection (Gheyi và cộng sự), Empirical Software Engineering (đã nhận đăng) | arXiv:2605.02096 | §3.1 / mục 2.3 |
+| 58 / 63 | BetterBench (Reuel và cộng sự), NeurIPS 2024 D&B | arXiv:2411.12990 | §3.1 / mục 2.3 |
+| 59 / 64 | Checklist ABC (Zhu và cộng sự), NeurIPS 2025 D&B | arXiv:2507.02825 | §3.1 / mục 2.3 |
+| 60 / 65 | RefactorAssist (Cordeiro, Noei, Zou) | arXiv:2608.00924 | §3.2 / mục 2.4 |
+| 61 / 66 | REFINE (Waseem, Ahmad, Abrahamsson) | arXiv:2608.23611 | §3.2 / mục 2.4 |
 
-Mỗi mục khi xác minh xong: thêm vào danh mục bài báo và cập nhật ô `N6`.
+Lưu ý: tên REFINE còn được dùng cho một công trình sửa lỗi chương trình khác (arXiv:2510.03588);
+bài được trích là bản về refactoring (arXiv:2608.23611).
+
+Cập nhật nơi đăng cho tài liệu đã có:
+
+- SWE-ABS [15]: ICML 2026, PMLR 306:149974–150011 (đối chiếu trên proceedings.mlr.press).
+- Fuzzing vi sai [10]: workshop LLMTrust 2026, đồng tổ chức với FSE 2026 (đối chiếu trên trang
+  conf.researchr.org: tác giả Dristi và Dwyer, khớp với arXiv).
+
+Đồng thời đã bổ sung đủ tên tác giả cho các mục trước đây chỉ ghi họ hoặc "et al." ([5], [10],
+[14]–[17], [22]–[25], [27], [29]–[31], [35], [41]–[43], [46], [50], [52]–[54]), lấy từ arXiv
+hoặc Crossref. Còn [21] (blog, chỉ có họ Shayanfar, Gallaba) chưa tìm được tên đầy đủ.
