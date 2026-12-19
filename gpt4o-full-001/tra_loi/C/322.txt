@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 2], "new_name": null, "rationale": "The method is testing the behavior of ImmutableMap, so it is most appropriate to move it to the ImmutableMap class itself, which directly relates to the functionality being tested."}

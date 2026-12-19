@@ -1,5 +1,0 @@
-bucket=my-restep-results
-model=openai/gpt-4o
-base_url=https://openrouter.ai/api/v1
-provider=
-package=c2853077289e7aeb55499a7dea94a33123dd1d53b2d0b3edc8bde3bef71010e2

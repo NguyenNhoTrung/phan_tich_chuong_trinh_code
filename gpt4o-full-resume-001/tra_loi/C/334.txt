@@ -1,1 +1,0 @@
-{"ranking": [0, 4, 1], "new_name": null, "rationale": "The method tests behavior related to map operations, making AbstractBiMapTest the most appropriate target class, followed by AbstractMapEntryTest, which also deals with map-related functionality."}

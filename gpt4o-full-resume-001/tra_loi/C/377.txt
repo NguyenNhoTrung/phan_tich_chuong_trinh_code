@@ -1,1 +1,0 @@
-{"ranking": [3, 0, 2], "new_name": null, "rationale": "The method testToImmutableTableMerging is related to testing the behavior of ImmutableTable, making AbstractImmutableTableTest the most appropriate target class."}

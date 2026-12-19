@@ -1,1 +1,0 @@
-{"ranking": [4, 1, 2], "new_name": null, "rationale": "The method testToTableNullValues is related to testing table behavior, making AbstractImmutableTableTest the most appropriate target class as it is focused on table-related tests."}

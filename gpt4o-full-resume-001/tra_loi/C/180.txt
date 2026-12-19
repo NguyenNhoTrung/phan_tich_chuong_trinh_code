@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 2], "new_name": null, "rationale": "The method is a test for the ImmutableList.Builder functionality, so it belongs in the ImmutableList class where the builder pattern is implemented."}

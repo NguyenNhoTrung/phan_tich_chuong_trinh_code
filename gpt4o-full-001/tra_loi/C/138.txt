@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 2], "new_name": "closeEntityManagerFactory", "rationale": "The method is related to test cleanup and should be placed in a test class that is closely related to the original, making MassIndexingJobParametersBuilderTest the most suitable target due to its test pairing."}

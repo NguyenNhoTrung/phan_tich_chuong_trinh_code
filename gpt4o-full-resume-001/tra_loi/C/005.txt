@@ -1,1 +1,0 @@
-{"ranking": [4, 0, 3], "new_name": null, "rationale": "The method is a utility function related to token manipulation and analysis, making TokenUtil the most appropriate class for it."}

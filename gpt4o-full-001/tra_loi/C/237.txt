@@ -1,1 +1,0 @@
-{"ranking": [0, 2, 3], "new_name": null, "rationale": "The method is a test for the creation of an ImmutableList with no arguments, so it belongs in a test utility class within the same package, making FilteredCollectionsTestUtil the most appropriate target."}

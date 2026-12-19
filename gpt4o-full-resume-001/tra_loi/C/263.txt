@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 3], "new_name": null, "rationale": "The method is a test method specific to the behavior of ImmutableSortedMap, so it belongs in ImmutableSortedMapTest, which is the primary test class for this functionality."}

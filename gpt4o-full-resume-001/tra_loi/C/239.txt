@@ -1,1 +1,0 @@
-{"ranking": [0, 2, 4], "new_name": null, "rationale": "The method tests behavior specific to ImmutableSortedMap, making it most appropriate to reside in the ImmutableSortedMap class itself."}

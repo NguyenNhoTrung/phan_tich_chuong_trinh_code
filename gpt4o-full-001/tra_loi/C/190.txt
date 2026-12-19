@@ -1,1 +1,0 @@
-{"ranking": [0, 2, 3], "new_name": null, "rationale": "The method is a test for handling nulls in sorted copies, which fits well in a utility class for test-related functionality, making FilteredCollectionsTestUtil the most appropriate target."}

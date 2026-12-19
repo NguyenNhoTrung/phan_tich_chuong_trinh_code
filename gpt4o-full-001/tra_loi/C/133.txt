@@ -1,1 +1,0 @@
-{"ranking": [0, 2, 3], "new_name": null, "rationale": "The method toCliArgument() is related to Maven repository configuration, which is likely to be relevant to AntStarterTests as it deals with build tool configurations."}

@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 3], "new_name": null, "rationale": "The method is related to parameterized tests and fits best in ParameterizedTestExtensionTests, which likely deals with extensions and additional test configurations."}

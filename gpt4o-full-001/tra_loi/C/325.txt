@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 2], "new_name": null, "rationale": "The method tests behavior specific to ImmutableMap, so it belongs in the ImmutableMap class, with AbstractBiMapTest as a secondary option due to its testing nature."}
