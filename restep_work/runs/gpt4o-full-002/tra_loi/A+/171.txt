@@ -1,0 +1,50 @@
+To refactor the `testToStringHelperWithArrays` method by moving it to another class, we need to choose a suitable target class from the provided list. Since the method is a test method, it makes sense to move it to another test class within the same package. Let's choose `AsciiTest` as the target class for this refactoring.
+
+Here's how the refactoring will be performed:
+
+1. Move the `testToStringHelperWithArrays` method to the `AsciiTest` class.
+2. Update the method to be a public static method in the `AsciiTest` class.
+3. Refactor the original method in `MoreObjectsTest` to call the moved method in `AsciiTest`.
+
+Let's proceed with the refactoring:
+
+##########################
+android/guava-tests/test/com/google/common/base/AsciiTest.java
+##########################
+```java
+package com.google.common.base;
+
+import junit.framework.TestCase;
+
+public class AsciiTest extends TestCase {
+  // Existing methods...
+
+  public static void testToStringHelperWithArrays() {
+    String[] strings = {"hello", "world"};
+    int[] ints = {2, 42};
+    Object[] objects = {"obj"};
+    String[] arrayWithNull = {null};
+    Object[] empty = {};
+    String toTest =
+        MoreObjects.toStringHelper("TSH")
+            .add("strings", strings)
+            .add("ints", ints)
+            .add("objects", objects)
+            .add("arrayWithNull", arrayWithNull)
+            .add("empty", empty)
+            .toString();
+    assertEquals(
+        "TSH{strings=[hello, world], ints=[2, 42], objects=[obj], arrayWithNull=[null], empty=[]}",
+        toTest);
+  }
+}
+```
+##########################
+```java
+public void testToStringHelperWithArrays() {
+  AsciiTest.testToStringHelperWithArrays();
+}
+```
+##########################
+
+This refactoring improves modularity by separating concerns and allows the `testToStringHelperWithArrays` method to be reused in other contexts if needed.

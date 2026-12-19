@@ -1,0 +1,22 @@
+Refactoring: Move Method
+Source class: org.apache.commons.io.input.CharSequenceInputStreamTest  (file src/test/java/org/apache/commons/io/input/CharSequenceInputStreamTest.java)
+Method to move:
+```java
+private Set<String> getRequiredCharsetNames() {
+        return Charsets.requiredCharsets().keySet();
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] src/test/java/org/apache/commons/io/CharsetsTest.java   (test_of_mentioned=1)
+     public class CharsetsTest
+[1] src/test/java/org/apache/commons/io/input/AbstractInputStreamTest.java   (same_package=1, test_pair=1)
+     * This class was ported and adapted from Apache Spark commit 933dc6cb7b3de1d8ccaf73d124d6eb95b947ed19 where it was
+ * called
+[2] src/test/java/org/apache/commons/io/input/AutoCloseInputStreamTest.java   (same_package=1, test_pair=1)
+     public class AutoCloseInputStreamTest
+[3] src/test/java/org/apache/commons/io/input/BOMInputStreamTest.java   (same_package=1, test_pair=1)
+     public class BOMInputStreamTest
+[4] src/test/java/org/apache/commons/io/input/BoundedInputStreamTest.java   (same_package=1, test_pair=1)
+     public class BoundedInputStreamTest
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

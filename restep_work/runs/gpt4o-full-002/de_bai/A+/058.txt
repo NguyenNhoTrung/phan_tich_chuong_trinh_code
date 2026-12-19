@@ -1,0 +1,170 @@
+Task: You are an expert software engineer. You are given a code to be refactored. The objective is to refactor this code by performing given refactoring operation. This refactoring will improve code readability, maintainability, and modularity.
+
+Code to be Refactored:
+@Test
+        @Category(Token.class)
+        public void testSomething() {
+            Assert.assertTrue(true);
+        }
+
+Class content:
+package org.junit.tests.experimental.categories;
+
+import static org.junit.Assert.assertThat;
+import static org.junit.experimental.results.PrintableResult.testResult;
+import static org.junit.experimental.results.ResultMatchers.hasFailureContaining;
+import static org.junit.experimental.results.ResultMatchers.isSuccessful;
+
+import java.util.Collection;
+import java.util.Collections;
+
+import org.junit.Assert;
+import org.junit.Test;
+import org.junit.experimental.categories.Categories;
+import org.junit.experimental.categories.Categories.IncludeCategory;
+import org.junit.experimental.categories.Category;
+import org.junit.runner.RunWith;
+import org.junit.runners.Parameterized;
+import org.junit.runners.Parameterized.Parameters;
+import org.junit.runners.Suite.SuiteClasses;
+
+public class CategoriesAndParameterizedTest {
+    public static class Token {
+
+    }
+
+    @RunWith(Parameterized.class)
+    public static class WellBehavedParameterizedTest {
+        public WellBehavedParameterizedTest(String a) {
+        }
+
+        @Parameters
+        public static Collection<Object[]> getParameters() {
+            return Collections.singletonList(new Object[]{"a"});
+        }
+
+        @Test
+        public void testSomething() {
+            Assert.assertTrue(true);
+        }
+    }
+
+    @RunWith(Parameterized.class)
+    public static class ParameterizedTestWithAttemptedMethodCategory {
+        public ParameterizedTestWithAttemptedMethodCategory(String a) {
+        }
+
+        @Parameters
+        public static Collection<Object[]> getParameters() {
+            return Collections.singletonList(new Object[]{"a"});
+        }
+
+        @Test
+        @Category(Token.class)
+        public void testSomething() {
+            Assert.assertTrue(true);
+        }
+    }
+
+    @RunWith(Parameterized.class)
+    @Category(Token.class)
+    public static class ParameterizedTestWithClassCategory {
+        public ParameterizedTestWithClassCategory(String a) {
+        }
+
+        @Parameters
+        public static Collection<Object[]> getParameters() {
+            return Collections.singletonList(new Object[]{"a"});
+        }
+
+        @Test
+        public void testSomething() {
+            Assert.assertTrue(true);
+        }
+    }
+
+    @Category(Token.class)
+    public static class VanillaCategorizedJUnitTest {
+        @Test
+        public void testSomething() {
+            Assert.assertTrue(true);
+        }
+    }
+
+    @RunWith(Categories.class)
+    @IncludeCategory(Token.class)
+    @SuiteClasses({VanillaCategorizedJUnitTest.class,
+            WellBehavedParameterizedTest.class,
+            ParameterizedTestWithClassCategory.class})
+    public static class ParameterTokenSuiteWellFormed {
+    }
+
+    @RunWith(Categories.class)
+    @IncludeCategory(Token.class)
+    @SuiteClasses({ParameterizedTestWithAttemptedMethodCategory.class, VanillaCategorizedJUnitTest.class})
+    public static class ParameterTokenSuiteMalformed {
+    }
+
+    @RunWith(Categories.class)
+    @IncludeCategory(Token.class)
+    @SuiteClasses({VanillaCategorizedJUnitTest.class, ParameterizedTestWithAttemptedMethodCategory.class})
+    public static class ParameterTokenSuiteMalformedAndSwapped {
+    }
+
+    @Test
+    public void shouldSucceedWithAParameterizedClassSomewhere() {
+        assertThat(testResult(ParameterTokenSuiteWellFormed.class),
+                isSuccessful());
+    }
+
+    @Test
+    public void shouldFailWithMethodLevelCategoryAnnotation() {
+        assertThat(
+                testResult(ParameterTokenSuiteMalformed.class),
+                hasFailureContaining("Category annotations on Parameterized classes are not supported on individual methods."));
+    }
+
+    @Test
+    public void shouldFailWithMethodLevelCategoryAnnotationSwapped() {
+        assertThat(
+                testResult(ParameterTokenSuiteMalformedAndSwapped.class),
+                hasFailureContaining("Category annotations on Parameterized classes are not supported on individual methods."));
+    }
+}
+
+Refactoring Operation:
+Move Method
+
+Project Structure:
+['src/test/java/junit/samples/AllTests.java', 'src/test/java/junit/samples/ListTest.java', 'src/test/java/junit/samples/SimpleTest.java', 'src/test/java/junit/samples/money/IMoney.java', 'src/test/java/junit/samples/money/Money.java', 'src/test/java/junit/samples/money/MoneyBag.java', 'src/test/java/junit/samples/money/MoneyTest.java', 'src/test/java/junit/samples/money/package-info.java', 'src/test/java/junit/samples/package-info.java', 'src/test/java/junit/tests/AllTests.java', 'src/test/java/junit/tests/WasRun.java', 'src/test/java/junit/tests/extensions/ActiveTestTest.java', 'src/test/java/junit/tests/extensions/AllTests.java', 'src/test/java/junit/tests/extensions/ExtensionTest.java', 'src/test/java/junit/tests/extensions/RepeatedTestTest.java', 'src/test/java/junit/tests/extensions/package-info.java', 'src/test/java/junit/tests/framework/AllTests.java', 'src/test/java/junit/tests/framework/AssertTest.java', 'src/test/java/junit/tests/framework/AssertionFailedErrorTest.java', 'src/test/java/junit/tests/framework/ComparisonCompactorTest.java', 'src/test/java/junit/tests/framework/ComparisonFailureTest.java', 'src/test/java/junit/tests/framework/DoublePrecisionAssertTest.java', 'src/test/java/junit/tests/framework/Failure.java', 'src/test/java/junit/tests/framework/FloatAssertTest.java', 'src/test/java/junit/tests/framework/InheritedTestCase.java', 'src/test/java/junit/tests/framework/NoArgTestCaseTest.java', 'src/test/java/junit/tests/framework/NoTestCaseClass.java', 'src/test/java/junit/tests/framework/NoTestCases.java', 'src/test/java/junit/tests/framework/NotPublicTestCase.java', 'src/test/java/junit/tests/framework/NotVoidTestCase.java', 'src/test/java/junit/tests/framework/OneTestCase.java', 'src/test/java/junit/tests/framework/OverrideTestCase.java', 'src/test/java/junit/tests/framework/Success.java', 'src/test/java/junit/tests/framework/SuiteTest.java', 'src/test/java/junit/tests/framework/TestCaseTest.java', 'src/test/java/junit/tests/framework/TestImplementorTest.java', 'src/test/java/junit/tests/framework/TestListenerTest.java', 'src/test/java/junit/tests/framework/ThreeTestCases.java', 'src/test/java/junit/tests/framework/package-info.java', 'src/test/java/junit/tests/package-info.java', 'src/test/java/junit/tests/runner/AllTests.java', 'src/test/java/junit/tests/runner/BaseTestRunnerTest.java', 'src/test/java/junit/tests/runner/ResultTest.java', 'src/test/java/junit/tests/runner/StackFilterTest.java', 'src/test/java/junit/tests/runner/TextFeedbackTest.java', 'src/test/java/junit/tests/runner/TextRunnerSingleMethodTest.java', 'src/test/java/junit/tests/runner/TextRunnerTest.java', 'src/test/java/junit/tests/runner/package-info.java', 'src/test/java/org/junit/AssumptionViolatedExceptionTest.java', 'src/test/java/org/junit/experimental/categories/CategoryFilterFactoryTest.java', 'src/test/java/org/junit/internal/MethodSorterTest.java', 'src/test/java/org/junit/internal/builders/AnnotatedBuilderTest.java', 'src/test/java/org/junit/internal/matchers/StacktracePrintingMatcherTest.java', 'src/test/java/org/junit/internal/matchers/ThrowableCauseMatcherTest.java', 'src/test/java/org/junit/rules/DisableOnDebugTest.java', 'src/test/java/org/junit/rules/StopwatchTest.java', 'src/test/java/org/junit/runner/FilterFactoriesTest.java', 'src/test/java/org/junit/runner/FilterOptionIntegrationTest.java', 'src/test/java/org/junit/runner/JUnitCommandLineParseResultTest.java', 'src/test/java/org/junit/runner/JUnitCoreTest.java', 'src/test/java/org/junit/runner/RunnerSpy.java', 'src/test/java/org/junit/runner/notification/ConcurrentRunNotifierTest.java', 'src/test/java/org/junit/runner/notification/RunNotifierTest.java', 'src/test/java/org/junit/runner/notification/SynchronizedRunListenerTest.java', 'src/test/java/org/junit/runners/CustomBlockJUnit4ClassRunnerTest.java', 'src/test/java/org/junit/runners/model/FrameworkFieldTest.java', 'src/test/java/org/junit/runners/model/FrameworkMethodTest.java', 'src/test/java/org/junit/runners/model/RunnerBuilderStub.java', 'src/test/java/org/junit/runners/model/TestClassTest.java', 'src/test/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParametersTest.java', 'src/test/java/org/junit/runners/parameterized/ParameterizedNamesTest.java', 'src/test/java/org/junit/runners/parameterized/TestWithParametersTest.java', 'src/test/java/org/junit/samples/ListTest.java', 'src/test/java/org/junit/samples/SimpleTest.java', 'src/test/java/org/junit/samples/money/MoneyTest.java', 'src/test/java/org/junit/samples/money/package-info.java', 'src/test/java/org/junit/samples/package-info.java', 'src/test/java/org/junit/tests/AllTests.java', 'src/test/java/org/junit/tests/ObjectContractTest.java', 'src/test/java/org/junit/tests/TestSystem.java', 'src/test/java/org/junit/tests/assertion/AssertionTest.java', 'src/test/java/org/junit/tests/assertion/ComparisonFailureTest.java', 'src/test/java/org/junit/tests/assertion/MultipleFailureExceptionTest.java', 'src/test/java/org/junit/tests/deprecated/JUnit4ClassRunnerTest.java', 'src/test/java/org/junit/tests/description/AnnotatedDescriptionTest.java', 'src/test/java/org/junit/tests/description/SuiteDescriptionTest.java', 'src/test/java/org/junit/tests/description/TestDescriptionMethodNameTest.java', 'src/test/java/org/junit/tests/description/TestDescriptionTest.java', 'src/test/java/org/junit/tests/experimental/AssumptionTest.java', 'src/test/java/org/junit/tests/experimental/ExperimentalTests.java', 'src/test/java/org/junit/tests/experimental/MatcherTest.java', 'src/test/java/org/junit/tests/experimental/categories/CategoriesAndParameterizedTest.java', 'src/test/java/org/junit/tests/experimental/categories/CategoryTest.java', 'src/test/java/org/junit/tests/experimental/categories/CategoryValidatorTest.java', 'src/test/java/org/junit/tests/experimental/categories/JavadocTest.java', 'src/test/java/org/junit/tests/experimental/categories/MultiCategoryTest.java', 'src/test/java/org/junit/tests/experimental/max/DescriptionTest.java', 'src/test/java/org/junit/tests/experimental/max/JUnit38SortingTest.java', 'src/test/java/org/junit/tests/experimental/max/MaxStarterTest.java', 'src/test/java/org/junit/tests/experimental/parallel/ParallelClassTest.java', 'src/test/java/org/junit/tests/experimental/parallel/ParallelMethodTest.java', 'src/test/java/org/junit/tests/experimental/results/PrintableResultTest.java', 'src/test/java/org/junit/tests/experimental/results/ResultMatchersTest.java', 'src/test/java/org/junit/tests/experimental/rules/BlockJUnit4ClassRunnerOverrideTest.java', 'src/test/java/org/junit/tests/experimental/rules/ClassRulesTest.java', 'src/test/java/org/junit/tests/experimental/rules/EventCollector.java', 'src/test/java/org/junit/tests/experimental/rules/ExpectedExceptionTest.java', 'src/test/java/org/junit/tests/experimental/rules/ExternalResourceRuleTest.java', 'src/test/java/org/junit/tests/experimental/rules/LoggingTestWatcher.java', 'src/test/java/org/junit/tests/experimental/rules/MethodRulesTest.java', 'src/test/java/org/junit/tests/experimental/rules/NameRulesTest.java', 'src/test/java/org/junit/tests/experimental/rules/RuleChainTest.java', 'src/test/java/org/junit/tests/experimental/rules/RuleMemberValidatorTest.java', 'src/test/java/org/junit/tests/experimental/rules/TempFolderRuleTest.java', 'src/test/java/org/junit/tests/experimental/rules/TemporaryFolderRuleAssuredDeletionTest.java', 'src/test/java/org/junit/tests/experimental/rules/TemporaryFolderUsageTest.java', 'src/test/java/org/junit/tests/experimental/rules/TestRuleTest.java', 'src/test/java/org/junit/tests/experimental/rules/TestWatcherTest.java', 'src/test/java/org/junit/tests/experimental/rules/TestWatchmanTest.java', 'src/test/java/org/junit/tests/experimental/rules/TimeoutRuleTest.java', 'src/test/java/org/junit/tests/experimental/rules/VerifierRuleTest.java', 'src/test/java/org/junit/tests/experimental/theories/AssumingInTheoriesTest.java', 'src/test/java/org/junit/tests/experimental/theories/ParameterSignatureTest.java', 'src/test/java/org/junit/tests/experimental/theories/PotentialAssignmentTest.java', 'src/test/java/org/junit/tests/experimental/theories/TestedOnSupplierTest.java', 'src/test/java/org/junit/tests/experimental/theories/TheoryTestUtils.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/Correspondent.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/Guesser.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/GuesserQueue.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/MethodCall.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/ReguessableValue.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/StringableObject.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/Stub.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/StubbedTheories.java', 'src/test/java/org/junit/tests/experimental/theories/extendingwithstubs/StubbedTheoriesTest.java', 'src/test/java/org/junit/tests/experimental/theories/internal/AllMembersSupplierTest.java', 'src/test/java/org/junit/tests/experimental/theories/internal/ParameterizedAssertionErrorTest.java', 'src/test/java/org/junit/tests/experimental/theories/internal/SpecificDataPointsSupplierTest.java', 'src/test/java/org/junit/tests/experimental/theories/runner/FailingDataPointMethods.java', 'src/test/java/org/junit/tests/experimental/theories/runner/SuccessfulWithDataPointFields.java', 'src/test/java/org/junit/tests/experimental/theories/runner/TheoriesPerformanceTest.java', 'src/test/java/org/junit/tests/experimental/theories/runner/TypeMatchingBetweenMultiDataPointsMethod.java', 'src/test/java/org/junit/tests/experimental/theories/runner/UnsuccessfulWithDataPointFields.java', 'src/test/java/org/junit/tests/experimental/theories/runner/WhenNoParametersMatch.java', 'src/test/java/org/junit/tests/experimental/theories/runner/WithAutoGeneratedDataPoints.java', 'src/test/java/org/junit/tests/experimental/theories/runner/WithDataPointMethod.java', 'src/test/java/org/junit/tests/experimental/theories/runner/WithExtendedParameterSources.java', 'src/test/java/org/junit/tests/experimental/theories/runner/WithNamedDataPoints.java', 'src/test/java/org/junit/tests/experimental/theories/runner/WithOnlyTestAnnotations.java', 'src/test/java/org/junit/tests/experimental/theories/runner/WithParameterSupplier.java', 'src/test/java/org/junit/tests/experimental/theories/runner/WithUnresolvedGenericTypeVariablesOnTheoryParms.java', 'src/test/java/org/junit/tests/internal/runners/ErrorReportingRunnerTest.java', 'src/test/java/org/junit/tests/internal/runners/statements/FailOnTimeoutTest.java', 'src/test/java/org/junit/tests/junit3compatibility/AllTestsTest.java', 'src/test/java/org/junit/tests/junit3compatibility/ClassRequestTest.java', 'src/test/java/org/junit/tests/junit3compatibility/ForwardCompatibilityPrintingTest.java', 'src/test/java/org/junit/tests/junit3compatibility/ForwardCompatibilityTest.java', 'src/test/java/org/junit/tests/junit3compatibility/InitializationErrorForwardCompatibilityTest.java', 'src/test/java/org/junit/tests/junit3compatibility/JUnit38ClassRunnerTest.java', 'src/test/java/org/junit/tests/junit3compatibility/OldTestClassAdaptingListenerTest.java', 'src/test/java/org/junit/tests/junit3compatibility/OldTests.java', 'src/test/java/org/junit/tests/junit3compatibility/SuiteMethodTest.java', 'src/test/java/org/junit/tests/listening/ListenerTest.java', 'src/test/java/org/junit/tests/listening/RunnerTest.java', 'src/test/java/org/junit/tests/listening/TestListenerTest.java', 'src/test/java/org/junit/tests/listening/TextListenerTest.java', 'src/test/java/org/junit/tests/listening/UserStopTest.java', 'src/test/java/org/junit/tests/manipulation/FilterTest.java', 'src/test/java/org/junit/tests/manipulation/FilterableTest.java', 'src/test/java/org/junit/tests/manipulation/SingleMethodTest.java', 'src/test/java/org/junit/tests/manipulation/SortableTest.java', 'src/test/java/org/junit/tests/package-info.java', 'src/test/java/org/junit/tests/running/classes/BlockJUnit4ClassRunnerTest.java', 'src/test/java/org/junit/tests/running/classes/ClassLevelMethodsWithIgnoredTestsTest.java', 'src/test/java/org/junit/tests/running/classes/EnclosedTest.java', 'src/test/java/org/junit/tests/running/classes/IgnoreClassTest.java', 'src/test/java/org/junit/tests/running/classes/ParameterizedTestTest.java', 'src/test/java/org/junit/tests/running/classes/ParentRunnerFilteringTest.java', 'src/test/java/org/junit/tests/running/classes/ParentRunnerTest.java', 'src/test/java/org/junit/tests/running/classes/RunWithTest.java', 'src/test/java/org/junit/tests/running/classes/SuiteTest.java', 'src/test/java/org/junit/tests/running/classes/UseSuiteAsASuperclassTest.java', 'src/test/java/org/junit/tests/running/core/CommandLineTest.java', 'src/test/java/org/junit/tests/running/core/JUnitCoreReturnsCorrectExitCodeTest.java', 'src/test/java/org/junit/tests/running/core/MainRunner.java', 'src/test/java/org/junit/tests/running/core/SystemExitTest.java', 'src/test/java/org/junit/tests/running/methods/AnnotationTest.java', 'src/test/java/org/junit/tests/running/methods/ExpectedTest.java', 'src/test/java/org/junit/tests/running/methods/InheritedTestTest.java', 'src/test/java/org/junit/tests/running/methods/ParameterizedTestMethodTest.java', 'src/test/java/org/junit/tests/running/methods/TestMethodTest.java', 'src/test/java/org/junit/tests/running/methods/TimeoutTest.java', 'src/test/java/org/junit/tests/validation/BadlyFormedClassesTest.java', 'src/test/java/org/junit/tests/validation/FailedConstructionTest.java', 'src/test/java/org/junit/tests/validation/ValidationTest.java', 'src/test/java/org/junit/tests/validation/anotherpackage/Sub.java', 'src/test/java/org/junit/tests/validation/anotherpackage/Super.java', 'src/test/java/org/junit/validator/AnnotationValidatorFactoryTest.java', 'src/test/java/org/junit/validator/AnnotationsValidatorTest.java', 'src/test/java/org/junit/validator/PublicClassValidatorTest.java']
+
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] src/test/java/org/junit/tests/experimental/categories/CategoryTest.java   (same_package=1, test_of_mentioned=1)
+     public class CategoryTest
+[1] src/test/java/junit/tests/framework/AssertTest.java   (test_of_mentioned=1)
+     public class AssertTest extends TestCase
+[2] src/main/java/junit/framework/Assert.java   (body_mentions=1)
+     public class Assert
+[3] src/main/java/junit/framework/Test.java   (body_mentions=1)
+     public interface Test
+[4] src/main/java/org/junit/Assert.java   (body_mentions=1)
+     public class Assert
+
+Instructions:
+1. Analyze the provided code, class content, and project structure, apply move method refactoring to the code to be refactored, output the target file path, moved class code, and refactored method code.
+Need to move to an existing java file
+The moved method code should be updated to the public static method.
+The refactored method code should use the moved class to call the moved method.
+The target file path should be the path of the existing class where the method is moved to.
+
+2. If refactoring is performed, output the target file path, moved class code, and refactored method code in the following format:
+##########################
+target_file_path
+##########################
+moved_class_code
+##########################
+refactored_method_code
+##########################
+
+
+

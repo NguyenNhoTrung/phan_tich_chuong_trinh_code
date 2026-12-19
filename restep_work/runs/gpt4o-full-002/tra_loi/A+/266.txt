@@ -1,0 +1,41 @@
+To refactor the given code, we will move the method `testBuilder_withImmutableEntryAndNullContents` from the `ImmutableSortedMapTest` class to the `FilteredCollectionsTestUtil` class. This will involve making the method a public static method in the `FilteredCollectionsTestUtil` class and updating the original method to call this new static method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+```java
+package com.google.common.collect;
+
+import com.google.common.collect.ImmutableSortedMap.Builder;
+import java.util.Map;
+
+public final class FilteredCollectionsTestUtil {
+
+  // Other existing methods and code...
+
+  public static void testBuilder_withImmutableEntryAndNullContents() {
+    Builder<String, Integer> builder = ImmutableSortedMap.naturalOrder();
+    try {
+      builder.put(Maps.immutableEntry("one", (Integer) null));
+      throw new AssertionError();
+    } catch (NullPointerException expected) {
+    }
+    try {
+      builder.put(Maps.immutableEntry((String) null, 1));
+      throw new AssertionError();
+    } catch (NullPointerException expected) {
+    }
+  }
+}
+```
+##########################
+```java
+public void testBuilder_withImmutableEntryAndNullContents() {
+  FilteredCollectionsTestUtil.testBuilder_withImmutableEntryAndNullContents();
+}
+```
+##########################
+
+In this refactoring, the method `testBuilder_withImmutableEntryAndNullContents` is moved to `FilteredCollectionsTestUtil` as a public static method. The original method in `ImmutableSortedMapTest` is updated to call this static method. This improves modularity by separating utility methods into a utility class.

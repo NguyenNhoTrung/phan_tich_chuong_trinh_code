@@ -1,0 +1,42 @@
+To refactor the code by moving the method `putEdge_existingEdgeBetweenSameNodes` to another class, we need to choose a suitable target class from the provided list. The class `ConfigurableSimpleDirectedGraphTest` seems to be a good candidate because it extends `AbstractDirectedGraphTest`, which is the class where the method currently resides. This ensures that the moved method will still have access to the necessary context and dependencies.
+
+Let's proceed with the refactoring:
+
+1. Move the method `putEdge_existingEdgeBetweenSameNodes` to `ConfigurableSimpleDirectedGraphTest`.
+2. Update the moved method to be a public static method.
+3. Update the original method in `AbstractDirectedGraphTest` to call the moved method.
+
+Here is the refactored code:
+
+```java
+##########################
+android/guava-tests/test/com/google/common/graph/ConfigurableSimpleDirectedGraphTest.java
+##########################
+package com.google.common.graph;
+
+import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.TruthJUnit.assume;
+
+import org.junit.Test;
+
+public class ConfigurableSimpleDirectedGraphTest extends AbstractDirectedGraphTest {
+
+  public static void putEdge_existingEdgeBetweenSameNodes(AbstractDirectedGraphTest testInstance) {
+    assume().that(testInstance.graphIsMutable()).isTrue();
+
+    assertThat(testInstance.putEdge(testInstance.N1, testInstance.N2)).isTrue();
+    assertThat(testInstance.putEdge(testInstance.N1, testInstance.N2)).isFalse();
+  }
+}
+##########################
+@Test
+public void putEdge_existingEdgeBetweenSameNodes() {
+  ConfigurableSimpleDirectedGraphTest.putEdge_existingEdgeBetweenSameNodes(this);
+}
+##########################
+```
+
+In this refactoring:
+
+- The method `putEdge_existingEdgeBetweenSameNodes` is moved to `ConfigurableSimpleDirectedGraphTest` and made a public static method.
+- The original method in `AbstractDirectedGraphTest` now calls the static method in `ConfigurableSimpleDirectedGraphTest`, passing `this` as an argument to maintain access to instance variables and methods.

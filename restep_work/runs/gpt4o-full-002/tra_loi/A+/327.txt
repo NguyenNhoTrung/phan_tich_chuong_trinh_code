@@ -1,0 +1,56 @@
+To refactor the given code, we will move the `testBuilder_keepingLast_thenOrThrow` method from the `ImmutableMapTest` class to the `ImmutableMap` class. This will make the method a public static method in the `ImmutableMap` class. The refactored method in `ImmutableMapTest` will then call this static method from `ImmutableMap`.
+
+Here is the refactored code:
+
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableMap.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
+  // Existing code...
+
+  @GwtIncompatible // Pattern, Matcher
+  public static void testBuilder_keepingLast_thenOrThrow() {
+    ImmutableMap.Builder<String, Integer> builder =
+        new Builder<String, Integer>()
+            .put("three", 3)
+            .put("one", 1)
+            .put("five", 5)
+            .put("four", 3)
+            .put("four", 5)
+            .put("four", 4) // this should win because it's last
+            .put("two", 2);
+    assertMapEquals(
+        builder.buildKeepingLast(), "three", 3, "one", 1, "five", 5, "four", 4, "two", 2);
+    try {
+      builder.buildOrThrow();
+      fail("Expected exception from duplicate keys");
+    } catch (IllegalArgumentException expected) {
+      // We don't really care which values the exception message contains, but they should be
+      // different from each other. If buildKeepingLast() collapsed duplicates, that might end up
+      // not being true.
+      Pattern pattern =
+          Pattern.compile("Multiple entries with same key: four=(.*) and four=(.*)");
+      assertThat(expected).hasMessageThat().matches(pattern);
+      Matcher matcher = pattern.matcher(expected.getMessage());
+      assertThat(matcher.matches()).isTrue();
+      assertThat(matcher.group(1)).isNotEqualTo(matcher.group(2));
+    }
+  }
+
+  // Existing code...
+}
+```
+##########################
+```java
+@GwtIncompatible // Pattern, Matcher
+public void testBuilder_keepingLast_thenOrThrow() {
+  ImmutableMap.testBuilder_keepingLast_thenOrThrow();
+}
+```
+##########################

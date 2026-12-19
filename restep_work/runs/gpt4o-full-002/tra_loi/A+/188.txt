@@ -1,0 +1,40 @@
+To refactor the `testNullPointers` method by moving it to a more appropriate location, we will move it to the `FilteredCollectionsTestUtil` class. This class seems to be a utility class, which is a suitable place for a method like `testNullPointers` that performs a utility-like function (testing for null pointers).
+
+Here's how the refactoring will be performed:
+
+1. **Move the Method**: The `testNullPointers` method will be moved to the `FilteredCollectionsTestUtil` class. It will be updated to a public static method since utility methods are typically static.
+
+2. **Update the Original Class**: The `ImmutableListTest` class will be updated to call the moved method from the `FilteredCollectionsTestUtil` class.
+
+Let's perform the refactoring:
+
+```java
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+package com.google.common.collect;
+
+import com.google.common.testing.NullPointerTester;
+import com.google.common.collect.ImmutableList;
+
+public final class FilteredCollectionsTestUtil {
+
+  // Existing code...
+
+  public static void testNullPointers() {
+    NullPointerTester tester = new NullPointerTester();
+    tester.testAllPublicStaticMethods(ImmutableList.class);
+    tester.testAllPublicInstanceMethods(ImmutableList.of(1, 2, 3));
+  }
+}
+##########################
+@GwtIncompatible // NullPointerTester
+public void testNullPointers() {
+  FilteredCollectionsTestUtil.testNullPointers();
+}
+##########################
+```
+
+- **Target File Path**: `android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java`
+- **Moved Class Code**: The `FilteredCollectionsTestUtil` class now contains the `testNullPointers` method as a public static method.
+- **Refactored Method Code**: The `ImmutableListTest` class now calls the `testNullPointers` method from the `FilteredCollectionsTestUtil` class.

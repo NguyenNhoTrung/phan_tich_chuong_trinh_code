@@ -1,0 +1,239 @@
+Task: You are an expert software engineer. You are given a code to be refactored. The objective is to refactor this code by performing given refactoring operation. This refactoring will improve code readability, maintainability, and modularity.
+
+Code to Refactor:
+public LanguageVersion getVersionWithParserThatReportsSemanticError() {
+        return getVersion(PARSER_REPORTS_SEMANTIC_ERROR);
+    }
+
+Class content:
+/**
+ * BSD-style license; for more info see http://pmd.sourceforge.net/license.html
+ */
+
+package net.sourceforge.pmd.lang;
+
+import org.checkerframework.checker.nullness.qual.NonNull;
+
+import net.sourceforge.pmd.Rule;
+import net.sourceforge.pmd.RuleViolation;
+import net.sourceforge.pmd.lang.ast.DummyNode;
+import net.sourceforge.pmd.lang.ast.DummyNode.DummyRootNode;
+import net.sourceforge.pmd.lang.ast.Node;
+import net.sourceforge.pmd.lang.ast.ParseException;
+import net.sourceforge.pmd.lang.ast.Parser;
+import net.sourceforge.pmd.lang.ast.RootNode;
+import net.sourceforge.pmd.lang.ast.SourceCodePositioner;
+import net.sourceforge.pmd.lang.rule.ParametricRuleViolation;
+import net.sourceforge.pmd.lang.rule.impl.DefaultRuleViolationFactory;
+
+/**
+ * Dummy language used for testing PMD.
+ */
+public class DummyLanguageModule extends BaseLanguageModule {
+
+    public static final String NAME = "Dummy";
+    public static final String TERSE_NAME = "dummy";
+    private static final String PARSER_REPORTS_SEMANTIC_ERROR = "1.9-semantic_error";
+    private static final String THROWS_SEMANTIC_ERROR = "1.9-throws_semantic_error";
+    private static final String THROWS_ASSERTION_ERROR = "1.9-throws";
+
+    public DummyLanguageModule() {
+        super(NAME, null, TERSE_NAME, "dummy");
+        addVersion("1.0", new Handler());
+        addVersion("1.1", new Handler());
+        addVersion("1.2", new Handler());
+        addVersion("1.3", new Handler());
+        addVersion("1.4", new Handler());
+        addVersion("1.5", new Handler(), "5");
+        addVersion("1.6", new Handler(), "6");
+        addDefaultVersion("1.7", new Handler(), "7");
+        addVersion("1.8", new Handler(), "8");
+        addVersion(THROWS_ASSERTION_ERROR, new HandlerWithParserThatThrows());
+        addVersion(PARSER_REPORTS_SEMANTIC_ERROR, new HandlerWithParserThatReportsSemanticError());
+        addVersion(THROWS_SEMANTIC_ERROR, new HandlerWithParserThatThrowsSemanticError());
+    }
+
+    public LanguageVersion getVersionWithParserThatThrowsAssertionError() {
+        return getVersion(THROWS_ASSERTION_ERROR);
+    }
+    public LanguageVersion getVersionWithParserThatThrowsSemanticError() {
+        return getVersion(THROWS_SEMANTIC_ERROR);
+    }
+    public LanguageVersion getVersionWithParserThatReportsSemanticError() {
+        return getVersion(PARSER_REPORTS_SEMANTIC_ERROR);
+    }
+
+    public static DummyLanguageModule getInstance() {
+        return (DummyLanguageModule) LanguageRegistry.getLanguage(NAME);
+    }
+
+    public static DummyRootNode parse(String code) {
+        return parse(code, "nofilename");
+    }
+
+    public static DummyRootNode parse(String code, String filename) {
+        DummyRootNode rootNode = readLispNode(code);
+        rootNode.withFileName(filename);
+        return rootNode;
+    }
+
+
+    public static class Handler extends AbstractPmdLanguageVersionHandler {
+        @Override
+        public RuleViolationFactory getRuleViolationFactory() {
+            return new RuleViolationFactory();
+        }
+
+        @Override
+        public Parser getParser() {
+            return task -> {
+                DummyRootNode rootNode = readLispNode(task.getSourceText());
+                rootNode.withFileName(task.getFileDisplayName());
+                rootNode.withLanguage(task.getLanguageVersion());
+                rootNode.withSourceText(task.getSourceText());
+                return rootNode;
+            };
+        }
+    }
+
+    public static class HandlerWithParserThatThrows extends Handler {
+        @Override
+        public Parser getParser() {
+            return task -> {
+                throw new AssertionError("test error while parsing");
+            };
+        }
+    }
+
+    public static class HandlerWithParserThatReportsSemanticError extends Handler {
+        @Override
+        public Parser getParser() {
+            return task -> {
+                RootNode root = super.getParser().parse(task);
+                task.getReporter().error(root, "An error occurred!");
+                return root;
+            };
+        }
+    }
+
+    public static class HandlerWithParserThatThrowsSemanticError extends Handler {
+        @Override
+        public Parser getParser() {
+            return task -> {
+                RootNode root = super.getParser().parse(task);
+                throw task.getReporter().error(root, "An error occurred!");
+            };
+        }
+    }
+
+    /**
+     * Creates a tree of nodes that corresponds to the nesting structures
+     * of parentheses in the text. The image of each node is also populated.
+     * This is useful to create non-trivial trees with all the relevant
+     * data (eg coordinates) set properly.
+     *
+     * Eg {@code (a(b)x(c))} will create a tree with a node "a", with two
+     * children "b" and "c". "x" is ignored. The node "a" is not the root
+     * node, it has a {@link DummyRootNode} as parent, whose image is "".
+     */
+    private static DummyRootNode readLispNode(String text) {
+        final DummyRootNode root = new DummyRootNode().withSourceText(text);
+        DummyNode top = root;
+        SourceCodePositioner positioner = new SourceCodePositioner(text);
+        top.setCoords(1, 1, positioner.getLastLine(), positioner.getLastLineColumn());
+        int lastNodeStart = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == '(') {
+                DummyNode node = new DummyNode();
+                node.setParent(top);
+                top.addChild(node, top.getNumChildren());
+                // setup coordinates
+                int bline = positioner.lineNumberFromOffset(i);
+                int bcol = positioner.columnFromOffset(bline, i);
+                node.setCoords(bline, bcol, bline, bcol);
+                // cut out image
+                if (top.getImage() == null) {
+                    // image may be non null if this is not the first child of 'top'
+                    // eg in (a(b)x(c)), the image of the parent is set to "a".
+                    // When we're processing "(c", we ignore "x".
+                    String image = text.substring(lastNodeStart, i);
+                    top.setImage(image);
+                }
+                lastNodeStart = i + 1;
+                // node is the top of the stack now
+                top = node;
+            } else if (c == ')') {
+                if (top == null) {
+                    throw new ParseException("Unbalanced parentheses: " + text);
+                }
+                // setup coordinates
+                int eline = positioner.lineNumberFromOffset(i);
+                int ecol = positioner.columnFromOffset(eline, i);
+                top.setCoords(top.getBeginLine(), top.getBeginColumn(), eline, ecol);
+
+                if (top.getImage() == null) {
+                    // cut out image (if node doesn't have children it hasn't been populated yet)
+                    String image = text.substring(lastNodeStart, i);
+                    top.setImage(image);
+                    lastNodeStart = i + 1;
+                }
+                top = top.getParent();
+            }
+        }
+        if (top != root) {
+            throw new ParseException("Unbalanced parentheses: " + text);
+        }
+        return root;
+    }
+
+    public static class RuleViolationFactory extends DefaultRuleViolationFactory {
+
+        @Override
+        public RuleViolation createViolation(Rule rule, @NonNull Node location, @NonNull String formattedMessage) {
+            return new ParametricRuleViolation<Node>(rule, location, formattedMessage) {
+                {
+                    this.packageName = "foo"; // just for testing variable expansion
+                }
+            };
+        }
+    }
+}
+
+Refactoring Operation:
+Move And Rename Method
+
+Project Structure:
+['pmd-core/src/test/java/net/sourceforge/pmd/AbstractRuleTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/FileSelectorTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/FooRule.java', 'pmd-core/src/test/java/net/sourceforge/pmd/PmdAnalysisTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/PmdConfigurationTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/ReportTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleContextTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleReferenceTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleSetFactoryCompatibilityTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleSetFactoryDuplicatedRuleLoggingTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleSetFactoryTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleSetReferenceIdTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleSetSchemaTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleSetTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleSetWriterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleViolationComparatorTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleViolationTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/RuleWithProperties.java', 'pmd-core/src/test/java/net/sourceforge/pmd/ant/CPDTaskTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/ant/FormatterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/ant/PMDTaskTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cache/FileAnalysisCacheTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cache/internal/AbstractClasspathEntryFingerprinterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cache/internal/RawFileFingerprinterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cache/internal/ZipFileFingerprinterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cli/CoreCliTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cli/PMDCommandLineInterfaceTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cli/PMDFilelistTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cli/PMDParametersTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/AnyTokenizerTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/CPDCommandLineInterfaceTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/CPDConfigurationTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/CPDFilelistTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/CPDTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/CSVRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/CpdXsltTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/CpddummyLanguage.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/FileReporterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/LanguageFactoryTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/MarkTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/MatchTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/SourceCodeTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/TokenEntryTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/XMLRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/cpd/token/internal/BaseTokenFilterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/document/DocumentFileTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/document/DocumentOperationsApplierForNonOverlappingRegionsWithDocumentFileTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/internal/util/IteratorUtilTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/junit/LocaleRule.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/BaseLanguageModuleTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/Dummy2LanguageModule.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/LanguageParameterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/LanguageRegistryTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/BoundaryTraversalTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/DummyNode.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/DummyNodeWithDeprecatedAttribute.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/DummyNodeWithListAndEnum.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/SemanticErrorReporterTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/SourceCodePositionerTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/impl/AbstractNodeTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/impl/DummyTreeUtil.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/internal/NodeStreamBlanketTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/ast/internal/NodeStreamTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/document/FileCollectorTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/document/TestMessageReporter.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/metrics/ParameterizedMetricKeyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/rule/MockRule.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/rule/XPathRuleTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/rule/internal/LatticeRelationTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/rule/xpath/NoAttributeTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/rule/xpath/impl/AttributeAxisIteratorTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/rule/xpath/internal/ElementNodeTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/rule/xpath/internal/SaxonXPathRuleQueryTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/lang/symboltable/ApplierTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/processor/GlobalListenerTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/processor/MultiThreadProcessorTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/processor/PmdRunnableTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/AbstractNumericPropertyDescriptorTester.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/AbstractPackagedPropertyDescriptorTester.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/AbstractPropertyDescriptorTester.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/BooleanPropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/CharacterPropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/DoublePropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/FloatPropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/IntegerPropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/LongPropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/PropertyDescriptorTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/RegexPropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/SimpleEnumeratedPropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/StringPropertyTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/properties/constraints/NumericConstraintsTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/AbstractRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/CSVRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/CodeClimateRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/EmacsRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/EmptyRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/HTMLRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/IDEAJRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/JsonRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/PapariTextRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/RenderersTests.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/SarifRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/SummaryHTMLRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/TextPadRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/TextRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/VBHTMLRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/XMLRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/XSLTRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/renderers/YAHTMLRendererTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/FooRuleWithLanguageSetInJava.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/OptionalBoolTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/StringUtilTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/database/DBMSMetadataTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/database/DBTypeTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/database/DBURITest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/database/ResourceLoaderTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/database/ResourceResolverTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/datasource/FileDataSourceTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/treeexport/TreeExportCliTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/treeexport/TreeRenderersTest.java', 'pmd-core/src/test/java/net/sourceforge/pmd/util/treeexport/XmlTreeRendererTest.java', 'pmd-core/src/test/resources/net/sourceforge/pmd/cpd/files/dup1.java', 'pmd-core/src/test/resources/net/sourceforge/pmd/cpd/files/dup2.java', 'pmd-core/src/test/resources/net/sourceforge/pmd/cpd/files/file_with_ISO-8859-1_encoding.java', 'pmd-core/src/test/resources/net/sourceforge/pmd/cpd/files/file_with_utf8_bom.java', 'pmd-core/src/test/resources/net/sourceforge/pmd/document/ShouldPreserveNewlines.java']
+
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] pmd-core/src/main/java/net/sourceforge/pmd/lang/BaseLanguageModule.java   (superclass=1)
+     public abstract class BaseLanguageModule implements Language
+[1] pmd-core/src/main/java/net/sourceforge/pmd/lang/LanguageVersion.java   (body_mentions=1, return_type=1)
+     public class LanguageVersion implements Comparable<LanguageVersion>
+[2] pmd-core/src/test/java/net/sourceforge/pmd/lang/BaseLanguageModuleTest.java   (same_package=1, test_pair=1)
+     public class BaseLanguageModuleTest
+[3] pmd-core/src/test/java/net/sourceforge/pmd/lang/LanguageParameterTest.java   (same_package=1, test_pair=1)
+     public class LanguageParameterTest
+[4] pmd-core/src/test/java/net/sourceforge/pmd/lang/LanguageRegistryTest.java   (same_package=1, test_pair=1)
+     public class LanguageRegistryTest
+
+Instructions:
+1. Analyze the provided code, class content, and project structure, apply move and rename method operation to the code to be refactored, output the target file path, moved class code, and refactored method code.
+Need to move to an existing java file
+The moved method code should be updated to the public static method.
+The refactored method code should use the moved class to call the moved method.
+The target file path should be the path of the existing class where the method is moved to.
+
+2. If refactoring is performed, output the target file path, moved class code, and refactored method code in the following format:
+
+##########################
+target_file_path
+##########################
+moved_class_code
+##########################
+refactored_method_code
+##########################
+
+
+

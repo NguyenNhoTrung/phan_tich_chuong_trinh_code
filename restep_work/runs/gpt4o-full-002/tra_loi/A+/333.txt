@@ -1,0 +1,42 @@
+To refactor the `testBuilderPutNullValueViaPutAll` method by moving it to another class, we need to choose a suitable target class from the provided list. The method is a test method, so it should be moved to a test class that is related to the functionality being tested. The `ImmutableMapTest` class is already a test class for `ImmutableMap`, so it makes sense to move the method to another test class in the same package.
+
+From the list of candidate target classes, `AbstractMapEntryTest` seems to be a suitable choice because it is related to map entries, which are relevant to the `ImmutableMap` functionality.
+
+Let's proceed with the refactoring:
+
+1. Move the `testBuilderPutNullValueViaPutAll` method to `AbstractMapEntryTest.java`.
+2. Update the method to be a public static method.
+3. Refactor the original method in `ImmutableMapTest` to call the moved method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/AbstractMapEntryTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Collections;
+import junit.framework.TestCase;
+
+public class AbstractMapEntryTest extends TestCase {
+
+  public static void testBuilderPutNullValueViaPutAll() {
+    ImmutableMap.Builder<String, Integer> builder = new ImmutableMap.Builder<>();
+    try {
+      builder.putAll(Collections.<String, Integer>singletonMap("one", null));
+      fail();
+    } catch (NullPointerException expected) {
+    }
+  }
+}
+```
+##########################
+```java
+public void testBuilderPutNullValueViaPutAll() {
+  AbstractMapEntryTest.testBuilderPutNullValueViaPutAll();
+}
+```
+##########################
+
+This refactoring improves modularity by separating the test logic into a more appropriate class while maintaining the original test functionality.

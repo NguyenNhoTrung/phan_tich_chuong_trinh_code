@@ -1,0 +1,35 @@
+Refactoring: Move Method
+Source class: com.google.common.collect.TableCollectorsTest.ToImmutableTableTest  (file guava-tests/test/com/google/common/collect/TableCollectorsTest.java)
+Method to move:
+```java
+public void testToImmutableTable() {
+      Collector<Cell<String, String, Integer>, ?, ImmutableTable<String, String, Integer>>
+          collector =
+              TableCollectors.toImmutableTable(Cell::getRowKey, Cell::getColumnKey, Cell::getValue);
+      BiPredicate<ImmutableTable<String, String, Integer>, ImmutableTable<String, String, Integer>>
+          equivalence = pairwiseOnResultOf(ImmutableTable::cellSet);
+      CollectorTester.of(collector, equivalence)
+          .expectCollects(
+              new ImmutableTable.Builder<String, String, Integer>()
+                  .put("one", "uno", 1)
+                  .put("two", "dos", 2)
+                  .put("three", "tres", 3)
+                  .build(),
+              immutableCell("one", "uno", 1),
+              immutableCell("two", "dos", 2),
+              immutableCell("three", "tres", 3));
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] guava-tests/test/com/google/common/collect/AbstractBiMapTest.java   (same_package=1)
+     public class AbstractBiMapTest extends TestCase
+[1] guava-tests/test/com/google/common/collect/AbstractHashFloodingTest.java   (same_package=1)
+     public abstract class AbstractHashFloodingTest<T> extends TestCase
+[2] guava-tests/test/com/google/common/collect/AbstractImmutableSetTest.java   (same_package=1)
+     * Base class for
+[3] guava-tests/test/com/google/common/collect/AbstractImmutableTableTest.java   (same_package=1)
+     public abstract class AbstractImmutableTableTest extends TestCase
+[4] guava-tests/test/com/google/common/collect/AbstractIteratorTest.java   (same_package=1)
+     public class AbstractIteratorTest extends TestCase
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

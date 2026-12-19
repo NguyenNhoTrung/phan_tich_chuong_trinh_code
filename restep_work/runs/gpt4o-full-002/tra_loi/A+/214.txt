@@ -1,0 +1,37 @@
+To refactor the `testCopyOf_collection_empty` method by moving it to a more appropriate location, we will move it to the `FilteredCollectionsTestUtil` class. This class seems to be a utility class, which is a suitable place for such a method. We will make the method `public static` in the new location and update the original method to call this new static method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import com.google.common.collect.testing.MinimalCollection;
+import junit.framework.TestCase;
+
+public final class FilteredCollectionsTestUtil {
+
+  // Other existing methods...
+
+  public static void testCopyOfCollectionEmpty() {
+    // "<String>" is required to work around a javac 1.5 bug.
+    Collection<String> c = MinimalCollection.<String>of();
+    List<String> list = ImmutableList.copyOf(c);
+    TestCase.assertEquals(Collections.emptyList(), list);
+  }
+}
+```
+##########################
+```java
+public void testCopyOf_collection_empty() {
+  FilteredCollectionsTestUtil.testCopyOfCollectionEmpty();
+}
+```
+##########################
+
+This refactoring improves the modularity of the code by moving the method to a utility class, making it reusable across different test cases if needed. The method is now static, which is appropriate for utility methods that do not rely on instance state.

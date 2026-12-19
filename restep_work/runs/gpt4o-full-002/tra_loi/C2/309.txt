@@ -1,0 +1,25 @@
+##########################
+android/guava-tests/test/com/google/common/collect/AbstractBiMapTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Collections;
+import junit.framework.TestCase;
+
+public class AbstractBiMapTest extends TestCase {
+
+  public static void testEmptyBuilder() {
+    ImmutableBiMap<String, Integer> map = new ImmutableBiMap.Builder<String, Integer>().build();
+    assertEquals(Collections.<String, Integer>emptyMap(), map);
+    assertEquals(Collections.<Integer, String>emptyMap(), map.inverse());
+    assertSame(ImmutableBiMap.of(), map);
+  }
+}
+```
+##########################
+```java
+public void testEmptyBuilder() {
+  AbstractBiMapTest.testEmptyBuilder();
+}
+```

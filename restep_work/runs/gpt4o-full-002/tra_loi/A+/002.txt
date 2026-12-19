@@ -1,0 +1,51 @@
+To refactor the code, we will move the `testCountryIsValid` method to the `AbstractViolationReporterTest` class as a public static method. This will improve modularity by separating the validation logic from the `ViolationTest` class. Here's how the refactoring will be performed:
+
+1. Move the `testCountryIsValid` method to `AbstractViolationReporterTest` and make it a public static method.
+2. Update the `ViolationTest` class to call the moved method from `AbstractViolationReporterTest`.
+
+Let's proceed with the refactoring:
+
+##########################
+src/test/java/com/puppycrawl/tools/checkstyle/api/AbstractViolationReporterTest.java
+##########################
+```java
+package com.puppycrawl.tools.checkstyle.api;
+
+import static com.google.common.truth.Truth.assertWithMessage;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
+
+import java.util.Locale;
+
+import org.junit.jupiter.api.Test;
+import org.junitpioneer.jupiter.DefaultLocale;
+
+public class AbstractViolationReporterTest {
+
+    private static final Locale DEFAULT_LOCALE = Locale.getDefault();
+
+    /**
+     * Verifies that the country specified with the system property {@code user.country} exists.
+     */
+    public static void verifyCountryIsValid() {
+        final String country = DEFAULT_LOCALE.getCountry();
+        assumeFalse(country.isEmpty(), "Locale not set");
+        assertWithMessage("Invalid country")
+                .that(Locale.getISOCountries())
+                .asList()
+                .contains(country);
+    }
+}
+```
+##########################
+```java
+    /**
+     * Verifies that the country specified with the system property {@code user.country} exists.
+     */
+    @Test
+    public void testCountryIsValid() {
+        AbstractViolationReporterTest.verifyCountryIsValid();
+    }
+```
+##########################
+
+This refactoring moves the country validation logic to a more appropriate location, making it reusable and improving the modularity of the code.

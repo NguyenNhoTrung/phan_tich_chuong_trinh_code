@@ -1,0 +1,71 @@
+To perform the "Move Method" refactoring, we will move the `methodWithPrimitiveArray` from the `ReflectionUtilsTests` class to the `SerializationUtils` class. The method will be updated to a public static method in the `SerializationUtils` class. The refactored method in `ReflectionUtilsTests` will call the moved method from `SerializationUtils`.
+
+Here is the refactored code:
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Other existing methods...
+
+    public static void methodWithPrimitiveArray(int[] nums) {
+        // Implementation can be added here if needed
+    }
+}
+```
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/ReflectionUtilsTests.java
+
+package org.junit.platform.commons.util;
+
+import org.junit.jupiter.api.Test;
+
+class ReflectionUtilsTests {
+
+    // Other existing methods...
+
+    @Test
+    void testMethodWithPrimitiveArray() {
+        int[] nums = {1, 2, 3};
+        SerializationUtils.methodWithPrimitiveArray(nums);
+    }
+}
+```
+
+The refactored method in `ReflectionUtilsTests` now calls the `methodWithPrimitiveArray` from `SerializationUtils`.
+
+Here is the output in the specified format:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Other existing methods...
+
+    public static void methodWithPrimitiveArray(int[] nums) {
+        // Implementation can be added here if needed
+    }
+}
+##########################
+package org.junit.platform.commons.util;
+
+import org.junit.jupiter.api.Test;
+
+class ReflectionUtilsTests {
+
+    // Other existing methods...
+
+    @Test
+    void testMethodWithPrimitiveArray() {
+        int[] nums = {1, 2, 3};
+        SerializationUtils.methodWithPrimitiveArray(nums);
+    }
+}
+##########################

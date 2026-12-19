@@ -1,0 +1,59 @@
+To refactor the code, we will move the `testBuilder` method from the `ImmutableSortedMapTest` class to the `ImmutableSortedMap` class. This will make the method a utility method that can be reused elsewhere. We will update the method to be a public static method in the `ImmutableSortedMap` class. Then, we will refactor the original method in the `ImmutableSortedMapTest` class to call this newly moved method.
+
+Here is the refactoring:
+
+1. **Move the `testBuilder` method to `ImmutableSortedMap` class**:
+   - Change the method to be a public static method.
+
+2. **Refactor the original method in `ImmutableSortedMapTest`**:
+   - Call the moved method from the `ImmutableSortedMap` class.
+
+Let's proceed with the refactoring:
+
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableSortedMap.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+public final class ImmutableSortedMap<K, V> extends ForwardingImmutableMap<K, V>
+    implements SortedMap<K, V> {
+
+  // Existing code...
+
+  public static void testBuilder() {
+    ImmutableSortedMap<String, Integer> map =
+        ImmutableSortedMap.<String, Integer>naturalOrder()
+            .put("one", 1)
+            .put("two", 2)
+            .put("three", 3)
+            .put("four", 4)
+            .put("five", 5)
+            .build();
+    assertMapEquals(map, "five", 5, "four", 4, "one", 1, "three", 3, "two", 2);
+  }
+
+  private static <K, V> void assertMapEquals(Map<K, V> map, Object... alternatingKeysAndValues) {
+    Map<Object, Object> expected = new LinkedHashMap<>();
+    for (int i = 0; i < alternatingKeysAndValues.length; i += 2) {
+      expected.put(alternatingKeysAndValues[i], alternatingKeysAndValues[i + 1]);
+    }
+    assertThat(map).containsExactlyEntriesIn(expected).inOrder();
+  }
+}
+```
+##########################
+```java
+public void testBuilder() {
+  ImmutableSortedMap.testBuilder();
+}
+```
+##########################
+
+This refactoring moves the `testBuilder` method to the `ImmutableSortedMap` class, making it a public static method. The `testBuilder` method in the `ImmutableSortedMapTest` class is then refactored to call this static method.

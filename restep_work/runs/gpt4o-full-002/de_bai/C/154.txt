@@ -1,0 +1,35 @@
+Refactoring: Move Method
+Source class: com.github.javaparser.ast.validator.Java1_2ValidatorTest  (file javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_2ValidatorTest.java)
+Method to move:
+```java
+@Test
+    public void nestedEnum() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{" + allModifiers + "enum I{}}"));
+        assertProblems(result,
+                "(line 1,col 9) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 9) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 9) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 9) 'transient' is not allowed here.",
+                "(line 1,col 9) 'volatile' is not allowed here.",
+                "(line 1,col 9) 'default' is not allowed here.",
+                "(line 1,col 9) 'abstract' is not allowed here.",
+                "(line 1,col 9) 'final' is not allowed here.",
+                "(line 1,col 9) 'synchronized' is not allowed here.",
+                "(line 1,col 9) 'native' is not allowed here.",
+                "(line 1,col 9) 'transitive' is not allowed here."
+        );
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] javaparser-testing/src/test/java/com/github/javaparser/ast/CompilationUnitTest.java   (test_of_mentioned=1)
+     public class CompilationUnitTest
+[1] javaparser-testing/src/test/java/com/github/javaparser/ast/ParseResultTest.java   (test_of_mentioned=1)
+     public class ParseResultTest
+[2] javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_0ValidatorTest.java   (same_package=1, test_pair=1)
+     public class Java1_0ValidatorTest
+[3] javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_1ValidatorTest.java   (same_package=1, test_pair=1)
+     public class Java1_1ValidatorTest
+[4] javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_3ValidatorTest.java   (same_package=1, test_pair=1)
+     public class Java1_3ValidatorTest
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

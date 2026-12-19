@@ -1,0 +1,1 @@
+{"ranking": [2, 0, 1], "new_name": null, "rationale": "The method is a utility function related to AST nodes and operators, making AstImplUtil the most appropriate target class for its general utility nature."}

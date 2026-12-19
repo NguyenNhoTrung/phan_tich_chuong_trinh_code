@@ -1,0 +1,14 @@
+Refactoring: Move Method
+Source class: net.sourceforge.pmd.cpd.DartTokenizerTest2  (file pmd-dart/src/test/java/net/sourceforge/pmd/cpd/DartTokenizerTest2.java)
+Method to move:
+```java
+@Test
+    public void testMultiline() {
+        doTest("string_multiline");
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] pmd-dart/src/test/java/net/sourceforge/pmd/cpd/DartTokenizerTest.java   (same_package=1, test_pair=1)
+     public class DartTokenizerTest extends AbstractTokenizerTest
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

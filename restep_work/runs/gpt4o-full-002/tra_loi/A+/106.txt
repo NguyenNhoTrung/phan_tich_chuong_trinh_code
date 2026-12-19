@@ -1,0 +1,51 @@
+To refactor the method `getFullyQualifiedMethodNameForMethodWithMultipleParameters`, we will move the method `getFullyQualifiedMethodName` from the `ReflectionUtils` class to a new location. Based on the provided project structure and candidate target classes, we will move it to `platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java`. This file is in the same package, which makes it a suitable candidate for the move.
+
+Here's how the refactoring will be performed:
+
+1. **Move the Method**: The `getFullyQualifiedMethodName` method will be moved to `SerializationUtils` and made `public static`.
+2. **Update the Test Method**: The test method `getFullyQualifiedMethodNameForMethodWithMultipleParameters` will be updated to call the moved method from `SerializationUtils`.
+
+Let's proceed with the refactoring:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+```java
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Existing code...
+
+    public static String getFullyQualifiedMethodName(Class<?> clazz, String methodName, Class<?>... parameterTypes) {
+        if (clazz == null || methodName == null) {
+            throw new PreconditionViolationException("Class and method name must not be null");
+        }
+        StringBuilder builder = new StringBuilder(clazz.getName());
+        builder.append('#').append(methodName).append('(');
+        if (parameterTypes != null) {
+            for (int i = 0; i < parameterTypes.length; i++) {
+                if (i > 0) {
+                    builder.append(", ");
+                }
+                builder.append(parameterTypes[i].getName());
+            }
+        }
+        builder.append(')');
+        return builder.toString();
+    }
+}
+```
+##########################
+```java
+@Test
+void getFullyQualifiedMethodNameForMethodWithMultipleParameters() {
+    // @formatter:off
+    assertThat(SerializationUtils.getFullyQualifiedMethodName(Object.class, "testMethod", int.class, Object.class))//
+            .isEqualTo("java.lang.Object#testMethod(int, java.lang.Object)");
+    // @formatter:on
+}
+```
+##########################
+
+This refactoring improves the modularity of the code by moving the utility method to a more appropriate location, making it accessible as a static method from `SerializationUtils`. The test method is updated to reflect this change, ensuring that the functionality remains intact.

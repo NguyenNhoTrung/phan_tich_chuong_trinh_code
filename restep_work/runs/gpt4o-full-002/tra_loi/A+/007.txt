@@ -1,0 +1,48 @@
+Based on the provided information, the method `extractQualifiedName` should be moved to a more appropriate class. The method is currently in the `UnusedLocalVariableCheck` class, but it seems to be more related to the functionality provided by the `FullIdent` class, as it uses `FullIdent.createFullIdent(ast).getText()` to extract the qualified name.
+
+Let's proceed with the refactoring:
+
+1. Move the `extractQualifiedName` method to the `FullIdent` class.
+2. Update the method to be a public static method.
+3. Refactor the `UnusedLocalVariableCheck` class to use the moved method from the `FullIdent` class.
+
+Here is the refactored code:
+
+##########################
+src/main/java/com/puppycrawl/tools/checkstyle/api/FullIdent.java
+##########################
+```java
+package com.puppycrawl.tools.checkstyle.api;
+
+public final class FullIdent {
+
+    // Existing code...
+
+    /**
+     * Get name of package and super class of anon inner class by concatenating
+     * the identifier values under {@link TokenTypes#DOT}.
+     * Duplicated, until <a>https://github.com/checkstyle/checkstyle/issues/11201</a>
+     *
+     * @param ast ast to extract superclass or package name from
+     * @return qualified name
+     */
+    public static String extractQualifiedName(DetailAST ast) {
+        return FullIdent.createFullIdent(ast).getText();
+    }
+}
+```
+##########################
+```java
+/**
+     * Get name of package and super class of anon inner class by concatenating
+     * the identifier values under {@link TokenTypes#DOT}.
+     * Duplicated, until <a>https://github.com/checkstyle/checkstyle/issues/11201</a>
+     *
+     * @param ast ast to extract superclass or package name from
+     * @return qualified name
+     */
+    private static String extractQualifiedName(DetailAST ast) {
+        return FullIdent.extractQualifiedName(ast);
+    }
+```
+##########################

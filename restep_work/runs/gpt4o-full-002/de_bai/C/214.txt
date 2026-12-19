@@ -1,0 +1,25 @@
+Refactoring: Move Method
+Source class: com.google.common.collect.ImmutableListTest.CreationTests  (file android/guava-tests/test/com/google/common/collect/ImmutableListTest.java)
+Method to move:
+```java
+public void testCopyOf_collection_empty() {
+      // "<String>" is required to work around a javac 1.5 bug.
+      Collection<String> c = MinimalCollection.<String>of();
+      List<String> list = ImmutableList.copyOf(c);
+      assertEquals(Collections.emptyList(), list);
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java   (same_package=1, util_name=1)
+     public final class FilteredCollectionsTestUtil
+[1] guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableList.java   (body_mentions=1)
+     public abstract class ImmutableList<E> extends ImmutableCollection<E>
+    implements List<E>, RandomAccess
+[2] android/guava-tests/test/com/google/common/collect/AbstractBiMapTest.java   (same_package=1)
+     public class AbstractBiMapTest extends TestCase
+[3] android/guava-tests/test/com/google/common/collect/AbstractImmutableBiMapMapInterfaceTest.java   (same_package=1)
+     abstract class AbstractImmutableBiMapMapInterfaceTest<K, V> extends MapInterfaceTest<K, V>
+[4] android/guava-tests/test/com/google/common/collect/AbstractImmutableMapMapInterfaceTest.java   (same_package=1)
+     abstract class AbstractImmutableMapMapInterfaceTest<K, V> extends MapInterfaceTest<K, V>
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

@@ -1,0 +1,118 @@
+To refactor the given code, we will move the `postgreSqlUpdateInterceptor` method from the `MapperConfig` class to the `PostgreSqlUpdateInterceptor` class. This will involve making the method a static method in the `PostgreSqlUpdateInterceptor` class and updating the `MapperConfig` class to call this static method.
+
+Let's proceed with the refactoring:
+
+1. **Move the Method**: We will move the `postgreSqlUpdateInterceptor` method to the `PostgreSqlUpdateInterceptor` class and make it a static method.
+
+2. **Update the `MapperConfig` Class**: We will update the `MapperConfig` class to call the static method from the `PostgreSqlUpdateInterceptor` class.
+
+Here is the refactored code:
+
+##########################
+`shenyu-admin/src/main/java/org/apache/shenyu/admin/mybatis/pg/interceptor/PostgreSqlUpdateInterceptor.java`
+##########################
+
+```java
+package org.apache.shenyu.admin.mybatis.pg.interceptor;
+
+import org.apache.ibatis.plugin.Interceptor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Bean;
+
+public class PostgreSqlUpdateInterceptor implements Interceptor {
+
+    // Existing code of PostgreSqlUpdateInterceptor
+
+    /**
+     * Add the plugin to the MyBatis plugin interceptor chain.
+     *
+     * @return {@linkplain PostgreSqlUpdateInterceptor}
+     */
+    @Bean
+    @ConditionalOnProperty(name = "shenyu.database.dialect", havingValue = "postgresql")
+    public static PostgreSqlUpdateInterceptor createPostgreSqlUpdateInterceptor() {
+        return new PostgreSqlUpdateInterceptor();
+    }
+}
+```
+
+##########################
+`MapperConfig` class in `shenyu-admin/src/main/java/org/apache/shenyu/admin/config/MapperConfig.java`
+##########################
+
+```java
+package org.apache.shenyu.admin.config;
+
+import org.apache.shenyu.admin.mybatis.oracle.OracleSQLPrepareInterceptor;
+import org.apache.shenyu.admin.mybatis.pg.interceptor.PostgreSQLPrepareInterceptor;
+import org.apache.shenyu.admin.mybatis.pg.interceptor.PostgreSQLQueryInterceptor;
+import org.apache.shenyu.admin.mybatis.pg.interceptor.PostgreSqlUpdateInterceptor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+
+/**
+ *  for MyBatis Configure management.
+ */
+@Configuration
+public class MapperConfig {
+
+    /**
+     * Add the plugin to the MyBatis plugin interceptor chain.
+     *
+     * @return {@linkplain PostgreSQLQueryInterceptor}
+     */
+    @Bean
+    @ConditionalOnProperty(name = "shenyu.database.dialect", havingValue = "postgresql")
+    public PostgreSQLQueryInterceptor postgreSqlQueryInterceptor() {
+        return new PostgreSQLQueryInterceptor();
+    }
+
+    /**
+     * Add the plugin to the MyBatis plugin interceptor chain.
+     *
+     * @return {@linkplain PostgreSQLPrepareInterceptor}
+     */
+    @Bean
+    @ConditionalOnProperty(name = "shenyu.database.dialect", havingValue = "postgresql")
+    public PostgreSQLPrepareInterceptor postgreSqlPrepareInterceptor() {
+        return new PostgreSQLPrepareInterceptor();
+    }
+
+    /**
+     * Add the plugin to the MyBatis plugin interceptor chain.
+     *
+     * @return {@linkplain OracleSQLPrepareInterceptor}
+     */
+    @Bean
+    @ConditionalOnProperty(name = "shenyu.database.dialect", havingValue = "oracle")
+    public OracleSQLPrepareInterceptor oracleSqlPrepareInterceptor() {
+        return new OracleSQLPrepareInterceptor();
+    }
+
+    /**
+     * Add the plugin to the MyBatis plugin interceptor chain.
+     *
+     * @return {@linkplain PostgreSqlUpdateInterceptor}
+     */
+    @Bean
+    @ConditionalOnProperty(name = "shenyu.database.dialect", havingValue = "oracle")
+    public PostgreSqlUpdateInterceptor oracleSqlUpdateInterceptor() {
+        return new PostgreSqlUpdateInterceptor();
+    }
+
+    /**
+     * Add the plugin to the MyBatis plugin interceptor chain.
+     *
+     * @return {@linkplain PostgreSqlUpdateInterceptor}
+     */
+    @Bean
+    @ConditionalOnProperty(name = "shenyu.database.dialect", havingValue = "postgresql")
+    public PostgreSqlUpdateInterceptor postgreSqlUpdateInterceptor() {
+        return PostgreSqlUpdateInterceptor.createPostgreSqlUpdateInterceptor();
+    }
+}
+```
+
+In this refactoring, the `postgreSqlUpdateInterceptor` method is moved to the `PostgreSqlUpdateInterceptor` class as a static method named `createPostgreSqlUpdateInterceptor`. The `MapperConfig` class is updated to call this static method. This improves modularity by placing the method in a class that is directly related to its functionality.

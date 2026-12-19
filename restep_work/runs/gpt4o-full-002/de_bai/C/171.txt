@@ -1,0 +1,36 @@
+Refactoring: Move Method
+Source class: com.google.common.base.MoreObjectsTest  (file android/guava-tests/test/com/google/common/base/MoreObjectsTest.java)
+Method to move:
+```java
+public void testToStringHelperWithArrays() {
+    String[] strings = {"hello", "world"};
+    int[] ints = {2, 42};
+    Object[] objects = {"obj"};
+    String[] arrayWithNull = {null};
+    Object[] empty = {};
+    String toTest =
+        MoreObjects.toStringHelper("TSH")
+            .add("strings", strings)
+            .add("ints", ints)
+            .add("objects", objects)
+            .add("arrayWithNull", arrayWithNull)
+            .add("empty", empty)
+            .toString();
+    assertEquals(
+        "TSH{strings=[hello, world], ints=[2, 42], objects=[obj], arrayWithNull=[null], empty=[]}",
+        toTest);
+  }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] android/guava-tests/test/com/google/common/base/AbstractIteratorTest.java   (same_package=1)
+     public class AbstractIteratorTest extends TestCase
+[1] android/guava-tests/test/com/google/common/base/AsciiTest.java   (same_package=1)
+     public class AsciiTest extends TestCase
+[2] android/guava-tests/test/com/google/common/base/BenchmarkHelpers.java   (same_package=1)
+     class BenchmarkHelpers
+[3] android/guava-tests/test/com/google/common/base/CaseFormatTest.java   (same_package=1)
+     public class CaseFormatTest extends TestCase
+[4] android/guava-tests/test/com/google/common/base/CharMatcherTest.java   (same_package=1)
+     public class CharMatcherTest extends TestCase
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

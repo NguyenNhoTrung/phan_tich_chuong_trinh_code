@@ -1,0 +1,20 @@
+Refactoring: Move Method
+Source class: org.junit.platform.commons.util.ReflectionUtilsTests  (file platform-tests/src/test/java/org/junit/platform/commons/util/ReflectionUtilsTests.java)
+Method to move:
+```java
+void methodWithPrimitiveArray(int[] nums) {
+	}
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java   (same_package=1, util_name=1)
+     public class SerializationUtils
+[1] platform-tests/src/test/java/org/junit/platform/commons/util/AnnotationUtilsTests.java   (same_package=1)
+     class AnnotationUtilsTests
+[2] platform-tests/src/test/java/org/junit/platform/commons/util/ClassLoaderUtilsTests.java   (same_package=1)
+     class ClassLoaderUtilsTests
+[3] platform-tests/src/test/java/org/junit/platform/commons/util/ClassNamePatternFilterUtilsTests.java   (same_package=1)
+     class ClassNamePatternFilterUtilsTests
+[4] platform-tests/src/test/java/org/junit/platform/commons/util/ClassUtilsTests.java   (same_package=1)
+     class ClassUtilsTests
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

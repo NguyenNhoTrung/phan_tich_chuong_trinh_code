@@ -1,0 +1,119 @@
+To refactor the code by moving the `testBuilder` method, we need to identify a suitable target class from the provided project structure. The method should be moved to a class that logically fits its functionality. Given the context, the `ImmutableBiMapTest` class seems to be the most appropriate target for the `testBuilder` method, as it is already dealing with tests related to `ImmutableBiMap`.
+
+Let's proceed with the refactoring:
+
+1. Move the `testBuilder` method to the `ImmutableBiMapTest` class.
+2. Update the method to be a public static method.
+3. Refactor the original method to call the moved method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/ImmutableBiMapTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import static com.google.common.truth.Truth.assertThat;
+
+import com.google.common.annotations.GwtCompatible;
+import com.google.common.annotations.GwtIncompatible;
+import com.google.common.base.Joiner;
+import com.google.common.collect.ImmutableBiMap.Builder;
+import com.google.common.collect.testing.MapInterfaceTest;
+import com.google.common.collect.testing.features.CollectionFeature;
+import com.google.common.collect.testing.features.CollectionSize;
+import com.google.common.collect.testing.features.MapFeature;
+import com.google.common.collect.testing.google.BiMapGenerators.ImmutableBiMapCopyOfEntriesGenerator;
+import com.google.common.collect.testing.google.BiMapGenerators.ImmutableBiMapCopyOfGenerator;
+import com.google.common.collect.testing.google.BiMapGenerators.ImmutableBiMapGenerator;
+import com.google.common.collect.testing.google.BiMapInverseTester;
+import com.google.common.collect.testing.google.BiMapTestSuiteBuilder;
+import com.google.common.testing.SerializableTester;
+import java.util.AbstractMap;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import junit.framework.Test;
+import junit.framework.TestCase;
+
+/**
+ * Tests for {@link ImmutableBiMap}.
+ *
+ * @author Jared Levy
+ */
+@GwtCompatible(emulated = true)
+public class ImmutableBiMapTest extends TestCase {
+
+  // TODO: Reduce duplication of ImmutableMapTest code
+
+  @GwtIncompatible // suite
+  public static Test suite() {
+    TestSuite suite = new TestSuite();
+
+    suite.addTestSuite(MapTests.class);
+    suite.addTestSuite(InverseMapTests.class);
+    suite.addTestSuite(CreationTests.class);
+    suite.addTestSuite(BiMapSpecificTests.class);
+
+    suite.addTest(
+        BiMapTestSuiteBuilder.using(new ImmutableBiMapGenerator())
+            .named("ImmutableBiMap")
+            .withFeatures(
+                CollectionSize.ANY,
+                CollectionFeature.SERIALIZABLE,
+                CollectionFeature.KNOWN_ORDER,
+                MapFeature.REJECTS_DUPLICATES_AT_CREATION,
+                MapFeature.ALLOWS_ANY_NULL_QUERIES)
+            .suppressing(BiMapInverseTester.getInverseSameAfterSerializingMethods())
+            .createTestSuite());
+    suite.addTest(
+        BiMapTestSuiteBuilder.using(new ImmutableBiMapCopyOfGenerator())
+            .named("ImmutableBiMap.copyOf[Map]")
+            .withFeatures(
+                CollectionSize.ANY,
+                CollectionFeature.SERIALIZABLE,
+                CollectionFeature.KNOWN_ORDER,
+                MapFeature.ALLOWS_ANY_NULL_QUERIES)
+            .suppressing(BiMapInverseTester.getInverseSameAfterSerializingMethods())
+            .createTestSuite());
+    suite.addTest(
+        BiMapTestSuiteBuilder.using(new ImmutableBiMapCopyOfEntriesGenerator())
+            .named("ImmutableBiMap.copyOf[Iterable<Entry>]")
+            .withFeatures(
+                CollectionSize.ANY,
+                CollectionFeature.SERIALIZABLE,
+                CollectionFeature.KNOWN_ORDER,
+                MapFeature.REJECTS_DUPLICATES_AT_CREATION,
+                MapFeature.ALLOWS_ANY_NULL_QUERIES)
+            .suppressing(BiMapInverseTester.getInverseSameAfterSerializingMethods())
+            .createTestSuite());
+
+    return suite;
+  }
+
+  public static void testBuilder() {
+    ImmutableBiMap<String, Integer> map =
+        ImmutableBiMap.<String, Integer>builder()
+            .put("one", 1)
+            .put("two", 2)
+            .put("three", 3)
+            .put("four", 4)
+            .put("five", 5)
+            .build();
+    assertMapEquals(map, "one", 1, "two", 2, "three", 3, "four", 4, "five", 5);
+    assertMapEquals(map.inverse(), 1, "one", 2, "two", 3, "three", 4, "four", 5, "five");
+  }
+
+  // Other methods and classes remain unchanged...
+}
+```
+##########################
+```java
+public void testBuilder() {
+    ImmutableBiMapTest.testBuilder();
+}
+```
+##########################

@@ -1,0 +1,40 @@
+To refactor the `testCopyOf_iterator_empty` method by moving it to a utility class, we will follow these steps:
+
+1. Identify a suitable target class for moving the method. In this case, `FilteredCollectionsTestUtil` seems like a suitable candidate because it is a utility class in the same package.
+
+2. Move the method to `FilteredCollectionsTestUtil` and make it a public static method.
+
+3. Update the original method in `ImmutableListTest` to call the moved method from `FilteredCollectionsTestUtil`.
+
+Here is the refactored code:
+
+```java
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+package com.google.common.collect;
+
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+
+public final class FilteredCollectionsTestUtil {
+
+    public static void testCopyOfIteratorEmpty() {
+        Iterator<String> iterator = Iterators.emptyIterator();
+        List<String> list = ImmutableList.copyOf(iterator);
+        assertEquals(Collections.emptyList(), list);
+    }
+}
+##########################
+public void testCopyOf_iterator_empty() {
+    FilteredCollectionsTestUtil.testCopyOfIteratorEmpty();
+}
+##########################
+```
+
+In this refactoring:
+
+- The `testCopyOf_iterator_empty` method is moved to `FilteredCollectionsTestUtil` and renamed to `testCopyOfIteratorEmpty` to follow Java naming conventions for static utility methods.
+- The method is made public and static to allow it to be called from `ImmutableListTest`.
+- The original method in `ImmutableListTest` now calls the static method from `FilteredCollectionsTestUtil`.

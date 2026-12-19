@@ -1,0 +1,1 @@
+{"ranking": [0, 1, 3], "new_name": null, "rationale": "The method is related to charset functionality, making CharsetsTest the most appropriate target class."}

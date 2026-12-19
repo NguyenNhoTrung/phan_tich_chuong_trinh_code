@@ -1,0 +1,216 @@
+Task: You are an expert software engineer. You are given a code to be refactored. The objective is to refactor this code by performing given refactoring operation. This refactoring will improve code readability, maintainability, and modularity.
+
+Code to be Refactored:
+public void testBooleanPrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    jsonArray.add(true);
+    jsonArray.add(true);
+    jsonArray.add(false);
+    jsonArray.add(false);
+    jsonArray.add((Boolean) null);
+    jsonArray.add(true);
+
+    assertEquals("[true,true,false,false,null,true]", jsonArray.toString());
+  }
+
+Class content:
+/*
+ * Copyright (C) 2008 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.google.gson.functional;
+
+import com.google.gson.JsonArray;
+import java.math.BigInteger;
+import junit.framework.TestCase;
+
+/**
+ * Functional tests for adding primitives to a JsonArray.
+ *
+ * @author Dillon Dixon
+ */
+public class JsonArrayTest extends TestCase {
+
+  public void testStringPrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    jsonArray.add("Hello");
+    jsonArray.add("Goodbye");
+    jsonArray.add("Thank you");
+    jsonArray.add((String) null);
+    jsonArray.add("Yes");
+
+    assertEquals("[\"Hello\",\"Goodbye\",\"Thank you\",null,\"Yes\"]", jsonArray.toString());
+  }
+
+  public void testIntegerPrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    int x = 1;
+    jsonArray.add(x);
+
+    x = 2;
+    jsonArray.add(x);
+
+    x = -3;
+    jsonArray.add(x);
+
+    jsonArray.add((Integer) null);
+
+    x = 4;
+    jsonArray.add(x);
+
+    x = 0;
+    jsonArray.add(x);
+
+    assertEquals("[1,2,-3,null,4,0]", jsonArray.toString());
+  }
+
+  public void testDoublePrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    double x = 1.0;
+    jsonArray.add(x);
+
+    x = 2.13232;
+    jsonArray.add(x);
+
+    x = 0.121;
+    jsonArray.add(x);
+
+    jsonArray.add((Double) null);
+
+    x = -0.00234;
+    jsonArray.add(x);
+
+    jsonArray.add((Double) null);
+
+    assertEquals("[1.0,2.13232,0.121,null,-0.00234,null]", jsonArray.toString());
+  }
+
+  public void testBooleanPrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    jsonArray.add(true);
+    jsonArray.add(true);
+    jsonArray.add(false);
+    jsonArray.add(false);
+    jsonArray.add((Boolean) null);
+    jsonArray.add(true);
+
+    assertEquals("[true,true,false,false,null,true]", jsonArray.toString());
+  }
+
+  public void testCharPrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    jsonArray.add('a');
+    jsonArray.add('e');
+    jsonArray.add('i');
+    jsonArray.add((char) 111);
+    jsonArray.add((Character) null);
+    jsonArray.add('u');
+    jsonArray.add("and sometimes Y");
+
+    assertEquals("[\"a\",\"e\",\"i\",\"o\",null,\"u\",\"and sometimes Y\"]", jsonArray.toString());
+  }
+
+  public void testMixedPrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    jsonArray.add('a');
+    jsonArray.add("apple");
+    jsonArray.add(12121);
+    jsonArray.add((char) 111);
+    jsonArray.add((Boolean) null);
+    jsonArray.add((Character) null);
+    jsonArray.add(12.232);
+    jsonArray.add(BigInteger.valueOf(2323));
+
+    assertEquals("[\"a\",\"apple\",12121,\"o\",null,null,12.232,2323]", jsonArray.toString());
+  }
+
+  public void testNullPrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    jsonArray.add((Character) null);
+    jsonArray.add((Boolean) null);
+    jsonArray.add((Integer) null);
+    jsonArray.add((Double) null);
+    jsonArray.add((Float) null);
+    jsonArray.add((BigInteger) null);
+    jsonArray.add((String) null);
+    jsonArray.add((Boolean) null);
+    jsonArray.add((Number) null);
+
+    assertEquals("[null,null,null,null,null,null,null,null,null]", jsonArray.toString());
+  }
+
+  public void testSameAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    jsonArray.add('a');
+    jsonArray.add('a');
+    jsonArray.add(true);
+    jsonArray.add(true);
+    jsonArray.add(1212);
+    jsonArray.add(1212);
+    jsonArray.add(34.34);
+    jsonArray.add(34.34);
+    jsonArray.add((Boolean) null);
+    jsonArray.add((Boolean) null);
+
+    assertEquals("[\"a\",\"a\",true,true,1212,1212,34.34,34.34,null,null]", jsonArray.toString());
+  }
+}
+
+Refactoring Operation:
+Move Method
+
+Project Structure:
+['gson/src/test/java/com/google/gson/CommentsTest.java', 'gson/src/test/java/com/google/gson/DefaultInetAddressTypeAdapterTest.java', 'gson/src/test/java/com/google/gson/DefaultMapJsonSerializerTest.java', 'gson/src/test/java/com/google/gson/ExposeAnnotationExclusionStrategyTest.java', 'gson/src/test/java/com/google/gson/FieldAttributesTest.java', 'gson/src/test/java/com/google/gson/FieldNamingPolicyTest.java', 'gson/src/test/java/com/google/gson/GenericArrayTypeTest.java', 'gson/src/test/java/com/google/gson/GsonBuilderTest.java', 'gson/src/test/java/com/google/gson/GsonTest.java', 'gson/src/test/java/com/google/gson/GsonTypeAdapterTest.java', 'gson/src/test/java/com/google/gson/InnerClassExclusionStrategyTest.java', 'gson/src/test/java/com/google/gson/JavaSerializationTest.java', 'gson/src/test/java/com/google/gson/JsonArrayTest.java', 'gson/src/test/java/com/google/gson/JsonNullTest.java', 'gson/src/test/java/com/google/gson/JsonObjectTest.java', 'gson/src/test/java/com/google/gson/JsonParserParameterizedTest.java', 'gson/src/test/java/com/google/gson/JsonParserTest.java', 'gson/src/test/java/com/google/gson/JsonPrimitiveTest.java', 'gson/src/test/java/com/google/gson/JsonStreamParserTest.java', 'gson/src/test/java/com/google/gson/LongSerializationPolicyTest.java', 'gson/src/test/java/com/google/gson/MixedStreamTest.java', 'gson/src/test/java/com/google/gson/MockExclusionStrategy.java', 'gson/src/test/java/com/google/gson/ObjectTypeAdapterParameterizedTest.java', 'gson/src/test/java/com/google/gson/ObjectTypeAdapterTest.java', 'gson/src/test/java/com/google/gson/OverrideCoreTypeAdaptersTest.java', 'gson/src/test/java/com/google/gson/ParameterizedTypeFixtures.java', 'gson/src/test/java/com/google/gson/ParameterizedTypeTest.java', 'gson/src/test/java/com/google/gson/PrimitiveTypeAdapter.java', 'gson/src/test/java/com/google/gson/ToNumberPolicyTest.java', 'gson/src/test/java/com/google/gson/TypeAdapterTest.java', 'gson/src/test/java/com/google/gson/VersionExclusionStrategyTest.java', 'gson/src/test/java/com/google/gson/common/MoreAsserts.java', 'gson/src/test/java/com/google/gson/common/TestTypes.java', 'gson/src/test/java/com/google/gson/functional/ArrayTest.java', 'gson/src/test/java/com/google/gson/functional/CircularReferenceTest.java', 'gson/src/test/java/com/google/gson/functional/CollectionTest.java', 'gson/src/test/java/com/google/gson/functional/ConcurrencyTest.java', 'gson/src/test/java/com/google/gson/functional/CustomDeserializerTest.java', 'gson/src/test/java/com/google/gson/functional/CustomSerializerTest.java', 'gson/src/test/java/com/google/gson/functional/CustomTypeAdaptersTest.java', 'gson/src/test/java/com/google/gson/functional/DefaultTypeAdaptersTest.java', 'gson/src/test/java/com/google/gson/functional/DelegateTypeAdapterTest.java', 'gson/src/test/java/com/google/gson/functional/EnumTest.java', 'gson/src/test/java/com/google/gson/functional/EnumWithObfuscatedTest.java', 'gson/src/test/java/com/google/gson/functional/EscapingTest.java', 'gson/src/test/java/com/google/gson/functional/ExclusionStrategyFunctionalTest.java', 'gson/src/test/java/com/google/gson/functional/ExposeFieldsTest.java', 'gson/src/test/java/com/google/gson/functional/FieldExclusionTest.java', 'gson/src/test/java/com/google/gson/functional/FieldNamingTest.java', 'gson/src/test/java/com/google/gson/functional/GsonVersionDiagnosticsTest.java', 'gson/src/test/java/com/google/gson/functional/InheritanceTest.java', 'gson/src/test/java/com/google/gson/functional/InstanceCreatorTest.java', 'gson/src/test/java/com/google/gson/functional/InterfaceTest.java', 'gson/src/test/java/com/google/gson/functional/InternationalizationTest.java', 'gson/src/test/java/com/google/gson/functional/Java17RecordTest.java', 'gson/src/test/java/com/google/gson/functional/JavaUtilConcurrentAtomicTest.java', 'gson/src/test/java/com/google/gson/functional/JavaUtilTest.java', 'gson/src/test/java/com/google/gson/functional/JsonAdapterAnnotationOnClassesTest.java', 'gson/src/test/java/com/google/gson/functional/JsonAdapterAnnotationOnFieldsTest.java', 'gson/src/test/java/com/google/gson/functional/JsonAdapterSerializerDeserializerTest.java', 'gson/src/test/java/com/google/gson/functional/JsonArrayTest.java', 'gson/src/test/java/com/google/gson/functional/JsonParserTest.java', 'gson/src/test/java/com/google/gson/functional/JsonTreeTest.java', 'gson/src/test/java/com/google/gson/functional/LeniencyTest.java', 'gson/src/test/java/com/google/gson/functional/MapAsArrayTypeAdapterTest.java', 'gson/src/test/java/com/google/gson/functional/MapTest.java', 'gson/src/test/java/com/google/gson/functional/MoreSpecificTypeSerializationTest.java', 'gson/src/test/java/com/google/gson/functional/NamingPolicyTest.java', 'gson/src/test/java/com/google/gson/functional/NullObjectAndFieldTest.java', 'gson/src/test/java/com/google/gson/functional/ObjectTest.java', 'gson/src/test/java/com/google/gson/functional/ParameterizedTypesTest.java', 'gson/src/test/java/com/google/gson/functional/PrettyPrintingTest.java', 'gson/src/test/java/com/google/gson/functional/PrimitiveCharacterTest.java', 'gson/src/test/java/com/google/gson/functional/PrimitiveTest.java', 'gson/src/test/java/com/google/gson/functional/PrintFormattingTest.java', 'gson/src/test/java/com/google/gson/functional/RawSerializationTest.java', 'gson/src/test/java/com/google/gson/functional/ReadersWritersTest.java', 'gson/src/test/java/com/google/gson/functional/ReflectionAccessFilterTest.java', 'gson/src/test/java/com/google/gson/functional/ReflectionAccessTest.java', 'gson/src/test/java/com/google/gson/functional/ReusedTypeVariablesFullyResolveTest.java', 'gson/src/test/java/com/google/gson/functional/RuntimeTypeAdapterFactoryFunctionalTest.java', 'gson/src/test/java/com/google/gson/functional/SecurityTest.java', 'gson/src/test/java/com/google/gson/functional/SerializedNameTest.java', 'gson/src/test/java/com/google/gson/functional/StreamingTypeAdaptersTest.java', 'gson/src/test/java/com/google/gson/functional/StringTest.java', 'gson/src/test/java/com/google/gson/functional/ToNumberPolicyFunctionalTest.java', 'gson/src/test/java/com/google/gson/functional/TreeTypeAdaptersTest.java', 'gson/src/test/java/com/google/gson/functional/TypeAdapterPrecedenceTest.java', 'gson/src/test/java/com/google/gson/functional/TypeAdapterRuntimeTypeWrapperTest.java', 'gson/src/test/java/com/google/gson/functional/TypeHierarchyAdapterTest.java', 'gson/src/test/java/com/google/gson/functional/TypeVariableTest.java', 'gson/src/test/java/com/google/gson/functional/UncategorizedTest.java', 'gson/src/test/java/com/google/gson/functional/VersioningTest.java', 'gson/src/test/java/com/google/gson/internal/ConstructorConstructorTest.java', 'gson/src/test/java/com/google/gson/internal/GsonBuildConfigTest.java', 'gson/src/test/java/com/google/gson/internal/GsonTypesTest.java', 'gson/src/test/java/com/google/gson/internal/JavaVersionTest.java', 'gson/src/test/java/com/google/gson/internal/LazilyParsedNumberTest.java', 'gson/src/test/java/com/google/gson/internal/LinkedTreeMapTest.java', 'gson/src/test/java/com/google/gson/internal/StreamsTest.java', 'gson/src/test/java/com/google/gson/internal/UnsafeAllocatorInstantiationTest.java', 'gson/src/test/java/com/google/gson/internal/bind/DefaultDateTypeAdapterTest.java', 'gson/src/test/java/com/google/gson/internal/bind/JsonElementReaderTest.java', 'gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java', 'gson/src/test/java/com/google/gson/internal/bind/JsonTreeWriterTest.java', 'gson/src/test/java/com/google/gson/internal/bind/RecursiveTypesResolveTest.java', 'gson/src/test/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactoryTest.java', 'gson/src/test/java/com/google/gson/internal/bind/util/ISO8601UtilsTest.java', 'gson/src/test/java/com/google/gson/internal/reflect/ReflectionHelperTest.java', 'gson/src/test/java/com/google/gson/internal/sql/SqlTypesGsonTest.java', 'gson/src/test/java/com/google/gson/internal/sql/SqlTypesSupportTest.java', 'gson/src/test/java/com/google/gson/metrics/PerformanceTest.java', 'gson/src/test/java/com/google/gson/reflect/TypeTokenTest.java', 'gson/src/test/java/com/google/gson/regression/JsonAdapterNullSafeTest.java', 'gson/src/test/java/com/google/gson/regression/OSGiTest.java', 'gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java', 'gson/src/test/java/com/google/gson/stream/JsonReaderTest.java', 'gson/src/test/java/com/google/gson/stream/JsonWriterTest.java']
+
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] gson/src/main/java/com/google/gson/JsonArray.java   (body_mentions=2, invoked_class=1)
+     * A class representing an array type in JSON. An array is a list of
+[1] gson/src/test/java/com/google/gson/JsonObjectTest.java   (test_pair=1, test_of_mentioned=1)
+     public class JsonObjectTest extends TestCase
+[2] gson/src/test/java/com/google/gson/JsonArrayTest.java   (test_of_mentioned=1)
+     public final class JsonArrayTest extends TestCase
+[3] gson/src/main/java/com/google/gson/JsonObject.java   (invoked_class=1)
+     * A class representing an object type in Json. An object consists of name-value pairs where names
+ * are strings, and values are any other type of
+[4] gson/src/test/java/com/google/gson/functional/ArrayTest.java   (same_package=1, test_pair=1)
+     public class ArrayTest extends TestCase
+
+Instructions:
+1. Analyze the provided code, class content, and project structure, apply move method refactoring to the code to be refactored, output the target file path, moved class code, and refactored method code.
+Need to move to an existing java file
+The moved method code should be updated to the public static method.
+The refactored method code should use the moved class to call the moved method.
+The target file path should be the path of the existing class where the method is moved to.
+
+2. If refactoring is performed, output the target file path, moved class code, and refactored method code in the following format:
+##########################
+target_file_path
+##########################
+moved_class_code
+##########################
+refactored_method_code
+##########################
+
+
+

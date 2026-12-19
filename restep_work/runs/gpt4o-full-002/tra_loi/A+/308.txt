@@ -1,0 +1,69 @@
+To refactor the code by moving the `testSingletonBuilder` method, we need to choose an appropriate target class from the candidate classes provided. The method is a test method, so it makes sense to move it to a test class. The most suitable target class for this method is `ImmutableBiMapTest` since it already contains other test methods related to `ImmutableBiMap`.
+
+Here's how the refactoring will be performed:
+
+1. Move the `testSingletonBuilder` method to the `ImmutableBiMapTest` class.
+2. Update the method to be a public static method.
+3. Refactor the original method to call the moved method.
+
+Let's proceed with the refactoring:
+
+##########################
+android/guava-tests/test/com/google/common/collect/ImmutableBiMapTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import static com.google.common.truth.Truth.assertThat;
+
+import com.google.common.annotations.GwtCompatible;
+import com.google.common.annotations.GwtIncompatible;
+import com.google.common.base.Joiner;
+import com.google.common.collect.ImmutableBiMap.Builder;
+import com.google.common.collect.testing.MapInterfaceTest;
+import com.google.common.collect.testing.features.CollectionFeature;
+import com.google.common.collect.testing.features.CollectionSize;
+import com.google.common.collect.testing.features.MapFeature;
+import com.google.common.collect.testing.google.BiMapGenerators.ImmutableBiMapCopyOfEntriesGenerator;
+import com.google.common.collect.testing.google.BiMapGenerators.ImmutableBiMapCopyOfGenerator;
+import com.google.common.collect.testing.google.BiMapGenerators.ImmutableBiMapGenerator;
+import com.google.common.collect.testing.google.BiMapInverseTester;
+import com.google.common.collect.testing.google.BiMapTestSuiteBuilder;
+import com.google.common.testing.SerializableTester;
+import java.util.AbstractMap;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import junit.framework.Test;
+import junit.framework.TestCase;
+
+/**
+ * Tests for {@link ImmutableBiMap}.
+ *
+ * @author Jared Levy
+ */
+@GwtCompatible(emulated = true)
+public class ImmutableBiMapTest extends TestCase {
+
+  // Existing code...
+
+  public static void testSingletonBuilder() {
+    ImmutableBiMap<String, Integer> map = new Builder<String, Integer>().put("one", 1).build();
+    assertMapEquals(map, "one", 1);
+    assertMapEquals(map.inverse(), 1, "one");
+  }
+
+  // Existing code...
+}
+```
+##########################
+```java
+public void testSingletonBuilder() {
+    ImmutableBiMapTest.testSingletonBuilder();
+}
+```
+##########################
+
+In this refactoring, the `testSingletonBuilder` method is moved to the `ImmutableBiMapTest` class as a public static method. The original method in the `CreationTests` class is updated to call the moved method. This refactoring improves modularity by centralizing test methods related to `ImmutableBiMap` in one class.

@@ -1,0 +1,60 @@
+To refactor the given code, we will move the `testCustomScheduler_deadlock` method to the `ClassPathUtil.java` file as a public static method. Then, we will update the original method to call this newly moved method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/util/concurrent/ClassPathUtil.java
+##########################
+
+```java
+package com.google.common.util.concurrent;
+
+import java.util.concurrent.BrokenBarrierException;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.TimeUnit;
+
+public class ClassPathUtil {
+
+  public static void testCustomSchedulerDeadlock() throws InterruptedException, BrokenBarrierException {
+    final CyclicBarrier inGetNextSchedule = new CyclicBarrier(2);
+    // This will flakily deadlock, so run it multiple times to increase the flake likelihood
+    for (int i = 0; i < 1000; i++) {
+      Service service =
+          new AbstractScheduledService() {
+            @Override
+            protected void runOneIteration() {}
+
+            @Override
+            protected Scheduler scheduler() {
+              return new CustomScheduler() {
+                @Override
+                protected Schedule getNextSchedule() throws Exception {
+                  if (state() != State.STARTING) {
+                    inGetNextSchedule.await();
+                    Thread.yield();
+                    throw new RuntimeException("boom");
+                  }
+                  return new Schedule(0, TimeUnit.NANOSECONDS);
+                }
+              };
+            }
+          };
+      service.startAsync().awaitRunning();
+      inGetNextSchedule.await();
+      service.stopAsync();
+    }
+  }
+}
+```
+
+##########################
+Refactored Method Code
+##########################
+
+```java
+public void testCustomScheduler_deadlock() throws InterruptedException, BrokenBarrierException {
+  ClassPathUtil.testCustomSchedulerDeadlock();
+}
+```
+
+This refactoring improves modularity by moving the method to a utility class, making it reusable and easier to maintain.

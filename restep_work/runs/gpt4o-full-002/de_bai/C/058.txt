@@ -1,0 +1,23 @@
+Refactoring: Move Method
+Source class: org.junit.tests.experimental.categories.CategoriesAndParameterizedTest.ParameterizedTestWithAttemptedMethodCategory  (file src/test/java/org/junit/tests/experimental/categories/CategoriesAndParameterizedTest.java)
+Method to move:
+```java
+@Test
+        @Category(Token.class)
+        public void testSomething() {
+            Assert.assertTrue(true);
+        }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] src/test/java/org/junit/tests/experimental/categories/CategoryTest.java   (same_package=1, test_of_mentioned=1)
+     public class CategoryTest
+[1] src/test/java/junit/tests/framework/AssertTest.java   (test_of_mentioned=1)
+     public class AssertTest extends TestCase
+[2] src/main/java/junit/framework/Assert.java   (body_mentions=1)
+     public class Assert
+[3] src/main/java/junit/framework/Test.java   (body_mentions=1)
+     public interface Test
+[4] src/main/java/org/junit/Assert.java   (body_mentions=1)
+     public class Assert
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

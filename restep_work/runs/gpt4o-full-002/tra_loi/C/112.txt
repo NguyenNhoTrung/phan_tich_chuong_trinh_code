@@ -1,0 +1,53 @@
+To refactor the given code, we will move the `findNestedClassesWithRecursiveHierarchies` method from the `ReflectionUtilsTests` class to the `SerializationUtils` class. The method will be updated to a public static method in the `SerializationUtils` class. The refactored method in `ReflectionUtilsTests` will then call this moved method from `SerializationUtils`.
+
+Here is the refactored code:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+```java
+package org.junit.platform.commons.util;
+
+import java.util.stream.Stream;
+
+public class SerializationUtils {
+
+    public static void findNestedClassesWithRecursiveHierarchies() {
+        Runnable runnable1 = () -> assertNestedCycle(OuterClass.class, InnerClass.class, OuterClass.class);
+        Runnable runnable2 = () -> assertNestedCycle(StaticNestedClass.class, InnerClass.class, OuterClass.class);
+        Runnable runnable3 = () -> assertNestedCycle(RecursiveInnerClass.class, OuterClass.class);
+        Runnable runnable4 = () -> assertNestedCycle(RecursiveInnerInnerClass.class, OuterClass.class);
+        Runnable runnable5 = () -> assertNestedCycle(InnerClass.class, RecursiveInnerInnerClass.class,
+            OuterClass.class);
+        Stream.of(runnable1, runnable1, runnable1, runnable2, runnable2, runnable2, runnable3, runnable3, runnable3,
+            runnable4, runnable4, runnable4, runnable5, runnable5, runnable5).parallel().forEach(Runnable::run);
+    }
+
+    private static void assertNestedCycle(Class<?> from, Class<?> to) {
+        assertNestedCycle(from, from, to);
+    }
+
+    private static void assertNestedCycle(Class<?> start, Class<?> from, Class<?> to) {
+        assertThatExceptionOfType(JUnitException.class)//
+                .as("expected cycle from %s to %s", from.getSimpleName(), to.getSimpleName())//
+                .isThrownBy(() -> findNestedClasses(start))//
+                .withMessageMatching(String.format("Detected cycle in inner class hierarchy between .+%s and .+%s",
+                    from.getSimpleName(), to.getSimpleName()));
+    }
+
+    private static List<Class<?>> findNestedClasses(Class<?> clazz) {
+        return ReflectionUtils.findNestedClasses(clazz, c -> true);
+    }
+}
+```
+##########################
+```java
+/**
+ * @since 1.6
+ */
+@Test
+void findNestedClassesWithRecursiveHierarchies() {
+    SerializationUtils.findNestedClassesWithRecursiveHierarchies();
+}
+```
+##########################
