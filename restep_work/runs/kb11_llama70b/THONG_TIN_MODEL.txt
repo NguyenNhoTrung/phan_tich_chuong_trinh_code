@@ -1,0 +1,27 @@
+2026-12-19 10:11 | model meta-llama/llama-3.3-70b-instruct | https://openrouter.ai/api/v1 | đợt 1 | {"temperature": 0, "seed": 7, "max_tokens": 4096, "provider": {"order": ["coreweave/fp16"], "allow_fallbacks": false}} | bỏ: không
+  kết thúc 2026-12-19 10:12 | token vào 21011, ra 581 | phục vụ bởi: meta-llama/llama-3.3-70b-instruct / CoreWeave
+2026-12-19 10:12 | model meta-llama/llama-3.3-70b-instruct | https://openrouter.ai/api/v1 | đợt 1 | {"temperature": 0, "seed": 7, "max_tokens": 4096, "provider": {"order": ["coreweave/fp16"], "allow_fallbacks": false}} | bỏ: không
+2026-12-19 10:14 | model meta-llama/llama-3.3-70b-instruct | https://openrouter.ai/api/v1 | đợt 1 | {"temperature": 0, "seed": 7, "max_tokens": 4096, "provider": {"order": ["coreweave/fp16"], "allow_fallbacks": false}} | bỏ: không
+  kết thúc 2026-12-19 10:37 | token vào 2984721, ra 92360 | phục vụ bởi: meta-llama/llama-3.3-70b-instruct / CoreWeave
+2026-12-19 10:49 | model meta-llama/llama-3.3-70b-instruct | https://openrouter.ai/api/v1 | đợt 2 | {"temperature": 0, "seed": 7, "max_tokens": 4096, "provider": {"order": ["coreweave/fp16"], "allow_fallbacks": false}} | bỏ: không
+  kết thúc 2026-12-19 10:50 | token vào 170252, ra 4196 | phục vụ bởi: meta-llama/llama-3.3-70b-instruct / CoreWeave
+
+Ghi chú của người chạy (2026-12-19)
+- Model: meta-llama/llama-3.3-70b-instruct qua OpenRouter, cố định nhà cung cấp CoreWeave (fp16), không cho chuyển nhà cung cấp.
+  Cấu hình giống lượt gpt-4o-mini: temperature 0, seed 7, max_tokens 4096; đề C cần JSON có system prompt và response_format json_object.
+- Gọi model trên Windows 11 (Python 3.12). Build và chấm trên WSL2 Ubuntu 22.04, i5-12400F, giới hạn 4 luồng (taskset), --workers 2.
+- Khác hướng dẫn:
+  1. Câu trả lời lưu ở tra_loi/llama/ thay vì tra_loi/. chay.py có thêm tùy chọn --tra-loi để chọn thư mục này; lúc chấm,
+     --goi trỏ tới một thư mục có tra_loi là liên kết tới tra_loi/llama. Nội dung câu trả lời không đổi.
+  2. Lượt đợt 1 đầu tiên bị dừng tay ở khoảng đề 34 để đổi thư mục lưu; các câu trả lời đã có được chuyển sang, đề đã có bị bỏ qua
+     khi chạy tiếp (dòng 10:12 không có dòng "kết thúc" vì lý do này). Không đề nào bị hỏi lại.
+  3. Trên máy chấm, restep_pilot/repo.py::subclasses_of tìm ra lớp con qua git grep, còn ở lượt gpt-4o-mini hàm này luôn trả rỗng
+     (0/400 đề gốc có subclass=1). Khi chưa sửa, dot2 báo 9 đề C (042 144 400 402 403 405 411 417 418) khác đề trong gói. Đã cho
+     subclasses_of trả rỗng, chỉ trong bản clone dùng để chấm; sau đó cả 9 đề khớp từng ký tự với gói. Không sửa repo của nhóm.
+  4. Mất điện giữa lúc chấm (sau bản ghi 70). Đã bỏ dòng ghi dở trong results.jsonl, xóa khóa git và file rỗng trong ~/.m2,
+     xóa metadata Gradle hỏng của junit5 (gây lỗi hạ tầng ở 109 C, 120 C), rồi chạy lại đúng lệnh cham.
+- Kết quả: kiem-tra 7/7; đợt 1 400/400 câu trả lời, đợt 2 18/18; cham 399/400.
+  Bản ghi còn thiếu: 133 C (junit5 9f6ad01) lỗi hạ tầng cố định vì cần org.opentest4j.reporting:open-test-reporting-tooling-spi:0.1.0-SNAPSHOT,
+  bản này không còn trên kho snapshot nào. Lượt gpt-4o-mini cũng lỗi hạ tầng ở bài này, nên bài đã bị loại khỏi so sánh của gpt-4o-mini.
+- Token: đợt 1 khoảng 3,0 triệu vào / 0,09 triệu ra (chưa tính khoảng 34 đề của lượt bị dừng), đợt 2 0,17 triệu vào. Giá CoreWeave
+  0,71 USD mỗi triệu token vào và ra; tổng ước tính khoảng 2,5 USD. Số chính xác xem trên trang Activity của OpenRouter.
