@@ -376,6 +376,18 @@ def build_env(java_home: str, tree: Path) -> dict:
                 GRADLE_USER_HOME=str(tree.parent / f".gradle-home-{tree.name}"))
 
 
+def _prebuild_patches(x: dict, repo_dir: Path) -> None:
+    """Vá worktree trước build cho các dự án có lỗi hạ tầng đã biết."""
+    proj = x["projectName"]
+    if proj == "junit5":
+        # open-test-reporting 0.1.0-SNAPSHOT không còn trên Sonatype; đổi sang 0.2.0 (released).
+        toml = repo_dir / "gradle" / "libs.versions.toml"
+        if toml.exists():
+            txt = toml.read_text(encoding="utf-8")
+            if '0.1.0-SNAPSHOT' in txt:
+                toml.write_text(txt.replace('0.1.0-SNAPSHOT', '0.2.0'), encoding="utf-8")
+
+
 def run_build(x: dict, repo_dir: Path, files: dict[str, str], compile_only: bool = False) -> tuple[bool, str, float]:
     jdk = str(x["compileJDK"]).replace(".0", "")
     home = config.JAVA_HOMES.get(jdk) or config.JAVA_HOMES.get(str(x["compileJDK"]))
@@ -383,9 +395,13 @@ def run_build(x: dict, repo_dir: Path, files: dict[str, str], compile_only: bool
         return False, f"JDK {x['compileJDK']} not installed ({home})", 0.0
     for rel, code in files.items():
         (repo_dir / rel).write_text(code, encoding="utf-8")
+    _prebuild_patches(x, repo_dir)
     cmd = fix_command(x["compileCommand"])
     if cmd.startswith("mvn"):  # nhiều build song song dùng chung ~/.m2 -> khóa theo artifact
         cmd += MVN_LOCK
+        # checkstyle: surefire 2.22.2 + JUnit 5.8.2 → fork crash khi discover tests; tắt fork.
+        if x["projectName"] == "checkstyle":
+            cmd += " -DforkCount=0"
     elif cmd.startswith("./gradlew"):
         cmd += GRADLE_OPTS
     if compile_only:
