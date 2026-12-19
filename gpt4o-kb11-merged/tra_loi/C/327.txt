@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 2], "new_name": null, "rationale": "The method is a test case specific to the behavior of ImmutableMap's builder, so it naturally belongs in ImmutableMapTest, which is designed for testing ImmutableMap functionalities."}

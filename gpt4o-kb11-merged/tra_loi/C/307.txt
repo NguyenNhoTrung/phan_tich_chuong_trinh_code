@@ -1,1 +1,0 @@
-{"ranking": [0, 2, 3], "new_name": null, "rationale": "The method is a test method specific to the ImmutableBiMap functionality, so it belongs in the ImmutableBiMapTest class where similar tests are located."}

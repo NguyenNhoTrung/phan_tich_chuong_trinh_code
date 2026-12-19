@@ -1,1 +1,0 @@
-{"ranking": [0, 3, 2], "new_name": null, "rationale": "The method is specific to directed graphs and should be moved to ConfigurableSimpleDirectedGraphTest, which is a subclass of AbstractDirectedGraphTest and tests directed graph behavior."}

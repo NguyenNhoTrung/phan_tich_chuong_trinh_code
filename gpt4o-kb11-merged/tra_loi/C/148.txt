@@ -1,1 +1,0 @@
-{"ranking": [2, 3, 4], "new_name": "testIndexNullAsNoParsing", "rationale": "The method is a test related to annotation mapping, making AnnotationMappingDiscoveryIT the most appropriate target class."}

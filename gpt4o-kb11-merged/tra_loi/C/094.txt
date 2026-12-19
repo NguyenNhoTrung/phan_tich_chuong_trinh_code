@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 2], "new_name": null, "rationale": "The method 'onePrimitive' is likely a utility or test method related to parameterized tests, making 'ParameterizedTestExtensionTests' the most appropriate target class due to its focus on extensions, which often involve utility methods."}

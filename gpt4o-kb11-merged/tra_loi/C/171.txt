@@ -1,1 +1,0 @@
-{"ranking": [0, 3, 4], "new_name": null, "rationale": "The method is a test for MoreObjects, so it should remain in a class related to MoreObjects, but if moved, AbstractIteratorTest is a general test class that could logically accommodate it."}

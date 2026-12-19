@@ -1,1 +1,0 @@
-{"ranking": [0, 4, 1], "new_name": null, "rationale": "The method is a utility-like method dealing with primitive arrays, making SerializationUtils a suitable target due to its utility nature, followed by ClassUtilsTests which also deals with class-related utilities."}

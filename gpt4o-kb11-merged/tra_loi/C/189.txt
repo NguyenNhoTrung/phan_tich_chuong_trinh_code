@@ -1,1 +1,0 @@
-{"ranking": [0, 1, 2], "new_name": null, "rationale": "The method is testing the combination functionality of ImmutableList, so it naturally belongs in the ImmutableList class where the combine method is defined and used."}
