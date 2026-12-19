@@ -1,0 +1,1 @@
+{"ranking": [0, 2, 3], "new_name": null, "rationale": "The method is a test for serialization of ImmutableList, so it belongs in a test utility class in the same package, making FilteredCollectionsTestUtil the most appropriate target."}

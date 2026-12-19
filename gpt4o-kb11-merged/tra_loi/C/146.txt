@@ -1,0 +1,1 @@
+{"ranking": [0, 1], "new_name": "closeEntityManagerFactory", "rationale": "The method is related to shutting down resources, which is a common task in integration tests, and the HibernateSearchPartitionMapperComponentIT class is in the same package and likely deals with similar resource management tasks."}

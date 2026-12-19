@@ -1,0 +1,1 @@
+{"ranking": [0, 4, 2], "new_name": null, "rationale": "The method is a utility test for handling null entries in map builders, which fits well in a utility class like FilteredCollectionsTestUtil that is in the same package and likely contains similar utility methods."}

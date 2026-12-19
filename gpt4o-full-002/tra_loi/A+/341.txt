@@ -1,0 +1,34 @@
+To refactor the `testBuilderPutAll` method by moving it to a more appropriate location, we will move it to the `ImmutableMapTest` class. This class is a suitable candidate because it already contains other test methods related to `ImmutableMap`. We will make the moved method a public static method, and then update the original method to call this new static method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/ImmutableMapTest.java
+##########################
+```java
+public class ImmutableMapTest extends TestCase {
+  // Existing code...
+
+  public static void testBuilderPutAllStatic() {
+    Map<String, Integer> toPut = new LinkedHashMap<>();
+    toPut.put("one", 1);
+    toPut.put("two", 2);
+    toPut.put("three", 3);
+    Map<String, Integer> moreToPut = new LinkedHashMap<>();
+    moreToPut.put("four", 4);
+    moreToPut.put("five", 5);
+
+    ImmutableMap<String, Integer> map =
+        new Builder<String, Integer>().putAll(toPut).putAll(moreToPut).buildOrThrow();
+    assertMapEquals(map, "one", 1, "two", 2, "three", 3, "four", 4, "five", 5);
+  }
+
+  // Existing code...
+}
+```
+##########################
+```java
+public void testBuilderPutAll() {
+  ImmutableMapTest.testBuilderPutAllStatic();
+}
+##########################

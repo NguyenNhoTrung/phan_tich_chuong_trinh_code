@@ -1,0 +1,37 @@
+To refactor the `testBuilderExactlySizedReusesArray` method, we will move it to the `RegularImmutableMap` class as a public static method. This will allow the method to be reused without needing an instance of `ImmutableMapTest`. The refactored method in `ImmutableMapTest` will then call this static method from `RegularImmutableMap`.
+
+Here is the refactored code:
+
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/RegularImmutableMap.java
+##########################
+```java
+final class RegularImmutableMap<K, V> extends ForwardingImmutableMap<K, V> {
+  // Existing code...
+
+  @GwtIncompatible
+  public static void testBuilderExactlySizedReusesArray() {
+    ImmutableMap.Builder<Integer, Integer> builder = ImmutableMap.builderWithExpectedSize(10);
+    Object[] builderArray = builder.alternatingKeysAndValues;
+    for (int i = 0; i < 10; i++) {
+      builder.put(i, i);
+    }
+    Object[] builderArrayAfterPuts = builder.alternatingKeysAndValues;
+    RegularImmutableMap<Integer, Integer> map =
+        (RegularImmutableMap<Integer, Integer>) builder.buildOrThrow();
+    Object[] mapInternalArray = map.alternatingKeysAndValues;
+    assertSame(builderArray, builderArrayAfterPuts);
+    assertSame(builderArray, mapInternalArray);
+  }
+}
+```
+##########################
+```java
+@GwtIncompatible
+public void testBuilderExactlySizedReusesArray() {
+  RegularImmutableMap.testBuilderExactlySizedReusesArray();
+}
+```
+##########################
+
+This refactoring improves modularity by placing the method in a class where it logically belongs, given that it directly interacts with `RegularImmutableMap`. It also enhances maintainability by making the method static, allowing it to be called without needing an instance of `ImmutableMapTest`.

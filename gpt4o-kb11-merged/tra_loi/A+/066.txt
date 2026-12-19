@@ -1,0 +1,31 @@
+To refactor the code, we will move the `findMethodsIgnoresSyntheticMethods` method from the `ReflectionUtilsTests` class to the `SerializationUtils` class. The method will be updated to a public static method in the `SerializationUtils` class. The refactored method in `ReflectionUtilsTests` will then call this moved method.
+
+Here is the refactored code:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+```java
+public class SerializationUtils {
+
+    // Existing code...
+
+    public static void findMethodsIgnoresSyntheticMethods() {
+        assertTrue(stream(ClassWithSyntheticMethod.class.getDeclaredMethods()).anyMatch(Method::isSynthetic),
+            "ClassWithSyntheticMethod must actually contain at least one synthetic method.");
+
+        var methods = findMethods(ClassWithSyntheticMethod.class, method -> true);
+        assertThat(methods).isEmpty();
+    }
+}
+```
+##########################
+```java
+@Test
+void findMethodsIgnoresSyntheticMethods() {
+    SerializationUtils.findMethodsIgnoresSyntheticMethods();
+}
+```
+##########################
+
+This refactoring improves modularity by moving the method to a utility class where it can be reused, and it simplifies the test class by delegating the functionality to the utility class.

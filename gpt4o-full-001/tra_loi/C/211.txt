@@ -1,0 +1,1 @@
+{"ranking": [0, 2, 3], "new_name": null, "rationale": "The method is a test for handling nulls in collections, which fits well in FilteredCollectionsTestUtil as it is a utility class for collection tests, while AbstractBiMapTest is another test class in the same package, making it a secondary choice."}

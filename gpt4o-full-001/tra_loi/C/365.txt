@@ -1,0 +1,35 @@
+```java
+##########################
+android/guava-tests/test/com/google/common/util/concurrent/ClassPathUtil.java
+##########################
+package com.google.common.util.concurrent;
+
+import static com.google.common.truth.Truth.assertThat;
+
+public class ClassPathUtil {
+
+  public static void testFunctionalStop_failed() throws Exception {
+    final Exception exception = new Exception("deliberate");
+    AbstractIdleService service =
+        new AbstractIdleServiceTest.FunctionalTest.DefaultService() {
+          @Override
+          protected void shutDown() throws Exception {
+            throw exception;
+          }
+        };
+    service.startAsync().awaitRunning();
+    try {
+      service.stopAsync().awaitTerminated();
+      throw new AssertionError("Expected RuntimeException");
+    } catch (RuntimeException e) {
+      assertThat(e).hasCauseThat().isSameInstanceAs(exception);
+    }
+    assertThat(service.state()).isEqualTo(Service.State.FAILED);
+  }
+}
+##########################
+public void testStop_failed() throws Exception {
+  ClassPathUtil.testFunctionalStop_failed();
+}
+##########################
+```

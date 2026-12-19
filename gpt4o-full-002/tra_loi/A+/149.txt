@@ -1,0 +1,75 @@
+To perform the "Move Method" refactoring, we need to identify a suitable method to move and a target class where it can be moved. In this case, the `indexNullAs` method in the `ValueBridgeBaseIT` class can be moved to a utility class to improve modularity and reusability. The `JavaBeanMappingSetupHelper` class seems like a suitable candidate for this move, as it is a utility class related to JavaBean mapping setup.
+
+Let's proceed with the refactoring:
+
+1. **Move the `indexNullAs` method to `JavaBeanMappingSetupHelper`**:
+   - Convert the method to a `public static` method.
+   - Update the method to accept necessary parameters instead of relying on instance variables.
+
+2. **Refactor the original `indexNullAs` method in `ValueBridgeBaseIT`**:
+   - Call the moved method from `JavaBeanMappingSetupHelper`.
+
+Here is the refactored code:
+
+##########################
+integrationtest/mapper/pojo/src/test/java/org/hibernate/search/integrationtest/mapper/pojo/testsupport/util/rule/JavaBeanMappingSetupHelper.java
+##########################
+```java
+package org.hibernate.search.integrationtest.mapper.pojo.testsupport.util.rule;
+
+import org.hibernate.search.mapper.javabean.JavaBeanMapping;
+import org.hibernate.search.mapper.javabean.session.SearchSession;
+import org.hibernate.search.mapper.pojo.mapping.definition.annotation.DocumentId;
+import org.hibernate.search.mapper.pojo.mapping.definition.annotation.GenericField;
+import org.hibernate.search.mapper.pojo.mapping.definition.annotation.Indexed;
+import org.hibernate.search.mapper.pojo.mapping.definition.annotation.ValueBridgeRef;
+import org.hibernate.search.util.impl.integrationtest.common.rule.BackendMock;
+
+public final class JavaBeanMappingSetupHelper {
+
+    // Existing code...
+
+    public static void indexNullAs(BackendMock backendMock, JavaBeanMappingSetupHelper setupHelper, String indexName) {
+        @Indexed(index = indexName)
+        class IndexedEntity {
+            Integer id;
+            Integer integer;
+            @DocumentId
+            public Integer getId() {
+                return id;
+            }
+            @GenericField(valueBridge = @ValueBridgeRef(type = ParsingValueBridge.class), indexNullAs = "7")
+            public Integer getInteger() { return integer; }
+        }
+
+        backendMock.expectSchema(indexName, b -> b
+                .field("integer", Integer.class, f -> f.indexNullAs(7))
+        );
+
+        JavaBeanMapping mapping = setupHelper.withBackendMock(backendMock).setup(IndexedEntity.class);
+        backendMock.verifyExpectationsMet();
+
+        try (SearchSession session = mapping.createSession()) {
+            IndexedEntity entity = new IndexedEntity();
+            entity.id = 1;
+            session.getMainWorkPlan().add(entity);
+
+            backendMock.expectWorks(indexName)
+                    // Stub backend is not supposed to use 'indexNullAs' option
+                    .add("1", b -> b.field("integer", null))
+                    .preparedThenExecuted();
+        }
+        backendMock.verifyExpectationsMet();
+    }
+}
+```
+##########################
+```java
+@Test
+public void indexNullAs() {
+    JavaBeanMappingSetupHelper.indexNullAs(backendMock, setupHelper, INDEX_NAME);
+}
+```
+##########################
+
+This refactoring improves the modularity of the code by moving the `indexNullAs` logic to a utility class, making it reusable in other tests or contexts if needed.

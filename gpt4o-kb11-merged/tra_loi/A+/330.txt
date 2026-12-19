@@ -1,0 +1,51 @@
+To refactor the given code, we will move the method `testBuildKeepingLast_smallTableSameHash` from the `ImmutableMapTest` class to the `ImmutableMap` class. The method will be updated to a public static method in the `ImmutableMap` class. The refactored method in the `ImmutableMapTest` class will then call this moved method.
+
+Here is the refactoring:
+
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableMap.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import junit.framework.Test;
+import junit.framework.TestCase;
+import junit.framework.TestSuite;
+
+/**
+ * ImmutableMap is a map that does not allow null keys or values and is immutable.
+ */
+public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
+
+  // Other existing methods and code...
+
+  public static void testBuildKeepingLast_smallTableSameHash() {
+    String key1 = "QED";
+    String key2 = "R&D";
+    assertThat(key1.hashCode()).isEqualTo(key2.hashCode());
+    ImmutableMap<String, Integer> map =
+        ImmutableMap.<String, Integer>builder()
+            .put(key1, 1)
+            .put(key2, 2)
+            .put(key1, 3)
+            .put(key2, 4)
+            .buildKeepingLast();
+    assertMapEquals(map, key1, 3, key2, 4);
+  }
+
+  // Other existing methods and code...
+}
+```
+##########################
+```java
+public void testBuildKeepingLast_smallTableSameHash() {
+    ImmutableMap.testBuildKeepingLast_smallTableSameHash();
+}
+```
+##########################

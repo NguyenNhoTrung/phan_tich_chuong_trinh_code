@@ -1,0 +1,28 @@
+Refactoring: Move Method
+Source class: com.google.common.collect.ImmutableBiMapTest.CreationTests  (file android/guava-tests/test/com/google/common/collect/ImmutableBiMapTest.java)
+Method to move:
+```java
+public void testFromHashMap() {
+      Map<String, Integer> hashMap = Maps.newLinkedHashMap();
+      hashMap.put("one", 1);
+      hashMap.put("two", 2);
+      ImmutableBiMap<String, Integer> bimap =
+          ImmutableBiMap.copyOf(ImmutableMap.of("one", 1, "two", 2));
+      assertMapEquals(bimap, "one", 1, "two", 2);
+      assertMapEquals(bimap.inverse(), 1, "one", 2, "two");
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] guava-tests/test/com/google/common/collect/ImmutableBiMapTest.java   (invoked_class=1)
+     public class ImmutableBiMapTest extends TestCase
+[1] guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableBiMap.java   (body_mentions=2)
+     public abstract class ImmutableBiMap<K, V> extends ForwardingImmutableMap<K, V>
+    implements BiMap<K, V>
+[2] guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableMap.java   (body_mentions=1)
+     public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable
+[3] android/guava-tests/test/com/google/common/collect/AbstractBiMapTest.java   (same_package=1)
+     public class AbstractBiMapTest extends TestCase
+[4] android/guava-tests/test/com/google/common/collect/AbstractImmutableMapMapInterfaceTest.java   (same_package=1)
+     abstract class AbstractImmutableMapMapInterfaceTest<K, V> extends MapInterfaceTest<K, V>
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

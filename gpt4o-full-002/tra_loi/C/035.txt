@@ -1,0 +1,49 @@
+##########################
+pmd-core/src/test/java/net/sourceforge/pmd/reporting/GlobalAnalysisListenerTest.java
+##########################
+```java
+package net.sourceforge.pmd.reporting;
+
+import net.sourceforge.pmd.PMDConfiguration;
+import net.sourceforge.pmd.PmdAnalysis;
+import net.sourceforge.pmd.Rule;
+import net.sourceforge.pmd.RuleSet;
+
+public class GlobalAnalysisListenerTest {
+
+    public static void runPmd(PMDConfiguration config, GlobalAnalysisListener listener, Rule rule) {
+        try (PmdAnalysis pmd = PmdAnalysis.create(config)) {
+            pmd.addRuleSet(RuleSet.forSingleRule(rule));
+            pmd.files().addSourceFile("abc", "fname1.dummy");
+            pmd.files().addSourceFile("abcd", "fname2.dummy");
+            pmd.files().addSourceFile("abcd", "fname21.dummy");
+            pmd.addListener(listener);
+            pmd.performAnalysis();
+        }
+    }
+}
+```
+##########################
+```java
+@Test
+void testCacheWithPropagatedException() throws Exception {
+
+    PMDConfiguration config = newConfig();
+    AnalysisCache mockCache = spy(NoopAnalysisCache.class);
+    config.setAnalysisCache(mockCache);
+
+    BrokenRule rule = new BrokenRule();  // the broken rule throws
+    // now the exception should be propagated
+    GlobalAnalysisListener listener = GlobalAnalysisListener.exceptionThrower();
+    FileAnalysisException exception = assertThrows(FileAnalysisException.class, () -> {
+        GlobalAnalysisListenerTest.runPmd(config, listener, rule);
+    });
+
+    assertEquals("fname1.dummy", exception.getFileName());
+
+    // cache methods are called regardless
+    verify(mockCache).checkValidity(any(), any());
+    verify(mockCache, times(1)).persist();
+    verify(mockCache, times(1)).isUpToDate(any());
+}
+```

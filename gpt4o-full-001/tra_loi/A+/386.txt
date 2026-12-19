@@ -1,0 +1,48 @@
+To refactor the `testUnion` method using the "Move Method" refactoring operation, we need to move this method to an appropriate existing class. Based on the provided project structure and candidate target classes, we will move the `testUnion` method to the `AbstractBiMapTest` class, which is in the same package and seems to be a suitable candidate for testing-related methods.
+
+Here's how the refactoring will be performed:
+
+1. **Move the `testUnion` Method**: The method will be moved to the `AbstractBiMapTest` class and updated to be a public static method.
+2. **Update the Original Class**: The `SetOperationsTest` class will be updated to call the moved method from the `AbstractBiMapTest` class.
+
+Let's proceed with the refactoring:
+
+### Target File Path
+```
+android/guava-tests/test/com/google/common/collect/AbstractBiMapTest.java
+```
+
+### Moved Class Code
+```java
+package com.google.common.collect;
+
+import java.util.HashSet;
+import java.util.Set;
+import junit.framework.TestCase;
+
+public class AbstractBiMapTest extends TestCase {
+  // Other existing methods...
+
+  public static void testUnion(Set<String> friends, Set<String> enemies) {
+    Set<String> all = Sets.union(friends, enemies);
+    assertEquals(5, all.size());
+
+    ImmutableSet<String> immut = Sets.union(friends, enemies).immutableCopy();
+    HashSet<String> mut = Sets.union(friends, enemies).copyInto(new HashSet<String>());
+
+    enemies.add("Buck");
+    assertEquals(6, all.size());
+    assertEquals(5, immut.size());
+    assertEquals(5, mut.size());
+  }
+}
+```
+
+### Refactored Method Code
+```java
+public void testUnion() {
+  AbstractBiMapTest.testUnion(friends, enemies);
+}
+```
+
+This refactoring improves the modularity of the code by moving the `testUnion` method to a more appropriate location, making it reusable and easier to maintain. The `SetOperationsTest` class now calls the static method from `AbstractBiMapTest`, keeping the test logic centralized.

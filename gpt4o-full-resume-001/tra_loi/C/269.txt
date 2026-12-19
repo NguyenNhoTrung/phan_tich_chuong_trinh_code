@@ -1,0 +1,1 @@
+{"ranking": [0, 1, 3], "new_name": null, "rationale": "The method testBuilder is a test method specific to the ImmutableSortedMap class, so it naturally belongs in the ImmutableSortedMapTest class where other related tests are likely located."}

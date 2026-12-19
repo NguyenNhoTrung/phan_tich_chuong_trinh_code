@@ -1,0 +1,33 @@
+To refactor the method `tryToLoadClassForPrimitive` from the `ReflectionUtilsTests` class, we will move it to the `SerializationUtils` class. This involves making the method public and static, and updating the original test method to call the moved method from the new location.
+
+Here is the refactored code:
+
+1. **Target File Path**: `platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java`
+
+2. **Moved Class Code**: The `tryToLoadClassForPrimitive` method is moved to the `SerializationUtils` class and updated to be a public static method.
+
+3. **Refactored Method Code**: The original method in `ReflectionUtilsTests` is updated to call the moved method from `SerializationUtils`.
+
+```java
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+public class SerializationUtils {
+
+    // Existing code...
+
+    public static void tryToLoadClassForPrimitive() {
+        assertThat(ReflectionUtils.tryToLoadClass(int.class.getName())).isEqualTo(success(int.class));
+    }
+
+    // Existing code...
+}
+##########################
+@Test
+void tryToLoadClassForPrimitive() {
+    SerializationUtils.tryToLoadClassForPrimitive();
+}
+##########################
+```
+
+This refactoring improves modularity by moving the method to a utility class where it can be reused, and it maintains the test logic in the original test class by delegating the call to the new location.

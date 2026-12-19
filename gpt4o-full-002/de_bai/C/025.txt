@@ -1,0 +1,35 @@
+Refactoring: Move Method
+Source class: net.sourceforge.pmd.lang.java.ast.JavaTokenDocument  (file pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/JavaTokenDocument.java)
+Method to move:
+```java
+/**
+     * Returns true if the given token is a Java comment.
+     */
+    public static boolean isComment(JavaccToken t) {
+        switch (t.kind) {
+        case FORMAL_COMMENT:
+        case MULTI_LINE_COMMENT:
+        case SINGLE_LINE_COMMENT:
+            return true;
+        default:
+            return false;
+        }
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/AstImplUtil.java   (same_package=1, util_name=1)
+     final class AstImplUtil
+[1] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/TokenUtils.java   (same_package=1, util_name=1)
+     final class TokenUtils
+[2] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTAmbiguousName.java   (same_package=1)
+     * - As the qualifying expression in a qualified class instance creation
+ *  expression (§15.9)
+ * </blockquote>
+ *
+ * We don't know at the moment the name is pa
+[3] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTAnnotation.java   (same_package=1)
+     public final class ASTAnnotation extends AbstractJavaTypeNode implements TypeNode, ASTMemberValue, Iterable<ASTMemberValuePair>
+[4] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTAnnotationMemberList.java   (same_package=1)
+     public final class ASTAnnotationMemberList extends ASTMaybeEmptyListOf<ASTMemberValuePair>
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

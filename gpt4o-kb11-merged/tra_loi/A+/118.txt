@@ -1,0 +1,81 @@
+To refactor the given code, we will move the method `tryToLoadClassForObjectArray` from the `ReflectionUtilsTests` class to the `SerializationUtils` class. This involves making the method a public static method in the `SerializationUtils` class and updating the original method to call this new static method.
+
+Here is the refactored code:
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+
+package org.junit.platform.commons.util;
+
+import static org.junit.platform.commons.function.Try.success;
+
+public class SerializationUtils {
+
+    // Other existing methods...
+
+    public static void tryToLoadClassForObjectArray() {
+        assertThat(ReflectionUtils.tryToLoadClass(String[].class.getName())).isEqualTo(success(String[].class));
+    }
+}
+```
+
+And here is the updated method in the `ReflectionUtilsTests` class:
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/ReflectionUtilsTests.java
+
+package org.junit.platform.commons.util;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.platform.commons.util.SerializationUtils.tryToLoadClassForObjectArray;
+
+class ReflectionUtilsTests {
+
+    @Test
+    void tryToLoadClassForObjectArray() {
+        tryToLoadClassForObjectArray();
+    }
+
+    // Other existing methods...
+}
+```
+
+The refactoring involves moving the method to a utility class (`SerializationUtils`) where it can be reused, and updating the test class to call this new static method.
+
+Here is the output in the specified format:
+
+```
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+package org.junit.platform.commons.util;
+
+import static org.junit.platform.commons.function.Try.success;
+
+public class SerializationUtils {
+
+    // Other existing methods...
+
+    public static void tryToLoadClassForObjectArray() {
+        assertThat(ReflectionUtils.tryToLoadClass(String[].class.getName())).isEqualTo(success(String[].class));
+    }
+}
+##########################
+package org.junit.platform.commons.util;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.platform.commons.util.SerializationUtils.tryToLoadClassForObjectArray;
+
+class ReflectionUtilsTests {
+
+    @Test
+    void tryToLoadClassForObjectArray() {
+        tryToLoadClassForObjectArray();
+    }
+
+    // Other existing methods...
+}
+##########################
+```

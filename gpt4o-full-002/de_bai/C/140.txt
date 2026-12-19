@@ -1,0 +1,23 @@
+Refactoring: Move Method
+Source class: org.hibernate.search.integrationtest.backend.lucene.LuceneExtensionIT  (file integrationtest/backend/lucene/src/test/java/org/hibernate/search/integrationtest/backend/lucene/LuceneExtensionIT.java)
+Method to move:
+```java
+public static Consumer<List<? extends Document>> containsDocument(String id, Consumer<DocumentAssert> assertions) {
+		return allDocuments -> {
+			Optional<? extends Document> found = allDocuments.stream()
+					.filter( doc -> id.equals( doc.get( LuceneFields.idFieldName() ) ) )
+					.findFirst();
+			Assertions.assertThat( found )
+					.as( "Document with ID '" + id + "'" )
+					.isNotEmpty();
+			assertions.accept( new DocumentAssert( found.get() ).as( id ) );
+		};
+	}
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] integrationtest/backend/lucene/src/test/java/org/hibernate/search/integrationtest/backend/lucene/testsupport/util/DocumentAssert.java   (body_mentions=2, param_type=1, invoked_class=1)
+     public class DocumentAssert
+[1] integrationtest/backend/lucene/src/test/java/org/hibernate/search/integrationtest/backend/lucene/LuceneDocumentModelDslIT.java   (same_package=1)
+     public class LuceneDocumentModelDslIT
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

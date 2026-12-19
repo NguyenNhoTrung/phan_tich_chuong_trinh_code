@@ -1,0 +1,40 @@
+##########################
+guava-tests/test/com/google/common/collect/AbstractImmutableTableTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import com.google.common.base.Equivalence;
+import com.google.common.base.Function;
+import java.util.function.BiPredicate;
+
+public abstract class AbstractImmutableTableTest extends TestCase {
+
+  // This function specifically returns a BiPredicate, because Guava7’s Equivalence class does not
+  // actually implement BiPredicate, and CollectorTests expects a BiPredicate.
+  public static <C, E, R extends Iterable<E>> BiPredicate<C, C> pairwiseOnResultOf(Function<C, R> arg) {
+    Equivalence<C> equivalence = Equivalence.equals().<E>pairwise().onResultOf(arg);
+    return equivalence::equivalent;
+  }
+}
+```
+##########################
+```java
+public void testToImmutableTable() {
+  Collector<Cell<String, String, Integer>, ?, ImmutableTable<String, String, Integer>>
+      collector =
+          TableCollectors.toImmutableTable(Cell::getRowKey, Cell::getColumnKey, Cell::getValue);
+  BiPredicate<ImmutableTable<String, String, Integer>, ImmutableTable<String, String, Integer>>
+      equivalence = AbstractImmutableTableTest.pairwiseOnResultOf(ImmutableTable::cellSet);
+  CollectorTester.of(collector, equivalence)
+      .expectCollects(
+          new ImmutableTable.Builder<String, String, Integer>()
+              .put("one", "uno", 1)
+              .put("two", "dos", 2)
+              .put("three", "tres", 3)
+              .build(),
+          immutableCell("one", "uno", 1),
+          immutableCell("two", "dos", 2),
+          immutableCell("three", "tres", 3));
+}
+```

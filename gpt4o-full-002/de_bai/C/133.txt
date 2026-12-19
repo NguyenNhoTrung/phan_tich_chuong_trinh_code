@@ -1,0 +1,21 @@
+Refactoring: Move Method
+Source class: platform.tooling.support.tests.LocalMavenRepo.Directory  (file platform-tooling-support-tests/src/test/java/platform/tooling/support/tests/LocalMavenRepo.java)
+Method to move:
+```java
+public String toCliArgument() {
+			return "-Dmaven.repo.local=" + tempDir;
+		}
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] platform-tooling-support-tests/src/test/java/platform/tooling/support/tests/AntStarterTests.java   (same_package=1)
+     class AntStarterTests
+[1] platform-tooling-support-tests/src/test/java/platform/tooling/support/tests/ArchUnitTests.java   (same_package=1)
+     class ArchUnitTests
+[2] platform-tooling-support-tests/src/test/java/platform/tooling/support/tests/GraalVmStarterTests.java   (same_package=1)
+     class GraalVmStarterTests
+[3] platform-tooling-support-tests/src/test/java/platform/tooling/support/tests/GradleKotlinExtensionsTests.java   (same_package=1)
+     class GradleKotlinExtensionsTests
+[4] platform-tooling-support-tests/src/test/java/platform/tooling/support/tests/GradleMissingEngineTests.java   (same_package=1)
+     class GradleMissingEngineTests
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

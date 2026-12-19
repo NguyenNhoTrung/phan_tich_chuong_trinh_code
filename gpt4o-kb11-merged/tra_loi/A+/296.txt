@@ -1,0 +1,36 @@
+To refactor the method `testBuilderPutNullKeyViaPutAll`, we will move it to the `AbstractBiMapTest` class as a public static method. This will improve modularity and allow for reuse in other test classes if needed. Here's how the refactoring will be performed:
+
+1. **Move the Method**: The method `testBuilderPutNullKeyViaPutAll` will be moved to the `AbstractBiMapTest` class and made a public static method.
+2. **Update the Original Class**: The `ImmutableBiMapTest` class will be updated to call the moved method from `AbstractBiMapTest`.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/AbstractBiMapTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Collections;
+import junit.framework.TestCase;
+
+public class AbstractBiMapTest extends TestCase {
+
+  public static void testBuilderPutNullKeyViaPutAll() {
+    Builder<String, Integer> builder = new Builder<>();
+    try {
+      builder.putAll(Collections.<String, Integer>singletonMap(null, 1));
+      fail();
+    } catch (NullPointerException expected) {
+    }
+  }
+}
+```
+##########################
+```java
+public void testBuilderPutNullKeyViaPutAll() {
+  AbstractBiMapTest.testBuilderPutNullKeyViaPutAll();
+}
+##########################
+
+This refactoring moves the method to a more appropriate location, allowing it to be reused across different test classes if necessary, and keeps the `ImmutableBiMapTest` class clean and focused on its specific tests.

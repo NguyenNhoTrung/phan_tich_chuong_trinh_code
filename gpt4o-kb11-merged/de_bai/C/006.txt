@@ -1,0 +1,33 @@
+Refactoring: Move Method
+Source class: com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheck  (file src/main/java/com/puppycrawl/tools/checkstyle/checks/design/FinalClassCheck.java)
+Method to move:
+```java
+/**
+     * Get name of class (with qualified package if specified) in {@code ast}.
+     *
+     * @param ast ast to extract class name from
+     * @return qualified name
+     */
+    private static String extractQualifiedName(DetailAST ast) {
+        return FullIdent.createFullIdent(ast).getText();
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] src/main/java/com/puppycrawl/tools/checkstyle/api/DetailAST.java   (body_mentions=1, param_type=1)
+     * A interface of Checkstyle's AST nodes for traversing trees generated from the
+ * Java code. The main purpose of this interface is to abstract away ANTLR
+ * sp
+[1] src/main/java/com/puppycrawl/tools/checkstyle/api/AbstractCheck.java   (superclass=1)
+     * The base class for checks.
+ *
+ * @see <a href="
+[2] src/main/java/com/puppycrawl/tools/checkstyle/api/FullIdent.java   (body_mentions=1)
+     public final class FullIdent
+[3] src/main/java/com/puppycrawl/tools/checkstyle/checks/design/DesignForExtensionCheck.java   (same_package=1)
+     * which care of ideal OOP-design to make sure that class works in all cases even misusage.
+ * Even in library projects this check most likely will find classes 
+[4] src/main/java/com/puppycrawl/tools/checkstyle/checks/design/HideUtilityClassConstructorCheck.java   (same_package=1)
+     * public class StringUtils // not final to allow subclassing
+ *
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

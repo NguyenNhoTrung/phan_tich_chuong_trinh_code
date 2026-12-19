@@ -1,0 +1,179 @@
+Get:1 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:2 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:3 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:4 https://download.docker.com/linux/ubuntu jammy InRelease [48.5 kB]
+Get:5 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1395 kB]
+Get:6 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/main Translation-en [510 kB]
+Get:7 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/main amd64 c-n-f Metadata [30.3 kB]
+Get:8 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [129 kB]
+Get:9 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/restricted Translation-en [18.6 kB]
+Get:10 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/restricted amd64 c-n-f Metadata [488 B]
+Get:11 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [14.1 MB]
+Get:12 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/universe Translation-en [5652 kB]
+Get:13 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/universe amd64 c-n-f Metadata [286 kB]
+Get:14 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [217 kB]
+Get:15 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/multiverse Translation-en [112 kB]
+Get:16 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/multiverse amd64 c-n-f Metadata [8372 B]
+Get:17 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4090 kB]
+Get:18 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [598 kB]
+Get:19 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 c-n-f Metadata [20.1 kB]
+Get:20 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7045 kB]
+Get:21 https://download.docker.com/linux/ubuntu jammy/stable amd64 Packages [96.1 kB]
+Get:22 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1349 kB]
+Get:23 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 c-n-f Metadata [584 B]
+Get:24 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1330 kB]
+Get:25 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [342 kB]
+Get:26 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 c-n-f Metadata [30.8 kB]
+Get:27 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.3 kB]
+Get:28 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse Translation-en [16.4 kB]
+Get:29 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 c-n-f Metadata [756 B]
+Get:30 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [70.2 kB]
+Get:31 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main Translation-en [11.4 kB]
+Get:32 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main amd64 c-n-f Metadata [412 B]
+Get:33 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/restricted amd64 c-n-f Metadata [116 B]
+Get:34 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [30.8 kB]
+Get:35 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe Translation-en [16.9 kB]
+Get:36 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 c-n-f Metadata [676 B]
+Get:37 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/multiverse amd64 c-n-f Metadata [116 B]
+Get:38 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:39 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3835 kB]
+Get:40 http://security.ubuntu.com/ubuntu jammy-security/main Translation-en [535 kB]
+Get:41 http://security.ubuntu.com/ubuntu jammy-security/main amd64 c-n-f Metadata [14.7 kB]
+Get:42 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6800 kB]
+Get:43 http://security.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1303 kB]
+Get:44 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 c-n-f Metadata [600 B]
+Get:45 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1100 kB]
+Get:46 http://security.ubuntu.com/ubuntu jammy-security/universe Translation-en [255 kB]
+Get:47 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 c-n-f Metadata [23.2 kB]
+Get:48 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [88.5 kB]
+Get:49 http://security.ubuntu.com/ubuntu jammy-security/multiverse Translation-en [13.9 kB]
+Get:50 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 c-n-f Metadata [544 B]
+Fetched 52.3 MB in 5s (9847 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  zip
+The following NEW packages will be installed:
+  unzip
+0 upgraded, 1 newly installed, 0 to remove and 282 not upgraded.
+Need to get 175 kB of archives.
+After this operation, 386 kB of additional disk space will be used.
+Get:1 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 unzip amd64 6.0-26ubuntu3.2 [175 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 175 kB in 0s (9856 kB/s)
+Selecting previously unselected package unzip.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 66073 files and directories currently installed.)
+Preparing to unpack .../unzip_6.0-26ubuntu3.2_amd64.deb ...
+Unpacking unzip (6.0-26ubuntu3.2) ...
+Setting up unzip (6.0-26ubuntu3.2) ...
+Processing triggers for man-db (2.10.2-1) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Downloading cpython-3.12.16-linux-x86_64-gnu (download) (29.6MiB)
+ Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Resolved 16 packages in 0.83ms
+   Building restep-pilot @ file:///home/ubuntu/sky_workdir
+Downloading scipy (33.7MiB)
+Downloading numpy (16.0MiB)
+ Downloaded numpy
+ Downloaded scipy
+      Built restep-pilot @ file:///home/ubuntu/sky_workdir
+Prepared 3 packages in 554ms
+Installed 3 packages in 11ms
+ + numpy==2.5.4
+ + restep-pilot==0.1.0 (from file:///home/ubuntu/sky_workdir)
+ + scipy==1.18.1
+JDK 8: openjdk version "1.8.0_514"
+JDK 17: openjdk version "17.0.21.1" 2026-11-17
+Maven: 3.9.9
+JDK 21: openjdk version "21.0.13.1" 2026-11-17 LTS
+JDK 11: openjdk version "11.0.33.1" 2026-11-17
+commons-io: clone đầy đủ xong (18M)
+javaparser: clone đầy đủ xong (52M)
+commons-lang: clone đầy đủ xong (38M)
+junit4: clone đầy đủ xong (26M)
+mockito: clone đầy đủ xong (52M)
+junit5: clone đầy đủ xong (52M)
+hibernate-search: clone đầy đủ xong (136M)
+checkstyle: clone đầy đủ xong (142M)
+gson: clone đầy đủ xong (20M)
+jadx: clone đầy đủ xong (29M)
+shardingsphere-elasticjob: clone đầy đủ xong (50M)
+shiro: clone đầy đủ xong (37M)
+shenyu: clone đầy đủ xong (106M)
+hibernate-orm: clone đầy đủ xong (416M)
+hertzbeat: clone đầy đủ xong (379M)
+zxing: clone đầy đủ xong (241M)
+pmd: clone đầy đủ xong (641M)
+guava: clone đầy đủ xong (1.4G)
+XONG: all
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0   772    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+curl: (22) The requested URL returned error: 403
+Resolved 16 packages in 28ms
+Checked 3 packages in 3ms
+JDK 17: đã có
+JDK 21: đã có
+Maven: đã có
+JDK 11: đã có
+JDK 8: đã có
+hibernate-orm: đã là clone đầy đủ
+commons-lang: đã là clone đầy đủ
+javaparser: đã là clone đầy đủ
+checkstyle: đã là clone đầy đủ
+commons-io: đã là clone đầy đủ
+hibernate-search: đã là clone đầy đủ
+junit4: đã là clone đầy đủ
+junit5: đã là clone đầy đủ
+mockito: đã là clone đầy đủ
+pmd: đã là clone đầy đủ
+gson: đã là clone đầy đủ
+guava: đã là clone đầy đủ
+hertzbeat: đã là clone đầy đủ
+jadx: đã là clone đầy đủ
+shardingsphere-elasticjob: đã là clone đầy đủ
+shenyu: đã là clone đầy đủ
+shiro: đã là clone đầy đủ
+zxing: đã là clone đầy đủ
+XONG: all
+Reading SWE-Refactor v4 from s3://my-restep-results/datasets/SWE-Refactor-v4.zip
+SWE-Refactor.zip: OK
+Build lại 7 lời giải của gpt-4o-mini đã đạt ở lượt gốc. Máy phù hợp khi cả 7 đều đạt.
+ĐẠT  guava::12af215974de4b1db65e226270f7bd82be58d3ac_126_134__118
+ĐẠT  guava::ceee251339806a7c06274708c93ae15cd2c2f05c_346_359__191
+ĐẠT  hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_5
+ĐẠT  hibernate-search::60720a3723b836213b0e663b71fcbdbb3ce58d36_7
+ĐẠT  javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147
+ĐẠT  javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__
+ĐẠT  commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__
+7/7 đạt. Có thể chấm trên máy này.
+[1/4] xong A+ 019
+[2/4] xong C 019
+[3/4] xong A+ 162
+[4/4] xong C 162
+Có 4/4 câu trả lời, 0 lỗi. Token vào 13076, ra 935.
+Đợt 2: 0 đề trong /home/ubuntu/.cache/restep-kb11/gpt4o-smoke-001/de_bai_200_bai/de_bai/C2: 
+Đã xong 0/4, còn 4
+[lần 1] [1/4] A+ 019 ĐẠT build
+[lần 1] [2/4] C  019 ĐẠT build
+[lần 1] [3/4] A+ 162 ĐẠT build
+[lần 1] [4/4] C  162 ĐẠT build

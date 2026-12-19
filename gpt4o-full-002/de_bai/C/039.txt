@@ -1,0 +1,19 @@
+Refactoring: Move Method
+Source class: net.sourceforge.pmd.processor.PmdRunnableTest  (file pmd-core/src/test/java/net/sourceforge/pmd/processor/PmdRunnableTest.java)
+Method to move:
+```java
+public static LanguageVersion getVersionWithParserThatThrowsSemanticError() {
+        return DummyLanguageModule.getInstance().getVersion(THROWS_SEMANTIC_ERROR);
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java   (body_mentions=1, invoked_class=1)
+     public class DummyLanguageModule extends BaseLanguageModule
+[1] pmd-core/src/main/java/net/sourceforge/pmd/lang/LanguageVersion.java   (body_mentions=1, return_type=1)
+     public class LanguageVersion implements Comparable<LanguageVersion>
+[2] pmd-core/src/test/java/net/sourceforge/pmd/processor/GlobalListenerTest.java   (same_package=1)
+     class GlobalListenerTest
+[3] pmd-core/src/test/java/net/sourceforge/pmd/processor/MultiThreadProcessorTest.java   (same_package=1)
+     class MultiThreadProcessorTest
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

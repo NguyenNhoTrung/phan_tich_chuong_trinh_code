@@ -1,0 +1,78 @@
+To refactor the code using the "Move Method" operation, we need to move the `isInfixExprWithOperator` method from the `BinaryOp` class to a more appropriate class. Based on the provided project structure and candidate target classes, the most suitable class for this method is `ASTInfixExpression`, as it directly relates to infix expressions.
+
+Here's how the refactoring will be performed:
+
+1. **Move the Method**: Move the `isInfixExprWithOperator` method to the `ASTInfixExpression` class.
+2. **Update the Method**: Ensure the moved method is a public static method.
+3. **Refactor the Original Class**: Update the `BinaryOp` class to use the moved method from `ASTInfixExpression`.
+
+Let's proceed with the refactoring:
+
+### Target File Path
+The target file path for the moved method is `pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTInfixExpression.java`.
+
+### Moved Class Code
+```java
+package net.sourceforge.pmd.lang.java.ast;
+
+import org.checkerframework.checker.nullness.qual.Nullable;
+import java.util.Set;
+
+public final class ASTInfixExpression extends AbstractJavaExpr implements BinaryExpressionLike, AtLeastOneChild {
+
+    // Existing code...
+
+    /**
+     * Tests if the node is an {@link ASTInfixExpression} with the given operator.
+     */
+    public static boolean isInfixExprWithOperator(@Nullable JavaNode e, BinaryOp operator) {
+        if (e instanceof ASTInfixExpression) {
+            ASTInfixExpression infix = (ASTInfixExpression) e;
+            return operator == infix.getOperator();
+        }
+        return false;
+    }
+
+    /**
+     * Tests if the node is an {@link ASTInfixExpression} with one of the given operators.
+     */
+    public static boolean isInfixExprWithOperator(@Nullable JavaNode e, Set<BinaryOp> operators) {
+        if (e instanceof ASTInfixExpression) {
+            ASTInfixExpression infix = (ASTInfixExpression) e;
+            return operators.contains(infix.getOperator());
+        }
+        return false;
+    }
+}
+```
+
+### Refactored Method Code
+In the `BinaryOp` class, update the method call to use the moved method from `ASTInfixExpression`:
+
+```java
+package net.sourceforge.pmd.lang.java.ast;
+
+import org.checkerframework.checker.nullness.qual.Nullable;
+import java.util.Set;
+
+public enum BinaryOp implements InternalInterfaces.OperatorLike {
+
+    // Existing code...
+
+    /**
+     * Tests if the node is an {@link ASTInfixExpression} with the given operator.
+     */
+    public static boolean isInfixExprWithOperator(@Nullable JavaNode e, BinaryOp operator) {
+        return ASTInfixExpression.isInfixExprWithOperator(e, operator);
+    }
+
+    /**
+     * Tests if the node is an {@link ASTInfixExpression} with one of the given operators.
+     */
+    public static boolean isInfixExprWithOperator(@Nullable JavaNode e, Set<BinaryOp> operators) {
+        return ASTInfixExpression.isInfixExprWithOperator(e, operators);
+    }
+}
+```
+
+The refactoring improves the modularity and maintainability of the code by placing the method in a class that is more contextually relevant to its functionality.

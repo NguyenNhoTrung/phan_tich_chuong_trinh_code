@@ -1,0 +1,54 @@
+##########################
+pmd-dart/src/test/java/net/sourceforge/pmd/cpd/DartTokenizerTest.java
+##########################
+```java
+package net.sourceforge.pmd.cpd;
+
+import org.junit.Test;
+
+import net.sourceforge.pmd.cpd.test.CpdTextComparisonTest;
+
+public class DartTokenizerTest extends CpdTextComparisonTest {
+
+    public DartTokenizerTest() {
+        super(".dart");
+    }
+
+    @Override
+    protected String getResourcePrefix() {
+        return "";
+    }
+
+    @Override
+    public Tokenizer newTokenizer() {
+        return new DartTokenizer();
+    }
+
+    @Test
+    public void testComment() {
+        doTest("comment");
+    }
+
+    @Test
+    public void testMultiline() {
+        doTest("string_multiline");
+    }
+
+    @Test
+    public void testStringWithBackslashes() {
+        doTest("string_with_backslashes");
+    }
+
+    public static void testIncrement(DartTokenizerTest2 testInstance) {
+        testInstance.doTest("increment");
+    }
+}
+```
+##########################
+```java
+@Test
+public void testIncrement() {
+    DartTokenizerTest.testIncrement(this);
+}
+```
+##########################

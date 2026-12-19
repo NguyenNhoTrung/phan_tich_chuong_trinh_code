@@ -1,0 +1,36 @@
+To refactor the code, we will move and rename the `shutDown` method from the `EntityReaderComponentIT` class to the `HibernateSearchPartitionMapperComponentIT` class. The method will be made `public static` in the target class. The refactored method in the original class will call the moved method from the new class.
+
+Here is the refactored code:
+
+##########################
+integrationtest/mapper/orm-batch-jsr352/src/test/java/org/hibernate/search/integrationtest/batch/jsr352/component/HibernateSearchPartitionMapperComponentIT.java
+##########################
+```java
+package org.hibernate.search.integrationtest.batch.jsr352.component;
+
+import javax.persistence.EntityManagerFactory;
+
+public class HibernateSearchPartitionMapperComponentIT {
+
+    // Other existing code...
+
+    public static void closeEntityManagerFactory(EntityManagerFactory emf) {
+        if (emf.isOpen()) {
+            emf.close();
+        }
+    }
+}
+```
+##########################
+```java
+@After
+public void shutDown() {
+    HibernateSearchPartitionMapperComponentIT.closeEntityManagerFactory(emf);
+}
+```
+##########################
+
+In this refactoring:
+- The `shutDown` method is moved to `HibernateSearchPartitionMapperComponentIT` and renamed to `closeEntityManagerFactory`.
+- The method is made `public static` to allow it to be called without an instance of the class.
+- The original `shutDown` method in `EntityReaderComponentIT` now calls the static method from `HibernateSearchPartitionMapperComponentIT`.

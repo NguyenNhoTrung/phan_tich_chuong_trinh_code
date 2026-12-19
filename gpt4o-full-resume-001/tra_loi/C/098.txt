@@ -1,0 +1,1 @@
+{"ranking": [2, 1, 3], "new_name": null, "rationale": "The method tests module selection preconditions, which aligns most closely with the purpose of ClassSelectorTests, as it deals with selection logic within the same package."}

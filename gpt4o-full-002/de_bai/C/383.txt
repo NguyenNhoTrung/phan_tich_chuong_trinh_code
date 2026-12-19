@@ -1,0 +1,46 @@
+Refactoring: Move Method
+Source class: com.google.common.collect.SetOperationsTest.MoreTests  (file android/guava-tests/test/com/google/common/collect/SetOperationsTest.java)
+Method to move:
+```java
+public void testSymmetricDifference() {
+      Set<String> friends = Sets.newHashSet("Tom", "Joe", "Dave");
+      Set<String> enemies = Sets.newHashSet("Dick", "Harry", "Tom");
+
+      Set<String> symmetricDifferenceFriendsFirst = Sets.symmetricDifference(friends, enemies);
+      assertEquals(4, symmetricDifferenceFriendsFirst.size());
+
+      Set<String> symmetricDifferenceEnemiesFirst = Sets.symmetricDifference(enemies, friends);
+      assertEquals(4, symmetricDifferenceEnemiesFirst.size());
+
+      assertEquals(symmetricDifferenceFriendsFirst, symmetricDifferenceEnemiesFirst);
+
+      ImmutableSet<String> immut = Sets.symmetricDifference(friends, enemies).immutableCopy();
+      HashSet<String> mut =
+          Sets.symmetricDifference(friends, enemies).copyInto(new HashSet<String>());
+
+      enemies.add("Dave");
+      assertEquals(3, symmetricDifferenceFriendsFirst.size());
+      assertEquals(4, immut.size());
+      assertEquals(4, mut.size());
+
+      immut = Sets.symmetricDifference(enemies, friends).immutableCopy();
+      mut = Sets.symmetricDifference(enemies, friends).copyInto(new HashSet<String>());
+      friends.add("Harry");
+      assertEquals(2, symmetricDifferenceEnemiesFirst.size());
+      assertEquals(3, immut.size());
+      assertEquals(3, mut.size());
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableSet.java   (body_mentions=1)
+     public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements Set<E>
+[1] android/guava-tests/test/com/google/common/collect/AbstractBiMapTest.java   (same_package=1)
+     public class AbstractBiMapTest extends TestCase
+[2] android/guava-tests/test/com/google/common/collect/AbstractImmutableSetTest.java   (same_package=1)
+     * Base class for
+[3] android/guava-tests/test/com/google/common/collect/AbstractImmutableTableTest.java   (same_package=1)
+     public abstract class AbstractImmutableTableTest extends TestCase
+[4] android/guava-tests/test/com/google/common/collect/AbstractIteratorTest.java   (same_package=1)
+     public class AbstractIteratorTest extends TestCase
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

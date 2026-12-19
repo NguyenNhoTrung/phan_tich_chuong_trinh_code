@@ -1,0 +1,26 @@
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableMap.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Map;
+
+public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
+  // Existing code...
+
+  public static void testOfWithDuplicateKey() {
+    try {
+      ImmutableMap.of("one", 1, "one", 1);
+      throw new AssertionError();
+    } catch (IllegalArgumentException expected) {
+    }
+  }
+}
+```
+##########################
+```java
+public void testOfWithDuplicateKey() {
+  ImmutableMap.testOfWithDuplicateKey();
+}
+```

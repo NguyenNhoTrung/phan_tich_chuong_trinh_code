@@ -1,0 +1,37 @@
+To perform the move method refactoring, we need to move the `versionWithParserThatReportsSemanticError` method to a suitable class. Based on the provided candidate target classes, the most appropriate class to move this method to is `DummyLanguageModule` because it is directly related to the `DummyLanguageModule` class and its functionality.
+
+Let's proceed with the refactoring:
+
+1. **Move the Method**: Move `versionWithParserThatReportsSemanticError` to `DummyLanguageModule`.
+2. **Update the Method**: Ensure the moved method is a public static method.
+3. **Refactor the Original Method**: Update the original method to call the moved method from `DummyLanguageModule`.
+
+Here is the refactored code:
+
+### Target File Path
+```
+pmd-core/src/test/java/net/sourceforge/pmd/lang/DummyLanguageModule.java
+```
+
+### Moved Class Code
+```java
+package net.sourceforge.pmd.lang;
+
+public class DummyLanguageModule extends BaseLanguageModule {
+
+    // Existing code...
+
+    public static LanguageVersion versionWithParserThatReportsSemanticError() {
+        return getInstance().getVersion("1.9-semantic_error");
+    }
+}
+```
+
+### Refactored Method Code
+```java
+public static LanguageVersion versionWithParserThatReportsSemanticError() {
+    return DummyLanguageModule.versionWithParserThatReportsSemanticError();
+}
+```
+
+This refactoring improves the modularity and maintainability of the code by placing the method in a class that is directly related to its functionality.

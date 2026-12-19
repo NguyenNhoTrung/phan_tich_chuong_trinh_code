@@ -1,0 +1,1 @@
+{"ranking": [1, 2, 3], "new_name": "getTestDocuments", "rationale": "The method provides test data for text documents, making it most suitable for a test class like TextFileContentTest, which is likely focused on testing text content handling."}

@@ -1,0 +1,72 @@
+To refactor the `testEquals_immutableList` method by moving it to a utility class, we will follow these steps:
+
+1. Identify a suitable target class for moving the method. In this case, `FilteredCollectionsTestUtil` seems appropriate because it is a utility class in the same package.
+
+2. Modify the method to be a public static method in the target class.
+
+3. Update the original method to call the moved method from the utility class.
+
+Here is the refactored code:
+
+```java
+// In FilteredCollectionsTestUtil.java
+package com.google.common.collect;
+
+import java.util.Collection;
+import junit.framework.TestCase;
+
+public final class FilteredCollectionsTestUtil {
+
+  public static void testEquals_immutableList() {
+    Collection<String> c = ImmutableList.of("a", "b", "c");
+    TestCase.assertTrue(c.equals(ImmutableList.of("a", "b", "c")));
+    TestCase.assertFalse(c.equals(ImmutableList.of("a", "c", "b")));
+    TestCase.assertFalse(c.equals(ImmutableList.of("a", "b")));
+    TestCase.assertFalse(c.equals(ImmutableList.of("a", "b", "c", "d")));
+  }
+}
+```
+
+```java
+// In ImmutableListTest.java
+package com.google.common.collect;
+
+import junit.framework.TestCase;
+
+public class ImmutableListTest extends TestCase {
+
+  public void testEquals_immutableList() {
+    FilteredCollectionsTestUtil.testEquals_immutableList();
+  }
+}
+```
+
+The refactored method now calls the static method from `FilteredCollectionsTestUtil`.
+
+Here is the output in the specified format:
+
+```
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+package com.google.common.collect;
+
+import java.util.Collection;
+import junit.framework.TestCase;
+
+public final class FilteredCollectionsTestUtil {
+
+  public static void testEquals_immutableList() {
+    Collection<String> c = ImmutableList.of("a", "b", "c");
+    TestCase.assertTrue(c.equals(ImmutableList.of("a", "b", "c")));
+    TestCase.assertFalse(c.equals(ImmutableList.of("a", "c", "b")));
+    TestCase.assertFalse(c.equals(ImmutableList.of("a", "b")));
+    TestCase.assertFalse(c.equals(ImmutableList.of("a", "b", "c", "d")));
+  }
+}
+##########################
+public void testEquals_immutableList() {
+  FilteredCollectionsTestUtil.testEquals_immutableList();
+}
+##########################
+```

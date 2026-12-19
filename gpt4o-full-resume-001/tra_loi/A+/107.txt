@@ -1,0 +1,44 @@
+To refactor the method `getFullyQualifiedMethodNameForMethodWithSingleParameter`, we will move the method `getFullyQualifiedMethodName` from the `ReflectionUtils` class to the `SerializationUtils` class. This involves making the method public and static in the `SerializationUtils` class. Then, we will update the test method to use the moved method from the new location.
+
+Here is the refactored code:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+```java
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Other existing methods...
+
+    public static String getFullyQualifiedMethodName(Class<?> clazz, String methodName, Class<?>... parameterTypes) {
+        if (clazz == null || methodName == null) {
+            throw new PreconditionViolationException("Class and method name must not be null");
+        }
+        StringBuilder builder = new StringBuilder(clazz.getName());
+        builder.append('#').append(methodName).append('(');
+        if (parameterTypes != null) {
+            for (int i = 0; i < parameterTypes.length; i++) {
+                if (i > 0) {
+                    builder.append(", ");
+                }
+                builder.append(parameterTypes[i].getName());
+            }
+        }
+        builder.append(')');
+        return builder.toString();
+    }
+}
+```
+##########################
+```java
+@Test
+void getFullyQualifiedMethodNameForMethodWithSingleParameter() {
+    assertThat(SerializationUtils.getFullyQualifiedMethodName(Object.class, "equals", Object.class))
+            .isEqualTo("java.lang.Object#equals(java.lang.Object)");
+}
+```
+##########################
+
+In this refactoring, the `getFullyQualifiedMethodName` method is moved to the `SerializationUtils` class and made public and static. The test method `getFullyQualifiedMethodNameForMethodWithSingleParameter` is updated to call the method from `SerializationUtils`.

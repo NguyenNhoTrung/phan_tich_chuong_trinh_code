@@ -1,0 +1,1 @@
+{"ranking": [0, 1, 4], "new_name": null, "rationale": "The method tests language level validation related to ParserConfiguration, making ParserConfigurationTest the most appropriate target class."}

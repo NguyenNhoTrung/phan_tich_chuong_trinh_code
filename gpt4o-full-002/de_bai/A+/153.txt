@@ -1,0 +1,346 @@
+Task: You are an expert software engineer. You are given a code to be refactored. The objective is to refactor this code by performing given refactoring operation. This refactoring will improve code readability, maintainability, and modularity.
+
+Code to be Refactored:
+@Test
+    public void moduleRequires() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("module x{requires " + allModifiers + " a;}"));
+        assertProblems(result,
+                "(line 1,col 10) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 10) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 10) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 10) 'transient' is not allowed here.",
+                "(line 1,col 10) 'volatile' is not allowed here.",
+                "(line 1,col 10) 'final' is not allowed here.",
+                "(line 1,col 10) 'synchronized' is not allowed here.",
+                "(line 1,col 10) 'default' is not allowed here.",
+                "(line 1,col 10) 'native' is not allowed here.",
+                "(line 1,col 10) 'private' is not allowed here.",
+                "(line 1,col 10) 'protected' is not allowed here.",
+                "(line 1,col 10) 'strictfp' is not allowed here.",
+                "(line 1,col 10) 'abstract' is not allowed here.",
+                "(line 1,col 10) 'public' is not allowed here."
+        );
+    }
+
+Class content:
+package com.github.javaparser.ast.validator;
+
+import com.github.javaparser.JavaParser;
+import com.github.javaparser.ParseResult;
+import com.github.javaparser.ParserConfiguration;
+import com.github.javaparser.ast.CompilationUnit;
+import org.junit.Test;
+
+import static com.github.javaparser.ParseStart.COMPILATION_UNIT;
+import static com.github.javaparser.Providers.provider;
+import static com.github.javaparser.utils.TestUtils.assertProblems;
+
+public class Java1_2ValidatorTest {
+    public static final JavaParser javaParser = new JavaParser(new ParserConfiguration().setValidator(new Java1_2Validator()));
+
+    private final String allModifiers = "public protected private abstract static final transient volatile synchronized native strictfp transitive default ";
+
+    @Test
+    public void topClass() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider(allModifiers + "class X{}"));
+        assertProblems(result,
+                "(line 1,col 1) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 1) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 1) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 1) 'transient' is not allowed here.",
+                "(line 1,col 1) 'default' is not allowed here.",
+                "(line 1,col 1) 'volatile' is not allowed here.",
+                "(line 1,col 1) 'private' is not allowed here.",
+                "(line 1,col 1) 'protected' is not allowed here.",
+                "(line 1,col 1) 'synchronized' is not allowed here.",
+                "(line 1,col 1) 'native' is not allowed here.",
+                "(line 1,col 1) 'transitive' is not allowed here.",
+                "(line 1,col 1) 'static' is not allowed here."
+        );
+    }
+
+    @Test
+    public void nestedClass() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{" + allModifiers + "class I{}}"));
+        assertProblems(result,
+                "(line 1,col 9) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 9) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 9) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 9) 'transient' is not allowed here.",
+                "(line 1,col 9) 'default' is not allowed here.",
+                "(line 1,col 9) 'volatile' is not allowed here.",
+                "(line 1,col 9) 'synchronized' is not allowed here.",
+                "(line 1,col 9) 'native' is not allowed here.",
+                "(line 1,col 9) 'transitive' is not allowed here."
+        );
+    }
+
+    @Test
+    public void localClass() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{ void x() {" + allModifiers + "class I{}}}"));
+        assertProblems(result,
+                "(line 1,col 20) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 20) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 20) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 20) 'transient' is not allowed here.",
+                "(line 1,col 20) 'volatile' is not allowed here.",
+                "(line 1,col 20) 'default' is not allowed here.",
+                "(line 1,col 20) 'synchronized' is not allowed here.",
+                "(line 1,col 20) 'native' is not allowed here.",
+                "(line 1,col 20) 'transitive' is not allowed here.",
+                "(line 1,col 20) 'static' is not allowed here.",
+                "(line 1,col 20) 'public' is not allowed here.",
+                "(line 1,col 20) 'private' is not allowed here.",
+                "(line 1,col 20) 'protected' is not allowed here."
+        );
+    }
+
+    @Test
+    public void topInterface() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider(allModifiers + "interface X{}"));
+        assertProblems(result,
+                "(line 1,col 1) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 1) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 1) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 1) 'transient' is not allowed here.",
+                "(line 1,col 1) 'volatile' is not allowed here.",
+                "(line 1,col 1) 'default' is not allowed here.",
+                "(line 1,col 1) 'synchronized' is not allowed here.",
+                "(line 1,col 1) 'native' is not allowed here.",
+                "(line 1,col 1) 'transitive' is not allowed here.",
+                "(line 1,col 1) 'static' is not allowed here.",
+                "(line 1,col 1) 'final' is not allowed here.",
+                "(line 1,col 1) 'private' is not allowed here.",
+                "(line 1,col 1) 'protected' is not allowed here."
+        );
+    }
+
+    @Test
+    public void nestedInterface() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{" + allModifiers + "interface I{}}"));
+        assertProblems(result,
+                "(line 1,col 9) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 9) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 9) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 9) 'transient' is not allowed here.",
+                "(line 1,col 9) 'volatile' is not allowed here.",
+                "(line 1,col 9) 'default' is not allowed here.",
+                "(line 1,col 9) 'final' is not allowed here.",
+                "(line 1,col 9) 'synchronized' is not allowed here.",
+                "(line 1,col 9) 'native' is not allowed here.",
+                "(line 1,col 9) 'transitive' is not allowed here."
+        );
+    }
+
+    @Test
+    public void moduleRequires() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("module x{requires " + allModifiers + " a;}"));
+        assertProblems(result,
+                "(line 1,col 10) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 10) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 10) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 10) 'transient' is not allowed here.",
+                "(line 1,col 10) 'volatile' is not allowed here.",
+                "(line 1,col 10) 'final' is not allowed here.",
+                "(line 1,col 10) 'synchronized' is not allowed here.",
+                "(line 1,col 10) 'default' is not allowed here.",
+                "(line 1,col 10) 'native' is not allowed here.",
+                "(line 1,col 10) 'private' is not allowed here.",
+                "(line 1,col 10) 'protected' is not allowed here.",
+                "(line 1,col 10) 'strictfp' is not allowed here.",
+                "(line 1,col 10) 'abstract' is not allowed here.",
+                "(line 1,col 10) 'public' is not allowed here."
+        );
+    }
+
+    @Test
+    public void constructor() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{" + allModifiers + "X(){};}"));
+        assertProblems(result,
+                "(line 1,col 9) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 9) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 9) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 9) 'transient' is not allowed here.",
+                "(line 1,col 9) 'volatile' is not allowed here.",
+                "(line 1,col 9) 'final' is not allowed here.",
+                "(line 1,col 9) 'synchronized' is not allowed here.",
+                "(line 1,col 9) 'default' is not allowed here.",
+                "(line 1,col 9) 'native' is not allowed here.",
+                "(line 1,col 9) 'strictfp' is not allowed here.",
+                "(line 1,col 9) 'abstract' is not allowed here.",
+                "(line 1,col 9) 'static' is not allowed here.",
+                "(line 1,col 9) 'transitive' is not allowed here."
+        );
+    }
+
+    @Test
+    public void constructorParameter() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{X(" + allModifiers + " int i){};}"));
+        assertProblems(result,
+                "(line 1,col 11) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 11) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 11) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 11) 'transient' is not allowed here.",
+                "(line 1,col 11) 'volatile' is not allowed here.",
+                "(line 1,col 11) 'synchronized' is not allowed here.",
+                "(line 1,col 11) 'native' is not allowed here.",
+                "(line 1,col 11) 'strictfp' is not allowed here.",
+                "(line 1,col 11) 'default' is not allowed here.",
+                "(line 1,col 11) 'abstract' is not allowed here.",
+                "(line 1,col 11) 'static' is not allowed here.",
+                "(line 1,col 11) 'transitive' is not allowed here.",
+                "(line 1,col 11) 'private' is not allowed here.",
+                "(line 1,col 11) 'public' is not allowed here.",
+                "(line 1,col 11) 'protected' is not allowed here."
+        );
+    }
+
+    @Test
+    public void classMethod() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{" + allModifiers + "int x(){};}"));
+        assertProblems(result,
+                "(line 1,col 9) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 9) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 9) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 9) Cannot be 'abstract' and also 'private', 'static', 'final', 'native', 'strictfp', 'synchronized'.",
+                "(line 1,col 9) 'transient' is not allowed here.",
+                "(line 1,col 9) 'default' is not allowed here.",
+                "(line 1,col 9) 'volatile' is not allowed here.",
+                "(line 1,col 9) 'transitive' is not allowed here."
+        );
+    }
+
+    @Test
+    public void interfaceMethod() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("interface X{" + allModifiers + "int x(){};}"));
+        assertProblems(result,
+                "(line 1,col 13) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 13) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 13) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 13) Cannot be 'abstract' and also 'private', 'static', 'final', 'native', 'strictfp', 'synchronized'.",
+                "(line 1,col 13) 'transient' is not allowed here.",
+                "(line 1,col 13) 'volatile' is not allowed here.",
+                "(line 1,col 13) 'default' is not allowed here.",
+                "(line 1,col 13) 'transitive' is not allowed here."
+        );
+    }
+
+    @Test
+    public void methodParameter() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{int x(" + allModifiers + " int i){};}"));
+        assertProblems(result,
+                "(line 1,col 15) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 15) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 15) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 15) 'transient' is not allowed here.",
+                "(line 1,col 15) 'volatile' is not allowed here.",
+                "(line 1,col 15) 'synchronized' is not allowed here.",
+                "(line 1,col 15) 'native' is not allowed here.",
+                "(line 1,col 15) 'strictfp' is not allowed here.",
+                "(line 1,col 15) 'abstract' is not allowed here.",
+                "(line 1,col 15) 'default' is not allowed here.",
+                "(line 1,col 15) 'static' is not allowed here.",
+                "(line 1,col 15) 'transitive' is not allowed here.",
+                "(line 1,col 15) 'private' is not allowed here.",
+                "(line 1,col 15) 'public' is not allowed here.",
+                "(line 1,col 15) 'protected' is not allowed here."
+        );
+    }
+
+    @Test
+    public void field() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{" + allModifiers + "int i;}"));
+        assertProblems(result,
+                "(line 1,col 9) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 9) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 9) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 9) 'synchronized' is not allowed here.",
+                "(line 1,col 9) 'native' is not allowed here.",
+                "(line 1,col 9) 'strictfp' is not allowed here.",
+                "(line 1,col 9) 'default' is not allowed here.",
+                "(line 1,col 9) 'abstract' is not allowed here.",
+                "(line 1,col 9) 'transitive' is not allowed here."
+        );
+    }
+
+    @Test
+    public void localVariable() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{int x(){" + allModifiers + "int i;}}"));
+        assertProblems(result,
+                "(line 1,col 17) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 17) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 17) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 17) 'transient' is not allowed here.",
+                "(line 1,col 17) 'volatile' is not allowed here.",
+                "(line 1,col 17) 'synchronized' is not allowed here.",
+                "(line 1,col 17) 'native' is not allowed here.",
+                "(line 1,col 17) 'default' is not allowed here.",
+                "(line 1,col 17) 'strictfp' is not allowed here.",
+                "(line 1,col 17) 'abstract' is not allowed here.",
+                "(line 1,col 17) 'static' is not allowed here.",
+                "(line 1,col 17) 'transitive' is not allowed here.",
+                "(line 1,col 17) 'private' is not allowed here.",
+                "(line 1,col 17) 'public' is not allowed here.",
+                "(line 1,col 17) 'protected' is not allowed here."
+        );
+    }
+
+    @Test
+    public void catchParameter() {
+        ParseResult<CompilationUnit> result = javaParser.parse(COMPILATION_UNIT, provider("class X{int x(){ try{}catch("+ allModifiers +" Integer x){}}}"));
+        assertProblems(result,
+                "(line 1,col 144) Can have only one of 'public', 'protected', 'private'.",
+                "(line 1,col 144) Can have only one of 'final', 'abstract'.",
+                "(line 1,col 144) Can have only one of 'native', 'strictfp'.",
+                "(line 1,col 144) 'transient' is not allowed here.",
+                "(line 1,col 144) 'volatile' is not allowed here.",
+                "(line 1,col 144) 'synchronized' is not allowed here.",
+                "(line 1,col 144) 'native' is not allowed here.",
+                "(line 1,col 144) 'default' is not allowed here.",
+                "(line 1,col 144) 'strictfp' is not allowed here.",
+                "(line 1,col 144) 'abstract' is not allowed here.",
+                "(line 1,col 144) 'static' is not allowed here.",
+                "(line 1,col 144) 'transitive' is not allowed here.",
+                "(line 1,col 144) 'private' is not allowed here.",
+                "(line 1,col 144) 'public' is not allowed here.",
+                "(line 1,col 144) 'protected' is not allowed here."
+        );
+    }
+}
+
+Refactoring Operation:
+Move Method
+
+Project Structure:
+['javaparser-testing/src/test/java/com/github/javaparser/CommentsInserterTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/JavaParserTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/JavaTokenTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/JavadocParserTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ProblemTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ProvidersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/RangeTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/CompilationUnitTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/DataKeyTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/NodeListTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/NodePositionTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/NodeTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/ParseResultTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/body/AnnotationMemberDeclarationTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/body/MethodDeclarationTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/comments/CommentTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/expr/InstanceOfExprTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/expr/MethodReferenceTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/expr/NameTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/expr/SimpleNameTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/imports/ImportDeclarationTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/nodeTypes/NodeWithJavadocTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/nodeTypes/NodeWithModifiersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/nodeTypes/NodeWithOptionalScopeTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/nodeTypes/NodeWithVariablesTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/observer/PropagatingAstObserverTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/stmt/BlockStmtTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/type/ArrayTypeTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/type/TypeConstructionTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_0ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_1ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_2ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_3ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_4ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java5ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java6ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java7ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java8ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java9ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/validator/ValidatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/visitor/CloneVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/visitor/HashCodeVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/visitor/ModifierVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/visitor/TreeStructureVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/ast/visitor/TreeVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/BasicJBehaveTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/CommentParsingTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/ComparingTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/ManipulationTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/ParsingTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/PositionRangeTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/PrettyPrintingTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/TestUtils.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/VisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/CommentParsingSteps.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/ComparingSteps.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/ExistenceOfParentNodeVerifier.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/ManipulationSteps.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/ParsingSteps.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/PositionRangeSteps.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/PrettyPrintingSteps.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/SharedSteps.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/steps/VisitorSteps.java', 'javaparser-testing/src/test/java/com/github/javaparser/bdd/visitors/PositionTestVisitor.java', 'javaparser-testing/src/test/java/com/github/javaparser/builders/ClassOrInterfaceDeclarationBuildersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/builders/CompilationUnitBuildersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/builders/EnumDeclarationBuildersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/builders/FieldDeclarationBuildersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/builders/NodeWithAnnotationsBuildersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/builders/NodeWithMembersBuildersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/builders/NodeWithParametersBuildersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/builders/NodeWithThrownExceptionsBuildersTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/javadoc/JavadocExtractorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/javadoc/JavadocTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/javadoc/description/JavadocInlineTagTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/manual/BulkParseTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/metamodel/BaseNodeMetaModelTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/metamodel/JavaParserMetaModelTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/metamodel/PropertyMetaModelTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/modules/ModuleDeclarationTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/ConcreteSyntaxModelAcceptanceTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/ConcreteSyntaxModelTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/PrettyPrintVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/PrettyPrinterTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/TestVisitor.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/AbstractLexicalPreservingTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/DifferenceTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/LexicalDifferenceCalculatorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/LexicalPreservingPrinterTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/TransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/ArrayCreationLevelTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/CompilationUnitTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/AnnotationDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/AnnotationMemberDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/ClassOrInterfaceDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/ConstructorDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/EnumConstantDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/EnumDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/FieldDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/InitializerDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/printer/lexicalpreservation/transformations/ast/body/MethodDeclarationTransformationsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/remove/NodeRemovalTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/utils/CodeGenerationUtilsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/utils/SourceRootTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/utils/TestUtils.java', 'javaparser-testing/src/test/java/com/github/javaparser/utils/UtilsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/ChangingMethodsFromAClassWithAVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/ChangingMethodsFromAClassWithoutAVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/ClassCreator.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/CreatingACompilationUnitFromScratch.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/CuPrinter.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/MethodChanger_1.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/MethodChanger_2.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/MethodPrinter.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/PrintingTheCompilationUnitToSystemOutputTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/TestFileToken.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/VisitingClassMethodsTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/removenode/D.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/removenode/ModifierVisitorTest.java', 'javaparser-testing/src/test/java/com/github/javaparser/wiki_samples/removenode/RemoveDeleteNodeFromAst.java', 'javaparser-testing/src/test/resources/com/github/javaparser/TestFileIso88591.java', 'javaparser-testing/src/test/resources/com/github/javaparser/bdd/samples/ClassInLatin1.java', 'javaparser-testing/src/test/resources/com/github/javaparser/bdd/samples/JavaConcepts.java', 'javaparser-testing/src/test/resources/com/github/javaparser/bdd/samples/package-info.java', 'javaparser-testing/src/test/resources/com/github/javaparser/printer/JavaConcepts_saved.java', 'javaparser-testing/src/test/resources/com/github/javaparser/printer/PrettyPrintVisitor_saved.java', 'javaparser-testing/src/test/resources/com/github/javaparser/utils/Bla.java', 'javaparser-testing/src/test/resources/com/github/javaparser/utils/module-info.java', 'javaparser-testing/src/test/resources/com/github/javaparser/utils/source/root/Y.java', 'javaparser-testing/src/test/resources/com/github/javaparser/wiki_samples/TestFile.java']
+
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] javaparser-testing/src/test/java/com/github/javaparser/ast/CompilationUnitTest.java   (test_of_mentioned=1)
+     public class CompilationUnitTest
+[1] javaparser-testing/src/test/java/com/github/javaparser/ast/ParseResultTest.java   (test_of_mentioned=1)
+     public class ParseResultTest
+[2] javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_0ValidatorTest.java   (same_package=1, test_pair=1)
+     public class Java1_0ValidatorTest
+[3] javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_1ValidatorTest.java   (same_package=1, test_pair=1)
+     public class Java1_1ValidatorTest
+[4] javaparser-testing/src/test/java/com/github/javaparser/ast/validator/Java1_3ValidatorTest.java   (same_package=1, test_pair=1)
+     public class Java1_3ValidatorTest
+
+Instructions:
+1. Analyze the provided code, class content, and project structure, apply move method refactoring to the code to be refactored, output the target file path, moved class code, and refactored method code.
+Need to move to an existing java file
+The moved method code should be updated to the public static method.
+The refactored method code should use the moved class to call the moved method.
+The target file path should be the path of the existing class where the method is moved to.
+
+2. If refactoring is performed, output the target file path, moved class code, and refactored method code in the following format:
+##########################
+target_file_path
+##########################
+moved_class_code
+##########################
+refactored_method_code
+##########################
+
+
+

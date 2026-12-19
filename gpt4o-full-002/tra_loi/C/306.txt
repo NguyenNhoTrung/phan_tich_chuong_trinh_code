@@ -1,0 +1,1 @@
+{"ranking": [0, 2, 3], "new_name": null, "rationale": "The method testBuilder is a unit test specific to the ImmutableBiMap class, so it naturally belongs in the ImmutableBiMapTest class where other related tests are likely located."}

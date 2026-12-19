@@ -1,0 +1,18 @@
+Refactoring: Move And Rename Method
+Source class: org.hibernate.search.integrationtest.batch.jsr352.component.EntityReaderComponentIT  (file integrationtest/mapper/orm-batch-jsr352/src/test/java/org/hibernate/search/integrationtest/batch/jsr352/component/EntityReaderComponentIT.java)
+Method to move:
+```java
+@After
+	public void shutDown() {
+		if ( emf.isOpen() ) {
+			emf.close();
+		}
+	}
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] integrationtest/mapper/orm-batch-jsr352/src/test/java/org/hibernate/search/integrationtest/batch/jsr352/component/HibernateSearchPartitionMapperComponentIT.java   (same_package=1)
+     public class HibernateSearchPartitionMapperComponentIT
+[1] integrationtest/mapper/orm-batch-jsr352/src/test/java/org/hibernate/search/integrationtest/batch/jsr352/component/ValidationUtilComponentIT.java   (same_package=1)
+     public class ValidationUtilComponentIT
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": "<new method name in camelCase>", "rationale": "<one sentence>"}

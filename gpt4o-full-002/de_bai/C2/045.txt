@@ -1,0 +1,87 @@
+Task: You are an expert software engineer. You are given a code to be refactored. The objective is to refactor this code by performing given refactoring operation. This refactoring will improve code readability, maintainability, and modularity.
+
+Code to Refactor:
+@Test
+    public void testIncrement() {
+        doTest("increment");
+    }
+
+Class content:
+/*
+ * BSD-style license; for more info see http://pmd.sourceforge.net/license.html
+ */
+
+package net.sourceforge.pmd.cpd;
+
+import org.junit.Test;
+
+import net.sourceforge.pmd.cpd.test.CpdTextComparisonTest;
+
+public class DartTokenizerTest2 extends CpdTextComparisonTest {
+
+    public DartTokenizerTest2() {
+        super(".dart");
+    }
+
+    @Override
+    protected String getResourcePrefix() {
+        return "";
+    }
+
+    @Override
+    public Tokenizer newTokenizer() {
+        return new DartTokenizer();
+    }
+
+    @Test
+    public void testComment() {
+        doTest("comment");
+    }
+
+
+    @Test
+    public void testMultiline() {
+        doTest("string_multiline");
+    }
+
+    @Test
+    public void testStringWithBackslashes() {
+        doTest("string_with_backslashes");
+    }
+
+    @Test
+    public void testIncrement() {
+        doTest("increment");
+    }
+
+
+
+}
+
+Refactoring Operation:
+Move Method
+
+Project Structure:
+['pmd-dart/src/test/java/net/sourceforge/pmd/cpd/DartTokenizerTest.java', 'pmd-dart/src/test/java/net/sourceforge/pmd/cpd/DartTokenizerTest2.java']
+
+Decision (already made, follow it exactly; do not choose differently):
+- Target file path: pmd-dart/src/test/java/net/sourceforge/pmd/cpd/DartTokenizerTest.java
+
+Instructions:
+1. Analyze the provided code, class content, and project structure, apply move method refactoring to the code to be refactored, output the target file path, moved class code, and refactored method code.
+Need to move to an existing java file
+The moved method code should be updated to the public static method.
+The refactored method code should use the moved class to call the moved method.
+The target file path should be the path of the existing class where the method is moved to.
+
+2. If refactoring is performed, output the target file path, moved class code, and refactored method code in the following format:
+##########################
+target_file_path
+##########################
+moved_class_code
+##########################
+refactored_method_code
+##########################
+
+
+

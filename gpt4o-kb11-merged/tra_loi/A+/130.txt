@@ -1,0 +1,23 @@
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+```java
+package org.junit.platform.commons.util;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class SerializationUtils {
+
+    public static void isConvertibleToStreamForNull() {
+        assertThat(CollectionUtils.isConvertibleToStream(null)).isFalse();
+    }
+}
+```
+##########################
+```java
+@Test
+void isConvertibleToStreamForNull() {
+    SerializationUtils.isConvertibleToStreamForNull();
+}
+```
+##########################

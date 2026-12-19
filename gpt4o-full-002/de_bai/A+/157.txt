@@ -1,0 +1,153 @@
+Task: You are an expert software engineer. You are given a code to be refactored. The objective is to refactor this code by performing given refactoring operation. This refactoring will improve code readability, maintainability, and modularity.
+
+Code to be Refactored:
+@Override
+    public Optional<MethodUsage> solveMethodAsUsage(String name, List<TypeUsage> parameterTypes, TypeSolver typeSolver, Context invokationContext) {
+        for (TypeParameter.Bound bound : typeParameter.getBounds(typeSolver)) {
+            Optional<MethodUsage> methodUsage = bound.getType().solveMethodAsUsage(name, parameterTypes, typeSolver, invokationContext);
+            if (methodUsage.isPresent()) {
+                return methodUsage;
+            }
+        }
+        return Optional.empty();
+    }
+
+Class content:
+package me.tomassetti.symbolsolver.model.typesystem;
+
+import me.tomassetti.symbolsolver.resolution.Context;
+import me.tomassetti.symbolsolver.resolution.TypeParameter;
+import me.tomassetti.symbolsolver.resolution.TypeSolver;
+
+import java.util.List;
+import java.util.Optional;
+
+public class TypeUsageOfTypeParameter implements TypeUsage {
+
+    private TypeParameter typeParameter;
+
+    @Override
+    public String toString() {
+        return "TypeUsageOfTypeParameter{" +
+                "typeParameter=" + typeParameter +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        TypeUsageOfTypeParameter that = (TypeUsageOfTypeParameter) o;
+
+        if (!typeParameter.equals(that.typeParameter)) return false;
+
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        return typeParameter.hashCode();
+    }
+
+    public TypeUsageOfTypeParameter(TypeParameter typeParameter) {
+        this.typeParameter = typeParameter;
+    }
+
+    @Override
+    public boolean isArray() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public boolean isPrimitive() {
+        return false;
+    }
+
+    @Override
+    public TypeUsage replaceParam(String name, TypeUsage replaced) {
+        if (name.equals(typeParameter.getName())) {
+            return replaced;
+        } else {
+            return this;
+        }
+    }
+
+    @Override
+    public Optional<MethodUsage> solveMethodAsUsage(String name, List<TypeUsage> parameterTypes, TypeSolver typeSolver, Context invokationContext) {
+        for (TypeParameter.Bound bound : typeParameter.getBounds(typeSolver)) {
+            Optional<MethodUsage> methodUsage = bound.getType().solveMethodAsUsage(name, parameterTypes, typeSolver, invokationContext);
+            if (methodUsage.isPresent()) {
+                return methodUsage;
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public boolean isReferenceType() {
+        return false;
+    }
+
+    @Override
+    public String describe() {
+        return typeParameter.getName();
+    }
+
+    @Override
+    public TypeParameter asTypeParameter() {
+        return typeParameter;
+    }
+
+    @Override
+    public boolean isTypeVariable() {
+        return true;
+    }
+
+    @Override
+    public boolean isAssignableBy(TypeUsage other, TypeSolver typeSolver) {
+        if (other.isTypeVariable()) {
+            return describe().equals(other.describe());
+        } else {
+            return false;
+        }
+    }
+
+}
+
+Refactoring Operation:
+Move Method
+
+Project Structure:
+['src/main/java/me/tomassetti/symbolsolver/JavaParserFacade.java', 'src/main/java/me/tomassetti/symbolsolver/ProjectResolver.java', 'src/main/java/me/tomassetti/symbolsolver/SourceFileInfoExtractor.java', 'src/main/java/me/tomassetti/symbolsolver/javaparser/Navigator.java', 'src/main/java/me/tomassetti/symbolsolver/javaparser/package-info.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/ClassDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/Declaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/EnumDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/FieldDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/InterfaceDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/MethodAmbiguityException.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/MethodDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/ParameterDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/TypeDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/TypeParametrized.java', 'src/main/java/me/tomassetti/symbolsolver/model/declarations/ValueDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/ArrayTypeUsage.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/LambdaTypeUsagePlaceholder.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/MethodUsage.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/NullTypeUsage.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/PrimitiveTypeUsage.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/ReferenceTypeUsage.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/TypeUsage.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/TypeUsageOfTypeParameter.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/VoidTypeUsage.java', 'src/main/java/me/tomassetti/symbolsolver/model/typesystem/WildcardUsage.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/Context.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/MethodReference.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/MethodResolutionLogic.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/SymbolDeclarator.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/SymbolReference.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/SymbolSolver.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/TypeParameter.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/TypeSolver.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/Value.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/JavaParserFactory.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/UnsolvedSymbolException.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/UnsolvedTypeException.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/AbstractJavaParserContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/ClassOrInterfaceDeclarationContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/CompilationUnitContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/ConstructorContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/EnumDeclarationContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/FieldAccessContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/ForStatementContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/ForechStatementContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/LambdaExprContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/MethodCallExprContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/MethodContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/StatementContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/contexts/SwitchEntryContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserClassDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserEnumConstantDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserEnumDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserFieldDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserInterfaceDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserMethodDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserParameterDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserSymbolDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserTypeParameter.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarations/JavaParserTypeVariableDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarators/AbstractSymbolDeclarator.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarators/FieldSymbolDeclarator.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarators/NoSimboyDeclarator.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarators/ParameterSymbolDeclarator.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/declarators/VariableSymbolDeclarator.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javaparser/package-info.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/JavassistClassDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/JavassistFactory.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/JavassistFieldDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/JavassistMethodDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/JavassistParameterDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/JavassistTypeParameter.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/contexts/JavassistClassContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/contexts/JavassistMethodContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/javassist/package-info.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/ClassOrInterfaceDeclarationContext.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/ReflectionClassDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/ReflectionFactory.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/ReflectionFieldDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/ReflectionInterfaceDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/ReflectionMethodDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/ReflectionParameterDeclaration.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/ReflectionTypeParameter.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/reflection/package-info.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/typesolvers/DummyTypeSolver.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/typesolvers/JarTypeSolver.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/typesolvers/JavaParserTypeSolver.java', 'src/main/java/me/tomassetti/symbolsolver/resolution/typesolvers/JreTypeSolver.java']
+
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] src/main/java/me/tomassetti/symbolsolver/model/typesystem/TypeUsage.java   (body_mentions=1, param_type=1, invoked_class=1, same_package=1)
+     * class A<B>
+[1] src/main/java/me/tomassetti/symbolsolver/model/typesystem/MethodUsage.java   (body_mentions=2, same_package=1, return_type=1)
+     public class MethodUsage
+[2] src/main/java/me/tomassetti/symbolsolver/model/typesystem/ReferenceTypeUsage.java   (invoked_class=1, same_package=1)
+     public class ReferenceTypeUsage implements TypeUsage
+[3] src/main/java/me/tomassetti/symbolsolver/resolution/Context.java   (body_mentions=1, param_type=1)
+     public interface Context
+[4] src/main/java/me/tomassetti/symbolsolver/resolution/TypeSolver.java   (body_mentions=1, param_type=1)
+     public interface TypeSolver
+
+Instructions:
+1. Analyze the provided code, class content, and project structure, apply move method refactoring to the code to be refactored, output the target file path, moved class code, and refactored method code.
+Need to move to an existing java file
+The moved method code should be updated to the public static method.
+The refactored method code should use the moved class to call the moved method.
+The target file path should be the path of the existing class where the method is moved to.
+
+2. If refactoring is performed, output the target file path, moved class code, and refactored method code in the following format:
+##########################
+target_file_path
+##########################
+moved_class_code
+##########################
+refactored_method_code
+##########################
+
+
+

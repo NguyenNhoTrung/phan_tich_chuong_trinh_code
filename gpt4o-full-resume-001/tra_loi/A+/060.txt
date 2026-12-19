@@ -1,0 +1,96 @@
+To refactor the given code, we will move the `findMethodsWithStaticHidingUsingHierarchyDownMode` method to a suitable existing class. Based on the provided project structure and candidate target classes, we will move the method to `SerializationUtils` in the same package. This class seems appropriate for utility methods, and the method will be updated to be a public static method.
+
+Here's the refactored code:
+
+```java
+// SerializationUtils.java
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Other existing methods...
+
+    public static List<Method> findMethodsWithStaticHidingUsingHierarchyDownMode(Class<?> child, Predicate<Method> methodPredicate, HierarchyTraversalMode mode) throws Exception {
+        Class<?> ifc = StaticMethodHidingInterface.class;
+        Class<?> parent = StaticMethodHidingParent.class;
+
+        var ifcMethod2 = ifc.getDeclaredMethod("method2", int.class, int.class);
+        var childMethod1 = child.getDeclaredMethod("method1", String.class);
+        var childMethod4 = child.getDeclaredMethod("method4", boolean.class);
+        var childMethod5 = child.getDeclaredMethod("method5", Long.class);
+        var parentMethod2 = parent.getDeclaredMethod("method2", int.class, int.class, int.class);
+        var parentMethod5 = parent.getDeclaredMethod("method5", String.class);
+
+        List<Method> methods = new ArrayList<>();
+        methods.addAll(findMethods(child, methodPredicate, mode));
+        return methods;
+    }
+}
+```
+
+Now, let's refactor the original method in `ReflectionUtilsTests` to use the moved method:
+
+```java
+// ReflectionUtilsTests.java
+package org.junit.platform.commons.util;
+
+import static org.junit.platform.commons.util.SerializationUtils.findMethodsWithStaticHidingUsingHierarchyDownMode;
+
+class ReflectionUtilsTests {
+
+    @Test
+    void findMethodsWithStaticHidingUsingHierarchyDownMode() throws Exception {
+        Class<?> child = StaticMethodHidingChild.class;
+
+        var methods = findMethodsWithStaticHidingUsingHierarchyDownMode(child, method -> true, TOP_DOWN);
+        assertEquals(6, methods.size());
+        assertEquals(ifcMethod2, methods.get(0));
+        assertThat(methods.subList(1, 3)).containsOnly(parentMethod2, parentMethod5);
+        assertThat(methods.subList(3, 6)).containsOnly(childMethod1, childMethod4, childMethod5);
+    }
+}
+```
+
+Here is the output in the specified format:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+```java
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Other existing methods...
+
+    public static List<Method> findMethodsWithStaticHidingUsingHierarchyDownMode(Class<?> child, Predicate<Method> methodPredicate, HierarchyTraversalMode mode) throws Exception {
+        Class<?> ifc = StaticMethodHidingInterface.class;
+        Class<?> parent = StaticMethodHidingParent.class;
+
+        var ifcMethod2 = ifc.getDeclaredMethod("method2", int.class, int.class);
+        var childMethod1 = child.getDeclaredMethod("method1", String.class);
+        var childMethod4 = child.getDeclaredMethod("method4", boolean.class);
+        var childMethod5 = child.getDeclaredMethod("method5", Long.class);
+        var parentMethod2 = parent.getDeclaredMethod("method2", int.class, int.class, int.class);
+        var parentMethod5 = parent.getDeclaredMethod("method5", String.class);
+
+        List<Method> methods = new ArrayList<>();
+        methods.addAll(findMethods(child, methodPredicate, mode));
+        return methods;
+    }
+}
+```
+##########################
+```java
+@Test
+void findMethodsWithStaticHidingUsingHierarchyDownMode() throws Exception {
+    Class<?> child = StaticMethodHidingChild.class;
+
+    var methods = findMethodsWithStaticHidingUsingHierarchyDownMode(child, method -> true, TOP_DOWN);
+    assertEquals(6, methods.size());
+    assertEquals(ifcMethod2, methods.get(0));
+    assertThat(methods.subList(1, 3)).containsOnly(parentMethod2, parentMethod5);
+    assertThat(methods.subList(3, 6)).containsOnly(childMethod1, childMethod4, childMethod5);
+}
+```
+##########################

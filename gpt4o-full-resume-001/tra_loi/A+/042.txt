@@ -1,0 +1,59 @@
+To refactor the given code by moving the `getQualifiedName` method, we need to choose an appropriate target class from the provided list. The method should be moved to a class where it makes logical sense and where it can be accessed as a static method. Given the options, the most suitable target class is `JavaOperationQualifiedName`, as it is directly related to the type of the `qualifiedName` field.
+
+Here's how the refactoring will be performed:
+
+1. **Move the Method**: The `getQualifiedName` method will be moved to the `JavaOperationQualifiedName` class. It will be converted to a static method since it will no longer be part of the `AbstractMethodLikeNode` class.
+
+2. **Update the Original Class**: The `AbstractMethodLikeNode` class will be updated to call the moved static method from `JavaOperationQualifiedName`.
+
+Let's proceed with the refactoring:
+
+### Target File Path
+`pmd-java/src/main/java/net/sourceforge/pmd/lang/java/qname/JavaOperationQualifiedName.java`
+
+### Moved Class Code
+```java
+package net.sourceforge.pmd.lang.java.qname;
+
+public final class JavaOperationQualifiedName extends JavaQualifiedName {
+
+    // Existing code...
+
+    /**
+     * Static method to get the qualified name.
+     * @param node The node from which to get the qualified name.
+     * @return The qualified name.
+     */
+    public static JavaOperationQualifiedName getQualifiedName(AbstractMethodLikeNode node) {
+        return node.qualifiedName;
+    }
+}
+```
+
+### Refactored Method Code
+```java
+package net.sourceforge.pmd.lang.java.ast;
+
+import net.sourceforge.pmd.lang.java.qname.JavaOperationQualifiedName;
+
+abstract class AbstractMethodLikeNode extends AbstractJavaAccessNode implements MethodLikeNode {
+
+    private JavaOperationQualifiedName qualifiedName;
+
+    AbstractMethodLikeNode(int i) {
+        super(i);
+    }
+
+    void setQualifiedName(JavaOperationQualifiedName qualifiedName) {
+        this.qualifiedName = qualifiedName;
+    }
+
+    @Override
+    @Deprecated
+    public JavaOperationQualifiedName getQualifiedName() {
+        return JavaOperationQualifiedName.getQualifiedName(this);
+    }
+}
+```
+
+This refactoring improves the modularity and maintainability of the code by moving the method to a more appropriate class and making it a static method, which is more suitable for utility-like operations.

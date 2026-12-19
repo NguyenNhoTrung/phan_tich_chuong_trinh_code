@@ -1,0 +1,1 @@
+{"ranking": [0, 1, 3], "new_name": null, "rationale": "The method is a test for the ImmutableMap class, so it naturally belongs in the ImmutableMap class itself, which is directly related to the functionality being tested."}

@@ -1,0 +1,25 @@
+Refactoring: Move Method
+Source class: org.junit.platform.commons.util.ReflectionUtilsTests  (file platform-tests/src/test/java/org/junit/platform/commons/util/ReflectionUtilsTests.java)
+Method to move:
+```java
+@Test
+	void getFullyQualifiedMethodNameForMethodWithSingleParameter() {
+		assertThat(ReflectionUtils.getFullyQualifiedMethodName(Object.class, "equals", Object.class))//
+				.isEqualTo("java.lang.Object#equals(java.lang.Object)");
+	}
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java   (same_package=1, util_name=1)
+     public class SerializationUtils
+[1] platform-tests/src/test/java/org/junit/platform/console/subpackage/Test.java   (body_mentions=1)
+     // according to team policy, this class must be named Test in order
+// for ConsoleLauncherIntegrationTests to pass, but that's not a
+// problem since the test m
+[2] platform-tests/src/test/java/org/junit/platform/commons/util/AnnotationUtilsTests.java   (same_package=1)
+     class AnnotationUtilsTests
+[3] platform-tests/src/test/java/org/junit/platform/commons/util/ClassLoaderUtilsTests.java   (same_package=1)
+     class ClassLoaderUtilsTests
+[4] platform-tests/src/test/java/org/junit/platform/commons/util/ClassNamePatternFilterUtilsTests.java   (same_package=1)
+     class ClassNamePatternFilterUtilsTests
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

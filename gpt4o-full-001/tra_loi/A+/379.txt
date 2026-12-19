@@ -1,0 +1,40 @@
+To refactor the code by moving the method `testToImmutableTableNullColumnKey` to another class, we need to choose a suitable target class from the provided list. The method should be moved to a class within the same package, and it should be updated to a public static method. The refactored method in the original class should then call this moved method.
+
+Let's choose `AbstractImmutableTableTest` as the target class for moving the method. This class is in the same package and seems relevant to the context of the method being moved.
+
+Here is the refactored code:
+
+```java
+##########################
+guava-tests/test/com/google/common/collect/AbstractImmutableTableTest.java
+##########################
+package com.google.common.collect;
+
+import static com.google.common.collect.Tables.immutableCell;
+
+import com.google.common.collect.Table.Cell;
+import java.util.stream.Collector;
+import java.util.stream.Stream;
+
+public abstract class AbstractImmutableTableTest extends TestCase {
+
+  public static void testToImmutableTableNullColumnKey() {
+    Collector<Cell<String, String, Integer>, ?, ImmutableTable<String, String, Integer>>
+        collector = TableCollectors.toImmutableTable(Cell::getRowKey, t -> null, Cell::getValue);
+    try {
+      Stream.of(immutableCell("one", "uno", 1)).collect(collector);
+      fail("Expected NullPointerException");
+    } catch (NullPointerException expected) {
+    }
+  }
+}
+##########################
+public void testToImmutableTableNullColumnKey() {
+  AbstractImmutableTableTest.testToImmutableTableNullColumnKey();
+}
+##########################
+```
+
+In this refactoring:
+- The method `testToImmutableTableNullColumnKey` is moved to `AbstractImmutableTableTest` and made a public static method.
+- The original method in `TableCollectorsTest` now calls the static method from `AbstractImmutableTableTest`.

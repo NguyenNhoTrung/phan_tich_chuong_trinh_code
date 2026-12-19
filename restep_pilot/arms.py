@@ -53,6 +53,7 @@ class RunCfg:
     compile_only: bool = False
     allow_fallback: bool = True
     contract: str = "original"  # original | extended
+    rank_subclasses: bool = True
 
 
 def _rec(x, arm, cfg: RunCfg | None = None, **kw):
@@ -141,7 +142,7 @@ def arm_B(x, llm: LLM, cfg: RunCfg) -> dict:
 
 def _candidates(x, commit, cfg: RunCfg):
     files = repo.list_java_files(x["projectName"], commit)
-    subs = repo.subclasses_of(x["projectName"], commit, x["classNameBefore"].split(".")[-1])
+    subs = repo.subclasses_of(x["projectName"], commit, x["classNameBefore"].split(".")[-1]) if cfg.rank_subclasses else None
     return engine.enumerate_candidates(x, files, subclasses=subs, contract=cfg.contract)
 
 

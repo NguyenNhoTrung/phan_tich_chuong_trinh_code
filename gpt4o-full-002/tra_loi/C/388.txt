@@ -1,0 +1,1 @@
+{"ranking": [0, 1, 4], "new_name": null, "rationale": "The method tests functionality specific to MapMaker, making it most appropriate to move it to the MapMaker class itself."}

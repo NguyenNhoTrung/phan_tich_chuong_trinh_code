@@ -1,0 +1,30 @@
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableList.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.List;
+import com.google.common.collect.Lists;
+
+public abstract class ImmutableList<E> extends ImmutableCollection<E>
+    implements List<E>, RandomAccess {
+
+  // Other existing methods...
+
+  public static void assertImmutableListEquals(List<String> expected, List<String> actual) {
+    assertEquals(expected, actual);
+  }
+}
+```
+##########################
+```java
+public void testCreation_fourteenElements() {
+  List<String> list =
+      ImmutableList.of("a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n");
+  ImmutableList.assertImmutableListEquals(
+      Lists.newArrayList("a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n"),
+      list);
+}
+```
+##########################

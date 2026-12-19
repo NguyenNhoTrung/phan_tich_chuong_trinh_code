@@ -1,0 +1,35 @@
+Refactoring: Move Method
+Source class: com.google.common.collect.ImmutableSortedMapTest.CreationTests  (file guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java)
+Method to move:
+```java
+public void testToImmutableSortedMapMerging() {
+      Collector<Entry<String, Integer>, ?, ImmutableSortedMap<String, Integer>> collector =
+          ImmutableSortedMap.toImmutableSortedMap(
+              Comparator.naturalOrder(), Entry::getKey, Entry::getValue, Integer::sum);
+      Equivalence<ImmutableMap<String, Integer>> equivalence =
+          Equivalence.equals()
+              .<Entry<String, Integer>>pairwise()
+              .onResultOf(ImmutableMap::entrySet);
+      CollectorTester.of(collector, equivalence)
+          .expectCollects(
+              ImmutableSortedMap.of("one", 1, "three", 3, "two", 4),
+              mapEntry("one", 1),
+              mapEntry("two", 2),
+              mapEntry("three", 3),
+              mapEntry("two", 2));
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableSortedMap.java   (body_mentions=3)
+     public final class ImmutableSortedMap<K, V> extends ForwardingImmutableMap<K, V>
+    implements SortedMap<K, V>
+[1] guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableMap.java   (body_mentions=2)
+     public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable
+[2] guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java   (same_package=1, util_name=1)
+     public final class FilteredCollectionsTestUtil
+[3] guava-tests/test/com/google/common/collect/AbstractBiMapTest.java   (same_package=1)
+     public class AbstractBiMapTest extends TestCase
+[4] guava-tests/test/com/google/common/collect/AbstractHashFloodingTest.java   (same_package=1)
+     public abstract class AbstractHashFloodingTest<T> extends TestCase
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

@@ -1,0 +1,39 @@
+To refactor the code, we will move the `assertCompilationFails` method from the `RecordDeclarationTest` class to the `TestUtils` class, which is a utility class and a suitable place for such a method. We will then update the `assertCompilationFails` method to be a public static method. After moving the method, we will update the `RecordDeclarationTest` class to use the moved method from the `TestUtils` class.
+
+Here is the refactored code:
+
+##########################
+javaparser-core-testing/src/test/java/com/github/javaparser/utils/TestUtils.java
+##########################
+```java
+package com.github.javaparser.utils;
+
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.utils.TestParser;
+import org.opentest4j.AssertionFailedError;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class TestUtils {
+
+    // Other existing methods...
+
+    public static void assertCompilationFails(String s) {
+        assertThrows(AssertionFailedError.class, () -> {
+            CompilationUnit cu = TestParser.parseCompilationUnit(s);
+        });
+    }
+}
+```
+##########################
+```java
+@ParameterizedTest
+@EnumSource(value = ParserConfiguration.LanguageLevel.class, names = {"JAVA_13", "JAVA_13_PREVIEW", "JAVA_14", "JAVA_15"})
+void basicGrammarCompiles_languageLevelValidation_forbidden(ParserConfiguration.LanguageLevel languageLevel) {
+    String s = "record Point(int x, int y) { }";
+    TestUtils.assertCompilationFails(s);
+}
+```
+##########################
+
+In this refactoring, the `assertCompilationFails` method is moved to the `TestUtils` class and made a public static method. The `RecordDeclarationTest` class is updated to call this method using `TestUtils.assertCompilationFails(s);`. This refactoring improves the modularity and reusability of the `assertCompilationFails` method by placing it in a utility class where it can be used by other test classes as well.

@@ -1,0 +1,1 @@
+{"ranking": [0, 3, 1], "new_name": null, "rationale": "The method keyFor is closely related to RuleViolation as it operates directly on its properties, making RuleViolation the most natural place for it."}

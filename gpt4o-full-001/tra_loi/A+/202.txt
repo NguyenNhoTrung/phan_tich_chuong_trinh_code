@@ -1,0 +1,28 @@
+To refactor the method `testCopyOf_shortcut_empty`, we will move it to the `FilteredCollectionsTestUtil` class, which is a utility class and seems appropriate for housing utility methods. We will make the method public and static in the `FilteredCollectionsTestUtil` class. Then, we will update the original method in `ImmutableListTest` to call this newly moved method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Collection;
+import junit.framework.TestCase;
+
+public final class FilteredCollectionsTestUtil {
+
+  public static void testCopyOfShortcutEmpty() {
+    Collection<String> c = ImmutableList.of();
+    TestCase.assertSame(c, ImmutableList.copyOf(c));
+  }
+}
+```
+##########################
+```java
+public void testCopyOf_shortcut_empty() {
+  FilteredCollectionsTestUtil.testCopyOfShortcutEmpty();
+}
+```
+##########################

@@ -1,0 +1,39 @@
+To refactor the `testOfNullKey` method by moving it to a more appropriate location, we can move it to the `ImmutableMap` class. This will make the method a utility method that can be reused elsewhere if needed. The method will be updated to a public static method in the `ImmutableMap` class. The refactored method in the `ImmutableMapTest` class will then call this static method.
+
+Here is the refactored code:
+
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableMap.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Map;
+import java.util.Objects;
+
+public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
+  // Existing code...
+
+  public static void testOfNullKey() {
+    try {
+      ImmutableMap.of(null, 1);
+      throw new AssertionError("Expected NullPointerException");
+    } catch (NullPointerException expected) {
+    }
+
+    try {
+      ImmutableMap.of("one", 1, null, 2);
+      throw new AssertionError("Expected NullPointerException");
+    } catch (NullPointerException expected) {
+    }
+  }
+
+  // Existing code...
+}
+```
+##########################
+```java
+public void testOfNullKey() {
+  ImmutableMap.testOfNullKey();
+}
+##########################

@@ -1,0 +1,78 @@
+To perform the "Move Method" refactoring, we need to identify a method that can be moved to another class to improve modularity and maintainability. In the provided code, the `pairwiseOnResultOf` method is a utility method that can be moved to another class. This method is static and does not depend on the instance state of `TableCollectorsTest`, making it a good candidate for moving.
+
+Let's move the `pairwiseOnResultOf` method to the `AbstractBiMapTest` class, which is in the same package and can serve as a utility holder for such methods. We will make the method public static in the target class.
+
+Here is the refactoring:
+
+1. **Target File Path**: `guava-tests/test/com/google/common/collect/AbstractBiMapTest.java`
+
+2. **Moved Class Code**: Add the `pairwiseOnResultOf` method to `AbstractBiMapTest` as a public static method.
+
+3. **Refactored Method Code**: Update the `TableCollectorsTest` class to use the moved method from `AbstractBiMapTest`.
+
+```java
+##########################
+guava-tests/test/com/google/common/collect/AbstractBiMapTest.java
+##########################
+package com.google.common.collect;
+
+import com.google.common.base.Equivalence;
+import com.google.common.base.Function;
+import java.util.function.BiPredicate;
+
+public class AbstractBiMapTest extends TestCase {
+  // Existing code...
+
+  // Moved method
+  public static <C, E, R extends Iterable<E>> BiPredicate<C, C> pairwiseOnResultOf(Function<C, R> arg) {
+    Equivalence<C> equivalence = Equivalence.equals().<E>pairwise().onResultOf(arg);
+    return equivalence::equivalent;
+  }
+}
+##########################
+package com.google.common.collect;
+
+import static com.google.common.collect.Tables.immutableCell;
+
+import com.google.common.annotations.GwtCompatible;
+import com.google.common.base.MoreObjects;
+import com.google.common.collect.Table.Cell;
+import com.google.common.testing.CollectorTester;
+import java.util.function.BiPredicate;
+import java.util.stream.Collector;
+import java.util.stream.Stream;
+import junit.framework.TestCase;
+
+/** Unit tests for {@link TableCollectors}. */
+@GwtCompatible(emulated = true)
+public class TableCollectorsTest {
+
+  public static final class ToImmutableTableTest extends TestCase {
+    // Existing test methods...
+  }
+
+  public static final class ToTableTest extends TestCase {
+    // Existing test methods...
+
+    public void testToTableNullMerge() {
+      Collector<Cell<String, String, Integer>, ?, Table<String, String, Integer>> collector =
+          TableCollectors.toTable(
+              Cell::getRowKey,
+              Cell::getColumnKey,
+              Cell::getValue,
+              (Integer v1, Integer v2) -> null,
+              HashBasedTable::create);
+      BiPredicate<Table<String, String, Integer>, Table<String, String, Integer>> equivalence =
+          AbstractBiMapTest.pairwiseOnResultOf(Table::cellSet);
+      CollectorTester.of(collector, equivalence)
+          .expectCollects(
+              ImmutableTable.of(), immutableCell("one", "uno", 1), immutableCell("one", "uno", 2));
+    }
+  }
+
+  private TableCollectorsTest() {}
+}
+##########################
+```
+
+This refactoring improves the modularity of the code by moving the utility method to a more appropriate location, making it accessible for other classes in the package if needed.

@@ -1,0 +1,40 @@
+To refactor the `testBuilderPutAll` method by moving it to a more appropriate location, we will move it to the `ImmutableSortedMapTest` class. This class is a suitable candidate because it already contains tests related to `ImmutableSortedMap`. We will make the moved method a public static method, and then update the original method to call this new static method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/ImmutableSortedMapTest.java
+##########################
+```java
+public class ImmutableSortedMapTest extends TestCase {
+  // Existing code...
+
+  public static void testBuilderPutAllStatic() {
+    Map<String, Integer> toPut = new LinkedHashMap<>();
+    toPut.put("one", 1);
+    toPut.put("two", 2);
+    toPut.put("three", 3);
+    Map<String, Integer> moreToPut = new LinkedHashMap<>();
+    moreToPut.put("four", 4);
+    moreToPut.put("five", 5);
+
+    ImmutableSortedMap<String, Integer> map =
+        ImmutableSortedMap.<String, Integer>naturalOrder()
+            .putAll(toPut)
+            .putAll(moreToPut)
+            .build();
+    assertMapEquals(map, "five", 5, "four", 4, "one", 1, "three", 3, "two", 2);
+  }
+
+  // Existing code...
+}
+```
+##########################
+```java
+public void testBuilderPutAll() {
+  ImmutableSortedMapTest.testBuilderPutAllStatic();
+}
+```
+##########################
+
+In this refactoring, the `testBuilderPutAll` method is moved to the `ImmutableSortedMapTest` class as a static method named `testBuilderPutAllStatic`. The original `testBuilderPutAll` method is then updated to call this static method. This refactoring improves modularity by centralizing related test logic within the same test class.

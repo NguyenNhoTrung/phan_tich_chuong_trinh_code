@@ -1,0 +1,28 @@
+Refactoring: Move Method
+Source class: me.tomassetti.symbolsolver.model.typesystem.TypeUsageOfTypeParameter  (file src/main/java/me/tomassetti/symbolsolver/model/typesystem/TypeUsageOfTypeParameter.java)
+Method to move:
+```java
+@Override
+    public Optional<MethodUsage> solveMethodAsUsage(String name, List<TypeUsage> parameterTypes, TypeSolver typeSolver, Context invokationContext) {
+        for (TypeParameter.Bound bound : typeParameter.getBounds(typeSolver)) {
+            Optional<MethodUsage> methodUsage = bound.getType().solveMethodAsUsage(name, parameterTypes, typeSolver, invokationContext);
+            if (methodUsage.isPresent()) {
+                return methodUsage;
+            }
+        }
+        return Optional.empty();
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] src/main/java/me/tomassetti/symbolsolver/model/typesystem/TypeUsage.java   (body_mentions=1, param_type=1, invoked_class=1, same_package=1)
+     * class A<B>
+[1] src/main/java/me/tomassetti/symbolsolver/model/typesystem/MethodUsage.java   (body_mentions=2, same_package=1, return_type=1)
+     public class MethodUsage
+[2] src/main/java/me/tomassetti/symbolsolver/model/typesystem/ReferenceTypeUsage.java   (invoked_class=1, same_package=1)
+     public class ReferenceTypeUsage implements TypeUsage
+[3] src/main/java/me/tomassetti/symbolsolver/resolution/Context.java   (body_mentions=1, param_type=1)
+     public interface Context
+[4] src/main/java/me/tomassetti/symbolsolver/resolution/TypeSolver.java   (body_mentions=1, param_type=1)
+     public interface TypeSolver
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

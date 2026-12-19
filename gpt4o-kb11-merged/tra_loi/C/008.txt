@@ -1,0 +1,1 @@
+{"ranking": [0, 1, 2], "new_name": null, "rationale": "The method is utility-like and could be reused across different checks, making AbstractCheck the most suitable location for shared functionality."}

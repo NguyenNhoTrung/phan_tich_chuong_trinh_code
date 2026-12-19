@@ -55,11 +55,12 @@ def bang_noi() -> dict[str, str]:
 class LLMDocFile:
     """Thay cho LLM: trả câu trả lời đã lưu. Đề bài pipeline tạo ra phải khớp đề bài trong gói."""
 
-    def __init__(self, goi: Path, so: str, nhanh: str):
+    def __init__(self, goi: Path, so: str, nhanh: str, capture_dot2: bool = False):
         self.goi, self.so, self.nhanh = goi, so, nhanh
         self.n = 0
         self.json_loi = False
         self.de_dot2 = None
+        self.capture_dot2 = capture_dot2
 
     def chat(self, messages, *, json_mode=False, **_):
         self.n += 1
@@ -69,6 +70,8 @@ class LLMDocFile:
         f_tl = self.goi / "tra_loi" / thu_muc / f"{self.so}.txt"
         if self.n > 1:
             self.de_dot2 = de
+            if self.capture_dot2:
+                raise ThieuTraLoi(f"đã tạo đề {thu_muc}/{self.so}")
         if f_de.exists() and f_de.read_text(encoding="utf-8") != de:
             raise DeBaiKhac(f"đề bài {thu_muc}/{self.so} khác đề pipeline tạo ra")
         if not f_tl.exists():
@@ -139,11 +142,21 @@ def kiem_tra(args) -> int:
 
 # --------------------------------------------------------------------------- dot2, cham
 
-def chay_bai(goi, so, nhanh, x, level):
+def chay_bai(goi, so, nhanh, x, level, replay_round1=False, capture_dot2=False):
     from restep_pilot import arms
-    llm = LLMDocFile(goi, so, nhanh)
+    llm = LLMDocFile(goi, so, nhanh, capture_dot2)
     try:
-        r = arms.ARMS[ARMS[nhanh]](x, llm, cau_hinh(level))
+        cfg = cau_hinh(level)
+        try:
+            r = arms.ARMS[ARMS[nhanh]](x, llm, cfg)
+        except DeBaiKhac:
+            if not replay_round1 or llm.n != 1:
+                raise
+            # Some platforms omitted subclass signals when the original package was made.
+            # Replay is accepted only if the rebuilt prompt matches the packaged prompt exactly.
+            cfg.rank_subclasses = False
+            llm = LLMDocFile(goi, so, nhanh, capture_dot2)
+            r = arms.ARMS[ARMS[nhanh]](x, llm, cfg)
         r.update(so=so, rep=0, json_loi=llm.json_loi)
         return r, llm
     except (ThieuTraLoi, DeBaiKhac) as e:
@@ -164,14 +177,22 @@ def dot2(args) -> int:
     (goi / "tra_loi" / "C2").mkdir(parents=True, exist_ok=True)
     n2, loi = [], []
     with ThreadPoolExecutor(args.workers) as pool:
-        fut = {pool.submit(chay_bai, goi, so, "C", X[i], "rm"): so for so, i in b.items()}
+        fut = {pool.submit(chay_bai, goi, so, "C", X[i], "rm", args.replay_round1, True): so for so, i in b.items()}
         for f in as_completed(fut):
             so, (r, llm) = fut[f], f.result()
             if llm.de_dot2 is not None:
-                (de / f"{so}.txt").write_text(llm.de_dot2, encoding="utf-8")
+                prompt = de / f"{so}.txt"
+                reply = goi / "tra_loi" / "C2" / prompt.name
+                if reply.exists() and (not prompt.exists() or prompt.read_text(encoding="utf-8") != llm.de_dot2):
+                    loi.append(f"{so}: câu trả lời C2 đã lưu không có đề khớp")
+                    continue
+                prompt.write_text(llm.de_dot2, encoding="utf-8")
                 n2.append(so)
-            elif r.get("thieu") or r.get("error") or r.get("infra_error"):
-                loi.append(f"{so}: {r.get('thieu') or r.get('error') or r.get('infra_error')}")
+            elif problem := r.get("thieu") or r.get("error") or r.get("infra_error") or r.get("skipped"):
+                loi.append(f"{so}: {problem}")
+    if args.replay_round1 and not loi:
+        stale = {p.stem for p in de.glob("[0-9]*.txt")} - set(n2)
+        loi.extend(f"{so}: đề C2 đã lưu không được tạo lại" for so in sorted(stale & b.keys()))
     print(f"Đợt 2: {len(n2)} đề trong {de}: {' '.join(sorted(n2))}")
     if loi:
         print(f"{len(loi)} bài chưa xử lý được:\n" + "\n".join(sorted(loi)))
@@ -192,7 +213,8 @@ def cham(args) -> int:
     for lan in range(1, MAX_INFRA + 1):
         lai = []
         with out.open("a", encoding="utf-8") as fh, ThreadPoolExecutor(args.workers) as pool:
-            fut = {pool.submit(chay_bai, goi, so, n, X[b[so]], "build"): (so, n) for so, n in viec}
+            fut = {pool.submit(chay_bai, goi, so, n, X[b[so]], "build", args.replay_round1): (so, n)
+                   for so, n in viec}
             for k, f in enumerate(as_completed(fut), 1):
                 so, n = fut[f]
                 r, _ = f.result()
@@ -207,6 +229,11 @@ def cham(args) -> int:
                     if r.get("infra_error"):
                         lai.append((so, n))
                 print(f"[lần {lan}] [{k}/{len(viec)}] {n:2s} {so} {tt} {r.get('level_reached', '')}", flush=True)
+                if args.checkpoint and k % 10 == 0:
+                    try:
+                        shutil.copyfile(out, args.checkpoint)
+                    except OSError as e:
+                        print(f"Chưa lưu được checkpoint sau {k} lượt chấm: {e}", file=sys.stderr, flush=True)
         viec = lai
         if not viec:
             break
@@ -298,10 +325,13 @@ def main():
         if ten in ("dot2", "cham"):
             p.add_argument("--goi", required=True)
             p.add_argument("--so", help="chỉ chạy các số này, vd 018,019")
+            p.add_argument("--replay-round1", action="store_true", help="thử tái tạo đề cũ với cách xếp hạng không dùng subclass")
         if ten == "kiem-tra":
             p.add_argument("--goi")
         if ten in ("cham", "so-sanh"):
             p.add_argument("--ten", required=True, help="tên ngắn của model, vd gpt4o, llama70b")
+        if ten == "cham":
+            p.add_argument("--checkpoint", type=Path, help="lưu tiến độ chấm sau mỗi 10 lượt")
     args = ap.parse_args()
     sys.exit(args.fn(args))
 

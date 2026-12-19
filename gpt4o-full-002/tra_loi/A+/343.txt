@@ -1,0 +1,45 @@
+To refactor the code, we will move the `testBuilder_withMutableEntry` method from the `ImmutableMapTest` class to the `CreationTests` inner class within the same file. This will make the method a static method of the `CreationTests` class, as it logically belongs to the creation tests of the `ImmutableMap`.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/ImmutableMapTest.java
+##########################
+```java
+public static class CreationTests extends TestCase {
+    // Existing methods...
+
+    public static void testBuilder_withMutableEntry() {
+      ImmutableMap.Builder<String, Integer> builder = new Builder<>();
+      final StringHolder holder = new StringHolder();
+      holder.string = "one";
+      Entry<String, Integer> entry =
+          new AbstractMapEntry<String, Integer>() {
+            @Override
+            public String getKey() {
+              return holder.string;
+            }
+
+            @Override
+            public Integer getValue() {
+              return 1;
+            }
+          };
+
+      builder.put(entry);
+      holder.string = "two";
+      assertMapEquals(builder.buildOrThrow(), "one", 1);
+    }
+
+    // Existing methods...
+}
+```
+##########################
+```java
+public void testBuilder_withMutableEntry() {
+    CreationTests.testBuilder_withMutableEntry();
+}
+```
+##########################
+
+In this refactoring, the `testBuilder_withMutableEntry` method is moved to the `CreationTests` class and made static. The original method in the `ImmutableMapTest` class now calls this static method from `CreationTests`. This refactoring improves the organization of the test methods by grouping related tests together.

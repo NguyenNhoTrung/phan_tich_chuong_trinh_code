@@ -1,0 +1,26 @@
+Refactoring: Move Method
+Source class: com.puppycrawl.tools.checkstyle.api.ViolationTest  (file src/test/java/com/puppycrawl/tools/checkstyle/api/ViolationTest.java)
+Method to move:
+```java
+@AfterEach
+    public void tearDown() {
+        Violation.setLocale(DEFAULT_LOCALE);
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] src/main/java/com/puppycrawl/tools/checkstyle/api/Violation.java   (body_mentions=1, invoked_class=1)
+     * @noinspectionreason ClassWithTooManyConstructors - immutable nature of class requires a
+ *      bunch of constructors
+ */
+public final class Violation
+    imp
+[1] src/test/java/com/puppycrawl/tools/checkstyle/api/AbstractViolationReporterTest.java   (same_package=1, test_pair=1)
+     public class AbstractViolationReporterTest
+[2] src/test/java/com/puppycrawl/tools/checkstyle/api/AbstractCheckTest.java   (same_package=1)
+     public class AbstractCheckTest extends AbstractModuleTestSupport
+[3] src/test/java/com/puppycrawl/tools/checkstyle/api/AbstractFileSetCheckTest.java   (same_package=1)
+     public class AbstractFileSetCheckTest extends AbstractModuleTestSupport
+[4] src/test/java/com/puppycrawl/tools/checkstyle/api/AuditEventTest.java   (same_package=1)
+     public class AuditEventTest
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

@@ -1,0 +1,43 @@
+To perform the "Move Method" refactoring, we will move the `testProtectedMethod` from the `ElementTest` class to another class within the same package. We will choose one of the candidate target classes provided. Let's move the method to `InvokableTest.java` as it is in the same package and seems relevant to testing invokable elements.
+
+Here's how the refactoring will be performed:
+
+1. Move the `testProtectedMethod` to `InvokableTest.java`.
+2. Update the moved method to be a public static method.
+3. Update the original method in `ElementTest` to call the moved method from `InvokableTest`.
+
+Let's proceed with the refactoring:
+
+##########################
+android/guava-tests/test/com/google/common/reflect/InvokableTest.java
+##########################
+```java
+package com.google.common.reflect;
+
+import junit.framework.TestCase;
+
+public class InvokableTest extends TestCase {
+
+  // Existing code...
+
+  public static void testProtectedMethod() throws Exception {
+    Element element = A.method("protectedMethod");
+    assertFalse(element.isAbstract());
+    assertFalse(element.isPrivate());
+    assertFalse(element.isPackagePrivate());
+    assertFalse(element.isFinal());
+    assertFalse(element.isPublic());
+    assertTrue(element.isProtected());
+    assertTrue(element.isAnnotationPresent(Tested.class));
+  }
+}
+```
+##########################
+```java
+public void testProtectedMethod() throws Exception {
+  InvokableTest.testProtectedMethod();
+}
+```
+##########################
+
+This refactoring improves modularity by separating concerns and allows the `testProtectedMethod` to be reused in other contexts if needed.

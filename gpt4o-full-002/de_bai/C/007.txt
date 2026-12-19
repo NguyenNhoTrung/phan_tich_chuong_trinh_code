@@ -1,0 +1,38 @@
+Refactoring: Move Method
+Source class: com.puppycrawl.tools.checkstyle.checks.coding.UnusedLocalVariableCheck  (file src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/UnusedLocalVariableCheck.java)
+Method to move:
+```java
+/**
+     * Get name of package and super class of anon inner class by concatenating
+     * the identifier values under {@link TokenTypes#DOT}.
+     * Duplicated, until <a>https://github.com/checkstyle/checkstyle/issues/11201</a>
+     *
+     * @param ast ast to extract superclass or package name from
+     * @return qualified name
+     */
+    private static String extractQualifiedName(DetailAST ast) {
+        return FullIdent.createFullIdent(ast).getText();
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] src/main/java/com/puppycrawl/tools/checkstyle/api/DetailAST.java   (body_mentions=1, param_type=1)
+     * A interface of Checkstyle's AST nodes for traversing trees generated from the
+ * Java code. The main purpose of this interface is to abstract away ANTLR
+ * sp
+[1] src/main/java/com/puppycrawl/tools/checkstyle/api/AbstractCheck.java   (superclass=1)
+     * The base class for checks.
+ *
+ * @see <a href="
+[2] src/main/java/com/puppycrawl/tools/checkstyle/api/FullIdent.java   (body_mentions=1)
+     public final class FullIdent
+[3] src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/AbstractSuperCheck.java   (same_package=1)
+     * Abstract class for checking that an overriding method with no parameters
+ * invokes the super method.
+ * </p>
+ */
+@FileStatefulCheck
+public abstract class Abs
+[4] src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/ArrayTrailingCommaCheck.java   (same_package=1)
+     public class ArrayTrailingCommaCheck extends AbstractCheck
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

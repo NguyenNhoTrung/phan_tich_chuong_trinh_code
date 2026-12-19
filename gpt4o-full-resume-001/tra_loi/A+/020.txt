@@ -1,0 +1,41 @@
+To refactor the code by moving the `getRequiredCharsetNames` method, we need to choose an appropriate target class from the candidate list. The method is related to character sets, so moving it to `CharsetsTest` seems logical since it is directly related to character sets and is already mentioned in the test class.
+
+Let's proceed with the refactoring:
+
+1. **Move the `getRequiredCharsetNames` method to `CharsetsTest`.**
+2. **Update the method to be `public static`.**
+3. **Refactor the original class to use the moved method.**
+
+Here is the refactored code:
+
+### Target File Path
+```
+src/test/java/org/apache/commons/io/CharsetsTest.java
+```
+
+### Moved Class Code
+```java
+package org.apache.commons.io;
+
+import java.util.Set;
+
+public class CharsetsTest {
+
+    // Other existing code...
+
+    public static Set<String> getRequiredCharsetNames() {
+        return Charsets.requiredCharsets().keySet();
+    }
+
+    // Other existing code...
+}
+```
+
+### Refactored Method Code
+```java
+private Set<String> getRequiredCharsetNames() {
+    return CharsetsTest.getRequiredCharsetNames();
+}
+```
+
+This refactoring improves modularity by placing the method in a class that logically relates to its functionality, and it enhances maintainability by centralizing charset-related utility methods in one place.

@@ -1,0 +1,185 @@
+Task: You are an expert software engineer. You are given a code to be refactored. The objective is to refactor this code by performing given refactoring operation. This refactoring will improve code readability, maintainability, and modularity.
+
+Code to be Refactored:
+@AfterClass
+	public static void tearDownAfterClass() throws Exception {
+		emf.close();
+	}
+
+Class content:
+/*
+ * Hibernate Search, full-text search for your domain model
+ *
+ * License: GNU Lesser General Public License (LGPL), version 2.1 or later
+ * See the lgpl.txt file in the root directory or <http://www.gnu.org/licenses/lgpl-2.1.html>.
+ */
+package org.hibernate.search.jsr352.massindexing;
+
+import static org.fest.assertions.Assertions.assertThat;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Properties;
+
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.Persistence;
+
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.search.jpa.FullTextEntityManager;
+import org.hibernate.search.jpa.Search;
+import org.hibernate.search.jsr352.massindexing.test.entity.EntityWithEmbeddedId;
+import org.hibernate.search.jsr352.massindexing.test.entity.EntityWithIdClass;
+import org.hibernate.search.jsr352.test.util.JobTestUtil;
+import org.hibernate.search.testsupport.TestForIssue;
+import org.junit.After;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.Test;
+
+/**
+ * Tests that mass indexing job can handle entity having
+ * {@link javax.persistence.EmbeddedId} annotation, or
+ * {@link javax.persistence.IdClass} annotation.
+ *
+ * @author Mincong Huang
+ */
+@TestForIssue(jiraKey = "HSEARCH-2615")
+public class MassIndexingJobWithCompositeIdTest {
+
+	private static final LocalDate START = LocalDate.of( 2017, 6, 1 );
+
+	private static final LocalDate END = LocalDate.of( 2017, 8, 1 );
+
+	private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory( "h2" );
+
+	private FullTextEntityManager ftem;
+
+	@AfterClass
+	public static void tearDownAfterClass() throws Exception {
+		emf.close();
+	}
+
+	@Before
+	public void setUp() throws Exception {
+		ftem = Search.getFullTextEntityManager( emf.createEntityManager() );
+		ftem.getTransaction().begin();
+		for ( LocalDate d = START; d.isBefore( END ); d = d.plusDays( 1 ) ) {
+			ftem.persist( new EntityWithIdClass( d ) );
+			ftem.persist( new EntityWithEmbeddedId( d ) );
+		}
+		ftem.getTransaction().commit();
+
+		assertThat( JobTestUtil.nbDocumentsInIndex( emf, EntityWithIdClass.class ) ).isEqualTo( 0 );
+		assertThat( JobTestUtil.nbDocumentsInIndex( emf, EntityWithEmbeddedId.class ) ).isEqualTo( 0 );
+	}
+
+	@After
+	public void tearDown() throws Exception {
+		ftem.getTransaction().begin();
+
+		ftem.createQuery( "delete from " + EntityWithIdClass.class.getSimpleName() ).executeUpdate();
+		ftem.createQuery( "delete from " + EntityWithEmbeddedId.class.getSimpleName() ).executeUpdate();
+
+		ftem.purgeAll( EntityWithIdClass.class );
+		ftem.purgeAll( EntityWithEmbeddedId.class );
+		ftem.flushToIndexes();
+
+		ftem.getTransaction().commit();
+		ftem.close();
+	}
+
+	@Test
+	public void canHandleIdClass_strategyFull() throws Exception {
+		Properties props = MassIndexingJob.parameters()
+				.forEntities( EntityWithIdClass.class )
+				.rowsPerPartition( 13 ) // Ensure there're more than 1 partition, so that a WHERE clause is applied.
+				.checkpointInterval( 4 )
+				.build();
+		JobTestUtil.startJobAndWait( MassIndexingJob.NAME, props );
+
+		int expectedDays = (int) ChronoUnit.DAYS.between( START, END );
+		assertThat( JobTestUtil.nbDocumentsInIndex( emf, EntityWithIdClass.class ) ).isEqualTo( expectedDays );
+	}
+
+	@Test
+	public void canHandleIdClass_strategyCriteria() throws Exception {
+		Properties props = MassIndexingJob.parameters()
+				.forEntities( EntityWithIdClass.class )
+				.restrictedBy( Restrictions.gt( "month", 6 ) )
+				.rowsPerPartition( 13 ) // Ensure there're more than 1 partition, so that a WHERE clause is applied.
+				.checkpointInterval( 4 )
+				.build();
+		JobTestUtil.startJobAndWait( MassIndexingJob.NAME, props );
+
+		int expectedDays = (int) ChronoUnit.DAYS.between( LocalDate.of( 2017, 7, 1 ), END );
+		int actualDays = JobTestUtil.nbDocumentsInIndex( emf, EntityWithIdClass.class );
+		assertThat( actualDays ).isEqualTo( expectedDays );
+	}
+
+	@Test
+	public void canHandleEmbeddedId_strategyFull() throws Exception {
+		Properties props = MassIndexingJob.parameters()
+				.forEntities( EntityWithEmbeddedId.class )
+				.rowsPerPartition( 13 ) // Ensure there're more than 1 partition, so that a WHERE clause is applied.
+				.checkpointInterval( 4 )
+				.build();
+
+		JobTestUtil.startJobAndWait( MassIndexingJob.NAME, props );
+
+		int expectedDays = (int) ChronoUnit.DAYS.between( START, END );
+		int actualDays = JobTestUtil.nbDocumentsInIndex( emf, EntityWithEmbeddedId.class );
+		assertThat( actualDays ).isEqualTo( expectedDays );
+	}
+
+	@Test
+	public void canHandleEmbeddedId_strategyCriteria() throws Exception {
+		Properties props = MassIndexingJob.parameters()
+				.forEntities( EntityWithEmbeddedId.class )
+				.restrictedBy( Restrictions.gt( "embeddableDateId.month", 6 ) )
+				.rowsPerPartition( 13 ) // Ensure there're more than 1 partition, so that a WHERE clause is applied.
+				.checkpointInterval( 4 )
+				.build();
+		JobTestUtil.startJobAndWait( MassIndexingJob.NAME, props );
+
+		int expectedDays = (int) ChronoUnit.DAYS.between( LocalDate.of( 2017, 7, 1 ), END );
+		int actualDays = JobTestUtil.nbDocumentsInIndex( emf, EntityWithEmbeddedId.class );
+		assertThat( actualDays ).isEqualTo( expectedDays );
+	}
+
+}
+
+Refactoring Operation:
+Move And Rename Method
+
+Project Structure:
+['jsr352/core/src/main/java/org/hibernate/search/jsr352/context/jpa/EntityManagerFactoryRegistry.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/context/jpa/impl/ActiveSessionFactoryRegistry.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/context/jpa/impl/ActiveSessionFactoryRegistryUpdater.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/context/jpa/impl/MutableSessionFactoryRegistry.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/inject/scope/HibernateSearchJobScoped.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/inject/scope/HibernateSearchPartitionScoped.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/logging/impl/Log.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/MassIndexingJob.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/MassIndexingJobParameters.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/JobContextData.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/JobContextSetupListener.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/afterchunk/AfterChunkBatchlet.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/beforechunk/BeforeChunkBatchlet.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/EntityReader.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/IndexScope.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/LuceneDocProducer.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/LuceneDocWriter.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/PartitionContextData.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/PartitionMapper.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/PartitionProgress.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/ProgressAggregator.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/ProgressCollector.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/StepProgress.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/StepProgressSetupListener.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/CompositeIdOrder.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/EntityTypeDescriptor.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/IdOrder.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/JobContextUtil.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/MassIndexingPartitionProperties.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/PartitionBound.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/PersistenceUtil.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/SerializationUtil.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/SingularIdOrder.java', 'jsr352/core/src/main/java/org/hibernate/search/jsr352/massindexing/impl/util/ValidationUtil.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/BatchIndexingJobIT.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/MassIndexingJobParametersBuilderTest.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/MassIndexingJobWithCompositeIdTest.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/MassIndexingJobWithMultiTenancyIT.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/RestartChunkIT.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/EntityReaderTest.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/impl/steps/lucene/PartitionMapperTest.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/impl/util/SerializationUtilTest.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/impl/util/ValidationUtilTest.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/bridge/DateIdBridge.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/entity/Company.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/entity/CompanyGroup.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/entity/EntityWithEmbeddedId.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/entity/EntityWithIdClass.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/entity/Person.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/entity/WhoAmI.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/id/DatePK.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/test/id/EmbeddableDateId.java', 'jsr352/core/src/test/java/org/hibernate/search/jsr352/test/util/JobTestUtil.java']
+
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/MassIndexingJobParametersBuilderTest.java   (same_package=1, test_pair=1)
+     public class MassIndexingJobParametersBuilderTest
+[1] jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/BatchIndexingJobIT.java   (same_package=1)
+     public class BatchIndexingJobIT
+[2] jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/MassIndexingJobWithMultiTenancyIT.java   (same_package=1)
+     public class MassIndexingJobWithMultiTenancyIT extends SearchTestBase
+[3] jsr352/core/src/test/java/org/hibernate/search/jsr352/massindexing/RestartChunkIT.java   (same_package=1)
+     public class RestartChunkIT
+
+Instructions:
+1. Analyze the provided code, class content, and project structure, apply move and rename method operation to the code to be refactored, output the target file path, moved class code, and refactored method code.
+Need to move to an existing java file
+The moved method code should be updated to the public static method.
+The refactored method code should use the moved class to call the moved method.
+The target file path should be the path of the existing class where the method is moved to.
+
+2. If refactoring is performed, output the target file path, moved class code, and refactored method code in the following format:
+
+##########################
+target_file_path
+##########################
+moved_class_code
+##########################
+refactored_method_code
+##########################
+
+
+

@@ -1,0 +1,50 @@
+To refactor the `testCharPrimitiveAddition` method using the "Move Method" refactoring operation, we will move this method to a more appropriate class. Based on the project structure and the context provided, it seems logical to move this method to the `ArrayTest` class in the `gson/src/test/java/com/google/gson/functional/ArrayTest.java` file. This class is in the same package and seems to be related to array testing, which aligns with the functionality of the method.
+
+Here's how the refactoring will be performed:
+
+1. Move the `testCharPrimitiveAddition` method to the `ArrayTest` class.
+2. Update the method to be a `public static` method.
+3. Modify the original `JsonArrayTest` class to call this moved method.
+
+Let's proceed with the refactoring:
+
+##########################
+gson/src/test/java/com/google/gson/functional/ArrayTest.java
+##########################
+```java
+package com.google.gson.functional;
+
+import com.google.gson.JsonArray;
+import junit.framework.TestCase;
+
+/**
+ * Tests for array functionalities.
+ */
+public class ArrayTest extends TestCase {
+
+  // Other existing methods...
+
+  public static void testCharPrimitiveAddition() {
+    JsonArray jsonArray = new JsonArray();
+
+    jsonArray.add('a');
+    jsonArray.add('e');
+    jsonArray.add('i');
+    jsonArray.add((char) 111);
+    jsonArray.add((Character) null);
+    jsonArray.add('u');
+    jsonArray.add("and sometimes Y");
+
+    assertEquals("[\"a\",\"e\",\"i\",\"o\",null,\"u\",\"and sometimes Y\"]", jsonArray.toString());
+  }
+}
+```
+##########################
+```java
+public void testCharPrimitiveAddition() {
+  ArrayTest.testCharPrimitiveAddition();
+}
+```
+##########################
+
+This refactoring improves modularity by placing the method in a class that is more aligned with its functionality, and it maintains readability and maintainability by keeping related tests together.

@@ -1,0 +1,44 @@
+To perform the "Move Method" refactoring, we will move the `selectModuleByName` method from the `DiscoverySelectorsTests` class to another class within the same package. Based on the provided project structure and candidate target classes, we will move the method to the `ClassSelectorTests` class, which is in the same package (`org.junit.platform.engine.discovery`).
+
+Here's how the refactoring will be performed:
+
+1. **Move the Method**: The `selectModuleByName` method will be moved to the `ClassSelectorTests` class. It will be updated to be a `public static` method.
+
+2. **Update the Original Class**: The `DiscoverySelectorsTests` class will be updated to call the moved method from the `ClassSelectorTests` class.
+
+Let's proceed with the refactoring:
+
+### Target File Path
+```
+platform-tests/src/test/java/org/junit/platform/engine/discovery/ClassSelectorTests.java
+```
+
+### Moved Class Code
+```java
+package org.junit.platform.engine.discovery;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.platform.engine.discovery.DiscoverySelectors.selectModule;
+
+import org.junit.jupiter.api.Test;
+
+class ClassSelectorTests extends AbstractEqualsAndHashCodeTests {
+
+    // Other existing methods...
+
+    public static void selectModuleByName() {
+        var selector = selectModule("java.base");
+        assertEquals("java.base", selector.getModuleName());
+    }
+}
+```
+
+### Refactored Method Code
+```java
+@Test
+void selectModuleByName() {
+    ClassSelectorTests.selectModuleByName();
+}
+```
+
+This refactoring improves modularity by moving the method to a more appropriate class while maintaining the functionality of the original test.

@@ -1,0 +1,38 @@
+To refactor the method `testBuilder_orderEntriesByValueFails`, we will move it to the `FilteredCollectionsTestUtil` class as a public static method. This class seems to be a utility class, which is a suitable place for such a method. After moving, we will update the original method to call the moved method from the utility class.
+
+Here is the refactoring:
+
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+```java
+package com.google.common.collect;
+
+import com.google.common.collect.ImmutableSortedMap;
+import com.google.common.collect.Ordering;
+
+public final class FilteredCollectionsTestUtil {
+
+  // Other existing methods...
+
+  public static void testBuilderOrderEntriesByValueFails() {
+    ImmutableSortedMap.Builder<String, Integer> builder = ImmutableSortedMap.naturalOrder();
+    try {
+      builder.orderEntriesByValue(Ordering.natural());
+      throw new AssertionError("Expected UnsupportedOperationException");
+    } catch (UnsupportedOperationException expected) {
+      // Expected exception
+    }
+  }
+}
+```
+##########################
+```java
+@SuppressWarnings("DoNotCall")
+public void testBuilder_orderEntriesByValueFails() {
+  FilteredCollectionsTestUtil.testBuilderOrderEntriesByValueFails();
+}
+```
+##########################
+
+In this refactoring, the method `testBuilder_orderEntriesByValueFails` is moved to `FilteredCollectionsTestUtil` as a static method named `testBuilderOrderEntriesByValueFails`. The original method in `ImmutableSortedMapTest` now calls this static method from `FilteredCollectionsTestUtil`.

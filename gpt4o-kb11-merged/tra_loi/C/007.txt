@@ -1,0 +1,1 @@
+{"ranking": [2, 0, 1], "new_name": null, "rationale": "The method extractQualifiedName is closely related to FullIdent as it directly uses FullIdent.createFullIdent, making FullIdent the most natural class for this method."}

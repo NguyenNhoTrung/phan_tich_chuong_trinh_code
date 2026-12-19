@@ -1,0 +1,33 @@
+To refactor the code using the "Move Method" operation, we will move the `hasEdgeConnecting_correct` method from the `AbstractDirectedGraphTest` class to the `ConfigurableSimpleDirectedGraphTest` class. This will involve making the method a public static method in the target class and updating the original method to call the moved method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/graph/ConfigurableSimpleDirectedGraphTest.java
+##########################
+```java
+package com.google.common.graph;
+
+import static com.google.common.truth.Truth.assertThat;
+
+public class ConfigurableSimpleDirectedGraphTest extends AbstractDirectedGraphTest {
+
+  public static void hasEdgeConnecting_correct(ConfigurableSimpleDirectedGraphTest testInstance) {
+    testInstance.putEdge(N1, N2);
+    assertThat(testInstance.graph.hasEdgeConnecting(EndpointPair.ordered(N1, N2))).isTrue();
+  }
+}
+```
+##########################
+```java
+@Test
+public void hasEdgeConnecting_correct() {
+  ConfigurableSimpleDirectedGraphTest.hasEdgeConnecting_correct(this);
+}
+```
+##########################
+
+In this refactoring:
+
+- The `hasEdgeConnecting_correct` method is moved to the `ConfigurableSimpleDirectedGraphTest` class and made a public static method.
+- The original `hasEdgeConnecting_correct` method in `AbstractDirectedGraphTest` is updated to call the moved method using the `ConfigurableSimpleDirectedGraphTest` class.

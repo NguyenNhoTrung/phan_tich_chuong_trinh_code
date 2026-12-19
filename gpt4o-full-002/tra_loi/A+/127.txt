@@ -1,0 +1,61 @@
+To refactor the code by moving the method, we need to identify a suitable target class from the provided list. The method `toStreamWithDoubleStream` is a test method, so it should be moved to a test class. The candidate classes are within the same package, and we should choose one that logically fits the context of the method.
+
+Given the options, `platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java` is a utility class, and the rest are test classes. Since the method is a test method, it makes sense to move it to another test class within the same package. Let's choose `platform-tests/src/test/java/org/junit/platform/commons/util/AnnotationUtilsTests.java` as the target class for moving the method.
+
+Here's how the refactoring will be performed:
+
+1. Move the `toStreamWithDoubleStream` method to `AnnotationUtilsTests.java`.
+2. Update the method to be a public static method.
+3. Refactor the original method in `CollectionUtilsTests` to call the moved method.
+
+Let's proceed with the refactoring:
+
+```java
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/AnnotationUtilsTests.java
+##########################
+package org.junit.platform.commons.util;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.stream.DoubleStream;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.Test;
+
+class AnnotationUtilsTests {
+
+    // Other existing methods...
+
+    public static void toStreamWithDoubleStream() {
+        var input = DoubleStream.of(42.23);
+
+        var result = (Stream<Double>) CollectionUtils.toStream(input);
+
+        assertThat(result).containsExactly(42.23);
+    }
+}
+##########################
+package org.junit.platform.commons.util;
+
+import static org.junit.platform.commons.util.AnnotationUtilsTests.toStreamWithDoubleStream;
+
+import org.junit.jupiter.api.Test;
+
+class CollectionUtilsTests {
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void toStreamWithDoubleStream() {
+        toStreamWithDoubleStream();
+    }
+
+    // Other existing methods...
+}
+##########################
+```
+
+In this refactoring:
+
+- The `toStreamWithDoubleStream` method is moved to `AnnotationUtilsTests.java` and made a public static method.
+- The original method in `CollectionUtilsTests` now calls the moved method using a static import.

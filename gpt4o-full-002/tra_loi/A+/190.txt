@@ -1,0 +1,41 @@
+To refactor the `testSortedCopyOf_containsNull` method by moving it to a utility class, we will follow these steps:
+
+1. Identify a suitable target class for moving the method. Based on the provided options, `FilteredCollectionsTestUtil` seems like a utility class where such a method could be moved.
+
+2. Modify the method to be a public static method in the target class.
+
+3. Update the original method to call the moved method from the utility class.
+
+Let's proceed with the refactoring:
+
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Collection;
+import com.google.common.collect.testing.MinimalCollection;
+import junit.framework.TestCase;
+
+public final class FilteredCollectionsTestUtil {
+
+  public static void testSortedCopyOfContainsNull() {
+    Collection<String> c = MinimalCollection.of("a", "b", "A", null, "c");
+    try {
+      ImmutableList.sortedCopyOf(String.CASE_INSENSITIVE_ORDER, c);
+      TestCase.fail("Expected NPE");
+    } catch (NullPointerException expected) {
+    }
+  }
+}
+```
+##########################
+```java
+public void testSortedCopyOf_containsNull() {
+  FilteredCollectionsTestUtil.testSortedCopyOfContainsNull();
+}
+```
+##########################
+
+In this refactoring, the `testSortedCopyOf_containsNull` method has been moved to the `FilteredCollectionsTestUtil` class as a public static method named `testSortedCopyOfContainsNull`. The original method in `ImmutableListTest` now calls this static method from the utility class.

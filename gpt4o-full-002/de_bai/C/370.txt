@@ -1,0 +1,32 @@
+Refactoring: Move Method
+Source class: com.google.common.collect.TableCollectorsTest.ToTableTest  (file guava-tests/test/com/google/common/collect/TableCollectorsTest.java)
+Method to move:
+```java
+public void testToTableNullValues() {
+      Collector<Cell<String, String, Integer>, ?, Table<String, String, Integer>> collector =
+          TableCollectors.toTable(
+              Cell::getRowKey,
+              Cell::getColumnKey,
+              Cell::getValue,
+              () -> ArrayTable.create(ImmutableList.of("one"), ImmutableList.of("uno")));
+      try {
+        Stream.of(immutableCell("one", "uno", (Integer) null)).collect(collector);
+        fail("Expected NullPointerException");
+      } catch (NullPointerException expected) {
+      }
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableList.java   (body_mentions=2)
+     public abstract class ImmutableList<E> extends ImmutableCollection<E>
+    implements List<E>, RandomAccess
+[1] guava-tests/test/com/google/common/collect/AbstractBiMapTest.java   (same_package=1)
+     public class AbstractBiMapTest extends TestCase
+[2] guava-tests/test/com/google/common/collect/AbstractHashFloodingTest.java   (same_package=1)
+     public abstract class AbstractHashFloodingTest<T> extends TestCase
+[3] guava-tests/test/com/google/common/collect/AbstractImmutableSetTest.java   (same_package=1)
+     * Base class for
+[4] guava-tests/test/com/google/common/collect/AbstractImmutableTableTest.java   (same_package=1)
+     public abstract class AbstractImmutableTableTest extends TestCase
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

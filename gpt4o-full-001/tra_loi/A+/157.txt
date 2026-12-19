@@ -1,0 +1,51 @@
+To refactor the given code by moving the `solveMethodAsUsage` method, we need to choose an appropriate target class from the candidate list. The method involves solving a method usage based on a name, parameter types, a type solver, and an invocation context. Given the context and the candidate classes, the most suitable target class for moving this method is `MethodUsage.java` because it directly relates to method usage, which aligns with the functionality of the method.
+
+Let's proceed with the refactoring:
+
+1. **Move the `solveMethodAsUsage` method to `MethodUsage.java`**.
+2. **Update the method to be a public static method**.
+3. **Refactor the original method in `TypeUsageOfTypeParameter` to call the moved method**.
+
+Here is the refactored code:
+
+### Target File Path
+```plaintext
+src/main/java/me/tomassetti/symbolsolver/model/typesystem/MethodUsage.java
+```
+
+### Moved Class Code
+```java
+package me.tomassetti.symbolsolver.model.typesystem;
+
+import me.tomassetti.symbolsolver.resolution.Context;
+import me.tomassetti.symbolsolver.resolution.TypeParameter;
+import me.tomassetti.symbolsolver.resolution.TypeSolver;
+
+import java.util.List;
+import java.util.Optional;
+
+public class MethodUsage {
+
+    // Existing code...
+
+    public static Optional<MethodUsage> solveMethodAsUsage(TypeParameter typeParameter, String name, List<TypeUsage> parameterTypes, TypeSolver typeSolver, Context invokationContext) {
+        for (TypeParameter.Bound bound : typeParameter.getBounds(typeSolver)) {
+            Optional<MethodUsage> methodUsage = bound.getType().solveMethodAsUsage(name, parameterTypes, typeSolver, invokationContext);
+            if (methodUsage.isPresent()) {
+                return methodUsage;
+            }
+        }
+        return Optional.empty();
+    }
+}
+```
+
+### Refactored Method Code
+```java
+@Override
+public Optional<MethodUsage> solveMethodAsUsage(String name, List<TypeUsage> parameterTypes, TypeSolver typeSolver, Context invokationContext) {
+    return MethodUsage.solveMethodAsUsage(typeParameter, name, parameterTypes, typeSolver, invokationContext);
+}
+```
+
+This refactoring improves the modularity of the code by placing the method in a class that is conceptually aligned with its functionality, and it enhances maintainability by centralizing the logic related to method usage resolution.

@@ -1,0 +1,1 @@
+{"ranking": [0, 1, 4], "new_name": null, "rationale": "The method is directly related to resetting the state of the Violation class, making it most naturally belong in the Violation class itself."}

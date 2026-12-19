@@ -1,0 +1,55 @@
+The method `getShortNameOfAnonInnerClass` can be moved to the `TokenUtil` class as it deals with token types and AST nodes, which aligns with the utility nature of `TokenUtil`. Here's how the refactoring would look:
+
+##########################
+src/main/java/com/puppycrawl/tools/checkstyle/utils/TokenUtil.java
+##########################
+```java
+package com.puppycrawl.tools.checkstyle.utils;
+
+import com.puppycrawl.tools.checkstyle.api.DetailAST;
+import com.puppycrawl.tools.checkstyle.api.FullIdent;
+import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+
+public final class TokenUtil {
+
+    // Existing methods...
+
+    /**
+     * Get the short name of super class of anonymous inner class.
+     * Example-
+     * <pre>
+     * TestClass.NestedClass obj = new Test().new NestedClass() {};
+     * // Short name will be Test.NestedClass
+     * </pre>
+     *
+     * @param literalNewAst ast node of type {@link TokenTypes#LITERAL_NEW}
+     * @return short name of base class of anonymous inner class
+     */
+    public static String getShortNameOfAnonInnerClass(DetailAST literalNewAst) {
+        DetailAST parentAst = literalNewAst.getParent();
+        while (TokenUtil.isOfType(parentAst, TokenTypes.LITERAL_NEW, TokenTypes.DOT)) {
+            parentAst = parentAst.getParent();
+        }
+        final DetailAST firstChild = parentAst.getFirstChild();
+        return FullIdent.createFullIdent(firstChild).getText();
+    }
+}
+```
+##########################
+```java
+/**
+ * Get the short name of super class of anonymous inner class.
+ * Example-
+ * <pre>
+ * TestClass.NestedClass obj = new Test().new NestedClass() {};
+ * // Short name will be Test.NestedClass
+ * </pre>
+ *
+ * @param literalNewAst ast node of type {@link TokenTypes#LITERAL_NEW}
+ * @return short name of base class of anonymous inner class
+ */
+public static String getShortNameOfAnonInnerClass(DetailAST literalNewAst) {
+    return TokenUtil.getShortNameOfAnonInnerClass(literalNewAst);
+}
+```
+##########################

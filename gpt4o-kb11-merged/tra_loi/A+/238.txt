@@ -1,0 +1,54 @@
+To refactor the `testToImmutableSortedMapMerging` method, we will move it to the `ImmutableSortedMap` class located in the `guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableSortedMap.java` file. This class is a suitable candidate because it directly relates to the functionality being tested in the method.
+
+Here's how the refactoring will be performed:
+
+1. **Move the Method**: The `testToImmutableSortedMapMerging` method will be moved to the `ImmutableSortedMap` class and converted to a public static method.
+
+2. **Refactor the Original Method**: The original method in the `ImmutableSortedMapTest` class will be refactored to call the newly moved static method in the `ImmutableSortedMap` class.
+
+Let's proceed with the refactoring:
+
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableSortedMap.java
+##########################
+```java
+package com.google.common.collect;
+
+import com.google.common.base.Equivalence;
+import com.google.common.testing.CollectorTester;
+import java.util.Comparator;
+import java.util.Map.Entry;
+import java.util.stream.Collector;
+
+public final class ImmutableSortedMap<K, V> extends ForwardingImmutableMap<K, V>
+    implements SortedMap<K, V> {
+
+  // Existing code...
+
+  public static void testToImmutableSortedMapMerging() {
+    Collector<Entry<String, Integer>, ?, ImmutableSortedMap<String, Integer>> collector =
+        ImmutableSortedMap.toImmutableSortedMap(
+            Comparator.naturalOrder(), Entry::getKey, Entry::getValue, Integer::sum);
+    Equivalence<ImmutableMap<String, Integer>> equivalence =
+        Equivalence.equals()
+            .<Entry<String, Integer>>pairwise()
+            .onResultOf(ImmutableMap::entrySet);
+    CollectorTester.of(collector, equivalence)
+        .expectCollects(
+            ImmutableSortedMap.of("one", 1, "three", 3, "two", 4),
+            mapEntry("one", 1),
+            mapEntry("two", 2),
+            mapEntry("three", 3),
+            mapEntry("two", 2));
+  }
+}
+```
+##########################
+```java
+public void testToImmutableSortedMapMerging() {
+  ImmutableSortedMap.testToImmutableSortedMapMerging();
+}
+```
+##########################
+
+This refactoring improves the modularity of the code by moving the test logic closer to the implementation it tests, making it easier to maintain and understand.

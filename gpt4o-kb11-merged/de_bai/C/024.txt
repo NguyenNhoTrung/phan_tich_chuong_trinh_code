@@ -1,0 +1,30 @@
+Refactoring: Move And Rename Method
+Source class: net.sourceforge.pmd.lang.document.TextDocumentTest.DocumentsProvider  (file pmd-core/src/test/java/net/sourceforge/pmd/lang/document/TextDocumentTest.java)
+Method to move:
+```java
+@SuppressWarnings("resource")
+        public static Object[] provideParameters() {
+            LanguageVersion dummyVersion = DummyLanguageModule.getInstance().getDefaultVersion();
+            return new TextDocument[] {
+                TextDocument.readOnlyString("bonjour\noha\ntristesse", dummyVersion),
+                TextDocument.readOnlyString("bonjour\n", dummyVersion),
+                TextDocument.readOnlyString("\n", dummyVersion),
+                TextDocument.readOnlyString("", dummyVersion),
+                };
+        }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] pmd-core/src/main/java/net/sourceforge/pmd/lang/document/TextDocument.java   (body_mentions=5)
+     * This interface is an abstraction over a piece of text, which might not
+ * correspond to the backing source file. This allows the document to
+ * be a view on a
+[1] pmd-core/src/test/java/net/sourceforge/pmd/lang/document/TextFileContentTest.java   (same_package=1, test_pair=1)
+     public class TextFileContentTest
+[2] pmd-core/src/test/java/net/sourceforge/pmd/lang/document/TextFilesTest.java   (same_package=1, test_pair=1)
+     public class TextFilesTest
+[3] pmd-core/src/test/java/net/sourceforge/pmd/lang/document/TextPos2dTest.java   (same_package=1, test_pair=1)
+     public class TextPos2dTest
+[4] pmd-core/src/test/java/net/sourceforge/pmd/lang/document/TextRange2dTest.java   (same_package=1, test_pair=1)
+     public class TextRange2dTest
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": "<new method name in camelCase>", "rationale": "<one sentence>"}

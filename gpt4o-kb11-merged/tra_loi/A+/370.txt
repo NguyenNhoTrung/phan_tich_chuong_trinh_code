@@ -1,0 +1,55 @@
+To perform the "Move Method" refactoring, we need to move the `testToTableNullValues` method to an appropriate existing class. Based on the project structure and the candidate target classes, we will move the method to `AbstractImmutableTableTest.java` since it is in the same package and seems relevant to table testing.
+
+Here's how the refactoring will be performed:
+
+1. Move the `testToTableNullValues` method to `AbstractImmutableTableTest.java`.
+2. Update the method to be a public static method.
+3. Refactor the original method to call the moved method from the new location.
+
+Let's proceed with the refactoring:
+
+##########################
+guava-tests/test/com/google/common/collect/AbstractImmutableTableTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import static com.google.common.collect.Tables.immutableCell;
+
+import com.google.common.annotations.GwtCompatible;
+import com.google.common.base.MoreObjects;
+import com.google.common.collect.Table.Cell;
+import com.google.common.testing.CollectorTester;
+import java.util.function.BiPredicate;
+import java.util.stream.Collector;
+import java.util.stream.Stream;
+import junit.framework.TestCase;
+
+/** Base class for testing immutable tables. */
+@GwtCompatible(emulated = true)
+public abstract class AbstractImmutableTableTest extends TestCase {
+
+  public static void testToTableNullValues() {
+    Collector<Cell<String, String, Integer>, ?, Table<String, String, Integer>> collector =
+        TableCollectors.toTable(
+            Cell::getRowKey,
+            Cell::getColumnKey,
+            Cell::getValue,
+            () -> ArrayTable.create(ImmutableList.of("one"), ImmutableList.of("uno")));
+    try {
+      Stream.of(immutableCell("one", "uno", (Integer) null)).collect(collector);
+      fail("Expected NullPointerException");
+    } catch (NullPointerException expected) {
+    }
+  }
+}
+```
+##########################
+```java
+public void testToTableNullValues() {
+  AbstractImmutableTableTest.testToTableNullValues();
+}
+```
+##########################
+
+This refactoring improves modularity by moving the method to a more appropriate location, making it reusable across different test cases. The method is now a static method in `AbstractImmutableTableTest`, and the original method in `TableCollectorsTest` calls this static method.

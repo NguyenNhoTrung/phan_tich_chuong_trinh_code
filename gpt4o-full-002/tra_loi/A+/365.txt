@@ -1,0 +1,49 @@
+To refactor the given code, we will move the `testStop_failed` method from the `AbstractIdleServiceTest` class to another existing test class within the project structure. We will choose a suitable file from the project structure that seems related to the `AbstractIdleServiceTest` class. Let's choose `android/guava-tests/test/com/google/common/util/concurrent/ServiceTest.java` as the target file for moving the method.
+
+Here's how the refactoring will be performed:
+
+1. Move the `testStop_failed` method to `ServiceTest.java`.
+2. Rename the method to `verifyStopFailure`.
+3. Update the method to be a public static method.
+4. Update the original `testStop_failed` method in `AbstractIdleServiceTest` to call the moved method.
+
+Let's proceed with the refactoring:
+
+##########################
+android/guava-tests/test/com/google/common/util/concurrent/ServiceTest.java
+##########################
+```java
+public class ServiceTest extends TestCase {
+  // Existing code...
+
+  public static void verifyStopFailure(AbstractIdleService service, Exception exception) throws Exception {
+    service.startAsync().awaitRunning();
+    try {
+      service.stopAsync().awaitTerminated();
+      fail();
+    } catch (RuntimeException e) {
+      assertThat(e).hasCauseThat().isSameInstanceAs(exception);
+    }
+    assertEquals(Service.State.FAILED, service.state());
+  }
+
+  // Existing code...
+}
+```
+##########################
+```java
+public void testStop_failed() throws Exception {
+  final Exception exception = new Exception("deliberate");
+  AbstractIdleService service =
+      new DefaultService() {
+        @Override
+        protected void shutDown() throws Exception {
+          throw exception;
+        }
+      };
+  ServiceTest.verifyStopFailure(service, exception);
+}
+```
+##########################
+
+This refactoring improves the modularity and reusability of the `testStop_failed` logic by moving it to a more general `ServiceTest` class, allowing it to be reused in other test cases if needed.

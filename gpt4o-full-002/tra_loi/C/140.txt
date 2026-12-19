@@ -1,0 +1,1 @@
+{"ranking": [0, 1], "new_name": null, "rationale": "The method is closely related to asserting properties of a Document, making DocumentAssert the most natural fit."}

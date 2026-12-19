@@ -1,0 +1,60 @@
+To perform the "Move Method" refactoring, we will move the `runPmd` method from the `GlobalListenerTest` class to the `GlobalAnalysisListenerTest` class. This will improve modularity by placing the method in a more relevant context, assuming `GlobalAnalysisListenerTest` is a suitable class for this method based on its name and purpose.
+
+Here's how the refactoring will be done:
+
+1. **Move the `runPmd` method** to `GlobalAnalysisListenerTest`.
+2. **Update the method** to be a `public static` method.
+3. **Refactor the original class** to use the moved method from its new location.
+
+Let's proceed with the refactoring:
+
+```java
+##########################
+pmd-core/src/test/java/net/sourceforge/pmd/reporting/GlobalAnalysisListenerTest.java
+##########################
+
+package net.sourceforge.pmd.reporting;
+
+import net.sourceforge.pmd.PMDConfiguration;
+import net.sourceforge.pmd.PmdAnalysis;
+import net.sourceforge.pmd.Rule;
+import net.sourceforge.pmd.RuleSet;
+
+public class GlobalAnalysisListenerTest {
+
+    // Other existing code...
+
+    public static void runPmd(PMDConfiguration config, GlobalAnalysisListener listener, Rule rule) {
+        try (PmdAnalysis pmd = PmdAnalysis.create(config)) {
+            pmd.addRuleSet(RuleSet.forSingleRule(rule));
+            pmd.files().addSourceFile("abc", "fname1.dummy");
+            pmd.files().addSourceFile("abcd", "fname2.dummy");
+            pmd.files().addSourceFile("abcd", "fname21.dummy");
+            pmd.addListener(listener);
+            pmd.performAnalysis();
+        }
+    }
+}
+
+##########################
+@Test
+void testAnalysisCache() throws Exception {
+
+    PMDConfiguration config = newConfig();
+    AnalysisCache mockCache = spy(NoopAnalysisCache.class);
+    config.setAnalysisCache(mockCache);
+
+    MyFooRule rule = new MyFooRule();
+    GlobalAnalysisListenerTest.runPmd(config, GlobalAnalysisListener.noop(), rule);
+
+    verify(mockCache).checkValidity(any(), any());
+    verify(mockCache, times(1)).persist();
+    verify(mockCache, times(NUM_DATA_SOURCES)).isUpToDate(any());
+}
+##########################
+```
+
+In this refactoring:
+
+- The `runPmd` method is moved to `GlobalAnalysisListenerTest` and made `public static`.
+- The `testAnalysisCache` method in `GlobalListenerTest` is updated to call `runPmd` using `GlobalAnalysisListenerTest.runPmd(...)`.

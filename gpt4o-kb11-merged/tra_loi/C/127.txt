@@ -1,0 +1,1 @@
+{"ranking": [0, 2, 3], "new_name": null, "rationale": "The method tests a utility function related to collections, making SerializationUtils the most appropriate target due to its util_name and same_package attributes."}

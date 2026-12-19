@@ -1,0 +1,62 @@
+To perform the "Move Method" refactoring, we need to identify a suitable target class where the method can be moved. In this case, the method `newConfig()` is a utility method that creates a new `PMDConfiguration` object. It can be moved to a utility class that deals with configuration or PMD setup. Based on the project structure, a suitable target file for this method could be `PmdCoreTestUtils.java`, which likely contains utility methods for PMD tests.
+
+Let's proceed with the refactoring:
+
+1. **Move the `newConfig()` method to `PmdCoreTestUtils.java`.**
+2. **Update the method to be `public static`.**
+3. **Refactor the `GlobalListenerTest` class to use the moved method.**
+
+Here's how the refactoring would look:
+
+### Target File Path
+```
+pmd-core/src/test/java/net/sourceforge/pmd/PmdCoreTestUtils.java
+```
+
+### Moved Class Code
+```java
+package net.sourceforge.pmd;
+
+import net.sourceforge.pmd.PMDConfiguration;
+import net.sourceforge.pmd.cache.NoopAnalysisCache;
+
+public class PmdCoreTestUtils {
+
+    // Other utility methods...
+
+    public static PMDConfiguration newConfig() {
+        PMDConfiguration config = new PMDConfiguration();
+        config.setAnalysisCache(new NoopAnalysisCache());
+        config.setIgnoreIncrementalAnalysis(true);
+        config.setThreads(1);
+        return config;
+    }
+}
+```
+
+### Refactored Method Code
+```java
+@Test
+void testCacheWithPropagatedException() throws Exception {
+
+    PMDConfiguration config = PmdCoreTestUtils.newConfig();
+    AnalysisCache mockCache = spy(NoopAnalysisCache.class);
+    config.setAnalysisCache(mockCache);
+
+    BrokenRule rule = new BrokenRule();  // the broken rule throws
+    // now the exception should be propagated
+    GlobalAnalysisListener listener = GlobalAnalysisListener.exceptionThrower();
+    FileAnalysisException exception = assertThrows(FileAnalysisException.class, () -> {
+        runPmd(config, listener, rule);
+    });
+
+    assertEquals("fname1.dummy", exception.getFileName());
+
+    // cache methods are called regardless
+    verify(mockCache).checkValidity(any(), any());
+    verify(mockCache, times(1)).persist();
+    verify(mockCache, times(1)).isUpToDate(any());
+}
+```
+
+This refactoring improves the modularity and reusability of the `newConfig()` method by placing it in a utility class, making it accessible to other test classes that might need to create a `PMDConfiguration` object.

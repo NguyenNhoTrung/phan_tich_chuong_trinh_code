@@ -1,0 +1,54 @@
+To perform the "Move Method" refactoring, we need to identify a method that can be moved to another class to improve modularity and maintainability. In the provided code, the `pairwiseOnResultOf` method is a utility method that could be moved to another class. This method is static and does not depend on the instance state of `TableCollectorsTest`, making it a good candidate for moving.
+
+Given the candidate target classes, we can move the `pairwiseOnResultOf` method to `AbstractBiMapTest` as it is in the same package and can serve as a utility method for other tests as well.
+
+Here is the refactored code:
+
+##########################
+guava-tests/test/com/google/common/collect/AbstractBiMapTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import com.google.common.base.Equivalence;
+import com.google.common.base.Function;
+import java.util.function.BiPredicate;
+
+public class AbstractBiMapTest extends TestCase {
+  // Existing code...
+
+  // Moved method
+  public static <C, E, R extends Iterable<E>> BiPredicate<C, C> pairwiseOnResultOf(Function<C, R> arg) {
+    Equivalence<C> equivalence = Equivalence.equals().<E>pairwise().onResultOf(arg);
+    return equivalence::equivalent;
+  }
+}
+```
+##########################
+```java
+public void testToTableMerging() {
+  Collector<Cell<String, String, Integer>, ?, Table<String, String, Integer>> collector =
+      TableCollectors.toTable(
+          Cell::getRowKey,
+          Cell::getColumnKey,
+          Cell::getValue,
+          Integer::sum,
+          HashBasedTable::create);
+  BiPredicate<Table<String, String, Integer>, Table<String, String, Integer>> equivalence =
+      AbstractBiMapTest.pairwiseOnResultOf(Table::cellSet);
+  CollectorTester.of(collector, equivalence)
+      .expectCollects(
+          new ImmutableTable.Builder<String, String, Integer>()
+              .put("one", "uno", 1)
+              .put("two", "dos", 6)
+              .put("three", "tres", 3)
+              .build(),
+          immutableCell("one", "uno", 1),
+          immutableCell("two", "dos", 2),
+          immutableCell("three", "tres", 3),
+          immutableCell("two", "dos", 4));
+}
+```
+##########################
+
+In this refactoring, the `pairwiseOnResultOf` method was moved to `AbstractBiMapTest` and updated to be a public static method. The `testToTableMerging` method in `TableCollectorsTest` was updated to call the moved method using `AbstractBiMapTest.pairwiseOnResultOf`.

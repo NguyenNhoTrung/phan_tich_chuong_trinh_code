@@ -1,0 +1,46 @@
+To refactor the method `testBuilderAddArrayHandlesNulls`, we will move it to the `FilteredCollectionsTestUtil` class as a public static method. This class seems to be a utility class, which is a suitable place for such a method. After moving, we will update the method in the `ImmutableListTest` class to call the moved method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+```java
+package com.google.common.collect;
+
+import com.google.common.collect.ImmutableList;
+import junit.framework.TestCase;
+
+public final class FilteredCollectionsTestUtil {
+
+  public static void testBuilderAddArrayHandlesNulls() {
+    String[] elements = {"a", null, "b"};
+    ImmutableList.Builder<String> builder = ImmutableList.builder();
+    try {
+      builder.add(elements);
+      TestCase.fail("Expected NullPointerException");
+    } catch (NullPointerException expected) {
+    }
+    ImmutableList<String> result = builder.build();
+
+    /*
+     * Maybe it rejects all elements, or maybe it adds "a" before failing.
+     * Either way is fine with us.
+     */
+    if (result.isEmpty()) {
+      return;
+    }
+    TestCase.assertTrue(ImmutableList.of("a").equals(result));
+    TestCase.assertEquals(1, result.size());
+  }
+}
+```
+##########################
+```java
+public void testBuilderAddArrayHandlesNulls() {
+  FilteredCollectionsTestUtil.testBuilderAddArrayHandlesNulls();
+}
+```
+##########################
+
+This refactoring improves modularity by moving the method to a utility class, making it reusable across different test classes if needed. The method is now static, which is appropriate for utility methods that do not rely on instance state.

@@ -1,0 +1,28 @@
+Refactoring: Move Method
+Source class: org.apache.shenyu.admin.config.MapperConfig  (file shenyu-admin/src/main/java/org/apache/shenyu/admin/config/MapperConfig.java)
+Method to move:
+```java
+/**
+     * Add the plugin to the MyBatis plugin interceptor chain.
+     *
+     * @return {@linkplain PostgreSQLPrepareInterceptor}
+     */
+    @Bean
+    @ConditionalOnProperty(name = "shenyu.database.dialect", havingValue = "postgresql")
+    public PostgreSQLPrepareInterceptor postgreSqlPrepareInterceptor() {
+        return new PostgreSQLPrepareInterceptor();
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] shenyu-admin/src/main/java/org/apache/shenyu/admin/mybatis/pg/interceptor/PostgreSQLPrepareInterceptor.java   (body_mentions=2, return_type=1)
+     public class PostgreSQLPrepareInterceptor implements Interceptor
+[1] shenyu-admin/src/main/java/org/apache/shenyu/admin/config/ConsulServerConfiguration.java   (same_package=1)
+     public class ConsulServerConfiguration
+[2] shenyu-admin/src/main/java/org/apache/shenyu/admin/config/DataBaseConfiguration.java   (same_package=1)
+     public class DataBaseConfiguration
+[3] shenyu-admin/src/main/java/org/apache/shenyu/admin/config/DataSyncConfiguration.java   (same_package=1)
+     public class DataSyncConfiguration
+[4] shenyu-admin/src/main/java/org/apache/shenyu/admin/config/LdapConfiguration.java   (same_package=1)
+     public class LdapConfiguration
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

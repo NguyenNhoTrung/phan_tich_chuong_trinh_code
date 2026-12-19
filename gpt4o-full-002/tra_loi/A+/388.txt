@@ -1,0 +1,62 @@
+To refactor the code by moving the method `testReturnsPlainConcurrentHashMapWhenPossible` to another class, we need to choose a suitable target class from the provided list. The method is a test method, so it makes sense to move it to a test class within the same package. Let's choose `AbstractBiMapTest` as the target class for this refactoring.
+
+Here's how the refactoring will be performed:
+
+1. Move the method `testReturnsPlainConcurrentHashMapWhenPossible` to `AbstractBiMapTest`.
+2. Update the method to be a public static method.
+3. Update the original class to call the moved method from the new location.
+
+Let's proceed with the refactoring:
+
+### Target File Path
+```
+android/guava-tests/test/com/google/common/collect/AbstractBiMapTest.java
+```
+
+### Moved Class Code
+```java
+package com.google.common.collect;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import junit.framework.TestCase;
+
+public class AbstractBiMapTest extends TestCase {
+
+  public static void testReturnsPlainConcurrentHashMapWhenPossible() {
+    Map<?, ?> map = new MapMaker().initialCapacity(5).makeMap();
+    assertTrue(map instanceof ConcurrentHashMap);
+  }
+}
+```
+
+### Refactored Method Code
+```java
+public static class MakerTest extends TestCase {
+  public void testInitialCapacity_negative() {
+    MapMaker maker = new MapMaker();
+    try {
+      maker.initialCapacity(-1);
+      fail();
+    } catch (IllegalArgumentException expected) {
+    }
+  }
+
+  // TODO: enable when ready
+  public void xtestInitialCapacity_setTwice() {
+    MapMaker maker = new MapMaker().initialCapacity(16);
+    try {
+      // even to the same value is not allowed
+      maker.initialCapacity(16);
+      fail();
+    } catch (IllegalArgumentException expected) {
+    }
+  }
+
+  public void testReturnsPlainConcurrentHashMapWhenPossible() {
+    AbstractBiMapTest.testReturnsPlainConcurrentHashMapWhenPossible();
+  }
+}
+```
+
+This refactoring improves the modularity of the code by separating the test logic into a more appropriate location, making it easier to maintain and understand.

@@ -1,0 +1,45 @@
+##########################
+guava-tests/test/com/google/common/collect/AbstractImmutableTableTest.java
+##########################
+```java
+package com.google.common.collect;
+
+import com.google.common.collect.Table.Cell;
+import com.google.common.base.MoreObjects;
+import java.util.stream.Collector;
+import java.util.stream.Stream;
+
+public abstract class AbstractImmutableTableTest extends TestCase {
+
+  public static void testToImmutableTableMergingNullValue() {
+    Collector<Cell<String, String, Integer>, ?, ImmutableTable<String, String, Integer>>
+        collector =
+            TableCollectors.toImmutableTable(
+                Cell::getRowKey, Cell::getColumnKey, t -> null, Integer::sum);
+    try {
+      Stream.of(immutableCell("one", "uno", 1)).collect(collector);
+      fail("Expected NullPointerException");
+    } catch (NullPointerException expected) {
+    }
+    collector =
+        TableCollectors.toImmutableTable(
+            Cell::getRowKey,
+            Cell::getColumnKey,
+            Cell::getValue,
+            (i, j) -> MoreObjects.firstNonNull(i, 0) + MoreObjects.firstNonNull(j, 0));
+    try {
+      Stream.of(immutableCell("one", "uno", 1), immutableCell("one", "uno", (Integer) null))
+          .collect(collector);
+      fail("Expected NullPointerException");
+    } catch (NullPointerException expected) {
+    }
+  }
+}
+```
+##########################
+```java
+public void testToImmutableTableMergingNullValue() {
+  AbstractImmutableTableTest.testToImmutableTableMergingNullValue();
+}
+```
+##########################

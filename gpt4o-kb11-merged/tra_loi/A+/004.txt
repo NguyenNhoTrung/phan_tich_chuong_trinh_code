@@ -1,0 +1,39 @@
+##########################
+src/main/java/com/puppycrawl/tools/checkstyle/LocalizedMessage.java
+##########################
+```java
+package com.puppycrawl.tools.checkstyle;
+
+import java.util.Locale;
+
+public class LocalizedMessage {
+
+    // Existing code...
+
+    /**
+     * Sets a locale to use for localization.
+     *
+     * @param locale the locale to use for localization
+     */
+    public static void setLocale(Locale locale) {
+        if (Locale.ENGLISH.getLanguage().equals(locale.getLanguage())) {
+            Violation.setLocale(Locale.ROOT);
+        }
+        else {
+            Violation.setLocale(locale);
+        }
+    }
+}
+```
+##########################
+```java
+/**
+ * Sets a locale to use for localization.
+ *
+ * @param locale the locale to use for localization
+ */
+public static void setLocale(Locale locale) {
+    LocalizedMessage.setLocale(locale);
+}
+```
+##########################

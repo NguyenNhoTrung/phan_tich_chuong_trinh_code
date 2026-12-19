@@ -1,0 +1,1 @@
+{"ranking": [1, 4, 2], "new_name": null, "rationale": "The method tests undirected graph behavior, so it belongs in ConfigurableSimpleUndirectedGraphTest, which is a subclass of AbstractUndirectedGraphTest and is specifically for testing undirected graphs."}

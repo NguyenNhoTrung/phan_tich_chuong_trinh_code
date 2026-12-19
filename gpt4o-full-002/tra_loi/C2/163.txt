@@ -1,0 +1,21 @@
+##########################
+gson/src/test/java/com/google/gson/GsonBuilderTest.java
+##########################
+package com.google.gson;
+
+import com.google.gson.GsonBuilder;
+
+public class GsonBuilderTestHelper {
+
+  public static void setDateFormatWithValidPattern(GsonBuilder builder, String validPattern) {
+    builder.setDateFormat(validPattern);
+  }
+}
+##########################
+@Test
+public void testSetDateFormatWithValidPattern() {
+  GsonBuilder builder = new GsonBuilder();
+  String validPattern = "yyyy-MM-dd";
+  GsonBuilderTestHelper.setDateFormatWithValidPattern(builder, validPattern);
+}
+##########################

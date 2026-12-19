@@ -1,0 +1,70 @@
+To refactor the code by moving the method `tryToLoadClassForMultidimensionalObjectArray` from `ReflectionUtilsTests` to another class, we need to choose a suitable target class. Based on the provided candidate target classes, we will move the method to `SerializationUtils` because it is in the same package and seems to be a utility class, which is a suitable place for a method like `tryToLoadClassForMultidimensionalObjectArray`.
+
+Here is the refactored code:
+
+1. **Move the method to `SerializationUtils` and make it a public static method.**
+
+2. **Update the original method in `ReflectionUtilsTests` to call the moved method in `SerializationUtils`.**
+
+Let's perform the refactoring:
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Existing code...
+
+    public static void tryToLoadClassForMultidimensionalObjectArray() {
+        assertThat(ReflectionUtils.tryToLoadClass(String[][][][][].class.getName())).isEqualTo(
+            success(String[][][][][].class));
+    }
+}
+```
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/ReflectionUtilsTests.java
+
+package org.junit.platform.commons.util;
+
+import static org.junit.platform.commons.util.SerializationUtils.tryToLoadClassForMultidimensionalObjectArray;
+
+class ReflectionUtilsTests {
+
+    @Test
+    void tryToLoadClassForMultidimensionalObjectArray() {
+        tryToLoadClassForMultidimensionalObjectArray();
+    }
+
+    // Existing code...
+}
+```
+
+The refactored method in `ReflectionUtilsTests` now calls the moved method in `SerializationUtils`.
+
+Here is the output in the specified format:
+
+```
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Existing code...
+
+    public static void tryToLoadClassForMultidimensionalObjectArray() {
+        assertThat(ReflectionUtils.tryToLoadClass(String[][][][][].class.getName())).isEqualTo(
+            success(String[][][][][].class));
+    }
+}
+##########################
+@Test
+void tryToLoadClassForMultidimensionalObjectArray() {
+    tryToLoadClassForMultidimensionalObjectArray();
+}
+##########################
+```

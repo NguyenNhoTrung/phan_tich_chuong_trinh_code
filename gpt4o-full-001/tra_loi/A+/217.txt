@@ -1,0 +1,54 @@
+To refactor the `testCopyOf_arrayOfOneElement` method by moving it to a utility class, we will follow these steps:
+
+1. Identify a suitable target class for moving the method. In this case, `FilteredCollectionsTestUtil` seems like a suitable candidate because it is a utility class in the same package.
+
+2. Modify the method to be a public static method in the target class.
+
+3. Update the original method to call the moved method from the utility class.
+
+Let's proceed with the refactoring:
+
+```java
+// Original method in ImmutableListTest.java
+public void testCopyOf_arrayOfOneElement() {
+    String[] array = new String[] {"a"};
+    List<String> list = ImmutableList.copyOf(array);
+    assertEquals(Collections.singletonList("a"), list);
+}
+```
+
+### Refactoring Steps:
+
+1. **Move the Method**: Move `testCopyOf_arrayOfOneElement` to `FilteredCollectionsTestUtil` and make it a public static method.
+
+2. **Update the Original Method**: Modify the original method to call the moved method from `FilteredCollectionsTestUtil`.
+
+### Refactored Code:
+
+```java
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+package com.google.common.collect;
+
+import java.util.Collections;
+import java.util.List;
+
+public final class FilteredCollectionsTestUtil {
+
+    // Other utility methods...
+
+    public static void testCopyOf_arrayOfOneElement() {
+        String[] array = new String[] {"a"};
+        List<String> list = ImmutableList.copyOf(array);
+        assertEquals(Collections.singletonList("a"), list);
+    }
+}
+##########################
+public void testCopyOf_arrayOfOneElement() {
+    FilteredCollectionsTestUtil.testCopyOf_arrayOfOneElement();
+}
+##########################
+```
+
+This refactoring improves modularity by moving the test logic to a utility class, making it reusable and easier to maintain. The original method now simply delegates the call to the utility class.

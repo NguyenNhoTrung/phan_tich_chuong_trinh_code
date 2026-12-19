@@ -1,0 +1,35 @@
+To perform the "Move Method" refactoring, we will move the `outDegree_oneEdge` method from the `AbstractDirectedGraphTest` class to the `ConfigurableSimpleDirectedGraphTest` class. The method will be updated to a public static method in the target class. The refactored method in the original class will then call this static method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/graph/ConfigurableSimpleDirectedGraphTest.java
+##########################
+
+```java
+package com.google.common.graph;
+
+import static com.google.common.truth.Truth.assertThat;
+
+import org.junit.Test;
+
+public class ConfigurableSimpleDirectedGraphTest {
+
+  // Other existing methods...
+
+  public static void outDegree_oneEdge(Graph<Integer> graph, int N1, int N2) {
+    graph.putEdge(N1, N2);
+    assertThat(graph.outDegree(N1)).isEqualTo(1);
+    // Edge direction handled correctly
+    assertThat(graph.outDegree(N2)).isEqualTo(0);
+  }
+}
+```
+
+##########################
+```java
+@Test
+public void outDegree_oneEdge() {
+  ConfigurableSimpleDirectedGraphTest.outDegree_oneEdge(graph, N1, N2);
+}
+##########################

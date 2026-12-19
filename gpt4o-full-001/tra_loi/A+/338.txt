@@ -1,0 +1,38 @@
+To refactor the method `testBuilderPutImmutableEntryWithNullKeyFailsAtomically`, we will move it to the `ImmutableMapTest` class as a public static method. This will improve modularity and maintainability by separating the test logic from the main class logic. Here's how the refactoring will be performed:
+
+1. Move the method `testBuilderPutImmutableEntryWithNullKeyFailsAtomically` to the `ImmutableMapTest` class.
+2. Update the method to be a public static method.
+3. Update the original method to call the moved method from the `ImmutableMapTest` class.
+
+Here's the refactored code:
+
+##########################
+guava-tests/test/com/google/common/collect/ImmutableMapTest.java
+##########################
+```java
+public class ImmutableMapTest extends TestCase {
+  // Existing code...
+
+  public static void testBuilderPutImmutableEntryWithNullKeyFailsAtomically(Builder<String, Integer> builder) {
+    try {
+      builder.put(Maps.immutableEntry((String) null, 1));
+      fail();
+    } catch (NullPointerException expected) {
+    }
+    builder.put("foo", 2);
+    assertMapEquals(builder.buildOrThrow(), "foo", 2);
+  }
+
+  // Existing code...
+}
+```
+##########################
+```java
+public void testBuilderPutImmutableEntryWithNullKeyFailsAtomically() {
+  Builder<String, Integer> builder = new Builder<>();
+  ImmutableMapTest.testBuilderPutImmutableEntryWithNullKeyFailsAtomically(builder);
+}
+```
+##########################
+
+This refactoring moves the method to a more appropriate location and updates the original method to use the moved method, improving the overall structure and readability of the code.

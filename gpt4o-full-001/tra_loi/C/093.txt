@@ -1,0 +1,1 @@
+{"ranking": [3, 1, 0], "new_name": null, "rationale": "The method 'twoPrimitives' is generic and likely used for parameterized testing, making 'ParameterizedTestSuite' the most appropriate class for it."}

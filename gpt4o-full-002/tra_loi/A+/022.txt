@@ -1,0 +1,88 @@
+To perform the "Move Method" refactoring, we need to identify a method in the `UncheckIOTest` class that can be moved to another class. The method `assertUncheckedIOException` is a good candidate for this refactoring because it is a utility method that checks the properties of an `UncheckedIOException`. This method can be moved to the `UncheckTest` class, which is a more appropriate location for such utility methods related to the `Uncheck` functionality.
+
+Let's proceed with the refactoring:
+
+1. **Move the `assertUncheckedIOException` method to the `UncheckTest` class.**
+2. **Update the method to be a public static method.**
+3. **Refactor the `UncheckIOTest` class to use the moved method from the `UncheckTest` class.**
+
+Here is the refactored code:
+
+### Target File Path
+```
+src/test/java/org/apache/commons/io/function/UncheckTest.java
+```
+
+### Moved Class Code
+```java
+package org.apache.commons.io.function;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+
+public class UncheckTest {
+
+    // Other existing code...
+
+    public static void assertUncheckedIOException(final IOException expected, final UncheckedIOException e) {
+        assertEquals("Custom message", e.getMessage());
+        final IOException cause = e.getCause();
+        assertEquals(expected.getClass(), cause.getClass());
+        assertEquals("CauseMessage", cause.getMessage());
+    }
+}
+```
+
+### Refactored Method Code
+```java
+package org.apache.commons.io;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+
+import org.apache.commons.io.function.IOBiFunction;
+import org.apache.commons.io.function.IOConsumer;
+import org.apache.commons.io.function.IOFunction;
+import org.apache.commons.io.function.IORunnable;
+import org.apache.commons.io.function.IOSupplier;
+import org.apache.commons.io.function.IOTriFunction;
+import org.apache.commons.io.function.Uncheck;
+import org.apache.commons.io.input.BrokenInputStream;
+import org.apache.commons.io.function.UncheckTest;
+import org.junit.jupiter.api.Test;
+
+public class UncheckIOTest {
+
+    private static final String CAUSE_MESSAGE = "CauseMessage";
+    private static final String CUSTOM_MESSAGE = "Custom message";
+    private static final byte[] BYTES = { 'a', 'b' };
+
+    private ByteArrayInputStream newInputStream() {
+        return new ByteArrayInputStream(BYTES);
+    }
+
+    @Test
+    public void testGetMessage() {
+        // No exception
+        assertEquals('a', Uncheck.get(() -> newInputStream().read()).intValue(), () -> CUSTOM_MESSAGE);
+        // Exception
+        final IOException expected = new IOException(CAUSE_MESSAGE);
+        try {
+            Uncheck.get(() -> new BrokenInputStream(expected).read(), () -> CUSTOM_MESSAGE);
+            fail();
+        } catch (final UncheckedIOException e) {
+            UncheckTest.assertUncheckedIOException(expected, e);
+        }
+    }
+
+    // Other existing test methods...
+}
+```
+
+This refactoring improves the modularity and maintainability of the code by placing the utility method in a more appropriate location, making it reusable across different test classes.

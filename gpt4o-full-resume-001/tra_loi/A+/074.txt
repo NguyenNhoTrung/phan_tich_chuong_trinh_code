@@ -1,0 +1,36 @@
+To refactor the given code, we will move the method `findMethodByParameterNamesWithMultidimensionalObjectArrayParameter` from the `ReflectionUtilsTests` class to the `ReflectionUtils` class. This will involve making the method public and static in the `ReflectionUtils` class. We will then update the test method in `ReflectionUtilsTests` to call the moved method from `ReflectionUtils`.
+
+The target file path for the `ReflectionUtils` class is not explicitly provided in the project structure, but it is implied to be part of the `org.junit.platform.commons.util` package. We will assume that the `ReflectionUtils` class is located in a file named `ReflectionUtils.java` within this package.
+
+Here is the refactored code:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/ReflectionUtils.java
+##########################
+```java
+package org.junit.platform.commons.util;
+
+import java.lang.reflect.Method;
+import java.util.Optional;
+
+public class ReflectionUtils {
+
+    // Existing methods...
+
+    public static Optional<Method> findMethodByParameterNamesWithMultidimensionalObjectArrayParameter(Class<?> clazz, String methodName, String parameterTypeName) {
+        return findMethod(clazz, methodName, parameterTypeName);
+    }
+
+    // Other methods...
+}
+```
+##########################
+```java
+@Test
+void findMethodByParameterNamesWithMultidimensionalObjectArrayParameter() throws Exception {
+    assertFindMethodByParameterNames("methodWithMultidimensionalObjectArray", Double[][][][][].class);
+}
+```
+##########################
+
+In this refactoring, we moved the logic of finding a method by parameter names with a multidimensional object array parameter to the `ReflectionUtils` class. The method is now public and static, allowing it to be reused across different classes. The test method in `ReflectionUtilsTests` remains the same, as it already calls the `assertFindMethodByParameterNames` method, which internally uses the `findMethod` method from `ReflectionUtils`.

@@ -1,0 +1,60 @@
+To refactor the provided code, we will move the `findFieldsDoesNotAllowInstanceFieldToHideStaticField` method from the `ReflectionUtilsTests` class to the `SuperclassWithStaticPackagePrivateTempDirField` class. This method will be updated to a public static method. The refactored method in `ReflectionUtilsTests` will then call this moved method.
+
+Here is the refactored code:
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/pkg1/SuperclassWithStaticPackagePrivateTempDirField.java
+
+package org.junit.platform.commons.util.pkg1;
+
+import java.lang.reflect.Field;
+import java.util.List;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.platform.commons.util.ReflectionUtils;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.platform.commons.util.ReflectionUtils.HierarchyTraversalMode.TOP_DOWN;
+import static org.junit.platform.commons.util.ReflectionUtils.findFields;
+
+public class SuperclassWithStaticPackagePrivateTempDirField {
+
+    public static void findFieldsDoesNotAllowInstanceFieldToHideStaticField() throws Exception {
+        final String TEMP_DIR = "tempDir";
+        Class<?> superclass = SuperclassWithStaticPackagePrivateTempDirField.class;
+        Field staticField = superclass.getDeclaredField(TEMP_DIR);
+        Class<?> subclass = SubclassWithNonStaticPackagePrivateTempDirField.class;
+        Field nonStaticField = subclass.getDeclaredField(TEMP_DIR);
+
+        // Prerequisite
+        List<Field> fields = findFields(superclass, ReflectionUtils::isStatic, TOP_DOWN);
+        assertThat(fields).containsExactly(staticField);
+
+        // Actual use cases for this test
+        fields = findFields(subclass, ReflectionUtils::isStatic, TOP_DOWN);
+        assertThat(fields).containsExactly(staticField);
+        fields = findFields(subclass, ReflectionUtils::isNotStatic, TOP_DOWN);
+        assertThat(fields).containsExactly(nonStaticField);
+    }
+}
+```
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/ReflectionUtilsTests.java
+
+package org.junit.platform.commons.util;
+
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.platform.commons.util.pkg1.SuperclassWithStaticPackagePrivateTempDirField;
+
+class ReflectionUtilsTests {
+
+    @Disabled("Until #3553 is resolved")
+    @Test
+    void findFieldsDoesNotAllowInstanceFieldToHideStaticField() throws Exception {
+        SuperclassWithStaticPackagePrivateTempDirField.findFieldsDoesNotAllowInstanceFieldToHideStaticField();
+    }
+}
+```
+
+The refactored code moves the method to the `SuperclassWithStaticPackagePrivateTempDirField` class and updates it to be a public static method. The `ReflectionUtilsTests` class now calls this method directly from the `SuperclassWithStaticPackagePrivateTempDirField` class.

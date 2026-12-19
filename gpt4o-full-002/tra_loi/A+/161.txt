@@ -1,0 +1,101 @@
+To refactor the given code, we will move the method `languageLevelValidation_recordAsTypeIdentifier_permitted` from the `RecordDeclarationTest` class to another class. Based on the provided project structure and candidate target classes, we will move the method to the `ParserConfigurationTest` class. The method will be updated to a public static method in the target class, and the original method in `RecordDeclarationTest` will be refactored to call this moved method.
+
+Here is the refactoring:
+
+1. **Move the method to `ParserConfigurationTest` and make it public static.**
+2. **Refactor the original method in `RecordDeclarationTest` to call the moved method.**
+
+Let's proceed with the refactoring:
+
+```java
+// javaparser-core-testing/src/test/java/com/github/javaparser/ParserConfigurationTest.java
+
+package com.github.javaparser;
+
+import com.github.javaparser.ParserConfiguration;
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.utils.TestParser;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.opentest4j.AssertionFailedError;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class ParserConfigurationTest {
+
+    // Other existing methods...
+
+    public static void languageLevelValidation_recordAsTypeIdentifier_permitted(ParserConfiguration.LanguageLevel languageLevel) {
+        String s = "class record {}";
+        assertThrows(AssertionFailedError.class, () -> {
+            CompilationUnit cu = TestParser.parseCompilationUnit(languageLevel, s);
+        });
+    }
+}
+```
+
+```java
+// javaparser-core-testing/src/test/java/com/github/javaparser/ast/body/RecordDeclarationTest.java
+
+package com.github.javaparser.ast.body;
+
+import com.github.javaparser.ParserConfiguration;
+import com.github.javaparser.ParserConfigurationTest;
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.utils.TestParser;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.opentest4j.AssertionFailedError;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class RecordDeclarationTest {
+
+    @ParameterizedTest
+    @EnumSource(value = ParserConfiguration.LanguageLevel.class, names = {"JAVA_14_PREVIEW", "JAVA_15_PREVIEW", "JAVA_16", "JAVA_16_PREVIEW"})
+    void languageLevelValidation_recordAsTypeIdentifier_permitted(ParserConfiguration.LanguageLevel languageLevel) {
+        ParserConfigurationTest.languageLevelValidation_recordAsTypeIdentifier_permitted(languageLevel);
+    }
+
+    // Other existing methods...
+}
+```
+
+The refactored code moves the method to `ParserConfigurationTest` and updates the original method in `RecordDeclarationTest` to call the moved method.
+
+Here is the output in the specified format:
+
+```
+##########################
+javaparser-core-testing/src/test/java/com/github/javaparser/ParserConfigurationTest.java
+##########################
+package com.github.javaparser;
+
+import com.github.javaparser.ParserConfiguration;
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.utils.TestParser;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.opentest4j.AssertionFailedError;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class ParserConfigurationTest {
+
+    // Other existing methods...
+
+    public static void languageLevelValidation_recordAsTypeIdentifier_permitted(ParserConfiguration.LanguageLevel languageLevel) {
+        String s = "class record {}";
+        assertThrows(AssertionFailedError.class, () -> {
+            CompilationUnit cu = TestParser.parseCompilationUnit(languageLevel, s);
+        });
+    }
+}
+##########################
+@ParameterizedTest
+@EnumSource(value = ParserConfiguration.LanguageLevel.class, names = {"JAVA_14_PREVIEW", "JAVA_15_PREVIEW", "JAVA_16", "JAVA_16_PREVIEW"})
+void languageLevelValidation_recordAsTypeIdentifier_permitted(ParserConfiguration.LanguageLevel languageLevel) {
+    ParserConfigurationTest.languageLevelValidation_recordAsTypeIdentifier_permitted(languageLevel);
+}
+##########################
+```

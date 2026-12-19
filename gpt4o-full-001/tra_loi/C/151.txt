@@ -1,0 +1,1 @@
+{"ranking": [0, 1], "new_name": "searchEntitiesByField", "rationale": "The method is a utility for searching entities, which is more likely to be reused in a test utility class like MassIndexingJobParametersBuilderTest, especially since it is already paired with the source class."}

@@ -1,0 +1,49 @@
+To perform the "Move Method" refactoring, we need to move the `getAllAssignmentCompatibleClassesWithNullClass` method from the `ReflectionUtilsTests` class to another class. Based on the provided project structure and candidate target classes, we will move the method to the `SerializationUtils` class in the `platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java` file. The method will be updated to a public static method in the `SerializationUtils` class.
+
+Here is the refactored code:
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+
+public class SerializationUtils {
+
+    // Existing code...
+
+    public static void getAllAssignmentCompatibleClassesWithNullClass() {
+        assertThrows(PreconditionViolationException.class,
+            () -> ReflectionUtils.getAllAssignmentCompatibleClasses(null));
+    }
+}
+```
+
+Now, we will update the `ReflectionUtilsTests` class to use the moved method:
+
+```java
+// platform-tests/src/test/java/org/junit/platform/commons/util/ReflectionUtilsTests.java
+
+@Test
+void getAllAssignmentCompatibleClassesWithNullClass() {
+    SerializationUtils.getAllAssignmentCompatibleClassesWithNullClass();
+}
+```
+
+Here is the output in the specified format:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+public class SerializationUtils {
+
+    // Existing code...
+
+    public static void getAllAssignmentCompatibleClassesWithNullClass() {
+        assertThrows(PreconditionViolationException.class,
+            () -> ReflectionUtils.getAllAssignmentCompatibleClasses(null));
+    }
+}
+##########################
+@Test
+void getAllAssignmentCompatibleClassesWithNullClass() {
+    SerializationUtils.getAllAssignmentCompatibleClassesWithNullClass();
+}
+##########################

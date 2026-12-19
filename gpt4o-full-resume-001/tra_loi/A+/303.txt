@@ -1,0 +1,29 @@
+To refactor the given code, we will move the method `testBuilder_orderEntriesByValueAfterExactSizeBuild` from the `ImmutableBiMapTest` class to the `CreationTests` inner class within the same file. This will improve modularity by grouping related test methods together. The method will be updated to a public static method, and the refactored method will call this moved method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/ImmutableBiMapTest.java
+##########################
+```java
+public static class CreationTests extends TestCase {
+    // Existing methods...
+
+    public static void testBuilder_orderEntriesByValueAfterExactSizeBuild() {
+      ImmutableBiMap.Builder<String, Integer> builder =
+          new ImmutableBiMap.Builder<String, Integer>(2).put("four", 4).put("one", 1);
+      ImmutableMap<String, Integer> keyOrdered = builder.build();
+      ImmutableMap<String, Integer> valueOrdered =
+          builder.orderEntriesByValue(Ordering.natural()).build();
+      assertMapEquals(keyOrdered, "four", 4, "one", 1);
+      assertMapEquals(valueOrdered, "one", 1, "four", 4);
+    }
+}
+```
+##########################
+```java
+public void testBuilder_orderEntriesByValueAfterExactSizeBuild() {
+    CreationTests.testBuilder_orderEntriesByValueAfterExactSizeBuild();
+}
+```
+##########################

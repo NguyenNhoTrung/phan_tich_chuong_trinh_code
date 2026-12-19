@@ -1,0 +1,46 @@
+To refactor the code, we will move the `hashtableTestHelper` method from the `ImmutableMapTest` class to the `ImmutableList` class. This will make the method a public static method in the `ImmutableList` class. Then, we will update the `testShortArrayHashtable` method in the `ImmutableMapTest` class to call the moved method from the `ImmutableList` class.
+
+Here is the refactored code:
+
+##########################
+guava-gwt/src-super/com/google/common/collect/super/com/google/common/collect/ImmutableList.java
+##########################
+```java
+package com.google.common.collect;
+
+import java.util.Map;
+
+public abstract class ImmutableList<E> extends ImmutableCollection<E>
+    implements List<E>, RandomAccess {
+
+  // Existing code...
+
+  public static void hashtableTestHelper(ImmutableList<Integer> sizes) {
+    for (int size : sizes) {
+      ImmutableMap.Builder<Integer, Integer> builder = ImmutableMap.builderWithExpectedSize(size);
+      for (int i = 0; i < size; i++) {
+        Integer integer = i;
+        builder.put(integer, integer);
+      }
+      ImmutableMap<Integer, Integer> map = builder.build();
+      assertEquals(size, map.size());
+      int entries = 0;
+      for (Integer key : map.keySet()) {
+        assertEquals(entries, key.intValue());
+        assertSame(key, map.get(key));
+        entries++;
+      }
+      assertEquals(size, entries);
+    }
+  }
+}
+```
+##########################
+```java
+public void testShortArrayHashtable() {
+  ImmutableList.hashtableTestHelper(ImmutableList.of(90, 22937));
+}
+```
+##########################
+
+This refactoring improves the modularity of the code by moving the helper method to a more appropriate class (`ImmutableList`), which is related to the method's functionality. The method is now accessible as a static method of `ImmutableList`, making it reusable in other contexts where `ImmutableList` is used.

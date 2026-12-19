@@ -1,0 +1,25 @@
+Refactoring: Move Method
+Source class: net.sourceforge.pmd.lang.java.ast.AbstractMethodLikeNode  (file pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/AbstractMethodLikeNode.java)
+Method to move:
+```java
+@Override
+    @Deprecated
+    public JavaOperationQualifiedName getQualifiedName() {
+        return qualifiedName;
+    }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/qname/JavaOperationQualifiedName.java   (body_mentions=1, field_type=1, return_type=1)
+     public final class JavaOperationQualifiedName extends JavaQualifiedName
+[1] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/AbstractJavaAccessNode.java   (same_package=1, superclass=1)
+     abstract class AbstractJavaAccessNode extends AbstractJavaNode implements AccessNode
+[2] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/AstImplUtil.java   (same_package=1, util_name=1)
+     final class AstImplUtil
+[3] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/CommentUtil.java   (same_package=1, util_name=1)
+     * @deprecated This utility class is deprecated and will be removed with PMD 7.0.0.
+ *      Its methods have been intended to parse javadoc tags.
+ *      A more 
+[4] pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/TokenUtils.java   (same_package=1, util_name=1)
+     final class TokenUtils
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

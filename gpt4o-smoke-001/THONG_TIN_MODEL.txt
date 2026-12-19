@@ -1,0 +1,2 @@
+2026-12-18 19:28 | model openai/gpt-4o | https://openrouter.ai/api/v1 | đợt 1 | {"temperature": 0, "seed": 7, "max_tokens": 4096} | bỏ: không
+  kết thúc 2026-12-18 19:28 | token vào 13076, ra 935 | phục vụ bởi: openai/gpt-4o / OpenAI

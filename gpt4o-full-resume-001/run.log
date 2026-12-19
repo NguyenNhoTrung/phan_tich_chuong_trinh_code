@@ -1,0 +1,668 @@
+Get:1 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:2 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:3 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:4 https://download.docker.com/linux/ubuntu jammy InRelease [48.5 kB]
+Get:5 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1395 kB]
+Get:6 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/main Translation-en [510 kB]
+Get:7 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/main amd64 c-n-f Metadata [30.3 kB]
+Get:8 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [129 kB]
+Get:9 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/restricted Translation-en [18.6 kB]
+Get:10 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/restricted amd64 c-n-f Metadata [488 B]
+Get:11 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [14.1 MB]
+Get:12 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/universe Translation-en [5652 kB]
+Get:13 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/universe amd64 c-n-f Metadata [286 kB]
+Get:14 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [217 kB]
+Get:15 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/multiverse Translation-en [112 kB]
+Get:16 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy/multiverse amd64 c-n-f Metadata [8372 B]
+Get:17 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4090 kB]
+Get:18 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [598 kB]
+Get:19 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 c-n-f Metadata [20.1 kB]
+Get:20 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7045 kB]
+Get:21 https://download.docker.com/linux/ubuntu jammy/stable amd64 Packages [96.1 kB]
+Get:22 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1349 kB]
+Get:23 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 c-n-f Metadata [584 B]
+Get:24 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1330 kB]
+Get:25 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [342 kB]
+Get:26 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 c-n-f Metadata [30.8 kB]
+Get:27 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.3 kB]
+Get:28 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse Translation-en [16.4 kB]
+Get:29 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 c-n-f Metadata [756 B]
+Get:30 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [70.2 kB]
+Get:31 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main Translation-en [11.4 kB]
+Get:32 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main amd64 c-n-f Metadata [412 B]
+Get:33 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/restricted amd64 c-n-f Metadata [116 B]
+Get:34 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [30.8 kB]
+Get:35 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe Translation-en [16.9 kB]
+Get:36 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 c-n-f Metadata [676 B]
+Get:37 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/multiverse amd64 c-n-f Metadata [116 B]
+Get:38 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:39 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3835 kB]
+Get:40 http://security.ubuntu.com/ubuntu jammy-security/main Translation-en [535 kB]
+Get:41 http://security.ubuntu.com/ubuntu jammy-security/main amd64 c-n-f Metadata [14.7 kB]
+Get:42 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6800 kB]
+Get:43 http://security.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1303 kB]
+Get:44 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 c-n-f Metadata [600 B]
+Get:45 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1100 kB]
+Get:46 http://security.ubuntu.com/ubuntu jammy-security/universe Translation-en [255 kB]
+Get:47 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 c-n-f Metadata [23.2 kB]
+Get:48 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [88.5 kB]
+Get:49 http://security.ubuntu.com/ubuntu jammy-security/multiverse Translation-en [13.9 kB]
+Get:50 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 c-n-f Metadata [544 B]
+Fetched 52.3 MB in 5s (10.5 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  zip
+The following NEW packages will be installed:
+  unzip
+0 upgraded, 1 newly installed, 0 to remove and 282 not upgraded.
+Need to get 175 kB of archives.
+After this operation, 386 kB of additional disk space will be used.
+Get:1 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 unzip amd64 6.0-26ubuntu3.2 [175 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 175 kB in 1s (122 kB/s)
+Selecting previously unselected package unzip.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 66073 files and directories currently installed.)
+Preparing to unpack .../unzip_6.0-26ubuntu3.2_amd64.deb ...
+Unpacking unzip (6.0-26ubuntu3.2) ...
+Setting up unzip (6.0-26ubuntu3.2) ...
+Processing triggers for man-db (2.10.2-1) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Downloading cpython-3.12.16-linux-x86_64-gnu (download) (29.6MiB)
+ Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Resolved 16 packages in 0.77ms
+   Building restep-pilot @ file:///home/ubuntu/sky_workdir
+Downloading scipy (33.7MiB)
+Downloading numpy (16.0MiB)
+ Downloaded numpy
+ Downloaded scipy
+      Built restep-pilot @ file:///home/ubuntu/sky_workdir
+Prepared 3 packages in 531ms
+Installed 3 packages in 11ms
+ + numpy==2.5.4
+ + restep-pilot==0.1.0 (from file:///home/ubuntu/sky_workdir)
+ + scipy==1.18.1
+JDK 8: openjdk version "1.8.0_514"
+JDK 17: openjdk version "17.0.21.1" 2026-11-17
+JDK 11: openjdk version "11.0.33.1" 2026-11-17
+JDK 21: openjdk version "21.0.13.1" 2026-11-17 LTS
+Maven: 3.9.9
+commons-io: clone đầy đủ xong (18M)
+javaparser: clone đầy đủ xong (52M)
+commons-lang: clone đầy đủ xong (38M)
+junit4: clone đầy đủ xong (26M)
+mockito: clone đầy đủ xong (52M)
+junit5: clone đầy đủ xong (52M)
+hibernate-search: clone đầy đủ xong (136M)
+checkstyle: clone đầy đủ xong (142M)
+gson: clone đầy đủ xong (20M)
+jadx: clone đầy đủ xong (29M)
+shardingsphere-elasticjob: clone đầy đủ xong (50M)
+shiro: clone đầy đủ xong (37M)
+shenyu: clone đầy đủ xong (107M)
+hibernate-orm: clone đầy đủ xong (416M)
+hertzbeat: clone đầy đủ xong (379M)
+zxing: clone đầy đủ xong (241M)
+pmd: clone đầy đủ xong (641M)
+guava: clone đầy đủ xong (1.4G)
+XONG: all
+Reading SWE-Refactor v4 from s3://my-restep-results/datasets/SWE-Refactor-v4.zip
+SWE-Refactor.zip: OK
+Build lại 7 lời giải của gpt-4o-mini đã đạt ở lượt gốc. Máy phù hợp khi cả 7 đều đạt.
+ĐẠT  guava::12af215974de4b1db65e226270f7bd82be58d3ac_126_134__118
+ĐẠT  guava::ceee251339806a7c06274708c93ae15cd2c2f05c_346_359__191
+ĐẠT  hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_5
+ĐẠT  hibernate-search::60720a3723b836213b0e663b71fcbdbb3ce58d36_7
+ĐẠT  javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147
+ĐẠT  javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__
+ĐẠT  commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__
+7/7 đạt. Có thể chấm trên máy này.
+Đợt 2: 15 đề trong /home/ubuntu/.cache/restep-kb11/gpt4o-full-resume-001/de_bai_200_bai/de_bai/C2: 045 049 071 093 094 098 135 149 163 301 309 403 411 417 418
+[1/15] xong C2 045
+[2/15] xong C2 049
+[3/15] xong C2 071
+[4/15] xong C2 093
+[5/15] xong C2 094
+[6/15] xong C2 098
+[7/15] xong C2 135
+[8/15] xong C2 149
+[9/15] xong C2 163
+[10/15] xong C2 301
+[11/15] xong C2 309
+[12/15] xong C2 403
+[13/15] xong C2 411
+[14/15] xong C2 417
+[15/15] xong C2 418
+Có 15/15 câu trả lời, 0 lỗi. Token vào 142783, ra 4588.
+Đã xong 0/400, còn 400
+[lần 1] [1/400] A+ 001 TRƯỢT 
+[lần 1] [2/400] A+ 002 TRƯỢT struct
+[lần 1] [3/400] A+ 004 TRƯỢT struct
+[lần 1] [4/400] C  004 TRƯỢT rm
+[lần 1] [5/400] C  001 TRƯỢT rm
+Resolved 16 packages in 26ms
+Checked 3 packages in 3ms
+JDK 17: đã có
+JDK 8: đã có
+Maven: đã có
+JDK 11: đã có
+JDK 21: đã có
+javaparser: đã là clone đầy đủ
+hibernate-search: đã là clone đầy đủ
+checkstyle: đã là clone đầy đủ
+hibernate-orm: đã là clone đầy đủ
+commons-io: đã là clone đầy đủ
+commons-lang: đã là clone đầy đủ
+junit4: đã là clone đầy đủ
+junit5: đã là clone đầy đủ
+mockito: đã là clone đầy đủ
+pmd: đã là clone đầy đủ
+gson: đã là clone đầy đủ
+guava: đã là clone đầy đủ
+hertzbeat: đã là clone đầy đủ
+jadx: đã là clone đầy đủ
+shardingsphere-elasticjob: đã là clone đầy đủ
+shenyu: đã là clone đầy đủ
+shiro: đã là clone đầy đủ
+zxing: đã là clone đầy đủ
+XONG: all
+Build lại 7 lời giải của gpt-4o-mini đã đạt ở lượt gốc. Máy phù hợp khi cả 7 đều đạt.
+ĐẠT  guava::12af215974de4b1db65e226270f7bd82be58d3ac_126_134__118
+ĐẠT  guava::ceee251339806a7c06274708c93ae15cd2c2f05c_346_359__191
+ĐẠT  hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_5
+ĐẠT  hibernate-search::60720a3723b836213b0e663b71fcbdbb3ce58d36_7
+ĐẠT  javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147
+ĐẠT  javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__
+ĐẠT  commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__
+7/7 đạt. Có thể chấm trên máy này.
+Đã xong 5/400, còn 395
+Resolved 16 packages in 0.76ms
+Checked 3 packages in 0.08ms
+JDK 8: đã có
+JDK 17: đã có
+JDK 11: đã có
+JDK 21: đã có
+Maven: đã có
+checkstyle: đã là clone đầy đủ
+commons-lang: đã là clone đầy đủ
+commons-io: đã là clone đầy đủ
+hibernate-orm: đã là clone đầy đủ
+hibernate-search: đã là clone đầy đủ
+javaparser: đã là clone đầy đủ
+junit4: đã là clone đầy đủ
+junit5: đã là clone đầy đủ
+mockito: đã là clone đầy đủ
+pmd: đã là clone đầy đủ
+gson: đã là clone đầy đủ
+guava: đã là clone đầy đủ
+hertzbeat: đã là clone đầy đủ
+jadx: đã là clone đầy đủ
+shardingsphere-elasticjob: đã là clone đầy đủ
+shenyu: đã là clone đầy đủ
+shiro: đã là clone đầy đủ
+zxing: đã là clone đầy đủ
+XONG: all
+Build lại 7 lời giải của gpt-4o-mini đã đạt ở lượt gốc. Máy phù hợp khi cả 7 đều đạt.
+ĐẠT  guava::12af215974de4b1db65e226270f7bd82be58d3ac_126_134__118
+ĐẠT  guava::ceee251339806a7c06274708c93ae15cd2c2f05c_346_359__191
+ĐẠT  hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_5
+ĐẠT  hibernate-search::60720a3723b836213b0e663b71fcbdbb3ce58d36_7
+ĐẠT  javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147
+ĐẠT  javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__
+ĐẠT  commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__
+7/7 đạt. Có thể chấm trên máy này.
+Đã xong 5/400, còn 395
+Resolved 16 packages in 28ms
+Checked 3 packages in 4ms
+JDK 8: đã có
+Maven: đã có
+JDK 17: đã có
+JDK 11: đã có
+JDK 21: đã có
+javaparser: đã là clone đầy đủ
+hibernate-search: đã là clone đầy đủ
+checkstyle: đã là clone đầy đủ
+commons-io: đã là clone đầy đủ
+hibernate-orm: đã là clone đầy đủ
+commons-lang: đã là clone đầy đủ
+junit4: đã là clone đầy đủ
+junit5: đã là clone đầy đủ
+mockito: đã là clone đầy đủ
+pmd: đã là clone đầy đủ
+gson: đã là clone đầy đủ
+guava: đã là clone đầy đủ
+hertzbeat: đã là clone đầy đủ
+jadx: đã là clone đầy đủ
+shardingsphere-elasticjob: đã là clone đầy đủ
+shenyu: đã là clone đầy đủ
+shiro: đã là clone đầy đủ
+zxing: đã là clone đầy đủ
+XONG: all
+Build lại 7 lời giải của gpt-4o-mini đã đạt ở lượt gốc. Máy phù hợp khi cả 7 đều đạt.
+ĐẠT  guava::12af215974de4b1db65e226270f7bd82be58d3ac_126_134__118
+ĐẠT  guava::ceee251339806a7c06274708c93ae15cd2c2f05c_346_359__191
+ĐẠT  hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_5
+ĐẠT  hibernate-search::60720a3723b836213b0e663b71fcbdbb3ce58d36_7
+ĐẠT  javaparser::da6302311ef508f830434a997a9b61f24750c6a1_131_147
+ĐẠT  javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__
+ĐẠT  commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__
+7/7 đạt. Có thể chấm trên máy này.
+Đã xong 5/400, còn 395
+[lần 1] [1/395] A+ 005 TRƯỢT rm
+[lần 1] [2/395] C  002 TRƯỢT rm
+[lần 1] [3/395] A+ 006 TRƯỢT rm
+[lần 1] [4/395] C  005 TRƯỢT rm
+[lần 1] [5/395] A+ 007 TRƯỢT rm
+[lần 1] [6/395] C  006 TRƯỢT rm
+[lần 1] [7/395] A+ 008 TRƯỢT struct
+[lần 1] [8/395] C  008 TRƯỢT rm
+[lần 1] [9/395] A+ 017 TRƯỢT 
+[lần 1] [10/395] C  007 TRƯỢT rm
+[lần 1] [11/395] A+ 018 TRƯỢT 
+[lần 1] [12/395] C  017 ĐẠT build
+[lần 1] [13/395] A+ 019 TRƯỢT 
+[lần 1] [14/395] C  018 ĐẠT build
+[lần 1] [15/395] A+ 020 TRƯỢT 
+[lần 1] [16/395] C  019 ĐẠT build
+[lần 1] [17/395] A+ 022 TRƯỢT 
+[lần 1] [18/395] C  020 ĐẠT build
+[lần 1] [19/395] A+ 024 TRƯỢT 
+[lần 1] [20/395] C  022 ĐẠT build
+[lần 1] [21/395] A+ 025 TRƯỢT 
+[lần 1] [22/395] C  024 TRƯỢT rm
+[lần 1] [23/395] A+ 027 TRƯỢT 
+[lần 1] [24/395] C  027 TRƯỢT rm
+[lần 1] [25/395] A+ 030 TRƯỢT 
+[lần 1] [26/395] C  030 TRƯỢT struct
+[lần 1] [27/395] A+ 031 TRƯỢT 
+[lần 1] [28/395] C  025 TRƯỢT rm
+[lần 1] [29/395] A+ 034 TRƯỢT 
+[lần 1] [30/395] C  031 TRƯỢT rm
+[lần 1] [31/395] A+ 035 TRƯỢT 
+[lần 1] [32/395] C  035 TRƯỢT struct
+[lần 1] [33/395] A+ 037 TRƯỢT 
+[lần 1] [34/395] C  037 TRƯỢT struct
+[lần 1] [35/395] A+ 038 TRƯỢT 
+[lần 1] [36/395] C  038 TRƯỢT rm
+[lần 1] [37/395] A+ 039 TRƯỢT 
+[lần 1] [38/395] C  034 TRƯỢT rm
+[lần 1] [39/395] A+ 040 TRƯỢT 
+[lần 1] [40/395] C  040 TRƯỢT rm
+[lần 1] [41/395] A+ 042 TRƯỢT 
+[lần 1] [42/395] C  039 TRƯỢT rm
+[lần 1] [43/395] A+ 045 TRƯỢT struct
+[lần 1] [44/395] C  045 TRƯỢT struct
+[lần 1] [45/395] A+ 046 TRƯỢT 
+[lần 1] [46/395] C  042 TRƯỢT rm
+[lần 1] [47/395] A+ 047 TRƯỢT struct
+[lần 1] [48/395] C  046 TRƯỢT rm
+[lần 1] [49/395] C  047 TRƯỢT rm
+[lần 1] [50/395] A+ 049 TRƯỢT struct
+[lần 1] [51/395] A+ 053 TRƯỢT struct
+[lần 1] [52/395] C  049 TRƯỢT struct
+[lần 1] [53/395] A+ 054 TRƯỢT 
+[lần 1] [54/395] C  054 TRƯỢT rm
+[lần 1] [55/395] C  053 TRƯỢT rm
+[lần 1] [56/395] A+ 056 ĐẠT build
+[lần 1] [57/395] A+ 058 TRƯỢT 
+[lần 1] [58/395] C  056 ĐẠT build
+[lần 1] [59/395] A+ 060 TRƯỢT struct
+[lần 1] [60/395] C  058 ĐẠT build
+[lần 1] [61/395] C  060 TRƯỢT rm
+[lần 1] [62/395] A+ 062 TRƯỢT rm
+[lần 1] [63/395] C  062 TRƯỢT rm
+[lần 1] [64/395] A+ 065 TRƯỢT rm
+[lần 1] [65/395] C  065 TRƯỢT rm
+[lần 1] [66/395] A+ 066 TRƯỢT rm
+[lần 1] [67/395] A+ 067 TRƯỢT 
+[lần 1] [68/395] C  066 TRƯỢT rm
+[lần 1] [69/395] A+ 071 TRƯỢT struct
+[lần 1] [70/395] C  071 TRƯỢT struct
+[lần 1] [71/395] A+ 074 TRƯỢT parse
+[lần 1] [72/395] C  067 TRƯỢT rm
+[lần 1] [73/395] A+ 076 TRƯỢT parse
+[lần 1] [74/395] C  074 TRƯỢT rm
+[lần 1] [75/395] A+ 079 TRƯỢT struct
+[lần 1] [76/395] C  076 TRƯỢT rm
+[lần 1] [77/395] C  079 TRƯỢT rm
+[lần 1] [78/395] A+ 082 TRƯỢT rm
+[lần 1] [79/395] A+ 083 TRƯỢT 
+[lần 1] [80/395] C  082 TRƯỢT rm
+[lần 1] [81/395] A+ 087 TRƯỢT 
+[lần 1] [82/395] C  083 TRƯỢT rm
+[lần 1] [83/395] A+ 093 TRƯỢT struct
+[lần 1] [84/395] C  093 TRƯỢT 
+[lần 1] [85/395] A+ 094 TRƯỢT 
+[lần 1] [86/395] C  094 TRƯỢT 
+[lần 1] [87/395] A+ 096 TRƯỢT 
+[lần 1] [88/395] C  087 TRƯỢT rm
+[lần 1] [89/395] C  096 TRƯỢT rm
+[lần 1] [90/395] C  098 TRƯỢT struct
+[lần 1] [91/395] A+ 099 TRƯỢT 
+[lần 1] [92/395] A+ 098 TRƯỢT rm
+[lần 1] [93/395] C  099 TRƯỢT rm
+[lần 1] [94/395] A+ 100 TRƯỢT rm
+[lần 1] [95/395] A+ 103 TRƯỢT 
+[lần 1] [96/395] C  100 TRƯỢT rm
+[lần 1] [97/395] A+ 105 TRƯỢT 
+[lần 1] [98/395] C  103 TRƯỢT rm
+[lần 1] [99/395] A+ 106 TRƯỢT struct
+[lần 1] [100/395] C  105 TRƯỢT rm
+[lần 1] [101/395] A+ 107 TRƯỢT struct
+[lần 1] [102/395] C  106 TRƯỢT rm
+[lần 1] [103/395] C  107 TRƯỢT rm
+[lần 1] [104/395] A+ 109 TRƯỢT rm
+[lần 1] [105/395] A+ 112 TRƯỢT parse
+[lần 1] [106/395] C  109 TRƯỢT rm
+[lần 1] [107/395] C  112 TRƯỢT rm
+[lần 1] [108/395] A+ 116 TRƯỢT rm
+[lần 1] [109/395] C  116 TRƯỢT rm
+[lần 1] [110/395] A+ 118 TRƯỢT rm
+[lần 1] [111/395] C  118 TRƯỢT rm
+[lần 1] [112/395] A+ 120 TRƯỢT rm
+[lần 1] [113/395] C  120 TRƯỢT rm
+[lần 1] [114/395] A+ 121 TRƯỢT rm
+[lần 1] [115/395] C  121 TRƯỢT rm
+[lần 1] [116/395] A+ 122 TRƯỢT rm
+[lần 1] [117/395] A+ 124 TRƯỢT 
+[lần 1] [118/395] C  122 TRƯỢT rm
+[lần 1] [119/395] A+ 126 TRƯỢT 
+[lần 1] [120/395] C  124 TRƯỢT rm
+[lần 1] [121/395] C  126 TRƯỢT rm
+[lần 1] [122/395] A+ 127 TRƯỢT rm
+[lần 1] [123/395] C  127 TRƯỢT rm
+[lần 1] [124/395] A+ 130 TRƯỢT rm
+[lần 1] [125/395] A+ 131 TRƯỢT struct
+[lần 1] [126/395] C  130 TRƯỢT rm
+[lần 1] [127/395] A+ 133 TRƯỢT 
+[lần 1] [128/395] C  131 TRƯỢT rm
+[lần 1] [129/395] A+ 134 TRƯỢT 
+[lần 1] [130/395] C  134 TRƯỢT 
+[lần 1] [131/395] A+ 135 TRƯỢT 
+[lần 1] [132/395] C  135 TRƯỢT 
+[lần 1] [133/395] A+ 138 TRƯỢT rm
+[lần 1] [134/395] C  133 HẠ TẦNG rm
+[lần 1] [135/395] A+ 140 ĐẠT build
+[lần 1] [136/395] C  140 ĐẠT build
+[lần 1] [137/395] A+ 141 TRƯỢT 
+[lần 1] [138/395] C  141 TRƯỢT struct
+[lần 1] [139/395] A+ 144 TRƯỢT 
+[lần 1] [140/395] C  138 ĐẠT build
+[lần 1] [141/395] C  144 ĐẠT build
+[lần 1] [142/395] A+ 145 TRƯỢT rm
+[lần 1] [143/395] C  145 ĐẠT build
+[lần 1] [144/395] A+ 146 ĐẠT build
+[lần 1] [145/395] A+ 148 TRƯỢT rm
+[lần 1] [146/395] C  148 TRƯỢT rm
+[lần 1] [147/395] A+ 149 TRƯỢT struct
+[lần 1] [148/395] C  149 TRƯỢT 
+[lần 1] [149/395] A+ 150 TRƯỢT 
+[lần 1] [150/395] C  150 TRƯỢT struct
+[lần 1] [151/395] C  146 ĐẠT build
+[lần 1] [152/395] C  151 HẠ TẦNG rm
+[lần 1] [153/395] A+ 153 TRƯỢT 
+[lần 1] [154/395] C  153 ĐẠT build
+[lần 1] [155/395] A+ 154 TRƯỢT 
+[lần 1] [156/395] A+ 151 ĐẠT build
+[lần 1] [157/395] A+ 157 TRƯỢT 
+[lần 1] [158/395] C  154 ĐẠT build
+[lần 1] [159/395] A+ 158 TRƯỢT 
+[lần 1] [160/395] C  158 TRƯỢT rm
+[lần 1] [161/395] A+ 159 TRƯỢT 
+[lần 1] [162/395] C  159 TRƯỢT rm
+[lần 1] [163/395] C  157 ĐẠT build
+[lần 1] [164/395] A+ 161 TRƯỢT rm
+[lần 1] [165/395] A+ 162 TRƯỢT 
+[lần 1] [166/395] C  161 TRƯỢT rm
+[lần 1] [167/395] A+ 163 TRƯỢT struct
+[lần 1] [168/395] C  163 TRƯỢT struct
+[lần 1] [169/395] A+ 165 TRƯỢT struct
+[lần 1] [170/395] C  165 TRƯỢT rm
+[lần 1] [171/395] A+ 166 TRƯỢT struct
+[lần 1] [172/395] C  166 TRƯỢT rm
+[lần 1] [173/395] A+ 168 TRƯỢT parse
+[lần 1] [174/395] C  168 TRƯỢT rm
+[lần 1] [175/395] A+ 170 TRƯỢT struct
+[lần 1] [176/395] C  162 ĐẠT build
+[lần 1] [177/395] A+ 171 TRƯỢT struct
+[lần 1] [178/395] C  170 ĐẠT build
+[lần 1] [179/395] A+ 180 TRƯỢT struct
+[lần 1] [180/395] C  171 ĐẠT build
+[lần 1] [181/395] C  180 ĐẠT build
+[lần 1] [182/395] A+ 181 ĐẠT build
+[lần 1] [183/395] A+ 184 ĐẠT build
+[lần 1] [184/395] C  181 ĐẠT build
+[lần 1] [185/395] A+ 185 ĐẠT build
+[lần 1] [186/395] C  184 ĐẠT build
+[lần 1] [187/395] A+ 188 ĐẠT build
+[lần 1] [188/395] C  185 ĐẠT build
+[lần 1] [189/395] A+ 189 ĐẠT build
+[lần 1] [190/395] C  188 ĐẠT build
+[lần 1] [191/395] A+ 190 TRƯỢT struct
+[lần 1] [192/395] C  189 ĐẠT build
+[lần 1] [193/395] C  190 ĐẠT build
+[lần 1] [194/395] A+ 194 ĐẠT build
+[lần 1] [195/395] C  194 ĐẠT build
+[lần 1] [196/395] A+ 199 ĐẠT build
+[lần 1] [197/395] A+ 202 TRƯỢT struct
+[lần 1] [198/395] C  199 ĐẠT build
+[lần 1] [199/395] C  202 ĐẠT build
+[lần 1] [200/395] A+ 209 ĐẠT build
+[lần 1] [201/395] A+ 210 TRƯỢT struct
+[lần 1] [202/395] C  209 ĐẠT build
+[lần 1] [203/395] A+ 211 TRƯỢT struct
+[lần 1] [204/395] C  210 ĐẠT build
+[lần 1] [205/395] A+ 213 TRƯỢT struct
+[lần 1] [206/395] C  211 ĐẠT build
+[lần 1] [207/395] A+ 214 TRƯỢT struct
+[lần 1] [208/395] C  213 ĐẠT build
+[lần 1] [209/395] A+ 215 TRƯỢT struct
+[lần 1] [210/395] C  214 ĐẠT build
+[lần 1] [211/395] C  215 ĐẠT build
+[lần 1] [212/395] A+ 217 ĐẠT build
+[lần 1] [213/395] C  217 ĐẠT build
+[lần 1] [214/395] A+ 220 ĐẠT build
+[lần 1] [215/395] A+ 223 TRƯỢT struct
+[lần 1] [216/395] C  220 ĐẠT build
+[lần 1] [217/395] C  223 ĐẠT build
+[lần 1] [218/395] A+ 228 ĐẠT build
+[lần 1] [219/395] A+ 237 TRƯỢT struct
+[lần 1] [220/395] C  228 ĐẠT build
+[lần 1] [221/395] A+ 238 TRƯỢT struct
+[lần 1] [222/395] C  237 ĐẠT build
+[lần 1] [223/395] C  238 TRƯỢT rm
+[lần 1] [224/395] A+ 239 TRƯỢT rm
+[lần 1] [225/395] C  239 TRƯỢT rm
+[lần 1] [226/395] A+ 242 ĐẠT build
+[lần 1] [227/395] A+ 245 TRƯỢT struct
+[lần 1] [228/395] C  242 TRƯỢT rm
+[lần 1] [229/395] C  245 ĐẠT build
+[lần 1] [230/395] A+ 254 ĐẠT build
+[lần 1] [231/395] A+ 256 TRƯỢT 
+[lần 1] [232/395] C  254 ĐẠT build
+[lần 1] [233/395] C  256 TRƯỢT rm
+[lần 1] [234/395] A+ 258 ĐẠT build
+[lần 1] [235/395] A+ 259 TRƯỢT struct
+[lần 1] [236/395] C  258 ĐẠT build
+[lần 1] [237/395] A+ 263 TRƯỢT parse
+[lần 1] [238/395] C  259 ĐẠT build
+[lần 1] [239/395] C  263 TRƯỢT rm
+[lần 1] [240/395] A+ 266 ĐẠT build
+[lần 1] [241/395] A+ 267 TRƯỢT struct
+[lần 1] [242/395] C  266 ĐẠT build
+[lần 1] [243/395] A+ 268 TRƯỢT struct
+[lần 1] [244/395] C  267 TRƯỢT rm
+[lần 1] [245/395] A+ 269 TRƯỢT struct
+[lần 1] [246/395] C  268 ĐẠT build
+[lần 1] [247/395] A+ 273 TRƯỢT struct
+[lần 1] [248/395] C  269 TRƯỢT rm
+[lần 1] [249/395] A+ 274 TRƯỢT struct
+[lần 1] [250/395] C  273 TRƯỢT rm
+[lần 1] [251/395] A+ 276 TRƯỢT struct
+[lần 1] [252/395] C  274 ĐẠT build
+[lần 1] [253/395] A+ 279 TRƯỢT struct
+[lần 1] [254/395] C  279 TRƯỢT rm
+[lần 1] [255/395] A+ 282 TRƯỢT parse
+[lần 1] [256/395] C  276 ĐẠT build
+[lần 1] [257/395] A+ 286 TRƯỢT struct
+[lần 1] [258/395] C  282 TRƯỢT rm
+[lần 1] [259/395] A+ 287 TRƯỢT struct
+[lần 1] [260/395] C  286 ĐẠT build
+[lần 1] [261/395] A+ 289 TRƯỢT parse
+[lần 1] [262/395] C  289 TRƯỢT struct
+[lần 1] [263/395] C  287 ĐẠT build
+[lần 1] [264/395] A+ 292 ĐẠT build
+[lần 1] [265/395] A+ 296 TRƯỢT struct
+[lần 1] [266/395] C  292 ĐẠT build
+[lần 1] [267/395] C  296 ĐẠT build
+[lần 1] [268/395] A+ 298 ĐẠT build
+[lần 1] [269/395] A+ 299 TRƯỢT parse
+[lần 1] [270/395] C  298 ĐẠT build
+[lần 1] [271/395] A+ 301 TRƯỢT struct
+[lần 1] [272/395] C  301 TRƯỢT struct
+[lần 1] [273/395] A+ 302 TRƯỢT struct
+[lần 1] [274/395] C  299 TRƯỢT rm
+[lần 1] [275/395] A+ 303 TRƯỢT parse
+[lần 1] [276/395] C  302 ĐẠT build
+[lần 1] [277/395] A+ 306 TRƯỢT 
+[lần 1] [278/395] C  303 TRƯỢT rm
+[lần 1] [279/395] C  306 TRƯỢT rm
+[lần 1] [280/395] A+ 307 TRƯỢT rm
+[lần 1] [281/395] A+ 308 TRƯỢT parse
+[lần 1] [282/395] C  307 TRƯỢT rm
+[lần 1] [283/395] C  308 TRƯỢT rm
+[lần 1] [284/395] C  309 TRƯỢT struct
+[lần 1] [285/395] A+ 310 TRƯỢT struct
+[lần 1] [286/395] A+ 309 ĐẠT build
+[lần 1] [287/395] A+ 311 TRƯỢT struct
+[lần 1] [288/395] C  310 TRƯỢT rm
+[lần 1] [289/395] A+ 314 TRƯỢT struct
+[lần 1] [290/395] C  311 TRƯỢT rm
+[lần 1] [291/395] A+ 315 TRƯỢT struct
+[lần 1] [292/395] C  314 ĐẠT build
+[lần 1] [293/395] A+ 316 TRƯỢT struct
+[lần 1] [294/395] C  315 ĐẠT build
+[lần 1] [295/395] A+ 322 TRƯỢT struct
+[lần 1] [296/395] C  316 ĐẠT build
+[lần 1] [297/395] A+ 323 TRƯỢT struct
+[lần 1] [298/395] C  322 ĐẠT build
+[lần 1] [299/395] A+ 325 TRƯỢT struct
+[lần 1] [300/395] C  323 ĐẠT build
+[lần 1] [301/395] A+ 326 TRƯỢT struct
+[lần 1] [302/395] C  325 ĐẠT build
+[lần 1] [303/395] A+ 327 TRƯỢT struct
+[lần 1] [304/395] C  326 TRƯỢT rm
+[lần 1] [305/395] A+ 328 TRƯỢT struct
+[lần 1] [306/395] C  327 TRƯỢT rm
+[lần 1] [307/395] A+ 330 TRƯỢT struct
+[lần 1] [308/395] C  330 TRƯỢT rm
+[lần 1] [309/395] A+ 333 TRƯỢT struct
+[lần 1] [310/395] C  328 ĐẠT build
+[lần 1] [311/395] A+ 334 TRƯỢT struct
+[lần 1] [312/395] C  333 ĐẠT build
+[lần 1] [313/395] A+ 335 TRƯỢT struct
+[lần 1] [314/395] C  334 ĐẠT build
+[lần 1] [315/395] C  335 ĐẠT build
+[lần 1] [316/395] A+ 338 TRƯỢT rm
+[lần 1] [317/395] C  338 TRƯỢT rm
+[lần 1] [318/395] A+ 339 TRƯỢT rm
+[lần 1] [319/395] A+ 341 TRƯỢT parse
+[lần 1] [320/395] C  339 TRƯỢT rm
+[lần 1] [321/395] C  341 TRƯỢT rm
+[lần 1] [322/395] A+ 343 TRƯỢT parse
+[lần 1] [323/395] A+ 344 TRƯỢT struct
+[lần 1] [324/395] C  343 TRƯỢT rm
+[lần 1] [325/395] A+ 347 TRƯỢT struct
+[lần 1] [326/395] C  344 ĐẠT build
+[lần 1] [327/395] A+ 349 TRƯỢT struct
+[lần 1] [328/395] C  347 TRƯỢT rm
+[lần 1] [329/395] A+ 350 TRƯỢT struct
+[lần 1] [330/395] C  349 TRƯỢT rm
+[lần 1] [331/395] C  350 TRƯỢT rm
+[lần 1] [332/395] A+ 351 ĐẠT build
+[lần 1] [333/395] A+ 353 TRƯỢT struct
+[lần 1] [334/395] C  351 ĐẠT build
+[lần 1] [335/395] C  353 TRƯỢT rm
+[lần 1] [336/395] A+ 355 ĐẠT build
+[lần 1] [337/395] A+ 357 TRƯỢT parse
+[lần 1] [338/395] C  357 TRƯỢT 
+[lần 1] [339/395] A+ 359 TRƯỢT parse
+[lần 1] [340/395] C  359 TRƯỢT struct
+[lần 1] [341/395] A+ 361 TRƯỢT 
+[lần 1] [342/395] C  361 TRƯỢT struct
+[lần 1] [343/395] C  355 ĐẠT build
+[lần 1] [344/395] A+ 365 ĐẠT build
+[lần 1] [345/395] A+ 368 TRƯỢT struct
+[lần 1] [346/395] C  365 ĐẠT build
+[lần 1] [347/395] A+ 370 TRƯỢT struct
+[lần 1] [348/395] C  368 TRƯỢT rm
+[lần 1] [349/395] A+ 371 TRƯỢT struct
+[lần 1] [350/395] C  370 ĐẠT build
+[lần 1] [351/395] C  371 TRƯỢT rm
+[lần 1] [352/395] A+ 372 TRƯỢT rm
+[lần 1] [353/395] A+ 374 TRƯỢT struct
+[lần 1] [354/395] C  372 TRƯỢT rm
+[lần 1] [355/395] A+ 377 TRƯỢT struct
+[lần 1] [356/395] C  374 ĐẠT build
+[lần 1] [357/395] A+ 378 TRƯỢT struct
+[lần 1] [358/395] C  377 TRƯỢT rm
+[lần 1] [359/395] A+ 379 TRƯỢT struct
+[lần 1] [360/395] C  378 ĐẠT build
+[lần 1] [361/395] A+ 382 TRƯỢT struct
+[lần 1] [362/395] C  379 ĐẠT build
+[lần 1] [363/395] A+ 383 TRƯỢT struct
+[lần 1] [364/395] C  382 TRƯỢT rm
+[lần 1] [365/395] C  383 ĐẠT build
+[lần 1] [366/395] A+ 385 ĐẠT build
+[lần 1] [367/395] A+ 386 TRƯỢT 
+[lần 1] [368/395] C  385 ĐẠT build
+[lần 1] [369/395] C  386 ĐẠT build
+[lần 1] [370/395] A+ 388 TRƯỢT 
+[lần 1] [371/395] A+ 394 TRƯỢT 
+[lần 1] [372/395] C  388 ĐẠT build
+[lần 1] [373/395] C  394 ĐẠT build
+[lần 1] [374/395] A+ 395 TRƯỢT struct
+[lần 1] [375/395] A+ 396 TRƯỢT 
+[lần 1] [376/395] C  395 ĐẠT build
+[lần 1] [377/395] C  396 ĐẠT build
+[lần 1] [378/395] A+ 400 TRƯỢT struct
+[lần 1] [379/395] A+ 402 TRƯỢT 
+[lần 1] [380/395] C  400 ĐẠT build
+[lần 1] [381/395] C  402 ĐẠT build
+[lần 1] [382/395] A+ 403 TRƯỢT struct
+[lần 1] [383/395] A+ 405 TRƯỢT struct
+[lần 1] [384/395] C  403 TRƯỢT struct
+[lần 1] [385/395] A+ 411 TRƯỢT struct
+[lần 1] [386/395] C  411 TRƯỢT struct
+[lần 1] [387/395] A+ 417 TRƯỢT struct
+[lần 1] [388/395] C  417 TRƯỢT struct
+[lần 1] [389/395] A+ 418 TRƯỢT struct
+[lần 1] [390/395] C  418 TRƯỢT struct
+[lần 1] [391/395] A+ 429 TRƯỢT 
+[lần 1] [392/395] C  405 ĐẠT build
+[lần 1] [393/395] A+ 430 TRƯỢT 
+[lần 1] [394/395] C  429 TRƯỢT rm
+[lần 1] [395/395] C  430 TRƯỢT rm
+[lần 2] [1/2] C  133 HẠ TẦNG rm
+[lần 2] [2/2] C  151 ĐẠT build
+[lần 3] [1/1] C  133 HẠ TẦNG rm
+1 bản ghi vẫn lỗi hạ tầng sau 3 lần: [('133', 'C')]. Sửa môi trường rồi chạy lại đúng lệnh này.

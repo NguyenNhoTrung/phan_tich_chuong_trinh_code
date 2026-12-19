@@ -1,0 +1,24 @@
+Refactoring: Move Method
+Source class: com.google.common.graph.AbstractUndirectedGraphTest  (file android/guava-tests/test/com/google/common/graph/AbstractUndirectedGraphTest.java)
+Method to move:
+```java
+@Test
+  public void successors_oneEdge() {
+    putEdge(N1, N2);
+    assertThat(graph.successors(N1)).containsExactly(N2);
+    assertThat(graph.successors(N2)).containsExactly(N1);
+  }
+```
+Candidate target classes (already checked: they exist and the move is mechanically feasible):
+[0] android/guava-tests/test/com/google/common/graph/ConfigurableSimpleDirectedGraphTest.java   (invoked_class=1, same_package=1)
+     public class ConfigurableSimpleDirectedGraphTest extends AbstractDirectedGraphTest
+[1] android/guava-tests/test/com/google/common/graph/ConfigurableSimpleUndirectedGraphTest.java   (invoked_class=1, same_package=1)
+     public class ConfigurableSimpleUndirectedGraphTest extends AbstractUndirectedGraphTest
+[2] android/guava-tests/test/com/google/common/graph/AbstractGraphTest.java   (same_package=1, superclass=1)
+     * Abstract base class for testing implementations of
+[3] guava-tests/test/com/google/common/graph/ConfigurableSimpleDirectedGraphTest.java   (invoked_class=1)
+     public class ConfigurableSimpleDirectedGraphTest extends AbstractDirectedGraphTest
+[4] guava-tests/test/com/google/common/graph/ConfigurableSimpleUndirectedGraphTest.java   (invoked_class=1)
+     public class ConfigurableSimpleUndirectedGraphTest extends AbstractUndirectedGraphTest
+
+Choose the class where this method most naturally belongs (where a developer of this project would put it). Return JSON: {"ranking": [best index, second, third], "new_name": null, "rationale": "<one sentence>"}

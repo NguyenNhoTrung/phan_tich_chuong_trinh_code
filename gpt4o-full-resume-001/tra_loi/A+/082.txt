@@ -1,0 +1,36 @@
+To refactor the code, we will move the `isNotPrivate` method from the `ReflectionUtilsTests` class to the `SerializationUtils` class. This will involve making the method public and static in the `SerializationUtils` class and updating the `ReflectionUtilsTests` class to call the moved method from `SerializationUtils`.
+
+Here is the refactored code:
+
+##########################
+platform-tests/src/test/java/org/junit/platform/commons/util/SerializationUtils.java
+##########################
+```java
+package org.junit.platform.commons.util;
+
+public class SerializationUtils {
+
+    // Other existing methods...
+
+    public static void isNotPrivate() throws Exception {
+        assertTrue(ReflectionUtils.isNotPrivate(PublicClass.class));
+        assertTrue(ReflectionUtils.isNotPrivate(PublicClass.class.getDeclaredMethod("publicMethod")));
+        assertTrue(ReflectionUtils.isNotPrivate(ProtectedClass.class));
+        assertTrue(ReflectionUtils.isNotPrivate(ProtectedClass.class.getDeclaredMethod("protectedMethod")));
+        assertTrue(ReflectionUtils.isNotPrivate(PackageVisibleClass.class));
+        assertTrue(ReflectionUtils.isNotPrivate(PackageVisibleClass.class.getDeclaredMethod("packageVisibleMethod")));
+
+        assertFalse(ReflectionUtils.isNotPrivate(PrivateClass.class.getDeclaredMethod("privateMethod")));
+    }
+}
+```
+##########################
+```java
+@Test
+void isNotPrivate() throws Exception {
+    SerializationUtils.isNotPrivate();
+}
+```
+##########################
+
+In this refactoring, the `isNotPrivate` method is moved to the `SerializationUtils` class, made public and static, and the `ReflectionUtilsTests` class is updated to call this method from `SerializationUtils`.

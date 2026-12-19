@@ -1,0 +1,38 @@
+To refactor the `testOfNullValue` method by moving it to a more appropriate location, we will move it to the `FilteredCollectionsTestUtil` class. This class seems to be a utility class, which is a suitable place for a static method that performs a specific test operation. We will convert the method to a public static method in the `FilteredCollectionsTestUtil` class and update the original method to call this new static method.
+
+Here is the refactored code:
+
+##########################
+android/guava-tests/test/com/google/common/collect/FilteredCollectionsTestUtil.java
+##########################
+```java
+package com.google.common.collect;
+
+public final class FilteredCollectionsTestUtil {
+
+  // Other existing methods...
+
+  public static void testOfNullValue() {
+    try {
+      ImmutableSortedMap.of("one", null);
+      fail();
+    } catch (NullPointerException expected) {
+    }
+
+    try {
+      ImmutableSortedMap.of("one", 1, "two", null);
+      fail();
+    } catch (NullPointerException expected) {
+    }
+  }
+}
+```
+##########################
+```java
+public void testOfNullValue() {
+  FilteredCollectionsTestUtil.testOfNullValue();
+}
+```
+##########################
+
+In this refactoring, the `testOfNullValue` method is moved to the `FilteredCollectionsTestUtil` class as a public static method. The original method in the `ImmutableSortedMapTest` class is updated to call this new static method. This improves the modularity and reusability of the code by placing the method in a utility class.
