@@ -1,5 +1,5 @@
 Giới hạn chi phí: $3.0
-88 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 616 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/fmt_extended/results.jsonl
+88 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 616 việc mới (đã có 0). Ghi restep_work/runs/fmt_extended/results.jsonl
 [1/616] Acand Extract Method           no candidates for type  $0.000
 [2/616] Acand Extract And Move Method  no candidates for type  $0.000
 [3/616] Acand Extract Method           no candidates for type  $0.000
@@ -618,7 +618,7 @@ Giới hạn chi phí: $3.0
 [616/616] C    Extract Method           lvl=rm off=False al=False  $0.004
 Usage: {'calls': 2, 'cached': 533, 'prompt_tokens': 8435832, 'completion_tokens': 239639, 'usd': 1.4092, 'usd_real': 0.0037, 'seconds': 25.8, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $3.0
-88 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 46 việc mới (đã có 570). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/fmt_extended/results.jsonl
+88 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 46 việc mới (đã có 570). Ghi restep_work/runs/fmt_extended/results.jsonl
 [1/46] B    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000
 [2/46] CFL  Extract Method           lvl=build off=True al=False  $0.000
 [3/46] Z    Move Method              lvl=rm off=False al=False  $0.000

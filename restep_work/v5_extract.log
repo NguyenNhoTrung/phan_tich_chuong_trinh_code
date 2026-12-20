@@ -1,5 +1,5 @@
 Giới hạn chi phí: $4.0
-40 instance × ['A', 'Acand', 'C', 'D', 'Z'] -> 200 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/extract_v5/results.jsonl
+40 instance × ['A', 'Acand', 'C', 'D', 'Z'] -> 200 việc mới (đã có 0). Ghi restep_work/runs/extract_v5/results.jsonl
 [1/200] A    Extract Method           lvl=build off=True al=True  $0.000
 [2/200] A    Extract Method           lvl=rm off=False al=False  $0.000
 [3/200] A    Extract Method           lvl=build off=True al=True  $0.000
@@ -202,7 +202,7 @@ Giới hạn chi phí: $4.0
 [200/200] Z    Extract Method           lvl=build off=True al=False  $0.051
 Usage: {'calls': 73, 'cached': 48, 'prompt_tokens': 451580, 'completion_tokens': 45067, 'usd': 0.0948, 'usd_real': 0.0512, 'seconds': 411.2, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $4.0
-441 instance × ['Acand', 'C', 'D', 'Z'] -> 1612 việc mới (đã có 191). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/extract_v5/results.jsonl
+441 instance × ['Acand', 'C', 'D', 'Z'] -> 1612 việc mới (đã có 191). Ghi restep_work/runs/extract_v5/results.jsonl
 [1/1612] C    Extract Method           RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000
 [2/1612] C    Extract Method           RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000
 [3/1612] C    Extract Method           RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000
@@ -906,7 +906,7 @@ Giới hạn chi phí: $4.0
 [701/1612] D    Extract Method           lvl=- off=False al=None  $0.000
 [702/1612] Z    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/hibernate-orm/  $0.000
 [703/1612] Z    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/6bb0bd6b7  $0.000
-[704/1612] D    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/checkstyle/_rm_v5x/0', 'checkout', '--quiet', '-f', '--detach', '79cea7464f36e004310d58aeb9e2610bd26c8a88']' returned non-zero exit status 128.  $0.000
+[704/1612] D    Extract Method           CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/checkstyle/_rm_v5x/0', 'checkout', '--quiet', '-f', '--detach', '79cea7464f36e004310d58aeb9e2610bd26c8a88']' returned non-zero exit status 128.  $0.000
 [705/1612] D    Extract Method           lvl=- off=False al=None  $0.000
 [706/1612] Acand Extract Method           RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000
 [707/1612] Z    Extract Method           lvl=- off=False al=None  $0.000
@@ -1011,8 +1011,8 @@ Giới hạn chi phí: $4.0
 [806/1612] D    Extract Method           INFRA INFRA: timeout after 3600s  $0.000
 [807/1612] Z    Extract Method           lvl=- off=False al=None  $0.000
 [808/1612] Z    Extract Method           BlockingIOError: [Errno 11] Resource temporarily unavailable  $0.000
-[809/1612] D    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/javaparser/_build_v5x/1', 'checkout', '--quiet', '-f', '--detach', '79bdad98f95b2f16735cf2474a2ff2b06a0f643c']' returned non-zero exit status 128.  $0.000
-[810/1612] Z    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/hibernate-orm/_rm_v5x/0', 'checkout', '--quiet', '-f', '--detach', '252bae18a1cdb87020c2f5ca7d4080bcd2a014e1']' returned non-zero exit status 128.  $0.000
+[809/1612] D    Extract Method           CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/javaparser/_build_v5x/1', 'checkout', '--quiet', '-f', '--detach', '79bdad98f95b2f16735cf2474a2ff2b06a0f643c']' returned non-zero exit status 128.  $0.000
+[810/1612] Z    Extract Method           CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/hibernate-orm/_rm_v5x/0', 'checkout', '--quiet', '-f', '--detach', '252bae18a1cdb87020c2f5ca7d4080bcd2a014e1']' returned non-zero exit status 128.  $0.000
 [811/1612] Z    Extract Method           lvl=rm off=False al=False  $0.000
 [812/1612] D    Extract Method           lvl=build off=True al=True  $0.000
 [813/1612] Z    Extract Method           lvl=rm off=False al=False  $0.000
@@ -1316,7 +1316,7 @@ Giới hạn chi phí: $4.0
 [1111/1612] D    Extract Method           lvl=- off=False al=None  $0.000
 [1112/1612] C    Extract Method           lvl=build off=True al=True  $0.000
 [1113/1612] D    Extract Method           lvl=- off=False al=None  $0.000
-[1114/1612] D    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/checkstyle/_build_v5x/2', 'checkout', '--quiet', '-f', '--detach', 'af71349689d48ebc40e5d6b0a44d96b72b9e0e21']' returned non-zero exit status 128.  $0.000
+[1114/1612] D    Extract Method           CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/checkstyle/_build_v5x/2', 'checkout', '--quiet', '-f', '--detach', 'af71349689d48ebc40e5d6b0a44d96b72b9e0e21']' returned non-zero exit status 128.  $0.000
 [1115/1612] Z    Extract Method           lvl=- off=False al=None  $0.000
 [1116/1612] D    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/3b0a0  $0.000
 [1117/1612] D    Extract Method           lvl=rm off=False al=False  $0.000
@@ -1818,7 +1818,7 @@ Error: A fatal excep  $0.000
 [1612/1612] Z    Extract Method           INFRA INFRA: timeout after 3600s  $0.000
 Usage: {'calls': 0, 'cached': 150, 'prompt_tokens': 766358, 'completion_tokens': 56014, 'usd': 0.1486, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $4.0
-441 instance × ['Acand', 'C', 'D', 'Z'] -> 837 việc mới (đã có 966). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/extract_v5/results.jsonl
+441 instance × ['Acand', 'C', 'D', 'Z'] -> 837 việc mới (đã có 966). Ghi restep_work/runs/extract_v5/results.jsonl
 [1/837] C    Extract Method           RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000
 [2/837] C    Extract Method           RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000
 [3/837] C    Extract Method           RequestError: OpenRouter HTTP 400: {"error":{"message":"Request path cannot be relayed","code":400}}  $0.000

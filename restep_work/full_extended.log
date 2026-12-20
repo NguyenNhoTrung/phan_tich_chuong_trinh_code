@@ -1,5 +1,5 @@
 Giới hạn chi phí: $80.0
-431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 3448 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 3448 việc mới (đã có 0). Ghi restep_work/runs/full_extended/results.jsonl
 [1/3448] D    Move Method              lvl=- off=False al=None  $0.000
 [2/3448] D    Move Method              lvl=- off=False al=None  $0.000
 [3/3448] D    Move Method              lvl=- off=False al=None  $0.002
@@ -133,7 +133,7 @@ Giới hạn chi phí: $80.0
 [131/3448] Acand Move Method              lvl=struct off=False al=False  $0.173
 [132/3448] Acand Move Method              lvl=struct off=False al=False  $0.175
 Giới hạn chi phí: $11.013
-431 instance × ['A', 'C'] -> 862 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+431 instance × ['A', 'C'] -> 862 việc mới (đã có 0). Ghi restep_work/runs/full_extended/results.jsonl
 [1/862] A    Move Method              lvl=parse off=False al=False  $0.000
 [2/862] A    Move Method              lvl=parse off=False al=False  $0.000
 [3/862] A    Move Method              lvl=parse off=False al=False  $0.000
@@ -998,7 +998,7 @@ Giới hạn chi phí: $11.013
 [862/862] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/eb36f  $1.199
 Usage: {'calls': 787, 'cached': 128, 'prompt_tokens': 7357982, 'completion_tokens': 237240, 'usd': 1.246, 'usd_real': 1.1985, 'seconds': 6501.9, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $9.815
-431 instance × ['A', 'C'] -> 5 việc mới (đã có 857). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+431 instance × ['A', 'C'] -> 5 việc mới (đã có 857). Ghi restep_work/runs/full_extended/results.jsonl
 [1/5] A    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/14947  $0.000
 [2/5] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/eb36f  $0.000
 [3/5] C    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/4b040fbad  $0.000
@@ -1006,7 +1006,7 @@ Giới hạn chi phí: $9.815
 [5/5] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/60020  $0.000
 Usage: {'calls': 0, 'cached': 5, 'prompt_tokens': 6033, 'completion_tokens': 861, 'usd': 0.0014, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $15.122
-431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 2160 việc mới (đã có 857). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 2160 việc mới (đã có 857). Ghi restep_work/runs/full_extended/results.jsonl
 [1/2160] B    Move Method              lvl=parse off=False al=True  $0.000
 [2/2160] Acand Move Method              lvl=parse off=False al=False  $0.000
 [3/2160] Acand Move Method              lvl=parse off=False al=False  $0.000
@@ -3169,7 +3169,7 @@ Giới hạn chi phí: $15.122
 [2160/2160] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/60020  $3.488
 Usage: {'calls': 1351, 'cached': 503, 'prompt_tokens': 28213287, 'completion_tokens': 760471, 'usd': 4.6883, 'usd_real': 3.4881, 'seconds': 15403.1, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $11.634
-431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 8 việc mới (đã có 3009). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 8 việc mới (đã có 3009). Ghi restep_work/runs/full_extended/results.jsonl
 [1/8] Acand Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/8a2a9  $0.000
 [2/8] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/60020  $0.000
 [3/8] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/eb36f  $0.000

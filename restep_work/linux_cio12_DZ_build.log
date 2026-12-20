@@ -1,4 +1,4 @@
-12 instance × ['D', 'Z'] -> 24 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/linux_cio12_DZ_build/results.jsonl
+12 instance × ['D', 'Z'] -> 24 việc mới (đã có 0). Ghi restep_work/runs/linux_cio12_DZ_build/results.jsonl
 [1/24] D    Move Method              lvl=- off=None al=None  $0.000
 [2/24] Z    Move Method              lvl=- off=None al=None  $0.000
 [3/24] D    Move Method              lvl=struct off=False al=True  $0.000

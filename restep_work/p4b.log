@@ -1,5 +1,5 @@
 [2026-11-16 06:41 UTC] chờ run_overnight.sh xong...
-3069 việc (đã xong 4) -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/p4b/results.jsonl
+3069 việc (đã xong 4) -> restep_work/runs/p4b/results.jsonl
 [1/3069] pub:simple_gpt-4o-mini   lenient Move And Inline Method   off=False
 [2/3069] pub:simple_gpt-4o-mini   lenient Move Method              off=False
 [3/3069] pub:simple_gpt-4o-mini   lenient Move Method              off=False
@@ -124,7 +124,7 @@
 [122/3069] pub:simple_gpt-4o-mini   lenient Extract And Move Method  off=True
 [123/3069] pub:simple_gpt-4o-mini   lenient Extract And Move Method  off=False
 [124/3069] pub:simple_gpt-4o-mini   lenient Extract Method           off=False
-793 việc (đã xong 124) -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/p4b/results.jsonl
+793 việc (đã xong 124) -> restep_work/runs/p4b/results.jsonl
 [1/793] pub:simple_gpt-4o-mini   lenient Extract And Move Method  off=False
 [2/793] pub:simple_gpt-4o-mini   lenient Move Method              off=False
 [3/793] pub:simple_gpt-4o-mini   lenient Move Method              off=False
@@ -918,7 +918,7 @@
 [791/793] our:C                    lenient Move Method              off=False
 [792/793] our:C                    lenient Move Method              off=False
 [793/793] our:C                    lenient Extract Method           off=True
-2162 việc (đã xong 911) -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/p4b/results.jsonl
+2162 việc (đã xong 911) -> restep_work/runs/p4b/results.jsonl
 [1/2162] pub:simple_gpt-4o-mini   lenient Move Method              off=False
 [2/2162] pub:simple_gpt-4o-mini   lenient Move Method              off=False
 [3/2162] pub:simple_gpt-4o-mini   lenient Move Method              off=False
@@ -3081,7 +3081,7 @@
 [2160/2162] our:C                    lenient Move Method              off=False
 [2161/2162] our:C                    lenient Move Method              off=False
 [2162/2162] our:C                    lenient Move Method              off=False
-884 việc (đã xong 3045) -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/p4b/results.jsonl
+884 việc (đã xong 3045) -> restep_work/runs/p4b/results.jsonl
 [1/884] pub:simple_gpt-4o-mini   strict  Move And Inline Method   off=False
 [2/884] pub:simple_gpt-4o-mini   strict  Move Method              off=False
 [3/884] pub:simple_gpt-4o-mini   strict  Move Method              off=False
@@ -3966,7 +3966,7 @@
 [882/884] pub:simple_gpt-4o-mini   strict  Extract Method           off=True
 [883/884] pub:simple_gpt-4o-mini   strict  Move Method              off=True
 [884/884] pub:simple_gpt-4o-mini   strict  Extract Method           off=False
-1394 việc (đã xong 3914) -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/p4b/results.jsonl
+1394 việc (đã xong 3914) -> restep_work/runs/p4b/results.jsonl
 [1/1394] pub:ma_gpt-4o-mini       strict  Extract And Move Method  UNREC
 [2/1394] pub:ma_gpt-4o-mini       lenient Extract Method           UNREC
 [3/1394] pub:ma_gpt-4o-mini       strict  Extract Method           UNREC
@@ -5361,7 +5361,7 @@
 [1392/1394] pub:ma_gpt-4o-mini       lenient Extract Method           off=True
 [1393/1394] pub:ma_gpt-4o-mini       lenient Extract Method           off=True
 [1394/1394] pub:ma_gpt-4o-mini       lenient Extract Method           off=True
-1400 việc (đã xong 5305) -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/p4b/results.jsonl
+1400 việc (đã xong 5305) -> restep_work/runs/p4b/results.jsonl
 [1/1400] pub:rag_gpt-4o-mini      lenient Extract And Move Method  UNREC
 [2/1400] pub:rag_gpt-4o-mini      lenient Extract Method           off=False
 [3/1400] pub:rag_gpt-4o-mini      lenient Extract And Move Method  UNREC
@@ -6762,7 +6762,7 @@
 [1398/1400] pub:rag_gpt-4o-mini      strict  Extract Method           off=False
 [1399/1400] pub:rag_gpt-4o-mini      lenient Extract Method           off=True
 [1400/1400] pub:rag_gpt-4o-mini      lenient Extract Method           off=False
-2174 việc (đã xong 6700) -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/p4b/results.jsonl
+2174 việc (đã xong 6700) -> restep_work/runs/p4b/results.jsonl
 [1/2174] pub:agent_gpt-4o         lenient Move Method              UNREC
 [2/2174] pub:agent_gpt-4o         strict  Move Method              UNREC
 [3/2174] pub:agent_gpt-4o         strict  Extract Method           UNREC

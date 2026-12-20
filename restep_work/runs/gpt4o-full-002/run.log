@@ -112,16 +112,16 @@ Downloading cpython-3.12.16-linux-x86_64-gnu (download) (29.6MiB)
 Using CPython 3.12.16
 Creating virtual environment at: .venv
 Resolved 16 packages in 0.64ms
-   Building restep-pilot @ file:///home/ubuntu/sky_workdir
+   Building restep-pilot @ file://.
 Downloading numpy (16.0MiB)
 Downloading scipy (33.7MiB)
  Downloaded numpy
  Downloaded scipy
-      Built restep-pilot @ file:///home/ubuntu/sky_workdir
+      Built restep-pilot @ file://.
 Prepared 3 packages in 523ms
 Installed 3 packages in 11ms
  + numpy==2.5.4
- + restep-pilot==0.1.0 (from file:///home/ubuntu/sky_workdir)
+ + restep-pilot==0.1.0 (from file://.)
  + scipy==1.18.1
 JDK 8: openjdk version "1.8.0_514"
 JDK 17: openjdk version "17.0.21.1" 2026-11-17
@@ -559,7 +559,7 @@ Build lại 7 lời giải của gpt-4o-mini đã đạt ở lượt gốc. Máy
 [399/400] xong A+ 430
 [400/400] xong C 430
 Có 400/400 câu trả lời, 0 lỗi. Token vào 3250858, ra 109982.
-Đợt 2: 11 đề trong /home/ubuntu/.cache/restep-kb11/gpt4o-full-001/de_bai_200_bai/de_bai/C2: 045 049 071 093 094 098 135 149 163 301 309
+Đợt 2: 11 đề trong ~/.cache/restep-kb11/gpt4o-full-001/de_bai_200_bai/de_bai/C2: 045 049 071 093 094 098 135 149 163 301 309
 9 bài chưa xử lý được:
 042: đề bài C/042 khác đề pipeline tạo ra
 144: đề bài C/144 khác đề pipeline tạo ra
@@ -685,16 +685,16 @@ Downloading cpython-3.12.16-linux-x86_64-gnu (download) (29.6MiB)
 Using CPython 3.12.16
 Creating virtual environment at: .venv
 Resolved 16 packages in 0.77ms
-   Building restep-pilot @ file:///home/ubuntu/sky_workdir
+   Building restep-pilot @ file://.
 Downloading scipy (33.7MiB)
 Downloading numpy (16.0MiB)
  Downloaded numpy
  Downloaded scipy
-      Built restep-pilot @ file:///home/ubuntu/sky_workdir
+      Built restep-pilot @ file://.
 Prepared 3 packages in 531ms
 Installed 3 packages in 11ms
  + numpy==2.5.4
- + restep-pilot==0.1.0 (from file:///home/ubuntu/sky_workdir)
+ + restep-pilot==0.1.0 (from file://.)
  + scipy==1.18.1
 JDK 8: openjdk version "1.8.0_514"
 JDK 17: openjdk version "17.0.21.1" 2026-11-17
@@ -731,7 +731,7 @@ Build lại 7 lời giải của gpt-4o-mini đã đạt ở lượt gốc. Máy
 ĐẠT  javaparser::fa213729c4da1fe0a4e06fbb5360c92a3b7c1267_70_79__
 ĐẠT  commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__
 7/7 đạt. Có thể chấm trên máy này.
-Đợt 2: 15 đề trong /home/ubuntu/.cache/restep-kb11/gpt4o-full-resume-001/de_bai_200_bai/de_bai/C2: 045 049 071 093 094 098 135 149 163 301 309 403 411 417 418
+Đợt 2: 15 đề trong ~/.cache/restep-kb11/gpt4o-full-resume-001/de_bai_200_bai/de_bai/C2: 045 049 071 093 094 098 135 149 163 301 309 403 411 417 418
 [1/15] xong C2 045
 [2/15] xong C2 049
 [3/15] xong C2 071

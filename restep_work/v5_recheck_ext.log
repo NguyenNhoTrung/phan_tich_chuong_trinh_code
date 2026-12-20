@@ -10,7 +10,7 @@
   chấm lại (log build là lỗi hạ tầng): Z commons-io::d6e836d453c75d3ff5de3860fb863ed7277ddd52_67_75__121_129
   chấm lại (log build là lỗi hạ tầng): Z junit5::2a777a84cfdc9ccb79aa906cde80e0f44977d3a7_139_142__185_188
 Giới hạn chi phí: $3.0
-431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 19 việc mới (đã có 2998). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 19 việc mới (đã có 2998). Ghi restep_work/runs/full_extended/results.jsonl
 [1/19] D    Move Method              lvl=rm off=False al=True  $0.000
 [2/19] D    Move Method              lvl=rm off=False al=True  $0.000
 [3/19] D    Move Method              lvl=rm off=False al=True  $0.000
@@ -54,7 +54,7 @@ Usage: {'calls': 0, 'cached': 12, 'prompt_tokens': 71900, 'completion_tokens': 5
   chấm lại (log build là lỗi hạ tầng): CFL hibernate-search::ed590b17174a39379c8007229feeef79e15aeac4_565_575__31
   chấm lại (log build là lỗi hạ tầng): CFL checkstyle::1ca666934fbff924f51dc5e59e47f7da40b91014_399_409__653_662
 Giới hạn chi phí: $3.0
-431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 11 việc mới (đã có 3006). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_extended/results.jsonl
+431 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 11 việc mới (đã có 3006). Ghi restep_work/runs/full_extended/results.jsonl
 [1/11] D    Move Method              lvl=rm off=False al=True  $0.000
 [2/11] D    Move Method              lvl=rm off=False al=True  $0.000
 [3/11] D    Move Method              lvl=rm off=False al=True  $0.000

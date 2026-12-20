@@ -1,5 +1,5 @@
 Giới hạn chi phí: $150.0
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 8792 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 8792 việc mới (đã có 0). Ghi restep_work/runs/full_original/results.jsonl
 [1/8792] Acand Inline Method            no candidates for type  $0.001
 [2/8792] D    Extract Method           no engine for type  $0.001
 [3/8792] Acand Extract Method           no candidates for type  $0.001
@@ -210,7 +210,7 @@ Giới hạn chi phí: $150.0
 [208/8792] C    Move Method              INFRA INFRA: network: Could not transfer artifact [log: build_logs/pmd/782194f622584ce  $0.238
 [209/8792] BoN  Extract Method           lvl=build off=True al=False  $0.238
 Giới hạn chi phí: $19.47
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 7693 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 7693 việc mới (đã có 0). Ghi restep_work/runs/full_original/results.jsonl
 [1/7693] Acand Extract Method           no candidates for type  $0.000
 [2/7693] Acand Inline Method            no candidates for type  $0.000
 [3/7693] Acand Extract Method           no candidates for type  $0.000
@@ -297,26 +297,26 @@ Giới hạn chi phí: $19.47
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/__main__.py", line 3, in <module>
+  File "restep_pilot/__main__.py", line 3, in <module>
     main()
     ~~~~^^
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/cli.py", line 642, in main
+  File "restep_pilot/cli.py", line 642, in main
     args.fn(args)
     ~~~~~~~^^^^^^
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/cli.py", line 213, in cmd_run
+  File "restep_pilot/cli.py", line 213, in cmd_run
     for k, fu in enumerate(as_completed(futs), 1):
                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 243, in as_completed
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 243, in as_completed
     waiter.event.wait(wait_timeout)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 660, in wait
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 660, in wait
     signaled = self._cond.wait(timeout)
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 359, in wait
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 359, in wait
     waiter.acquire()
     ~~~~~~~~~~~~~~^^
 KeyboardInterrupt
 Giới hạn chi phí: $11.929
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 447 việc mới (đã có 7246). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 447 việc mới (đã có 7246). Ghi restep_work/runs/full_original/results.jsonl
 [1/447] C    Extract Method           lvl=build off=True al=False  $0.000
 [2/447] A    Extract Method           lvl=rm off=False al=False  $0.000
 [3/447] C    Extract Method           lvl=rm off=False al=False  $0.000
@@ -352,7 +352,7 @@ Giới hạn chi phí: $11.929
 [33/447] A    Extract And Move Method  INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.001
 [34/447] C    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/sha  $0.001
 [35/447] A    Extract And Move Method  INFRA INFRA: resources: unable to create native thread [log: build_logs/pmd/438c2d980d  $0.001
-[36/447] C    Extract And Move Method  CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/shenyu/4', 'checkout', '--quiet', '-f', '--detach', '85c25094d61bfa2787472cf0a4163fa90bf7c6d8']' returned non-zero exit status 128.  $0.001
+[36/447] C    Extract And Move Method  CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/shenyu/4', 'checkout', '--quiet', '-f', '--detach', '85c25094d61bfa2787472cf0a4163fa90bf7c6d8']' returned non-zero exit status 128.  $0.001
 [37/447] C    Move And Rename Method   BlockingIOError: [Errno 11] Resource temporarily unavailable  $0.001
 [38/447] CFL  Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shardingsphere  $0.001
 [39/447] C    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/she  $0.001
@@ -383,7 +383,7 @@ Giới hạn chi phí: $11.929
 [64/447] C    Extract Method           lvl=rm off=False al=False  $0.004
 [65/447] A    Extract And Move Method  lvl=rm off=False al=False  $0.004
 [66/447] CFL  Extract Method           lvl=rm off=False al=False  $0.004
-[67/447] C    Extract Method           INFRA RM error: /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/data/S  $0.004
+[67/447] C    Extract Method           INFRA RM error: data/S  $0.004
 [68/447] CFL  Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/guava/1ea9ef35  $0.004
 [69/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/6c7f4c51c  $0.004
 [70/447] C    Extract Method           lvl=rm off=False al=False  $0.004
@@ -407,7 +407,7 @@ Giới hạn chi phí: $11.929
 [88/447] B    Extract Method           INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/pmd  $0.004
 [89/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/2637007  $0.007
 [90/447] CFL  Extract And Move Method  INFRA RM error:   $0.007
-[91/447] B    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/javaparser/_rm/0', 'checkout', '--quiet', '-f', '--detach', '79bdad98f95b2f16735cf2474a2ff2b06a0f643c']' returned non-zero exit status 128.  $0.007
+[91/447] B    Extract Method           CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/javaparser/_rm/0', 'checkout', '--quiet', '-f', '--detach', '79bdad98f95b2f16735cf2474a2ff2b06a0f643c']' returned non-zero exit status 128.  $0.007
 [92/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/ed114afb9  $0.007
 [93/447] CFL  Extract Method           lvl=rm off=False al=False  $0.007
 [94/447] CFL  Extract Method           INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.007
@@ -490,10 +490,10 @@ Giới hạn chi phí: $11.929
 [171/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/cf90ca428  $0.020
 [172/447] B    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/shenyu/81721fa  $0.020
 [173/447] A    Extract Method           INFRA RM error:   $0.020
-[174/447] B    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/hibernate-search/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7d4c513d724a3bf14636b6dd43ee434bbe24d2ac']' returned non-zero exit status 128.  $0.020
+[174/447] B    Extract Method           CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/hibernate-search/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7d4c513d724a3bf14636b6dd43ee434bbe24d2ac']' returned non-zero exit status 128.  $0.020
 [175/447] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/b6866aa  $0.020
 [176/447] CFL  Extract Method           lvl=rm off=False al=False  $0.020
-[177/447] Acand Move Method              CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/junit5/_rm/0', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.020
+[177/447] Acand Move Method              CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/junit5/_rm/0', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.020
 [178/447] B    Extract And Move Method  INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/che  $0.020
 [179/447] C    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/gson/b1ceef9d6  $0.021
 [180/447] C    Move Method              lvl=rm off=False al=False  $0.021
@@ -553,16 +553,16 @@ Giới hạn chi phí: $11.929
 [234/447] CFL  Inline Method            lvl=rm off=False al=None  $0.022
 [235/447] A    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 134567 tokens (130471 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
 [236/447] C    Move Method              INFRA RM error:   $0.022
-[237/447] C    Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/jadx/_rm/0', 'checkout', '--quiet', '-f', '--detach', 'f213082da5a83e22ed96cc4a813d038c7b172f19']' returned non-zero exit status 128.  $0.022
-[238/447] A    Inline Method            CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/shenyu/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7fbe0813ca8a3de33ff0e3ce000e055db102c0af']' returned non-zero exit status 128.  $0.022
+[237/447] C    Extract Method           CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/jadx/_rm/0', 'checkout', '--quiet', '-f', '--detach', 'f213082da5a83e22ed96cc4a813d038c7b172f19']' returned non-zero exit status 128.  $0.022
+[238/447] A    Inline Method            CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/shenyu/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7fbe0813ca8a3de33ff0e3ce000e055db102c0af']' returned non-zero exit status 128.  $0.022
 [239/447] C    Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/6773b  $0.022
 [240/447] C    Move And Rename Method   lvl=rm off=False al=False  $0.022
 [241/447] B    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 134617 tokens (130521 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
-[242/447] Z    Move Method              CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/junit5/_rm/0', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.022
-[243/447] CFL  Extract Method           CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/jadx/_rm/0', 'checkout', '--quiet', '-f', '--detach', 'f213082da5a83e22ed96cc4a813d038c7b172f19']' returned non-zero exit status 128.  $0.022
-[244/447] B    Inline Method            CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/shenyu/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7fbe0813ca8a3de33ff0e3ce000e055db102c0af']' returned non-zero exit status 128.  $0.022
-[245/447] A    Extract Method           INFRA RM error: /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/data/S  $0.022
-[246/447] CFL  Move And Rename Method   CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/hibernate-search/_rm/0', 'checkout', '--quiet', '-f', '--detach', '55e5d4a58361d560440b58de937fa19a71a34f72']' returned non-zero exit status 128.  $0.022
+[242/447] Z    Move Method              CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/junit5/_rm/0', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.022
+[243/447] CFL  Extract Method           CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/jadx/_rm/0', 'checkout', '--quiet', '-f', '--detach', 'f213082da5a83e22ed96cc4a813d038c7b172f19']' returned non-zero exit status 128.  $0.022
+[244/447] B    Inline Method            CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/shenyu/_rm/0', 'checkout', '--quiet', '-f', '--detach', '7fbe0813ca8a3de33ff0e3ce000e055db102c0af']' returned non-zero exit status 128.  $0.022
+[245/447] A    Extract Method           INFRA RM error: data/S  $0.022
+[246/447] CFL  Move And Rename Method   CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/hibernate-search/_rm/0', 'checkout', '--quiet', '-f', '--detach', '55e5d4a58361d560440b58de937fa19a71a34f72']' returned non-zero exit status 128.  $0.022
 [247/447] C    Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 134567 tokens (130471 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
 [248/447] C    Move Method              lvl=rm off=False al=False  $0.022
 [249/447] A    Extract Method           INFRA INFRA: resources: unable to create native thread [log: build_logs/jadx/cf90ca428  $0.022
@@ -570,7 +570,7 @@ Giới hạn chi phí: $11.929
 [251/447] CFL  Extract And Move Method  RequestError: OpenRouter HTTP 400: {"error":{"message":"This endpoint's maximum context length is 128000 tokens. However, you requested about 134567 tokens (130471 of text input, 4096 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.","code":400,"metadata":{"provider_name":null}}}  $0.022
 [252/447] CFL  Extract Method           INFRA INFRA: fork_crash: ExecutionException The fork [log: build_logs/commons-io/4cf20  $0.022
 Giới hạn chi phí: $11.907
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 339 việc mới (đã có 7354). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 339 việc mới (đã có 7354). Ghi restep_work/runs/full_original/results.jsonl
 [1/339] B    Extract Method           lvl=struct off=False al=False  $0.000
 [2/339] A    Extract Method           lvl=rm off=False al=False  $0.000
 [3/339] A    Extract Method           lvl=rm off=False al=False  $0.000
@@ -669,7 +669,7 @@ Giới hạn chi phí: $11.907
 [96/339] C    Extract Method           INFRA INFRA: network: UnknownHostException [log: build_logs/shenyu/2637007ad3d78a8b.lo  $0.000
 [97/339] B    Extract Method           INFRA INFRA: network: UnknownHostException [log: build_logs/shenyu/0262c988ab4c5003.lo  $0.000
 Giới hạn chi phí: $11.907
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 250 việc mới (đã có 7443). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 250 việc mới (đã có 7443). Ghi restep_work/runs/full_original/results.jsonl
 [1/250] C    Extract Method           lvl=rm off=False al=False  $0.000
 [2/250] B    Extract Method           lvl=build off=True al=False  $0.000
 [3/250] A    Extract Method           lvl=rm off=False al=True  $0.000
@@ -919,7 +919,7 @@ Giới hạn chi phí: $11.907
 [247/250] CFL  Move Method              lvl=rm off=False al=False  $0.442
 [248/250] CFL  Move Method              lvl=rm off=False al=False  $0.442
 Giới hạn chi phí: $11.48
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 22 việc mới (đã có 7671). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 22 việc mới (đã có 7671). Ghi restep_work/runs/full_original/results.jsonl
 [1/22] A    Extract Method           lvl=rm off=False al=False  $0.000
 [2/22] A    Extract And Move Method  lvl=rm off=False al=False  $0.000
 [3/22] CFL  Extract And Move Method  lvl=rm off=False al=False  $0.000
@@ -944,7 +944,7 @@ Giới hạn chi phí: $11.48
 [22/22] B    Extract And Move Method  lvl=rm off=False al=False  $0.002
 Usage: {'calls': 2, 'cached': 23, 'prompt_tokens': 100925, 'completion_tokens': 14773, 'usd': 0.024, 'usd_real': 0.002, 'seconds': 15.7, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $11.472
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 6 việc mới (đã có 7687). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 6 việc mới (đã có 7687). Ghi restep_work/runs/full_original/results.jsonl
 [1/6] A    Extract Method           lvl=rm off=False al=False  $0.000
 [2/6] C    Extract Method           lvl=rm off=False al=False  $0.000
 [3/6] C    Extract Method           lvl=rm off=False al=False  $0.000
@@ -953,13 +953,13 @@ Giới hạn chi phí: $11.472
 [6/6] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.000
 Usage: {'calls': 0, 'cached': 5, 'prompt_tokens': 9171, 'completion_tokens': 2255, 'usd': 0.0027, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $19.815
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 0 việc mới (đã có 7693). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 0 việc mới (đã có 7693). Ghi restep_work/runs/full_original/results.jsonl
 Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $19.815
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 0 việc mới (đã có 7693). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL'] -> 0 việc mới (đã có 7693). Ghi restep_work/runs/full_original/results.jsonl
 Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $19.815
-1099 instance × ['BoN'] -> 1099 việc mới (đã có 7693). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['BoN'] -> 1099 việc mới (đã có 7693). Ghi restep_work/runs/full_original/results.jsonl
 [1/1099] BoN  Move Method              lvl=parse off=False al=False  $0.000
 [2/1099] BoN  Inline Method            lvl=build off=True al=None  $0.000
 [3/1099] BoN  Extract Method           lvl=rm off=False al=False  $0.000
@@ -2061,7 +2061,7 @@ Giới hạn chi phí: $19.815
 [1099/1099] BoN  Extract Method           lvl=rm off=False al=False  $0.000
 Usage: {'calls': 2046, 'cached': 142, 'prompt_tokens': 27719789, 'completion_tokens': 1719985, 'usd': 5.19, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $15.122
-1099 instance × ['BoN'] -> 9 việc mới (đã có 8783). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['BoN'] -> 9 việc mới (đã có 8783). Ghi restep_work/runs/full_original/results.jsonl
 [1/9] BoN  Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.000
 [2/9] BoN  Extract Method           INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
 [3/9] BoN  Extract Method           INFRA INFRA: network: Connection refused [log: build_logs/shenyu/e702f314af5843e7.log]  $0.000

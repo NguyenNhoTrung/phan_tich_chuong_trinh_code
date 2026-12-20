@@ -61,4 +61,4 @@ Extract Method           ours=True  pub=True  RM detected Extract Method
 Extract Method           ours=False pub=False RM did not detect Extract Method
 
 Khớp RM: 58/60; ours+/pub- = 1, ours-/pub+ = 1
-Chi tiết: /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/audit_harness.jsonl. Lệch ours-/pub+ cao => harness này chặt hơn bản gốc; phải giải thích trước khi so.
+Chi tiết: restep_work/audit_harness.jsonl. Lệch ours-/pub+ cao => harness này chặt hơn bản gốc; phải giải thích trước khi so.

@@ -61,42 +61,42 @@
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/prewarm.py", line 147, in <module>
+  File "restep_pilot/prewarm.py", line 147, in <module>
     main()
     ~~~~^^
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/prewarm.py", line 136, in main
+  File "restep_pilot/prewarm.py", line 136, in main
     list(ex.map(one, jobs))
     ~~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
     yield _result_or_cancel(fs.pop())
           ~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
     return fut.result(timeout)
            ~~~~~~~~~~^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 453, in result
     return self.__get_result()
            ~~~~~~~~~~~~~~~~~^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
     raise self._exception
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/thread.py", line 59, in run
     result = self.fn(*self.args, **self.kwargs)
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/prewarm.py", line 127, in one
+  File "restep_pilot/prewarm.py", line 127, in one
     rec = run_one(*job)
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/prewarm.py", line 71, in run_one
+  File "restep_pilot/prewarm.py", line 71, in run_one
     with repo.workspace(p, commit) as d:
          ~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/contextlib.py", line 141, in __enter__
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/contextlib.py", line 141, in __enter__
     return next(self.gen)
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/repo.py", line 175, in workspace
+  File "restep_pilot/repo.py", line 175, in workspace
     tree = base / str(slot)
               ~~^~~~~~~~~~~
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/repo.py", line 135, in checkout
+  File "restep_pilot/repo.py", line 135, in checkout
     _git(tree, "checkout", "--quiet", "-f", "--detach", commit)
     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/repo.py", line 22, in _git
+  File "restep_pilot/repo.py", line 22, in _git
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=check)
            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 577, in run
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 577, in run
     raise CalledProcessError(retcode, process.args,
                              output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/hibernate-orm/0', 'checkout', '--quiet', '-f', '--detach', 'cb0268a618851c6f9f75e9413da9adab9581d489']' returned non-zero exit status 128.
+subprocess.CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/hibernate-orm/0', 'checkout', '--quiet', '-f', '--detach', 'cb0268a618851c6f9f75e9413da9adab9581d489']' returned non-zero exit status 128.

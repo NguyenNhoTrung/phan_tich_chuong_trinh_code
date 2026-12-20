@@ -1,4 +1,4 @@
-P1: 1099 instance, 1099 cần chạy, 3 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1_full3/results.jsonl
+P1: 1099 instance, 1099 cần chạy, 3 lần build mỗi instance -> restep_work/p1_full3/results.jsonl
 [1/1099] guava::12d2b8eab0a0f34068997cf5ca880fe7092f7eb4_62_71__41_66 rm=True build=3/3 
 [2/1099] pmd::d05148e4bdbd876fd19a6cb6d1b905f667019217_238_245__237_2 rm=True build=0/3 
 [3/1099] junit5::926e03c7ce9b4a88fce274ca24102f913d747108_1253_1276__ rm=True build=0/3 
@@ -1113,7 +1113,7 @@ Move Method                cùng file   308    0   308    0     228      0      
 Move Method                khác file   102    0    34   68      54      0           12
 
 Mọi chỗ 'dev qua cổng' < n − bỏ là phát hiện về nhiễu/oracle của benchmark (C0). Instance flaky phải được loại hoặc báo cáo riêng cho MỌI nhánh như nhau.
-P1: 1099 instance, 12 cần chạy, 3 lần build mỗi instance -> /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/p1_full3/results.jsonl
+P1: 1099 instance, 12 cần chạy, 3 lần build mỗi instance -> restep_work/p1_full3/results.jsonl
 [1/12] hibernate-search::4c0595551f48dcca939fc3f7d3ea5bcf86dcbe7d_2 rm=True build=0/0 
 [2/12] junit5::9f6ad01b6d4753a0cb8f6c366371b277d49d035b_84_91__23_3 rm=True build=0/0 
 [3/12] shardingsphere-elasticjob::1bdc817c6a81cd0e0ffffc51aec25ec8d rm=True build=0/0 

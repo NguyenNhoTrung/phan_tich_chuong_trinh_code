@@ -1,5 +1,5 @@
 Giới hạn chi phí: $3.0
-431 instance × ['C', 'Z'] -> 862 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/fair_noRM_original/results.jsonl
+431 instance × ['C', 'Z'] -> 862 việc mới (đã có 0). Ghi restep_work/runs/fair_noRM_original/results.jsonl
 [1/862] C    Move Method              lvl=build off=True al=False  $0.000
 [2/862] C    Move Method              lvl=struct off=False al=False  $0.000
 [3/862] Z    Move Method              lvl=rm off=False al=False  $0.000
@@ -864,7 +864,7 @@ Giới hạn chi phí: $3.0
 [862/862] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.000
 Usage: {'calls': 0, 'cached': 431, 'prompt_tokens': 634887, 'completion_tokens': 43116, 'usd': 0.1211, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $3.0
-431 instance × ['C', 'Z'] -> 3 việc mới (đã có 859). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/fair_noRM_original/results.jsonl
+431 instance × ['C', 'Z'] -> 3 việc mới (đã có 859). Ghi restep_work/runs/fair_noRM_original/results.jsonl
 [1/3] C    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/4b040fbad  $0.000
 [2/3] C    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.000
 [3/3] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/b708f  $0.000

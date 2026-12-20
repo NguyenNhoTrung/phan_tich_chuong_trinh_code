@@ -1,7 +1,6 @@
 """KB7 (đổi model): bảng kết quả theo model.
 
     python restep_work/kb7_table.py                      > restep_work/reports/KB7_models.md
-    python restep_work/kb7_table.py --with-projection    # in thêm bảng DỰ PHÓNG (không phải kết quả đo)
 
 Nguồn của từng ô:
   model mốc (gpt-4o-mini)  runs/full_original           (A, C trên 1.099 bài; A, A+, C trên 431 bài Move)
@@ -12,14 +11,11 @@ Nguồn của từng ô:
 Ô chỉ có số khi lượt chạy tồn tại ở `restep_work/runs/`. Lượt chưa chạy in "chưa chạy"; lượt chạy dở in kèm số bài
 đã có kết quả hợp lệ trên tổng số bài của tập.
 
-Các khoảng trong `restep_work/kb7_projection.json` là **DỰ PHÓNG** đặt ra trước khi chạy (slide báo cáo tiến độ
-lần 3). KB11 chưa được chạy; các khoảng đó không đến từ lượt chạy nào, chỉ được in với `--with-projection`, trong
-bảng riêng có nhãn, và không bao giờ trộn vào bảng kết quả đo.
+KB11 đã chạy trên 200 bài Move với ba model khác; bảng đó do kb11_table.py sinh.
 """
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -35,7 +31,6 @@ summarize._realign = lambda r: r
 
 MOVE = ("Move Method", "Move And Rename Method")
 N_FULL, N_MOVE = 1099, 431
-PROJECTION = ROOT / "restep_work" / "kb7_projection.json"
 
 # (nhãn dòng, tập, nhánh, chỉ Move?)
 ROWS = [("A, 1.099 bài", "full", "A", False), ("C: ReStep, 1.099 bài", "full", "C", False),
@@ -112,22 +107,9 @@ def measured_table(model_list: list[str]) -> list[str]:
     return lines
 
 
-def projection_table(model_list: list[str]) -> list[str]:
-    if not PROJECTION.exists():
-        return ["(không có restep_work/kb7_projection.json)"]
-    pj = json.loads(PROJECTION.read_text(encoding="utf-8"))
-    cols = [m for m in model_list if m in pj.get("models", {})]
-    lines = ["| Nhánh và tập | " + " | ".join(f"{m} (dự phóng)" for m in cols) + " |", "|---|" + "---|" * len(cols)]
-    for label, *_ in ROWS:
-        lines.append(f"| {label} | " + " | ".join(str(pj["models"][m].get(label, "–")) for m in cols) + " |")
-    return lines
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", default=",".join((models.BASELINE_MODEL, *models.KB7_MODELS)))
-    ap.add_argument("--with-projection", action="store_true",
-                    help="in thêm bảng dự phóng (ước đoán trước khi chạy, KHÔNG phải kết quả đo)")
     args = ap.parse_args(argv)
     ms = [models.resolve(m) for m in args.models.split(",") if m]
 
@@ -140,12 +122,6 @@ def main(argv=None):
     print("| Model | C thắng / thua A+ |\n|---|---|")
     for m in ms:
         print(f"| {m} | {paired(m, 'Acand', 'C')} |")
-
-    if args.with_projection:
-        print("\n## DỰ PHÓNG — KHÔNG PHẢI KẾT QUẢ ĐO\n")
-        print("Các khoảng dưới đây là ước đoán đặt ra trước khi chạy KB11 (slide báo cáo tiến độ lần 3). "
-              "Chưa có lượt chạy nào đứng sau chúng. Chỉ dùng để đối chiếu sau khi có kết quả đo ở bảng trên.\n")
-        print("\n".join(projection_table(ms)))
 
 
 if __name__ == "__main__":

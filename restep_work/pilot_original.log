@@ -1,5 +1,5 @@
 Giới hạn chi phí: $19.482
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1600 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1600 việc mới (đã có 0). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/1600] Acand Extract Method           no candidates for type  $0.000
 [2/1600] Acand Extract Method           no candidates for type  $0.000
 [3/1600] Acand Extract Method           no candidates for type  $0.000
@@ -37,7 +37,7 @@ Giới hạn chi phí: $19.482
 [35/1600] A    Move Method              lvl=struct off=False al=False  $0.013
 [36/1600] D    Move Method              lvl=- off=False al=None  $0.013
 Giới hạn chi phí: $11.634
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1564 việc mới (đã có 36). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1564 việc mới (đã có 36). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/1564] D    Move Method              lvl=- off=False al=None  $0.000
 [2/1564] D    Extract Method           no engine for type  $0.000
 [3/1564] A    Move Method              lvl=rm off=False al=True  $0.000
@@ -1604,7 +1604,7 @@ Giới hạn chi phí: $11.634
 [1564/1564] C    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/4b040fbad  $0.135
 Usage: {'calls': 39, 'cached': 1479, 'prompt_tokens': 17893347, 'completion_tokens': 1688017, 'usd': 3.6968, 'usd_real': 0.1354, 'seconds': 644.5, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $11.498
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 5 việc mới (đã có 1595). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 5 việc mới (đã có 1595). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/5] BoN  Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
 [2/5] C    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/4b040fbad  $0.000
 [3/5] B    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b4255e7a4  $0.000
@@ -1612,7 +1612,7 @@ Giới hạn chi phí: $11.498
 [5/5] BoN  Inline Method            INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/e6d1b3e8f  $0.000
 Usage: {'calls': 0, 'cached': 4, 'prompt_tokens': 8010, 'completion_tokens': 2848, 'usd': 0.0029, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $11.498
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1600 việc mới (đã có 1595). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1600 việc mới (đã có 1595). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/1600] A    Move Method              lvl=parse off=False al=False  $0.001
 [2/1600] A    Extract Method           lvl=rm off=False al=False  $0.002
 [3/1600] A    Move Method              lvl=rm off=False al=True  $0.002
@@ -3215,7 +3215,7 @@ Giới hạn chi phí: $11.498
 [1600/1600] BoN  Extract And Move Method  lvl=rm off=False al=False  $1.747
 Usage: {'calls': 1158, 'cached': 394, 'prompt_tokens': 18408643, 'completion_tokens': 1687280, 'usd': 3.7737, 'usd_real': 1.7468, 'seconds': 11226.8, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $8.873
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 12 việc mới (đã có 3183). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 12 việc mới (đã có 3183). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/12] BoN  Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.000
 [2/12] B    Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
 [3/12] B    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/9decdb987  $0.000
@@ -3230,7 +3230,7 @@ Giới hạn chi phí: $8.873
 [12/12] CFL  Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/86b7cc7de  $0.000
 Usage: {'calls': 0, 'cached': 12, 'prompt_tokens': 39638, 'completion_tokens': 11458, 'usd': 0.0128, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $8.873
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1600 việc mới (đã có 3183). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 1600 việc mới (đã có 3183). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/1600] A    Move Method              lvl=rm off=False al=True  $0.002
 [2/1600] A    Move Method              lvl=parse off=False al=False  $0.003
 [3/1600] A    Move Method              lvl=parse off=False al=False  $0.005
@@ -4833,7 +4833,7 @@ Giới hạn chi phí: $8.873
 [1600/1600] CFL  Inline Method            lvl=parse off=False al=None  $1.714
 Usage: {'calls': 1155, 'cached': 386, 'prompt_tokens': 17823246, 'completion_tokens': 1690429, 'usd': 3.6877, 'usd_real': 1.7139, 'seconds': 11345.1, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $6.335
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 8 việc mới (đã có 4775). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 8 việc mới (đã có 4775). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/8] BoN  Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
 [2/8] C    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/4b040fbad  $0.000
 [3/8] BoN  Inline Method            INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/e6d1b3e8f  $0.000

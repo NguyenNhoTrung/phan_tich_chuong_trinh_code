@@ -1,6 +1,6 @@
 """Prompt cho các nhánh.
 
-Nhánh A dùng **nguyên văn prompt đã lưu** trong file kết quả simple prompt GPT-4o-mini khi có (~72% instance):
+Nhánh A dùng **nguyên văn prompt đã lưu** trong file kết quả simple prompt GPT-4o-mini khi có (684/1.099 instance, 62,2%):
 đó là prompt thực sự sinh ra số của paper. Khi không có bản lưu thì dựng lại từ template theo dạng đa số của prompt
 đã lưu (không có Call Relationship) và ghi `prompt_source = "rendered"` để tách khi phân tích.
 """

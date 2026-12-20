@@ -57,7 +57,7 @@
   chấm lại (log build là lỗi hạ tầng): C hibernate-orm::b53728f7278c40ef41e22326f917ca5c718ce6e7_205_267_259_27
   chấm lại (log build là lỗi hạ tầng): BoN hibernate-orm::1fe23ae2edc8ae660d4a9923efb610b383fd0c3d_128_135_135_14
 Giới hạn chi phí: $3.0
-1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 65 việc mới (đã có 8727). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/full_original/results.jsonl
+1099 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 65 việc mới (đã có 8727). Ghi restep_work/runs/full_original/results.jsonl
 [1/65] D    Move Method              lvl=rm off=False al=True  $0.000
 [2/65] D    Move Method              lvl=rm off=False al=True  $0.000
 [3/65] A    Extract Method           lvl=rm off=False al=False  $0.000

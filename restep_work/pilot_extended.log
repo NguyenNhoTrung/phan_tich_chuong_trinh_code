@@ -1,5 +1,5 @@
 Giới hạn chi phí: $6.335
-85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 680 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_extended/results.jsonl
+85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 680 việc mới (đã có 0). Ghi restep_work/runs/pilot_extended/results.jsonl
 [1/680] A    Move Method              lvl=parse off=False al=False  $0.000
 [2/680] Acand Move Method              lvl=parse off=False al=False  $0.000
 [3/680] A    Move Method              lvl=parse off=False al=False  $0.000
@@ -682,7 +682,7 @@ Giới hạn chi phí: $6.335
 [680/680] BoN  Move Method              lvl=rm off=False al=True  $0.000
 Usage: {'calls': 179, 'cached': 565, 'prompt_tokens': 8441483, 'completion_tokens': 313341, 'usd': 1.4542, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $5.936
-85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 6 việc mới (đã có 674). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_extended/results.jsonl
+85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 6 việc mới (đã có 674). Ghi restep_work/runs/pilot_extended/results.jsonl
 [1/6] BoN  Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
 [2/6] B    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/05d739e8f  $0.000
 [3/6] D    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b16e0882c  $0.000
@@ -691,7 +691,7 @@ Giới hạn chi phí: $5.936
 [6/6] CFL  Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/80127730e  $0.000
 Usage: {'calls': 0, 'cached': 8, 'prompt_tokens': 25721, 'completion_tokens': 3473, 'usd': 0.0059, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $5.936
-85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 680 việc mới (đã có 674). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_extended/results.jsonl
+85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 680 việc mới (đã có 674). Ghi restep_work/runs/pilot_extended/results.jsonl
 [1/680] A    Move Method              lvl=- off=False al=None  $0.001
 [2/680] A    Move Method              lvl=- off=False al=None  $0.016
 [3/680] A    Move Method              lvl=rm off=False al=True  $0.016
@@ -1374,7 +1374,7 @@ Giới hạn chi phí: $5.936
 [680/680] Acand Move Method              lvl=rm off=False al=False  $0.885
 Usage: {'calls': 638, 'cached': 116, 'prompt_tokens': 8596908, 'completion_tokens': 318446, 'usd': 1.4806, 'usd_real': 0.8853, 'seconds': 3639.6, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $4.655
-85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 6 việc mới (đã có 1348). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_extended/results.jsonl
+85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 6 việc mới (đã có 1348). Ghi restep_work/runs/pilot_extended/results.jsonl
 [1/6] Acand Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/023738713  $0.000
 [2/6] B    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/095053b1b  $0.000
 [3/6] D    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b16e0882c  $0.000
@@ -1383,7 +1383,7 @@ Giới hạn chi phí: $4.655
 [6/6] C    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/4b040fbad  $0.000
 Usage: {'calls': 0, 'cached': 6, 'prompt_tokens': 50101, 'completion_tokens': 2175, 'usd': 0.0088, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
 Giới hạn chi phí: $4.655
-85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 680 việc mới (đã có 1348). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_extended/results.jsonl
+85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 680 việc mới (đã có 1348). Ghi restep_work/runs/pilot_extended/results.jsonl
 [1/680] A    Move Method              lvl=parse off=False al=False  $0.001
 [2/680] A    Move Method              lvl=rm off=False al=True  $0.006
 [3/680] A    Move Method              lvl=rm off=False al=False  $0.007
@@ -2066,7 +2066,7 @@ Giới hạn chi phí: $4.655
 [680/680] CFL  Move And Rename Method   lvl=rm off=False al=False  $0.866
 Usage: {'calls': 629, 'cached': 114, 'prompt_tokens': 8523489, 'completion_tokens': 302667, 'usd': 1.4601, 'usd_real': 0.8665, 'seconds': 3662.9, 'served_models': ['openai/gpt-4o-mini-2024-07-18']}
 Giới hạn chi phí: $3.391
-85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 5 việc mới (đã có 2023). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_extended/results.jsonl
+85 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z', 'CFL', 'BoN'] -> 5 việc mới (đã có 2023). Ghi restep_work/runs/pilot_extended/results.jsonl
 [1/5] BoN  Move Method              INFRA INFRA: network: Could not resolve dependencies [log: build_logs/shardingsphere-e  $0.000
 [2/5] B    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/99cfe7453  $0.000
 [3/5] D    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b16e0882c  $0.000

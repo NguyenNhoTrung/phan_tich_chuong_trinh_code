@@ -1,6 +1,6 @@
 == Lượt 1: original A,Acand,B,C,D,Z (trần $2)
 Giới hạn chi phí: $2.0
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1200 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1200 việc mới (đã có 0). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/1200] D    Move Method              lvl=- off=None al=None  $0.000
 [2/1200] Z    Move Method              lvl=- off=None al=None  $0.000
 [3/1200] D    Move Method              lvl=struct off=False al=True  $0.000
@@ -43,7 +43,7 @@ Giới hạn chi phí: $2.0
 [40/1200] D    Move Method              lvl=rm off=False al=True  $0.060
 == Lượt 1: original A,Acand,B,C,D,Z (trần còn lại $1.9492, đã tiêu $0.0508)
 Giới hạn chi phí: $1.9492
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1160 việc mới (đã có 40). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1160 việc mới (đã có 40). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/1160] Acand Extract Method           no candidates for type  $0.000
 [2/1160] Acand Extract Method           no candidates for type  $0.000
 [3/1160] A    Move Method              lvl=parse off=None al=False  $0.001
@@ -76,7 +76,7 @@ Giới hạn chi phí: $1.9492
 [30/1160] B    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.045
 == Lượt 1: original A,Acand,B,C,D,Z (trần còn lại $1.904, đã tiêu $0.096)
 Giới hạn chi phí: $1.904
-200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1133 việc mới (đã có 67). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/pilot_original/results.jsonl
+200 instance × ['A', 'Acand', 'B', 'C', 'D', 'Z'] -> 1133 việc mới (đã có 67). Ghi restep_work/runs/pilot_original/results.jsonl
 [1/1133] D    Move Method              lvl=- off=None al=None  $0.000
 [2/1133] D    Move Method              lvl=parse off=None al=False  $0.000
 [3/1133] Z    Extract Method           no engine for type  $0.000
@@ -125,7 +125,7 @@ Giới hạn chi phí: $1.904
 [46/1133] A    Extract Method           INFRA INFRA: resources: OutOfMemoryError: unable to create native thread [log: build_l  $0.023
 [47/1133] Acand Extract Method           no candidates for type  $0.023
 [48/1133] C    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.027
-[49/1133] C    Move Method              CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/junit5/_rm/1', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.027
+[49/1133] C    Move Method              CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/junit5/_rm/1', 'checkout', '--quiet', '-f', '--detach', '10a58793e7e2dceda4bb71b589f88b480b37d388']' returned non-zero exit status 128.  $0.027
 [50/1133] C    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.028
 [51/1133] Acand Move Method              lvl=struct off=False al=False  $0.028
 [52/1133] C    Move Method              lvl=rm off=False al=True  $0.028

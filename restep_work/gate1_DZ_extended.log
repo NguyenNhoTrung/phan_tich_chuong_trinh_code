@@ -1,4 +1,4 @@
-431 instance × ['D', 'Z'] -> 862 việc mới (đã có 0). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 862 việc mới (đã có 0). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/862] D    Move Method              lvl=- off=None al=None  $0.000
 [2/862] Z    Move Method              lvl=- off=None al=None  $0.000
 [3/862] D    Move Method              lvl=struct off=False al=True  $0.000
@@ -9,7 +9,7 @@
 [8/862] Z    Move Method              lvl=rm off=False al=False  $0.000
 [9/862] Z    Move Method              lvl=rm off=False al=False  $0.000
 [10/862] Z    Move And Rename Method   lvl=- off=None al=None  $0.000
-431 instance × ['D', 'Z'] -> 852 việc mới (đã có 10). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 852 việc mới (đã có 10). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/852] D    Move Method              lvl=- off=None al=None  $0.000
 [2/852] D    Move Method              lvl=- off=None al=None  $0.000
 [3/852] D    Move Method              lvl=- off=None al=None  $0.000
@@ -33,7 +33,7 @@
 [21/852] D    Move Method              lvl=- off=None al=None  $0.000
 [22/852] D    Move Method              lvl=build off=True al=True  $0.000
 [23/852] D    Move Method              lvl=build off=True al=True  $0.000
-431 instance × ['D', 'Z'] -> 831 việc mới (đã có 31). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 831 việc mới (đã có 31). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/831] D    Move Method              lvl=- off=None al=None  $0.000
 [2/831] D    Move Method              lvl=rm off=False al=True  $0.000
 [3/831] D    Move Method              lvl=- off=None al=None  $0.000
@@ -57,7 +57,7 @@
 [21/831] D    Move And Rename Method   INFRA INFRA: fork_crash: There was an error in the forked process [log: build_logs/pmd  $0.000
 [22/831] D    Move Method              lvl=- off=None al=None  $0.000
 [23/831] Z    Move Method              lvl=rm off=False al=False  $0.000
-[24/831] Z    Move Method              CalledProcessError: Command '['git', '-C', '/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/repos/.wt/hibernate-search/_rm/0', 'checkout', '--quiet', '-f', '--detach', 'b303cc2809ae58809053eb2d74043cd60a5ec38e']' returned non-zero exit status 128.  $0.000
+[24/831] Z    Move Method              CalledProcessError: Command '['git', '-C', 'restep_work/repos/.wt/hibernate-search/_rm/0', 'checkout', '--quiet', '-f', '--detach', 'b303cc2809ae58809053eb2d74043cd60a5ec38e']' returned non-zero exit status 128.  $0.000
 [25/831] Z    Move Method              lvl=rm off=False al=False  $0.000
 [26/831] D    Move Method              INFRA INFRA: fork_crash: The forked VM terminated without properly saying goodbye [log  $0.000
 [27/831] D    Move Method              INFRA INFRA: resources: OutOfMemoryError: unable to create native thread [log: build_l  $0.000
@@ -87,37 +87,37 @@
 [51/831] D    Move And Rename Method   lvl=- off=None al=None  $0.000
 [52/831] D    Move Method              lvl=rm off=False al=True  $0.000
 [53/831] Z    Move Method              lvl=rm off=False al=False  $0.000
-431 instance × ['D', 'Z'] -> 792 việc mới (đã có 70). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 792 việc mới (đã có 70). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/792] D    Move Method              lvl=rm off=False al=True  $0.000
 [2/792] D    Move Method              lvl=rm off=False al=True  $0.000
 [3/792] Z    Move Method              lvl=rm off=False al=False  $0.000
 [4/792] Z    Move Method              lvl=rm off=False al=True  $0.000
-431 instance × ['D', 'Z'] -> 788 việc mới (đã có 74). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 788 việc mới (đã có 74). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/788] Z    Move Method              lvl=rm off=False al=False  $0.000
 [2/788] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/3560dfebf600  $0.000
 [3/788] Z    Move Method              INFRA INFRA: network: Could not resolve all files [log: build_logs/junit5/17a10d232750  $0.000
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/__main__.py", line 3, in <module>
+  File "restep_pilot/__main__.py", line 3, in <module>
     main()
     ~~~~^^
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/cli.py", line 642, in main
+  File "restep_pilot/cli.py", line 642, in main
     args.fn(args)
     ~~~~~~~^^^^^^
-  File "/mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_pilot/cli.py", line 213, in cmd_run
+  File "restep_pilot/cli.py", line 213, in cmd_run
     for k, fu in enumerate(as_completed(futs), 1):
                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 243, in as_completed
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 243, in as_completed
     waiter.event.wait(wait_timeout)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 660, in wait
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 660, in wait
     signaled = self._cond.wait(timeout)
-  File "/home/benchmark/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 359, in wait
+  File "~/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/threading.py", line 359, in wait
     waiter.acquire()
     ~~~~~~~~~~~~~~^^
 KeyboardInterrupt
-431 instance × ['D', 'Z'] -> 69 việc mới (đã có 793). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 69 việc mới (đã có 793). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/69] D    Move Method              lvl=rm off=False al=True  $0.000
 [2/69] Z    Move Method              lvl=build off=True al=False  $0.000
 [3/69] D    Move Method              lvl=rm off=False al=True  $0.000
@@ -185,7 +185,7 @@ KeyboardInterrupt
 [65/69] Z    Move Method              lvl=build off=True al=False  $0.000
 [66/69] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/aa2f11e5641e08e8.lo  $0.000
 [67/69] Z    Move Method              INFRA INFRA: lock: Timeout waiting to lock [log: build_logs/junit5/565cc62c818a1a49.lo  $0.000
-431 instance × ['D', 'Z'] -> 18 việc mới (đã có 844). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 18 việc mới (đã có 844). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/18] Z    Move Method              lvl=rm off=False al=False  $0.000
 [2/18] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/b6866aa  $0.000
 [3/18] Z    Move Method              lvl=rm off=False al=False  $0.000
@@ -197,7 +197,7 @@ KeyboardInterrupt
 [9/18] Z    Move Method              lvl=rm off=False al=False  $0.000
 [10/18] Z    Move Method              lvl=rm off=False al=False  $0.000
 [11/18] Z    Move Method              INFRA INFRA: resources: unable to create native thread [log: build_logs/junit5/7cbae14  $0.000
-431 instance × ['D', 'Z'] -> 8 việc mới (đã có 854). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 8 việc mới (đã có 854). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/8] Z    Move Method              INFRA INFRA: network: UnknownHostException [log: build_logs/junit5/fbfa80534f9f04c3.lo  $0.000
 [2/8] Z    Move Method              lvl=rm off=False al=False  $0.000
 [3/8] Z    Move Method              lvl=rm off=False al=False  $0.000
@@ -205,12 +205,12 @@ KeyboardInterrupt
 [5/8] Z    Move Method              lvl=rm off=False al=False  $0.000
 [6/8] Z    Move Method              lvl=rm off=False al=False  $0.000
 [7/8] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/60020  $0.000
-431 instance × ['D', 'Z'] -> 3 việc mới (đã có 859). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 3 việc mới (đã có 859). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 [1/3] D    Move And Rename Method   INFRA INFRA: network: Connection timed out [log: build_logs/hibernate-search/b16e0882c  $0.000
 [2/3] Z    Move Method              INFRA INFRA: network: Could not resolve all dependencies [log: build_logs/junit5/eb36f  $0.000
 [3/3] Z    Move Method              lvl=rm off=False al=False  $0.000
 Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
-431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}
-431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning/restep_work/runs/gate1_DZ_extended/results.jsonl
+431 instance × ['D', 'Z'] -> 0 việc mới (đã có 862). Ghi restep_work/runs/gate1_DZ_extended/results.jsonl
 Usage: {'calls': 0, 'cached': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'usd': 0.0, 'usd_real': 0.0, 'seconds': 0.0, 'served_models': []}

@@ -10,7 +10,7 @@ Script này chỉ ĐIỀU PHỐI, không tự định nghĩa lại cách đếm:
   * McNemar, Holm, Wilson                    -> restep_pilot.stats
   * CI theo cụm dự án (Bảng 11b)              -> cluster_bootstrap.run_plan (cùng seed, cùng thứ tự)
   * ngân sách k và chạy lại hạ tầng (9.11)    -> budget_ablation.load / at_k / infra_table
-  * đổi model (Bảng 13)                       -> kb7_table.projection_table (DỰ PHÓNG, KB11 chưa chạy)
+  * đổi model (Bảng 13)                       -> kb11_table.main (runs/ của từng model)
 
 Cần cùng môi trường với summarize.py (RUNBOOK mục 0): venv có scipy và gói dữ liệu SWE-Refactor
 (`SWEREF_PAPER` trỏ tới thư mục chứa pure_refactoring_data.json). Thiếu gói dữ liệu thì script dừng, không đoán:
@@ -458,13 +458,14 @@ def t911_budget(d: Data):
 
 
 def t13_models():
-    import kb7_table
-    from restep_pilot import models
-    lines = kb7_table.projection_table([models.BASELINE_MODEL, *models.KB7_MODELS])
-    return [{"title": "Bảng 13. DỰ PHÓNG số bài đạt theo model (KB11, chưa chạy)", "raw": "\n".join(lines),
-             "source": "kb7_table.projection_table ← restep_work/kb7_projection.json",
-             "note": "DỰ PHÓNG, KHÔNG PHẢI KẾT QUẢ ĐO: KB11 chưa được chạy, không có runs/kb7_*. "
-                     "Không đối chiếu tự động."}]
+    import kb11_table
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        kb11_table.main([])
+    # hạ cấp tiêu đề để nằm gọn trong TABLES.md
+    raw = re.sub(r"^#", "###", buf.getvalue().strip(), flags=re.M)
+    return [{"title": "Bảng 13. Số bài đạt theo model (KB11, 198 bài Move)", "raw": raw,
+             "source": "kb11_table.main", "note": "Không đối chiếu tự động."}]
 
 
 def gaps():

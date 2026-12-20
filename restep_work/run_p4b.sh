@@ -1,6 +1,6 @@
 #!/bin/bash
 # P4b (chấm lại hai cổng) chạy SAU KHI lượt overnight xong — không chạy song song với lượt gpt-4o-mini.
-cd /mnt/scratch/test/challenge/phan_tich_chuong/research_reasoning
+cd "$(dirname "$0")/.."
 PY=.venv-linux/bin/python
 L=restep_work/p4b.log
 log() { echo "[$(date -u '+%F %H:%M') UTC] $*" | tee -a $L; }

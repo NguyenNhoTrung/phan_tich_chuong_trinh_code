@@ -13,7 +13,7 @@ nhanh, không nhân bản mã (tránh hai phiên bản lệch nhau). Cách chạ
 | `engine_extract.py`, `engine_ei.py` | Engine Extract / Extract-and-Inline |
 | `arms.py` | Định nghĩa 8 nhánh A, Acand, B, C, D, Z, CFL, BoN |
 | `llm.py`, `models.py`, `check_model.py` | Gọi model, bảng model (giá/endpoint), kiểm tra endpoint phục vụ đúng model |
-| `prompts.py` | Dựng prompt theo loại refactoring (kể cả dạng dựng lại cho ~28% instance thiếu prompt) |
+| `prompts.py` | Dựng prompt theo loại refactoring (kể cả dạng dựng lại cho 37,8% instance thiếu prompt) |
 | `metrics.py` | `official`, `aligned_success` (AS v2 cho Extract/Inline) |
 | `stats.py` | McNemar chính xác, Holm, Wilson |
 | `stopping.py` | Tiêu chí dừng S1/S2 (ngân sách, INFRA, đổi model giữa chừng) |
@@ -26,7 +26,8 @@ nhanh, không nhân bản mã (tránh hai phiên bản lệch nhau). Cách chạ
 - `runs/<tên lượt>/results.jsonl` — bản ghi từng-instance (xem [`../final/DATA_AVAILABILITY.md`](../final/DATA_AVAILABILITY.md)).
 - `summarize.py` — sinh mọi bảng tỷ lệ/so sánh (→ `../final/SUMMARY.md`).
 - `cluster_bootstrap.py` — khoảng tin cậy theo cụm dự án (mục 9.8/11.4). **Chỉ dùng thư viện chuẩn.**
-- `kb7_table.py`, `run_kb7_models.sh`, `kb7_projection.json` — thí nghiệm đa model (mục 9.12): mã sẵn sàng, **chưa chạy**; file JSON chỉ là dự phóng.
+- `kb11_table.py`: bảng đo được của thí nghiệm đa model (mục 9.12), chỉ dùng thư viện chuẩn.
+- `kb7_table.py`, `run_kb7_models.sh`: mã chạy đa model trên đủ 431 và 1.099 bài, chưa chạy.
 - `budget_ablation.py` — ngân sách vòng lặp k = 1, 2, 3 (mục 9.11).
 - `replay_stops.py` — phát lại tiêu chí dừng trên log đã lưu.
 - `run_*.sh` — kịch bản chạy từng cổng; `setup_linux.sh` — cài JDK/Maven + clone 18 repo.
