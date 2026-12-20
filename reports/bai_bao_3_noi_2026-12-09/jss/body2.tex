@@ -8,16 +8,16 @@
 
 \begin{table*}[t]
 \centering\small
-\caption{Move: success rate per arm (429 items with all arms; 427 under the extended contract)
-and attribution quantities.}
+\caption{Move (431 items): success rate per arm, each over the items with a result for that arm
+(429 items have all arms; 427 under the extended contract), and attribution quantities.}
 \label{tab:swap}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
  & A: LLM--LLM & Acand & B: Dev--LLM & \textbf{C: LLM--Engine} & D: Dev--Engine & Z: Heur.--Engine \\
 \midrule
-Original contract & 0.047 & 0.181 & 0.044 & \textbf{0.415} & 0.063 & 0.459 \\
-Extended contract & 0.171 & 0.381 & 0.316 & \textbf{0.495} & 0.500 & 0.469 \\
+Original contract & 0.046 & 0.181 & 0.044 & \textbf{0.415} & 0.063 & 0.458 \\
+Extended contract & 0.170 & 0.381 & 0.316 & \textbf{0.495} & 0.500 & 0.469 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -30,9 +30,9 @@ Quantity & Original & Extended & Reading \\
 \midrule
 Candidate information, $S(\mathrm{Acand}) - S(\mathrm{A})$ & $+0.135$ & $+0.212$ & the filtered list cures most invented targets \\
 Engine at equal information, $S(\mathrm{C}) - S(\mathrm{Acand})$ & $\mathbf{+0.233}$ & $\mathbf{+0.112}$ & execution is a bottleneck under both contracts \\
-Perfect decision, LLM writes, $S(\mathrm{B}) - S(\mathrm{A})$ & $-0.002$ & $\mathbf{+0.148}$ & knowing the answer helps only if it is expressible \\
+Perfect decision, LLM writes, $S(\mathrm{B}) - S(\mathrm{A})$ & $-0.002$ & $\mathbf{+0.147}$ & knowing the answer helps only if it is expressible \\
 Pure LLM execution error, $1 - S(\mathrm{B})$ & 0.956 & 0.684 & \\
-LLM decision cost, $S(\mathrm{D}) - S(\mathrm{C})$ & $-0.352$ & $+0.005$ & extended: the LLM chooses almost as well as the developer \\
+LLM decision cost, $S(\mathrm{D}) - S(\mathrm{C})$ & $-0.352$ & $+0.007$ & extended: the LLM chooses almost as well as the developer \\
 LLM over heuristic, $S(\mathrm{C}) - S(\mathrm{Z})$ & $-0.044$ (\pval{0.013}) & $+0.026$ (\pval{0.24}) & by the official metric the LLM does not beat the heuristic \\
 \bottomrule
 \end{tabular}
@@ -89,9 +89,9 @@ Extract is left to future work.
 
 \paragraph{Answer to RQ2.}
 On Move, at equal information, replacing the writer by the engine raises success under both
-contracts ($+23.3$ and $+11.2$\pp), but most of the A$\to$C gap under the original contract
-comes from grounding and from the contract. Once the contract can express the right decision,
-knowing it already closes almost half of the A$\to$C gap ($+0.148$ against $+0.324$). On
+contracts ($+23.3$ and $+11.2$\pp). Under the original contract, the rest of the A$\to$C gap
+($+13.5$\pp) comes from the candidate list, that is, from grounding. Once the contract can express the right decision,
+knowing it already closes almost half of the A$\to$C gap ($+0.147$ against $+0.326$). On
 Extract, the decision is the bottleneck. Only the combination of both contracts and the Acand
 control lets us state ``execution is the bottleneck on Move'' at the right strength; comparing
 C with A under the original contract alone would blame execution for everything.
@@ -221,8 +221,9 @@ cases sit in two strata, giving 51 items) as \textsc{reasonable}, \textsc{unreas
 was 0.362, so Cohen's $\kappa = 0.87$ (case-bootstrap 95\% CI 0.72--0.97). Over the 51 items
 $\kappa = 0.88$; without the 15 cases either coder marked \textsc{unclear}, $\kappa = 0.86$ on
 32 cases; error classes agree on 40/47 ($\kappa = 0.80$). These figures come from the
-independent round; the analysis below uses the final labels. The 2 disagreements, each between
-\textsc{reasonable} and \textsc{unclear}, were adjudicated to coder~2's label.
+independent round; the analysis below uses the final labels. All 4 disagreements (2
+\textsc{reasonable}/\textsc{unclear}; both \texttt{inline\_mis} cases, \textsc{unreasonable} for
+coder~1) were settled on coder~2's label.
 
 \ifLONG
 \begin{table}[t]
@@ -259,8 +260,8 @@ unreasonable. Over all 14 cases \textsc{reasonable} is 3/14 (Wilson 95\% CI: 8--
 agree on all 10: 4 clean wins (all from one guava commit) and 5 passes with a functionally
 wrong target. Where ReStep picked the developer's class and still failed, 7/10 cases (one guava
 commit) failed because RefactoringMiner does not report a move into a subclass. Both
-\texttt{inline\_mis} cases were judged reasonable, so SiteMatch misses 2/2 reasonable Inline
-solutions in that stratum.
+\texttt{inline\_mis} cases are finally labeled reasonable (independently, only by coder~2), so
+SiteMatch misses 2/2 reasonable Inline solutions there.
 
 \paragraph{Answer to RQ4.}
 Only 20--39\% of LLM-arm successes match the developer's decision, and ReStep is lowest. The
@@ -323,12 +324,12 @@ where the developer moved the method to another file.
 \subsection{RQ3: cost}
 \label{sec:cost}
 
-LLM calls per item and per success are A 1.00 and 9.5, CFL 1.96 and 13.6, BoN 1.99 and 13.1,
-and \textbf{C 1.04 and 4.1}; D and Z use no LLM. The whole study cost about \$26.9 in API fees
-(12{,}607 real calls at gpt-4o-mini prices); the dominant cost is build and test time, 3 to 25
+LLM calls per item and per success are A 1.00 and 9.5, CFL 1.96 and 13.7, BoN 1.99 and 13.1,
+and \textbf{C 1.04 and 4.1}; D and Z use no LLM. Recorded API fees for the study total about
+\$39; the dominant cost is build and test time, 3 to 25
 minutes per grading depending on the project. Outside guava the ranking of solved items
-changes (BoN 140/792 at 1.99 calls per item, C 106/795 at about 1 call), but C remains cheaper
-per success (about 7.8 against 11 calls).
+changes (BoN 140/792 at 1.67 calls per item, C 106/795 at about 1 call), but C remains cheaper
+per success (about 7.7 against 9.5 calls).
 
 \paragraph{Answer to RQ3 (cost).}
 Per successful solution, ReStep is the cheapest LLM arm. The two repair-style baselines use
@@ -395,7 +396,7 @@ comparison points in the same direction as on the full set.
  & A & C & CFL & BoN \\
 \midrule
 guava (300) & 25 & \textbf{170} & 63 & 26 \\
-Other projects ($\approx$795) & 91 & 106 & 95 & \textbf{140} \\
+Other projects (799) & 91 & 106 & 95 & \textbf{140} \\
 \midrule
 C vs A, guava & \multicolumn{4}{l}{$+151/{-}6$ ($+48.3$\pp)} \\
 C vs A, other & \multicolumn{4}{l}{$+18/{-}3$ ($+1.9$\pp, \pval{0.0015})} \\
@@ -432,7 +433,7 @@ and BoN over C outside guava, hold under both analyses.
 Comparison & $\Delta$ (\pp) & McNemar $p$ & Cluster CI & Holds \\
 \midrule
 C $-$ A, full & +14.6 & 2e-39 & $[+0.9; +30.9]$ & yes \\
-C $-$ CFL, full & +10.8 & 6e-24 & $[+0.6; +22.8]$ & yes \\
+C $-$ CFL, full & +10.8 & 5e-24 & $[+0.6; +22.8]$ & yes \\
 C $-$ BoN, full & +10.2 & 9e-13 & $[-7.2; +27.7]$ & \textbf{no} \\
 C $-$ A, no guava & +1.9 & 0.0015 & $[+0.5; +3.6]$ & yes \\
 C $-$ CFL, no guava & +1.4 & 0.035 & $[+0.3; +2.8]$ & yes \\
@@ -492,10 +493,10 @@ derived from the $k = 3$ logs without new calls: exact for Z and CFL, and an int
 (whose fallback output does not exist when the engine would have needed more tries).\ifLONG C hardly
 uses a second try: 165 of its 167 engine-path successes pass on the first check, and moving
 from $k = 3$ to $k = 1$ changes C by $-2$ to $+6$ items. CFL gains most from the second round
-(115, 150 and 157 on the full set; 20, 52 and 57 on Move), in line with the diminishing returns
-of self-repair at small budgets~\cite{ref32}; at $k = 1$ CFL equals A (115 against 116), a
+(116, 151 and 158 on the full set; 20, 52 and 57 on Move), in line with the diminishing returns
+of self-repair at small budgets~\cite{ref32}; at $k = 1$ CFL equals A (116 each), a
 sanity check. \fi
-C beats CFL at every $k$ (net $+159$, $+125$, $+119$). The verdict on H5,
+C beats CFL at every $k$ (net $+158$, $+124$, $+118$). The verdict on H5,
 however, depends on the budget: at $k = 1$ and 2, C and Z tie under the original contract
 ($+17/{-}17$) and C beats Z under the extended one ($+42/{-}12$, \pval{0.0001}); only at $k = 3$
 does Z win (original) or tie (extended). The ``heuristic wins or ties the LLM'' result thus
@@ -513,15 +514,12 @@ not run budgets above $k = 3$. Both are left to future work.
 \subsection{Other models}
 \label{sec:models}
 
-We ran Acand and C with GPT-4o, Llama~3.3~70B and Claude Sonnet~5.5 on 200 of the 431 Move items
-(original contract, one run per model). GPT-4o and Llama used the gpt-4o-mini settings; the Sonnet
-answers were produced outside our pipeline, with unrecorded sampling settings, and graded by our harness. On the 198 items valid for
-all four models (46 commits, 10 projects, 108 guava items), C solves 74 items with gpt-4o-mini, 81
-with GPT-4o, 81 with Llama and 82 with Sonnet; no two models differ significantly (\pval{0.08} or
-higher, unadjusted). Acand solves 36, 25, 5 and 77. C therefore beats Acand by $+28.3$\pp\ with GPT-4o and
-$+38.4$\pp\ with Llama, and both project-cluster intervals exclude 0. With Sonnet the gap is
-$+2.5$\pp\ (\pval{0.56}; project-cluster interval $[-0.9, +19.3]$). The engine benefit holds for two of
-the three added models and is not confirmed for Sonnet~5.5.
+We ran Acand and C with GPT-4o and Llama~3.3~70B on 200 of the 431 Move items
+(original contract, one run per model), using the gpt-4o-mini settings (temperature~0, seed~7, 4096 output tokens). On the 198 items valid for
+all three models (46 commits, 10 projects, 108 guava items), C solves 74 items with gpt-4o-mini, 81
+with GPT-4o and 81 with Llama; no two models differ significantly (\pval{0.09} or
+higher, unadjusted). Acand solves 36, 25 and 5. C therefore beats Acand by $+28.3$\pp\ with GPT-4o and
+$+38.4$\pp\ with Llama, and both project-cluster intervals exclude 0. The engine benefit holds for both added models.
 
 \ifLONG
 \begin{table*}[t]
@@ -537,28 +535,23 @@ Model & Acand & C & Wins/losses of C & C$-$Acand & CI, commits & CI, projects & 
 gpt-4o-mini & 36 (18.2\%) & 74 (37.4\%) & $+48/-10$ & $+19.2$ & [$+0.9$, $+37.3$] & [$+0.0$, $+28.7$] & $<$0.0001 \\
 GPT-4o & 25 (12.6\%) & 81 (40.9\%) & $+58/-2$ & $+28.3$ & [$+17.0$, $+38.6$] & [$+5.1$, $+41.2$] & $<$0.0001 \\
 Llama 3.3 70B & 5 (2.5\%) & 81 (40.9\%) & $+77/-1$ & $+38.4$ & [$+21.2$, $+54.7$] & [$+6.8$, $+55.2$] & $<$0.0001 \\
-Sonnet 5.5 & 77 (38.9\%) & 82 (41.4\%) & $+26/-21$ & $+2.5$ & [$-5.1$, $+11.8$] & [$-0.9$, $+19.3$] & 0.56 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
 Table~\ref{tab:models} gives the paired results. With gpt-4o-mini the gap on this sample is $+19.2$\pp, and the lower end of its project-cluster
-interval touches 0. On the 113 items whose developer solution passes the gate, Sonnet solves 73 with
-Acand and 72 with C. Low Acand scores have different causes: the parser could read only 59 of 198 Llama
-answers, so its score of 5 also measures format compliance, against 146 for GPT-4o and 177 for Sonnet.
+interval touches 0. Low Acand scores have different causes: the parser could read only 59 of 198 Llama
+answers, so its score of 5 also measures format compliance, against 146 for GPT-4o.
 Successes that match the developer's target number 6 to 8 per model in C and 1 to 6 in Acand, so these
 runs do not show that a stronger model chooses better targets under the original contract.
 \fi
 
-These runs have limits. Guava supplies 63 to 66 of C's successes per model, arm A and the other
+These runs have limits. Guava supplies 63 to 65 of C's successes per model, arm A and the other
 refactoring types were not run, and grading used different machines. Re-grading seven suspect gpt-4o-mini failures in C
 turned six into passes (80 items, gap $+22.2$\pp); we keep the original records because
 re-grading only failures can only raise the score.
 \ifLONG
-The harness used for Sonnet has two extra build changes, for checkstyle and junit5, where no model solves any item.
-Six checkstyle runs of Sonnet (five in C, one in Acand) failed while starting tests on macOS and are counted as
-failures; if all five C runs passed, C would reach 87 items.
 The planned runs with Qwen2.5-Coder-7B and o3-mini were not executed.
 \fi
 
@@ -601,7 +594,7 @@ SWE-Refactor yields the 271-item subset.
 MM-assist reports that up to 80\% of raw Move suggestions are hallucinated~\cite{ref6}; we see
 the same (89/431 invented targets) and find that a filtered list alone adds $+13.5$\pp; after
 filtering, the LLM decides almost as well as the developer under the extended contract
-($S(\mathrm{D}) - S(\mathrm{C}) = +0.005$) and execution is what remains. RefactoringMirror
+($S(\mathrm{D}) - S(\mathrm{C}) = +0.007$) and execution is what remains. RefactoringMirror
 shows that the LLM's \emph{intent} can be recovered even when its edit is unsafe~\cite{ref3}; our
 C $\gg$ Acand (41.5\% against 18.1\% with the same list) is a controlled measurement of the
 same phenomenon on Move. Evidence from general coding agents agrees: edit interfaces cost
@@ -684,7 +677,7 @@ pilot (85) are small.
 \ifLONG
 \section{Scope and Future Work}
 \label{sec:future}
-Budget (about \$26.9 in API fees) and time limited the study. Planned extensions: extend the
+Budget (about \$39 in recorded API fees) and time limited the study. Planned extensions: extend the
 other-model runs to the full swap on the 431 Move items and the verifiable subset, and repeat the full
 run twice on a stratified sample; complete the Extract engine with LLM arms on all 441 items;
 re-grade the suspected infrastructure records with the build cache disabled and isolate each

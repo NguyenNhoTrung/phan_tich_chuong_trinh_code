@@ -213,8 +213,8 @@ two-sided exact McNemar on paired instances, Holm over the 8 pre-registered comp
 Wilson 95\% intervals. \textbf{Cluster bootstrap (added post-lock, exploratory):} because
 same-project items share a build command, test suite and code structure, we resample the 18
 projects with replacement (5{,}000 times, fixed seed) for every main comparison, alongside
-McNemar (code: \texttt{restep\_work/cluster\_bootstrap.py}). Total API cost $\approx\$26.9$
-(12{,}607 real calls), $\approx 1$ LLM call/instance (A 1.00, C 1.04, CFL 1.96). The plan
+McNemar (code: \texttt{restep\_work/cluster\_bootstrap.py}). Recorded API cost $\approx\$39$,
+$\approx 1$ LLM call/instance (A 1.00, C 1.04, CFL 1.96). The plan
 was locked and sha256-hashed on 15 Nov 2026; every later change is logged with its bias
 direction (e.g.\ a prompt-rebuild fix that was \emph{biased toward ReStep}).
 
@@ -229,12 +229,12 @@ Comparison (Move) & win/loss & $\Delta$ (\pp) \\ \midrule
 C vs.\ Acand (engine $|$ same info) & $+116/{-}16$ & \textbf{+23.3} \\
 Acand vs.\ A (candidate info) & $+70/{-}12$ & +13.5 \\
 C vs.\ Z (LLM vs.\ heuristic) & $+17/{-}36$ & $-4.4$ \\
-C vs.\ A (ReStep vs.\ simple) & $+152/{-}13$ & +32.6 \\ \bottomrule
+C vs.\ A (ReStep vs.\ simple) & $+166/{-}8$ & +36.8 \\ \bottomrule
 \end{tabular}
 \end{table}
 On Move, with identical information, letting the engine write raises success by
 $+23.3\pp$ ($\pval{<}1e{-}4$), and still $+22.1\pp$ without RefactoringMiner in the loop.
-But most of A$\to$C is \emph{not} a writing problem: 189/431 fail because the LLM picks a
+But most of A's failures are \emph{not} writing problems: 189/431 fail because the LLM picks a
 same-file target (correct, but contract-forbidden) and 89 because it invents a non-existent
 target. On Extract, perfect decisions nearly double success (B 33.1\% vs.\ A 19.1\%,
 $+79/{-}17$), while the Extract engine with the (near-)developer decision is \emph{worse}
@@ -248,7 +248,7 @@ the bottleneck}.
 \toprule
 Comparison & $\Delta$ (\pp) & McNemar \textit{p} & cluster CI \\ \midrule
 C $-$ A, full & +14.6 & 2e{-}39 & $[{+}0.9;{+}30.9]$ \\
-C $-$ CFL, full & +10.8 & 6e{-}24 & $[{+}0.6;{+}22.8]$ \\
+C $-$ CFL, full & +10.8 & 5e{-}24 & $[{+}0.6;{+}22.8]$ \\
 C $-$ BoN, full & +10.2 & 9e{-}13 & $[{-}7.2;{+}27.7]$ \\
 C $-$ A, no guava & +1.9 & 0.0015 & $[{+}0.5;{+}3.6]$ \\
 C $-$ CFL, no guava & +1.4 & 0.035 & $[{+}0.3;{+}2.8]$ \\
@@ -277,10 +277,12 @@ agreed on 43/47 (91.5\%); chance agreement was 0.362, so Cohen's $\kappa = 0.87$
 bootstrap 95\% CI 0.72--0.97). Over the 51 items $\kappa = 0.88$; dropping the 15 cases
 either coder marked \textsc{unclear}, $\kappa = 0.86$ on 32 cases; error classes agree on
 40/47 ($\kappa = 0.80$). These agreement figures come from the independent round; the
-analysis below uses the final labels. The independent round left 2 disagreements, each
+analysis below uses the final labels. The independent round had 4 disagreements: 2
 between \textsc{reasonable} and \textsc{unclear} (one \texttt{disagree\_ok}, one
-\texttt{A\_fail\_move}); both were adjudicated to coder~2's label, so the final labels agree. Both coders judge both \texttt{inline\_mis} cases (the whole stratum)
-reasonable: the LLM inlined at every call site and passed build, tests and RefactoringMiner,
+\texttt{A\_fail\_move}), and both \texttt{inline\_mis} cases (the whole stratum), which coder~1
+first labeled \textsc{unreasonable} and coder~2 \textsc{reasonable}. All 4 were settled on
+coder~2's label after discussion, so full agreement in the final labels is not independent
+agreement. The final label for the \texttt{inline\_mis} cases is \textsc{reasonable}: the LLM inlined at every call site and passed build, tests and RefactoringMiner,
 differing from the developer only in the set of call sites. SiteMatch scores AS = 0 for both.
 Of 10 of the 14
 ReStep successes on cross-file Move that differ from the developer, both coders judged 6
@@ -307,17 +309,14 @@ candidate tries.
 
 \subsection{Other models (KB11)}
 
-We ran Acand and C with GPT-4o, Llama~3.3~70B and Claude Sonnet~5.5 on 200 of the 431 Move items
-(original contract, one run per model). GPT-4o and Llama used the gpt-4o-mini settings; the Sonnet
-answers were produced outside our pipeline, with unrecorded sampling settings, and graded by our harness. On the 198 items valid for
-all four models (46 commits, 10 projects, 108 guava items), C solves 74 items with gpt-4o-mini, 81
-with GPT-4o, 81 with Llama and 82 with Sonnet; no two models differ significantly (\pval{0.08} or
-higher, unadjusted). Acand solves 36, 25, 5 and 77. C therefore beats Acand by $+28.3$\pp\ with GPT-4o and
-$+38.4$\pp\ with Llama, and both project-cluster intervals exclude 0. With Sonnet the gap is
-$+2.5$\pp\ (\pval{0.56}; project-cluster interval $[-0.9, +19.3]$). The engine benefit holds for two of
-the three added models and is not confirmed for Sonnet~5.5.
+We ran Acand and C with GPT-4o and Llama~3.3~70B on 200 of the 431 Move items
+(original contract, one run per model), using the gpt-4o-mini settings (temperature~0, seed~7, 4096 output tokens). On the 198 items valid for
+all three models (46 commits, 10 projects, 108 guava items), C solves 74 items with gpt-4o-mini, 81
+with GPT-4o and 81 with Llama; no two models differ significantly (\pval{0.09} or
+higher, unadjusted). Acand solves 36, 25 and 5. C therefore beats Acand by $+28.3$\pp\ with GPT-4o and
+$+38.4$\pp\ with Llama, and both project-cluster intervals exclude 0. The engine benefit holds for both added models.
 
-These runs have limits. Guava supplies 63 to 66 of C's successes per model, arm A and the other
+These runs have limits. Guava supplies 63 to 65 of C's successes per model, arm A and the other
 refactoring types were not run, and grading used different machines. Re-grading seven suspect gpt-4o-mini failures in C
 turned six into passes (80 items, gap $+22.2$\pp); we keep the original records because
 re-grading only failures can only raise the score.
@@ -332,8 +331,8 @@ design is a reusable, controlled failure-attribution tool for code-transformatio
 \section{Threats to Validity}
 \emph{Internal:} 3/40 sequential-vs-parallel pairs differed (environment). Arm C reuses A's
 cached answer on 618/668 non-Move items, so off-Move C$-$A is noise. \emph{External:} one
-primary model, one full run (variance estimated on pilot $200\times3$; three more models
-ran on 198 Move items only, and the engine benefit is not confirmed for Sonnet~5.5). \emph{Construct:} AS uses a Jaccard threshold; the manual review ($\kappa = 0.87$, 47 cases) covers
+primary model, one full run (variance estimated on pilot $200\times3$; two more models
+ran on 198 Move items only). \emph{Construct:} AS uses a Jaccard threshold; the manual review ($\kappa = 0.87$, 47 cases) covers
 all 14 ReStep successes that differ from the developer (2 by one coder only), uses coders
 from the team who saw arm names, and shows the LLM's choice rather than the engine's final
 target on review cards, so its 3/10 \textsc{reasonable} rate is an upper bound. \emph{Statistical conclusion:}

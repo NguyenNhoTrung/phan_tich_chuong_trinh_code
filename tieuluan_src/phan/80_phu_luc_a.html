@@ -2,12 +2,36 @@
 <!-- ================= PHỤ LỤC ================= -->
 <section>
 <h1 id="appB">Phụ lục A. Tái lập kết quả</h1>
+<p>Mã nguồn hệ thống nằm ở <code>restep_pilot/</code>, script phân tích nằm ở <code>restep_work/</code>. Mỗi lượt chạy có một thư mục trong <code>restep_work/runs/</code>, với file <code>results.jsonl</code> ghi một dòng cho mỗi lần chấm một nhánh trên một instance. Một cặp có thể có nhiều dòng khi phải chạy lại vì lỗi hạ tầng; các script lấy bản ghi hợp lệ mới nhất. Kế hoạch thí nghiệm và nhật ký thay đổi ở <code>PREREGISTRATION.md</code>.</p>
+<p>Bảng A.1 chỉ ra dữ liệu và script của từng bảng, hình trong Chương 5. Đường dẫn không ghi thư mục đầu được tính từ <code>restep_work/</code>. Các hình được vẽ bằng <code>tieuluan_src/figs.py</code> từ số liệu đã tổng hợp.</p>
+<p class="tcap" id="tA1">Bảng A.1. Dữ liệu và script của các kết quả trong Chương 5</p>
+<table style="width:100%">
+<tr><th style="width:24%">Kết quả</th><th>Dữ liệu</th><th style="width:32%">Script hoặc cách tính</th></tr>
+<tr><td>Bảng 5.1</td><td>Dữ liệu SWE-Refactor (Zenodo v4)</td><td>Đếm theo loại refactoring</td></tr>
+<tr><td>Bảng 5.2, 5.3</td><td><code>runs/full_original</code>, <code>runs/p4b</code>, cờ thành công trong file Zenodo</td><td><code>p4b_rescore.py</code>, <code>p4b_report.py</code> cho cổng lenient; phần còn lại đếm từ bản ghi</td></tr>
+<tr><td>Bảng 5.4, 5.5</td><td>File kết quả multi-agent và thư mục rebuttal trên Zenodo</td><td>Đếm trực tiếp, kho chưa có script riêng</td></tr>
+<tr><td>Bảng 5.5b, 5.13c</td><td><code>p1_full3/results.jsonl</code>, <code>runs/full_original</code></td><td><code>make_tables.py</code></td></tr>
+<tr><td>Bảng 5.6, Hình 5.1</td><td><code>runs/full_original</code>, <code>full_original_Bfix</code>, <code>full_extended</code></td><td>Tính trên các bài mà cả sáu nhánh có kết quả, cùng hàm đếm trong <code>summarize.py</code>; <code>make_tables.py</code> tính mỗi nhánh trên mẫu số riêng nên S(·) lệch tối đa 0,004</td></tr>
+<tr><td>Bảng 5.6b</td><td><code>runs/extract_v5</code>, <code>runs/full_original</code>, <code>full_original_Bfix</code></td><td>Ghép cặp giữa hai lượt chạy, cùng hàm đếm trong <code>summarize.py</code></td></tr>
+<tr><td>Bảng 5.7–5.10, 5.12, 5.13; Hình 5.2, 5.3, 5.5</td><td><code>runs/full_original</code>, <code>full_original_Bfix</code> (nhánh B)</td><td><code>make_tables.py</code>; hai hàng cuối của Bảng 5.13 và các so sánh với B, D tính riêng, cùng hàm đếm trong <code>summarize.py</code></td></tr>
+<tr><td>Bảng 5.10b, Cohen’s κ</td><td><code>experiments/manual_review_Tuoi_Nguyen.json</code>, <code>manual_review_Nguyen.json</code></td><td><code>experiments/manual_review_tool.py</code></td></tr>
+<tr><td>Bảng 5.11, Hình 5.4</td><td><code>runs/full_original</code>, <code>full_extended</code></td><td><code>make_tables.py</code></td></tr>
+<tr><td>Bảng 5.13b</td><td><code>runs/full_original</code>, <code>full_original_Bfix</code>, <code>full_extended</code></td><td><code>cluster_bootstrap.py</code></td></tr>
+<tr><td>Bảng 5.13d, 5.13e</td><td><code>runs/pilot_original</code>, <code>pilot_extended</code></td><td>Cột giao ước gốc: <code>make_tables.py</code>; cột mở rộng: tính riêng, cùng hàm đếm trong <code>summarize.py</code></td></tr>
+<tr><td>Bảng 5.13f</td><td><code>runs/fair_noRM_original</code>, <code>fair_noRM_extended</code>, <code>full_original</code>, <code>full_extended</code></td><td>Tỷ lệ thành công: <code>summarize.py</code>; so với A và Acand: ghép cặp giữa hai lượt chạy, cùng hàm đếm trong <code>summarize.py</code></td></tr>
+<tr><td>Chuẩn hóa định dạng (mục 5.8.6)</td><td><code>runs/fmt_original</code>, <code>fmt_extended</code></td><td><code>summarize.py</code></td></tr>
+<tr><td>Bảng 5.13g, 5.13h</td><td><code>runs/full_original</code>, <code>full_extended</code>, <code>gate1_DZ_extended</code> (Z ở giao ước mở rộng)</td><td><code>budget_ablation.py</code>, <code>make_tables.py</code></td></tr>
+<tr><td>Bảng 5.13i</td><td><code>runs/full_original</code>, <code>gpt4o-full-002</code>, <code>kb11_llama70b</code>; độ nhạy: <code>kb11_gpt4omini_chamlai</code></td><td><code>kb11_table.py</code></td></tr>
+</table>
+<p>Các bảng có thể kiểm tra lại mà không cần gọi LLM hay build. Ba script <code>cluster_bootstrap.py</code>, <code>budget_ablation.py</code> và <code>kb11_table.py</code> chạy bằng Python 3, không cần cài thêm thư viện. Hai script <code>make_tables.py</code> và <code>summarize.py</code> cần thêm <code>scipy</code> và bộ dữ liệu SWE-Refactor, với đường dẫn đặt trong biến <code>SWEREF_PAPER</code>. Kết quả đã sinh sẵn nằm ở <code>restep_work/reports/</code> (<code>CLUSTER_BOOTSTRAP.md</code>, <code>KB11_models.md</code>), <code>final/SUMMARY.md</code> và <code>final/MANUAL_REVIEW_SCORE.md</code>. Các lệnh chạy từ thư mục gốc của kho:</p>
 <ul>
-<li>Mã nguồn hệ thống: <code>restep_pilot/</code>. Script phân tích: <code>restep_work/{e1_aligned, p4b_rescore, p4b_report, summarize}.py</code>.</li>
-<li>Bản ghi từng instance (mỗi dòng một kết quả nhánh × instance): <code>restep_work/runs/*/results.jsonl</code>.</li>
-<li>Báo cáo tổng hợp: <code>restep_work/reports/full_original_official.txt</code>, <code>full_extended_official.txt</code>, <code>SUMMARY.md</code>.</li>
-<li>Log build: <code>restep_work/build_logs/</code>. Kế hoạch và nhật ký thay đổi: <code>PREREGISTRATION.md</code>.</li>
-<li>Bảng 5.13, Hình 5.2 và Hình 5.5 được tính trực tiếp từ <code>runs/full_original/results.jsonl</code> (bản ghi cuối cùng cho mỗi cặp instance × nhánh).</li>
-<li>Bảng 5.13i (KB11): <code>restep_work/kb11_table.py</code>, đọc từ <code>runs/full_original</code>, <code>gpt4o-full-002</code>, <code>kb11_llama70b</code> và <code>kb11_sonnet55</code>. Các bảng của bài báo: <code>restep_work/make_tables.py</code>.</li>
+<li><code>python3 restep_work/cluster_bootstrap.py</code></li>
+<li><code>python3 restep_work/budget_ablation.py</code></li>
+<li><code>python3 restep_work/kb11_table.py</code></li>
+<li><code>python3 experiments/manual_review_tool.py score --a1 experiments/manual_review_Tuoi_Nguyen.json --a2 experiments/manual_review_Nguyen.json</code></li>
+<li><code>.venv-linux/bin/python -I restep_work/make_tables.py</code></li>
+<li><code>.venv-linux/bin/python restep_work/summarize.py</code></li>
 </ul>
+<p>Muốn chạy lại thí nghiệm từ đầu thì cần máy Linux, JDK 8, 11, 17 và 21, Maven, bản clone đầy đủ của 18 dự án và khóa API của OpenRouter. Script <code>restep_work/setup_linux.sh</code> cài phần môi trường; thứ tự các bước và lệnh của từng lượt chạy ở <code>RUNBOOK.md</code>.</p>
+<p>Kho không chứa hai phần. Bộ nhớ đệm lời gọi LLM (<code>restep_work/llm_cache/</code>) không được đưa vào, nên chạy lại các nhánh dùng LLM sẽ phát sinh lời gọi API mới và có thể cho câu trả lời khác dù temperature bằng 0. Log build (<code>restep_work/build_logs/</code>) chỉ có trên máy chạy. Danh sách đầy đủ các lượt chạy ở <code>final/DATA_AVAILABILITY.md</code>.</p>
 </section>

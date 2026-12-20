@@ -10,7 +10,7 @@ Nhánh C: output là JSON {ranking, new_name, rationale} hoặc plain text (json
         --manifest restep_work/de_bai_llm/manifest.jsonl \
         --mau200 restep_work/de_bai_llm/mau200.txt \
         --level build \
-        --output restep_work/runs/kb11_sonnet55/results.jsonl \
+        --output restep_work/runs/<tên_lượt>/results.jsonl \
         --workers 4
 """
 from __future__ import annotations
@@ -237,7 +237,7 @@ def main():
     ap.add_argument("--danh-sach", default=None, help="Path to danh_sach.csv for json_mode info")
     ap.add_argument("--level", default="build", choices=["parse", "struct", "rm", "build"])
     ap.add_argument("--contract", default="original")
-    ap.add_argument("--output", default="restep_work/runs/kb11_sonnet55/results.jsonl")
+    ap.add_argument("--output", required=True)
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
 

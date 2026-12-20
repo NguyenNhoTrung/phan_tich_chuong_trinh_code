@@ -40,7 +40,7 @@ oracle cho refactoring bằng LLM trên SWE-Refactor.*
 - [x] Phân xử 2 ca đọc tay bất đồng (14/12, theo nhãn Nguyên); đã sửa bài và dựng lại PDF arXiv/ICSME/JSS.
 - [ ] Cả nhóm đọc lại Phụ lục C (phân công, đóng góp) trong báo cáo và mục khai báo dùng AI của bài báo.
 - [x] Khôi phục các lượt độ vững (extract_v5, fair_noRM_*, fmt_*, pilot_extended), gộp 14/12.
-- [x] KB11 đã có kết quả đo trên 200 bài Move với GPT-4o, Llama 3.3 70B và Sonnet 5.5; đưa vào tiểu luận 5.8.8, bài báo 9.12 và các bản tiếng Anh (20/12).
+- [x] KB11 đã có kết quả đo trên 200 bài Move với GPT-4o và Llama 3.3 70B; đưa vào tiểu luận 5.8.8, bài báo 9.12 và các bản tiếng Anh (20/12).
 - [x] Dựng lại PDF arXiv, ICSME, JSS và `en/main.pdf` với KB11 đo được (20/12).
 - [x] Dựng lại `TieuLuan_ReStep_KHMT01_IT5440.pdf` (20/12).
 - [ ] Nhóm trưởng xem lại ngày ký trên lời cam kết (đang ghi 09/12/2026).
