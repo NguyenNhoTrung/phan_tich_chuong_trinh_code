@@ -51,9 +51,13 @@ Lệnh từng cổng ở [`RUNBOOK.md`](RUNBOOK.md). Cấu hình của các lư�
 | Sinh | temperature 0 (BoN 0,8), seed 7, `max_tokens` 4096 |
 | ReStep | k = 5 ứng viên, B = 3 lời gọi LLM, V = 3 lần kiểm tra |
 | Prompt | Đọc từ gói SWE-Refactor cho 684 bài, dựng lại bằng `restep_pilot/prompts.py` cho 415 bài |
-| Chi phí | 12.607 lời gọi, khoảng $26,85 cho toàn bộ thí nghiệm chính |
+| Chi phí thí nghiệm chính | 12.607 lời gọi gpt-4o-mini, khoảng $26,85 |
 | Build | 3 đến 25 phút mỗi lần chấm, tùy dự án |
-| KB11 | GPT-4o và Llama 3.3 70B qua OpenRouter; Sonnet 5.5 lấy câu trả lời ngoài pipeline |
+| KB11, GPT-4o | `openai/gpt-4o` qua OpenRouter (OpenAI phục vụ); temperature 0, seed 7, `max_tokens` 4096; 415 lời gọi, 3.393.641 token vào, 114.570 token ra, khoảng $9,6 |
+| KB11, Llama 3.3 70B | `meta-llama/llama-3.3-70b-instruct` qua OpenRouter (CoreWeave, fp16); cùng tham số; 418 lời gọi, khoảng 3,2 triệu token vào, 0,1 triệu token ra, khoảng $2,5 |
+| Tổng chi phí API | Khoảng $39 |
+
+Số lời gọi của KB11 là số câu trả lời đã lưu: 400 đề đợt 1 cộng đề đợt 2 của nhánh C (15 với GPT-4o, 18 với Llama). Token đọc từ `restep_work/runs/<lượt>/THONG_TIN_MODEL.txt`; log của Llama thiếu khoảng 34 đề đầu. Chi phí KB11 là ước tính theo đơn giá mỗi triệu token: GPT-4o $2,5 vào và $10 ra, Llama $0,71 cả hai chiều. Chưa đối chiếu với hóa đơn OpenRouter.
 
 Nhánh D và Z không gọi LLM, nên chấm lại được mà không tốn phí API. Chạy lại nhánh có LLM có thể cho kết quả khác một chút: API không bảo đảm tất định, và 22 bài có test chập chờn.
 

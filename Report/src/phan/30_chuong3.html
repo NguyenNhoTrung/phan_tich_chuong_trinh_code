@@ -4,33 +4,33 @@
 <h1 id="c3">Chương 3. Cơ sở lý thuyết</h1>
 <h2 id="s31">3.1. Refactoring mức method</h2>
 <h3>3.1.1. Các loại refactoring trong benchmark</h3>
-<p><b>Extract Method</b> tách một đoạn câu lệnh liên tiếp thành method mới và thay đoạn đó bằng lời gọi. Quyết định cốt lõi là <i>chọn đoạn</i> và <i>đặt tên</i>. <b>Move Method</b> chuyển một method sang lớp khác; quyết định cốt lõi là <i>chọn lớp đích</i>. <b>Inline Method</b> thay lời gọi bằng thân method. Ba loại tổ hợp (Extract And Move, Move And Rename, Move And Inline) kết hợp các quyết định trên.</p>
+<p><b>Extract Method</b> tách một đoạn câu lệnh liên tiếp thành method mới và thay đoạn đó bằng lời gọi. Ở đây phải quyết định <i>chọn đoạn nào</i> và <i>đặt tên gì</i>. <b>Move Method</b> chuyển một method sang lớp khác; quyết định chính là <i>chọn lớp đích</i>. <b>Inline Method</b> thay lời gọi bằng thân method. Ba loại tổ hợp (Extract And Move, Move And Rename, Move And Inline) kết hợp các quyết định trên.</p>
 <h3>3.1.2. Precondition và giao ước static-delegate</h3>
-<p>Một Move Method chỉ hợp lệ khi thỏa mãn precondition: method không dùng super, không ghi vào field private không truy cập được từ lớp đích, không trùng chữ ký với method có sẵn ở lớp đích, v.v. Dưới giao ước static-delegate, method được sao chép sang lớp đích thành <code>public static</code>; mọi truy cập thành viên instance của lớp nguồn phải được chuyển thành tham số tường minh, và method gốc chỉ còn một lời gọi ủy quyền. Giao ước này cấm file đích trùng file nguồn, nên các refactoring mà developer chuyển method vào lớp lồng hoặc lớp bao ngoài trong <i>cùng file</i> là không biểu diễn được.</p>
+<p>Một Move Method chỉ hợp lệ khi thỏa mãn các precondition: method không dùng super, không ghi vào field private mà lớp đích không truy cập được, không trùng chữ ký với method có sẵn ở lớp đích, v.v. Dưới giao ước static-delegate, method được sao chép sang lớp đích thành <code>public static</code>. Mọi truy cập thành viên instance của lớp nguồn phải được chuyển thành tham số tường minh, và method gốc chỉ còn một lời gọi ủy quyền. Giao ước này cấm file đích trùng file nguồn. Vì vậy, nếu developer chuyển method vào lớp lồng hoặc lớp bao ngoài trong <i>cùng file</i>, giao ước không biểu diễn được refactoring đó.</p>
 
 <h2 id="s32">3.2. Oracle cho refactoring</h2>
 <h3>3.2.1. Thang kiểm tra bốn bậc</h3>
 <p>Một đầu ra được chấm qua bốn bậc theo thứ tự: <br>
-    (1) <i>parse</i> – đầu ra có đúng định dạng ba khối và mã Java phân tích cú pháp được; <br>
-    (2) <i>cấu trúc</i> – đầu ra ghép được vào repository (đường dẫn hợp lệ, method tồn tại); <br>
-    (3) <i>RefactoringMiner</i> – công cụ RM [8] phát hiện đúng loại refactoring trên diff; <br>
-    (4) <i>build + test</i> – lệnh <code>compileCommand</code> của benchmark chạy thành công với đúng JDK. <br>
-    Thành công chính thức được định nghĩa:</p>
+    (1) <i>parse</i>: đầu ra có đúng định dạng ba khối và mã Java phân tích cú pháp được; <br>
+    (2) <i>cấu trúc</i>: đầu ra ghép được vào repository (đường dẫn hợp lệ, method tồn tại); <br>
+    (3) <i>RefactoringMiner</i>: công cụ RM [8] phát hiện đúng loại refactoring trên diff; <br>
+    (4) <i>build + test</i>: lệnh <code>compileCommand</code> của benchmark chạy thành công với đúng JDK. <br>
+    Một đầu ra là thành công chính thức khi:</p>
 <div class="eq"><span>Official(o) = RM(o) ∧ Build(o) ∧ Test(o)</span><span class="no">(3.1)</span></div>
 <p class="ni">trong đó <i>o</i> là đầu ra; RM, Build, Test là các vị từ Boolean của bậc tương ứng.</p>
 <h3>3.2.2. Cổng strict và cổng lenient</h3>
 <p>Cổng chấm là bộ điều kiện quyết định một đầu ra được tính là thành công hay thất bại. Tiểu luận dùng hai cổng. Cả hai đều yêu cầu RM phát hiện đúng loại refactoring và chỉ khác nhau ở bước build và test.</p>
 <p>Cổng <b>strict</b> chạy đúng (3.1). Một đầu ra biên dịch được vẫn bị chấm trượt nếu có test thất bại, hoặc nếu lệnh build của dự án báo lỗi định dạng mã. Riêng 300 bài của guava có sẵn <code>-DskipTests</code> trong <code>compileCommand</code>, nên cổng strict cũng không chạy test ở các bài này (mục 5.2.3).</p>
-<p>Cổng <b>lenient</b> bỏ Test và, nếu build đỏ, lần lượt tắt checkstyle, spotless, enforceRules – đúng chuỗi lệnh trong hàm <code>compile_project</code> của mã nguồn benchmark đã công bố:</p>
+<p>Cổng <b>lenient</b> bỏ Test và, nếu build đỏ, lần lượt tắt checkstyle, spotless, enforceRules, đúng chuỗi lệnh trong hàm <code>compile_project</code> của mã nguồn benchmark đã công bố:</p>
 <div class="eq"><span>Lenient(o) = RM(o) ∧ Build<sub>−test, −style</sub>(o)</span><span class="no">(3.2)</span></div>
-<p class="ni">Khoảng cách giữa (3.1) và (3.2) đo mức độ phụ thuộc của kết quả vào cổng chấm.</p>
+<p class="ni">Khoảng cách giữa (3.1) và (3.2) cho biết kết quả phụ thuộc vào cổng chấm đến mức nào.</p>
 <p>Với dự án Maven, mã công bố không cho biết lệnh đã dùng (mục 5.2.1). Nhóm thêm <code>-DskipTests</code> vào <code>compileCommand</code>; nếu build đỏ thì chạy lại một lần với checkstyle, spotless, enforcer và pmd đều tắt.</p>
-<p>Ví dụ, LLM tách một đoạn mã thành method mới nhưng truyền sai một tham số cùng kiểu. Mã vẫn biên dịch được và RM vẫn nhận ra Extract Method, nên cổng lenient chấm đạt. Nếu dự án có test kiểm tra kết quả của đoạn mã đó, test sẽ thất bại và cổng strict chấm trượt. Đạt cổng lenient vì vậy chưa đủ để kết luận hành vi của chương trình được giữ nguyên.</p>
-<p>Nhóm dùng cổng strict làm tiêu chí thành công chính thức vì đây là cổng build + test mà bài báo gốc mô tả. Cổng lenient dùng để chấm lại theo cách của mã nguồn công bố và đối chiếu với số liệu của bài báo (mục 5.2.1).</p>
+<p>Ví dụ, LLM tách một đoạn mã thành method mới nhưng truyền sai một tham số cùng kiểu. Mã vẫn biên dịch được và RM vẫn nhận ra Extract Method, nên cổng lenient chấm đạt. Nếu dự án có test kiểm tra kết quả của đoạn mã đó, test sẽ thất bại và cổng strict chấm trượt. Vì vậy, qua cổng lenient chưa đủ để kết luận hành vi của chương trình được giữ nguyên.</p>
+<p>Nhóm dùng cổng strict làm tiêu chí thành công chính thức vì đây là cổng build + test mà bài báo gốc mô tả. Cổng lenient chỉ dùng để chấm lại theo cách của mã nguồn công bố rồi đối chiếu với số liệu của bài báo (mục 5.2.1).</p>
 
 <h2 id="s33">3.3. Quy kết lỗi bằng hoán đổi phản thực tế</h2>
 <h3>3.3.1. Mô hình hai yếu tố</h3>
-<p>Mỗi lời giải refactoring được xem là kết quả của hai yếu tố: bên quyết định <i>d</i> ∈ {LLM, Dev, Heur} và bên thực thi <i>e</i> ∈ {LLM, Eng}. Gọi S(<i>d</i>, <i>e</i>) là tỷ lệ thành công chính thức trên <b>cùng một tập instance</b>. Vì chỉ một yếu tố đổi giữa hai nhánh so sánh, hiệu số giữa chúng là hiệu can thiệp trung bình của yếu tố đó (trong phạm vi benchmark và model đã chọn) (theo khung phản thực tế, mỗi instance đóng vai trò đối chứng của chính nó).</p>
+<p>Mỗi lời giải refactoring được xem là kết quả của hai yếu tố: bên quyết định <i>d</i> ∈ {LLM, Dev, Heur} và bên thực thi <i>e</i> ∈ {LLM, Eng}. Gọi S(<i>d</i>, <i>e</i>) là tỷ lệ thành công chính thức trên <b>cùng một tập instance</b>. Hai nhánh được so sánh chỉ khác nhau ở một yếu tố, nên hiệu số giữa chúng là hiệu can thiệp trung bình của yếu tố đó, trong phạm vi benchmark và model đã chọn. Theo khung phản thực tế, mỗi instance là đối chứng của chính nó.</p>
 <h3>3.3.2. Các đại lượng quy kết</h3>
 <p>Ký hiệu A = (LLM, LLM), Acand = (LLM+ứng viên, LLM), B = (Dev, LLM), C = (LLM, Eng), D = (Dev, Eng), Z = (Heur, Eng). Các đại lượng:</p>
 <div class="eq"><span>Δ<sub>cand</sub> = S(Acand) − S(A)  — lợi ích thông tin ứng viên (grounding)</span><span class="no">(3.3a)</span></div>
@@ -39,11 +39,11 @@
 <div class="eq"><span>E<sub>LLM</sub> = 1 − S(B)  — tỷ lệ LLM vẫn trượt khi đã biết quyết định của developer</span><span class="no">(3.5)</span></div>
 <div class="eq"><span>V<sub>LLM</sub> = S(C) − S(Z)  — giá trị quyết định của LLM so với heuristic</span><span class="no">(3.6)</span></div>
 <div class="eq"><span>Δ<sub>dev</sub> = S(D) − S(C)  — lợi ích khi thay quyết định của LLM bằng quyết định của developer, cùng engine</span><span class="no">(3.6a)</span></div>
-<p class="ni">Tách A → C thành Δ<sub>cand</sub> và Δ<sub>exec</sub> giúp phân biệt lỗi grounding/giao ước với lỗi thực thi. E<sub>LLM</sub> là cận trên của lỗi thực thi, vì nó gồm cả các bài mà giao ước hoặc cổng chấm không cho quyết định của developer qua; cần đọc cùng 1 − S(D), tỷ lệ trượt của engine với cùng quyết định đó. Nếu Δ<sub>exec</sub> ≫ 0 và Δ<sub>dec</sub> ≈ 0 thì nút thắt nằm ở thực thi; nếu ngược lại thì nằm ở quyết định.</p>
+<p class="ni">Nhóm tách A → C thành Δ<sub>cand</sub> và Δ<sub>exec</sub> để phân biệt lỗi grounding/giao ước với lỗi thực thi. E<sub>LLM</sub> là cận trên của lỗi thực thi, vì nó gồm cả các bài mà giao ước hoặc cổng chấm không cho quyết định của developer qua. Do đó cần đọc nó cùng 1 − S(D), tỷ lệ trượt của engine với cùng quyết định. Nếu Δ<sub>exec</sub> ≫ 0 và Δ<sub>dec</sub> ≈ 0 thì nút thắt nằm ở thực thi; nếu ngược lại thì nằm ở quyết định.</p>
 
 <h2 id="s34">3.4. Công cụ thống kê</h2>
 <h3>3.4.1. Kiểm định McNemar chính xác</h3>
-<p>Vì hai phương pháp được chạy trên cùng instance, kết quả là dữ liệu ghép cặp nhị phân, và nhóm dùng kiểm định McNemar [56]. Gọi <i>b</i> là số bài phương pháp mới thắng và phương pháp cũ thua, <i>c</i> là số bài ngược lại. Dưới giả thuyết không, <i>b</i> ~ Binomial(<i>b</i>+<i>c</i>, 0,5); giá trị p hai phía:</p>
+<p>Hai phương pháp chạy trên cùng instance nên kết quả là dữ liệu ghép cặp nhị phân. Với loại dữ liệu này, nhóm dùng kiểm định McNemar [56]. Gọi <i>b</i> là số bài phương pháp mới thắng và phương pháp cũ thua, <i>c</i> là số bài ngược lại. Dưới giả thuyết không, <i>b</i> ~ Binomial(<i>b</i>+<i>c</i>, 0,5); giá trị p hai phía:</p>
 <div class="eq"><span>p = min(1, 2 · Σ<sub>i=0..min(b,c)</sub> C(b+c, i) · 0,5<sup>b+c</sup>)</span><span class="no">(3.7)</span></div>
 <p class="ni">Các họ so sánh được hiệu chỉnh đa kiểm định bằng phương pháp Holm [58].</p>
 <h3>3.4.2. Khoảng tin cậy Wilson và hệ số Jaccard</h3>
@@ -52,9 +52,9 @@
 <p class="ni">Để so khớp đoạn extract, gọi X<sub>LLM</sub> và X<sub>dev</sub> là tập câu lệnh bị extract ở lời giải của LLM và ở commit của developer; hệ số Jaccard:</p>
 <div class="eq"><span>J = |X<sub>LLM</sub> ∩ X<sub>dev</sub>| / |X<sub>LLM</sub> ∪ X<sub>dev</sub>|</span><span class="no">(3.9)</span></div>
 <h3>3.4.3. Bootstrap theo cụm dự án</h3>
-<p>McNemar coi các instance là độc lập, trong khi các bài cùng dự án dùng chung lệnh build và bộ test. Nhóm vì vậy tính thêm khoảng tin cậy bằng bootstrap theo cụm: mỗi lần lấy mẫu lại có hoàn lại K dự án từ K dự án có trong phép so sánh, rồi tính hiệu tỷ lệ thành công trên các bài của những dự án được chọn:</p>
+<p>McNemar coi các instance là độc lập, nhưng các bài cùng dự án lại dùng chung lệnh build và bộ test. Vì vậy nhóm tính thêm khoảng tin cậy bằng bootstrap theo cụm: mỗi lần lấy mẫu lại có hoàn lại K dự án từ K dự án có trong phép so sánh, rồi tính hiệu tỷ lệ thành công trên các bài của những dự án được chọn:</p>
 <div class="eq"><span>Δ* = Σ<sub>j=1..K</sub> (b<sub>j</sub> − c<sub>j</sub>) / Σ<sub>j=1..K</sub> n<sub>j</sub></span><span class="no">(3.10)</span></div>
-<p class="ni">trong đó n<sub>j</sub> là số cặp của dự án được chọn ở lượt <i>j</i>; b<sub>j</sub>, c<sub>j</sub> là số bài phương pháp mới thắng và thua trong dự án đó. Khoảng tin cậy 95% lấy từ phân vị 2,5% và 97,5% của Δ* qua các lần lấy mẫu. Khoảng chứa 0 nghĩa là chưa đủ căn cứ kết luận có khác biệt khi tính đến tương quan trong dự án.</p>
+<p class="ni">trong đó n<sub>j</sub> là số cặp của dự án được chọn ở lượt <i>j</i>; b<sub>j</sub>, c<sub>j</sub> là số bài phương pháp mới thắng và thua trong dự án đó. Khoảng tin cậy 95% lấy từ phân vị 2,5% và 97,5% của Δ* qua các lần lấy mẫu. Nếu khoảng này chứa 0 thì, khi tính đến tương quan trong dự án, chưa đủ căn cứ để kết luận có khác biệt.</p>
 <h3>3.4.4. Hệ số Cohen’s κ</h3>
 <p>Mức đồng thuận giữa hai người đọc tay được đo bằng Cohen’s κ [59]. Gọi p<sub>o</sub> là tỷ lệ ca hai người gán cùng nhãn, p<sub>e</sub> là tỷ lệ trùng nhãn ngẫu nhiên tính từ phân bố nhãn của từng người:</p>
 <div class="eq"><span>κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)</span><span class="no">(3.11)</span></div>

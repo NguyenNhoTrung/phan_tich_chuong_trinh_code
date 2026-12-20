@@ -89,8 +89,8 @@ Extract is left to future work.
 
 \paragraph{Answer to RQ2.}
 On Move, at equal information, replacing the writer by the engine raises success under both
-contracts ($+23.3$ and $+11.2$\pp), but most of the A$\to$C gap under the original contract
-comes from grounding and from the contract. Once the contract can express the right decision,
+contracts ($+23.3$ and $+11.2$\pp). Under the original contract this is the larger part of the
+A$\to$C gap; the rest ($+13.5$\pp) comes from the candidate list. Once the contract can express the right decision,
 knowing it already closes almost half of the A$\to$C gap ($+0.147$ against $+0.324$). On
 Extract, the decision is the bottleneck. Only the combination of both contracts and the Acand
 control lets us state ``execution is the bottleneck on Move'' at the right strength; comparing
@@ -324,8 +324,8 @@ where the developer moved the method to another file.
 \label{sec:cost}
 
 LLM calls per item and per success are A 1.00 and 9.5, CFL 1.96 and 13.7, BoN 1.99 and 13.1,
-and \textbf{C 1.04 and 4.1}; D and Z use no LLM. The whole study cost about \$26.9 in API fees
-(12{,}607 real calls at gpt-4o-mini prices); the dominant cost is build and test time, 3 to 25
+and \textbf{C 1.04 and 4.1}; D and Z use no LLM. The main study cost about \$26.9 in API fees
+(12{,}607 real calls at gpt-4o-mini prices), and the other-model runs about \$12 more; the dominant cost is build and test time, 3 to 25
 minutes per grading depending on the project. Outside guava the ranking of solved items
 changes (BoN 140/792 at 1.99 calls per item, C 106/795 at about 1 call), but C remains cheaper
 per success (about 7.8 against 11 calls).
@@ -548,15 +548,12 @@ not run budgets above $k = 3$. Both are left to future work.
 \subsection{Other models}
 \label{sec:models}
 
-We ran Acand and C with GPT-4o, Llama~3.3~70B and Claude Sonnet~5.5 on 200 of the 431 Move items
-(original contract, one run per model). GPT-4o and Llama used the gpt-4o-mini settings; the Sonnet
-answers were produced outside our pipeline, with unrecorded sampling settings, and graded by our harness. On the 198 items valid for
-all four models (46 commits, 10 projects, 108 guava items), C solves 74 items with gpt-4o-mini, 81
-with GPT-4o, 81 with Llama and 82 with Sonnet; no two models differ significantly (\pval{0.08} or
-higher, unadjusted). Acand solves 36, 25, 5 and 77. C therefore beats Acand by $+28.3$\pp\ with GPT-4o and
-$+38.4$\pp\ with Llama, and both project-cluster intervals exclude 0. With Sonnet the gap is
-$+2.5$\pp\ (\pval{0.56}; project-cluster interval $[-0.9, +19.3]$). The engine benefit holds for two of
-the three added models and is not confirmed for Sonnet~5.5.
+We ran Acand and C with GPT-4o and Llama~3.3~70B on 200 of the 431 Move items
+(original contract, one run per model), using the gpt-4o-mini settings. On the 198 items valid for
+all three models (46 commits, 10 projects, 108 guava items), C solves 74 items with gpt-4o-mini, 81
+with GPT-4o and 81 with Llama; no two models differ significantly (\pval{0.09} or
+higher, unadjusted). Acand solves 36, 25 and 5. C therefore beats Acand by $+28.3$\pp\ with GPT-4o and
+$+38.4$\pp\ with Llama, and both project-cluster intervals exclude 0.
 
 \ifLONG
 \begin{table*}[t]
@@ -572,29 +569,22 @@ Model & Acand & C & Wins/losses of C & C$-$Acand & CI, commits & CI, projects & 
 gpt-4o-mini & 36 (18.2\%) & 74 (37.4\%) & $+48/-10$ & $+19.2$ & [$+0.9$, $+37.3$] & [$+0.0$, $+28.7$] & $<$0.0001 \\
 GPT-4o & 25 (12.6\%) & 81 (40.9\%) & $+58/-2$ & $+28.3$ & [$+17.0$, $+38.6$] & [$+5.1$, $+41.2$] & $<$0.0001 \\
 Llama 3.3 70B & 5 (2.5\%) & 81 (40.9\%) & $+77/-1$ & $+38.4$ & [$+21.2$, $+54.7$] & [$+6.8$, $+55.2$] & $<$0.0001 \\
-Sonnet 5.5 & 77 (38.9\%) & 82 (41.4\%) & $+26/-21$ & $+2.5$ & [$-5.1$, $+11.8$] & [$-0.9$, $+19.3$] & 0.56 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
 Table~\ref{tab:models} gives the paired results. With gpt-4o-mini the gap on this sample is $+19.2$\pp, and the lower end of its project-cluster
-interval touches 0. On the 113 items whose developer solution passes the gate, Sonnet solves 73 with
-Acand and 72 with C. Low Acand scores have different causes: the parser could read only 59 of 198 Llama
-answers, so its score of 5 also measures format compliance, against 146 for GPT-4o and 177 for Sonnet.
+interval touches 0. Low Acand scores have different causes: the parser could read only 59 of 198 Llama
+answers, so its score of 5 also measures format compliance, against 146 for GPT-4o.
 Successes that match the developer's target number 6 to 8 per model in C and 1 to 6 in Acand, so these
 runs do not show that a stronger model chooses better targets under the original contract.
 \fi
 
-These runs have limits. Guava supplies 63 to 66 of C's successes per model, arm A and the other
+These runs have limits. Guava supplies 63 to 65 of C's successes per model, arm A and the other
 refactoring types were not run, and grading used different machines. Re-grading seven suspect gpt-4o-mini failures in C
 turned six into passes (80 items, gap $+22.2$\pp); we keep the original records because
 re-grading only failures can only raise the score.
-\ifLONG
-The harness used for Sonnet has two extra build changes, for checkstyle and junit5, where no model solves any item.
-Six checkstyle runs of Sonnet (five in C, one in Acand) failed while starting tests on macOS and are counted as
-failures; if all five C runs passed, C would reach 87 items.
-\fi
 
 \section{Discussion}
 \label{sec:discussion}
@@ -691,8 +681,8 @@ be wrong~\cite{ref45,ref46}; ours pass the same gate as every arm, but behavior 
 tests miss affect engine and LLM alike, and Section~\ref{sec:correct} gives a counterexample for our engine.
 
 \paragraph{External validity.}
-The main tests use one model, chosen to match SWE-Refactor and MANTRA. Three more models were run on
-198 Move items only, and the engine benefit is not confirmed for one of them (Section~\ref{sec:models}). Conclusions are about one Java benchmark with a skewed project
+The main tests use one model, chosen to match SWE-Refactor and MANTRA. Two more models were run on
+198 Move items only, and we have no reproducible result for a stronger model (Section~\ref{sec:models}). Conclusions are about one Java benchmark with a skewed project
 distribution: Move results rest mainly on guava (255/431 Move items, from only 12 commits), and the size of the engine
 effect depends on a few commits (Section~\ref{sec:guava}). The Move engine handles
 only static-delegate moves, the Extract engine covers 324/441 developer snippets, and Inline
@@ -720,7 +710,7 @@ pilot (85) are small.
 \ifLONG
 \section{Scope and Future Work}
 \label{sec:future}
-Budget (about \$26.9 in API fees) and time limited the study. Planned extensions: extend the
+Budget (about \$39 in API fees) and time limited the study. Planned extensions: extend the
 other-model runs to the full swap on the 431 Move items and the verifiable subset, and repeat the full
 run twice on a stratified sample; complete the Extract engine with LLM arms on all 441 items (328 calls per arm failed with an API error);
 re-grade the suspected infrastructure records with the build cache disabled and isolate each

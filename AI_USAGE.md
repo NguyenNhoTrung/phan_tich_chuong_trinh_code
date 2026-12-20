@@ -2,7 +2,7 @@
 
 ## 1. LLM là đối tượng nghiên cứu
 
-gpt-4o-mini, GPT-4o, Llama 3.3 70B và Sonnet 5.5 được gọi để giải bài trong benchmark. Đầu ra của chúng là dữ liệu thí nghiệm. Cấu hình, số lời gọi và chi phí ở [`Code/REPRODUCE.md`](Code/REPRODUCE.md).
+gpt-4o-mini, GPT-4o và Llama 3.3 70B được gọi để giải bài trong benchmark. Đầu ra của chúng là dữ liệu thí nghiệm. Cấu hình, số lời gọi và chi phí ở [`Code/REPRODUCE.md`](Code/REPRODUCE.md).
 
 ## 2. AI hỗ trợ làm bài
 

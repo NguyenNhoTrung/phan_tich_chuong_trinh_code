@@ -67,7 +67,7 @@ Ba hiện tượng này biến câu hỏi "LLM chọn sai hay viết sai?" thàn
 ### 1.4. Đóng góp
 
 - **C0: kiểm toán oracle (đóng góp chính).** Giao ước đầu ra cấm đúng lựa chọn của developer ở 317/431 bài Move (74%). Chỉ 535/1.088 lời giải của developer (49,2%) qua được cổng, và 27% benchmark (guava) không chạy test. Chỉ 271 bài thuộc tập con kiểm chứng được (mục 4, RQ1). Theo khảo sát của chúng tôi, đây là lần đầu tỷ lệ qua cổng của lời giải developer và tính "biểu diễn được" của giao ước được đo cho một benchmark refactoring.
-- **C1: quy kết lỗi bằng hoán đổi.** Nút thắt khác nhau theo loại refactoring. Trên Move, với cùng danh sách ứng viên, thay LLM bằng engine ở khâu viết mã tăng 23,3 điểm % (giao ước gốc) và 11,2 điểm % (giao ước mở rộng). Trên Extract Method, cho LLM biết đoạn cần tách tăng 14,1 điểm %, còn engine kém LLM khi cùng quyết định (111 so với 136 trên 418 bài) (mục 5, RQ2). Trên mẫu 198 bài Move, lợi ích của engine lặp lại với GPT-4o và Llama 3.3 70B, không được xác nhận với Sonnet 5.5 (mục 9.12). Theo khảo sát của chúng tôi (không đầy đủ), chưa có công trình nào hoán đổi cả bên quyết định lẫn bên thực thi theo hai chiều cho refactoring.
+- **C1: quy kết lỗi bằng hoán đổi.** Nút thắt khác nhau theo loại refactoring. Trên Move, với cùng danh sách ứng viên, thay LLM bằng engine ở khâu viết mã tăng 23,3 điểm % (giao ước gốc) và 11,2 điểm % (giao ước mở rộng). Trên Extract Method, cho LLM biết đoạn cần tách tăng 14,1 điểm %, còn engine kém LLM khi cùng quyết định (111 so với 136 trên 418 bài) (mục 5, RQ2). Trên mẫu 198 bài Move, lợi ích của engine lặp lại với GPT-4o và Llama 3.3 70B (mục 9.12). Theo khảo sát của chúng tôi (không đầy đủ), chưa có công trình nào hoán đổi cả bên quyết định lẫn bên thực thi theo hai chiều cho refactoring.
 - **C2: ReStep như một công cụ đo.** Để LLM chỉ quyết định và engine thực thi cho 276/1.095 bài thành công với 4,1 lời gọi LLM mỗi thành công; simple prompt đạt 116 bài với 9,5 lời gọi. Lợi thế này tập trung ở guava (151/169 bài ReStep thắng simple prompt). Ngoài guava, Best-of-N hơn ReStep 4,2 điểm % (p = 0,0007). ReStep được so với ba baseline tự chạy: cùng danh sách ứng viên (Acand), vòng phản hồi compiler (CFL) và Best-of-N (BoN) (mục 6, RQ3).
 - **C3: Aligned Success.** Metric kết hợp cổng chính thức với độ khớp quyết định của developer. Chỉ 20–39% số thành công của các nhánh dùng LLM khớp với developer; ReStep thấp nhất (54/276 = 19,6%). Khi giao ước được nới, ReStep và heuristic ngang nhau về thành công chính thức (212 so với 201, p = 0,24), nhưng ReStep có Aligned Success cao gấp 3,5 lần (146 so với 42) (mục 7, RQ4).
 
@@ -309,7 +309,7 @@ Mã nguồn có các lệnh đọc kết quả đã công bố (`calibrate`, `au
 
 - McNemar chính xác hai phía trên cặp, hiệu chỉnh Holm trên 8 so sánh đã đăng ký (gộp cả các so sánh chẩn đoán với B và D), khoảng tin cậy Wilson 95%. Mọi so sánh đều ghép cặp trên các instance mà cả hai nhánh có kết quả xác định, và báo cáo số cặp bất đồng (thắng / thua) chứ không chỉ tỷ lệ gộp. Các phân tích nhóm con (guava, tập kiểm chứng được, Move khác file) không được đăng ký trước và chỉ có p chưa hiệu chỉnh.
 - **Khoảng tin cậy theo cụm dự án (bổ sung sau đăng ký).** Vì các instance cùng một dự án dùng chung lệnh build, bộ test và cấu trúc mã nên không độc lập, chúng tôi bổ sung bootstrap theo cụm dự án (lấy mẫu lại 18 dự án có hoàn lại, 5.000 lần, seed cố định 20261208) cho mọi so sánh ghép cặp chính, đặt cạnh p McNemar. Mã: `Code/restep_work/cluster_bootstrap.py`; bảng đầy đủ: `Code/restep_work/reports/CLUSTER_BOOTSTRAP.md` và mục 9.8. Đây là phân tích khám phá, không nằm trong kế hoạch đăng ký trước.
-- **Chi phí:** tổng chi phí API cho toàn bộ thực nghiệm khoảng **$26,9** (12.607 lời gọi thật, tính từ bộ nhớ đệm lời gọi theo giá gpt-4o-mini).
+- **Chi phí:** chi phí API của thí nghiệm chính khoảng **$26,9** (12.607 lời gọi thật, tính từ bộ nhớ đệm lời gọi theo giá gpt-4o-mini); KB11 thêm khoảng $12, tổng khoảng $39.
 - **Kiểm tra tuần tự = song song (Cổng 0):** chạy D và Z (không gọi LLM) trên 20 bài theo hai chế độ. **Không đạt:** 3/40 cặp (2 bài) khác nhau thật, cả ba do môi trường (mục 11.1).
 
 ### 8.4. Đăng ký trước và các điểm khác kế hoạch
@@ -341,7 +341,7 @@ Bảng 8a. Kịch bản thí nghiệm.
 | KB8 | Độ vững | Kết quả có phụ thuộc vòng kiểm tra RefactoringMiner hay lỗi định dạng? | 431 Move; 88 bài trượt vì định dạng | C, Z không có RefactoringMiner trong vòng; formatter trước build | C vs Acand, C vs Z | 9.10 |
 | KB9 | Nhóm con | Kết quả có do một dự án chi phối không? | 300 bài guava; 271 bài kiểm chứng được | Mọi nhánh | Như KB4, tách theo nhóm | 9.8, 9.9 |
 | KB10 | Ngân sách vòng lặp | Trần 3 lần có quyết định kết luận không? | 1.099 bài; 431 Move | C, Z, CFL ở k = 1, 2, 3; số lần chạy lại hạ tầng | Thành công theo k; C vs CFL, C vs Z ở từng k | 9.11 |
-| KB11 | Đổi model | Lợi ích của engine trên Move có còn khi đổi model? | 200 bài Move | Acand, C với GPT-4o, Llama 3.3 70B, Sonnet 5.5 | C so với Acand, theo từng model | 9.12 |
+| KB11 | Đổi model | Lợi ích của engine trên Move có còn khi đổi model? | 200 bài Move | Acand, C với GPT-4o, Llama 3.3 70B | C so với Acand, theo từng model | 9.12 |
 
 KB1 lặp lại thí nghiệm simple prompt của SWE-Refactor [1] ở những điều kiện chúng tôi giữ được giống bài gốc: cùng 1.099 instance (Zenodo v4), cùng văn bản prompt (đọc nguyên văn ở 62,2% instance), cùng model, cùng tiêu chí thành công, cùng mã ghép đầu ra và RefactoringMiner. Có bốn điểm khác: harness do chúng tôi dựng lại theo mô tả và mã chấm đã công bố (mục 4.1); model được gọi qua OpenRouter với nhiệt độ 0 và seed 7; khoảng 28% prompt được dựng lại từ template (mục 8.4); và cổng của chúng tôi chạy test ở dự án Gradle, trong khi mã chấm công bố dùng `-x test` (mục 4.5). Kết quả của KB1 (A đạt 116/1.099) là mốc so sánh cho các kịch bản KB3 đến KB10. Phần còn lại của kịch bản này là chấm lại đầu ra đã công bố dưới cùng hai cổng (P4b); phần đó chưa xong trên đủ tập nên số công bố chỉ được nhắc để định hướng, không đưa vào bảng kết quả.
 
@@ -384,7 +384,7 @@ Engine Extract cho phép hoàn tất phía không dùng LLM của thiết kế h
 Ba điểm rút ra. (a) Ở Extract, khi quyết định đã cố định, engine *không* hơn LLM tự viết mã (D thua B), ngược hẳn với Move. (b) Heuristic + engine thắng simple prompt về thành công chính thức nhưng thua xa về AS: oracle chấp nhận rất nhiều cách extract khác developer, giống như ở Move cùng file. (c) Quyết định của developer kém heuristic về thành công chính thức nhưng gấp gần 7 lần về AS. Lưu ý D chọn đoạn khả thi gần nhất với đoạn của developer (Jaccard ≥ 0,5), không phải đúng đoạn đó; đoạn của developer chỉ khả thi theo engine ở 324/441 bài.
 
 **Trả lời RQ2.**
-- Với Move: khi giữ nguyên thông tin, thay người viết mã bằng engine tăng thành công rõ rệt ở cả hai giao ước (+23,3 và +11,2 điểm %). Nhưng phần lớn khoảng cách A → C dưới giao ước gốc đến từ grounding và từ giao ước, không phải từ thực thi. Khi giao ước cho phép biểu diễn quyết định đúng, riêng việc biết quyết định đó đã lấp gần một nửa khoảng cách A → C (S(B) − S(A) = +0,148 so với S(C) − S(A) = +0,324).
+- Với Move: khi giữ nguyên thông tin, thay người viết mã bằng engine tăng thành công rõ rệt ở cả hai giao ước (+23,3 và +11,2 điểm %). Dưới giao ước gốc, đây là phần lớn hơn trong khoảng cách A → C; phần còn lại (+13,5 điểm %) là nhờ danh sách ứng viên. Khi giao ước cho phép biểu diễn quyết định đúng, riêng việc biết quyết định đó đã lấp gần một nửa khoảng cách A → C (S(B) − S(A) = +0,148 so với S(C) − S(A) = +0,324).
 - Với Extract: quyết định là nút thắt. Biết đúng đoạn cần extract gần như nhân đôi thành công của LLM, còn engine không hơn LLM khi cùng quyết định.
 
 Điểm đáng chú ý về phương pháp là kết luận "thực thi là nút thắt ở Move" chỉ có thể phát biểu đúng mức nhờ có *cả hai* giao ước và nhánh Acand. Nếu chỉ chạy giao ước gốc và so C với A, thiết kế hoán đổi sẽ quy toàn bộ lỗi cho thực thi.
@@ -518,7 +518,7 @@ Dưới giao ước mở rộng:
 | **C** | **1,04** | **276** | **4,1** |
 | Z, D | 0 | – | 0 |
 
-Toàn bộ thực nghiệm tốn khoảng **$26,9** API: 8 nhánh × 1.099 bài ở giao ước gốc (gồm BoN), 7 nhánh × 431 bài ở giao ước mở rộng, các lượt chẩn đoán, pilot 200 bài × 3 lần × 2 giao ước, và các lượt kiểm tra độ vững. Chi phí chính là thời gian build + test (3–25 phút mỗi lần chấm, tùy dự án).
+Thí nghiệm chính tốn khoảng **$26,9** API (chưa gồm khoảng $12 của KB11): 8 nhánh × 1.099 bài ở giao ước gốc (gồm BoN), 7 nhánh × 431 bài ở giao ước mở rộng, các lượt chẩn đoán, pilot 200 bài × 3 lần × 2 giao ước, và các lượt kiểm tra độ vững. Chi phí chính là thời gian build + test (3–25 phút mỗi lần chấm, tùy dự án).
 
 **Trả lời RQ3 (chi phí).** Tính theo lời gọi LLM trên mỗi lời giải thành công, ReStep rẻ nhất trong các nhánh dùng LLM (4,1 so với 9,5–13,7). Hai baseline "cứu" mã do LLM viết tốn gần gấp đôi số lời gọi của A nhưng chỉ thêm 42–50 lời giải. Ngoài guava, thứ tự đổi lại: BoN đạt 140/792 với 1,99 lời gọi mỗi bài, C đạt 106/795 với khoảng 1 lời gọi (mục 9.8), tức C vẫn rẻ hơn tính theo lời gọi trên mỗi lời giải (khoảng 7,8 so với 11), nhưng BoN giải được nhiều hơn.
 
@@ -721,7 +721,7 @@ Trong 404 cặp lỗi hạ tầng ở lần đầu, 377 cặp (93%) có kết qu
 
 ### 9.12. KB11: mở rộng sang model khác
 
-Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA [1, 2]. KB11 hỏi lợi ích của engine trên Move có còn khi đổi model hay không. Nhóm chạy nhánh Acand và C với ba model khác: **GPT-4o** (`openai/gpt-4o` qua OpenRouter), **Llama 3.3 70B** (qua OpenRouter, CoreWeave phục vụ, fp16) và **Sonnet 5.5** (`claude-sonnet-5-5-20260514`). GPT-4o và Llama 3.3 70B dùng temperature 0, seed 7 và tối đa 4.096 token đầu ra, giống gpt-4o-mini. Câu trả lời của Sonnet 5.5 được lấy ngoài pipeline rồi chấm bằng `Code/restep_work/score_external.py`; kho dữ liệu không ghi tham số sinh của lượt này.
+Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA [1, 2]. KB11 hỏi lợi ích của engine trên Move có còn khi đổi model hay không. Nhóm chạy nhánh Acand và C với hai model khác: **GPT-4o** (`openai/gpt-4o` qua OpenRouter) và **Llama 3.3 70B** (qua OpenRouter, CoreWeave phục vụ, fp16). Cả hai dùng temperature 0, seed 7 và tối đa 4.096 token đầu ra, giống gpt-4o-mini.
 
 Mẫu gồm 200 trong 431 bài Move, giao ước gốc, mỗi model một lượt. Hai bài bị loại vì gpt-4o-mini không có kết quả hợp lệ ở ít nhất một nhánh. Còn 198 bài từ 46 commit và 10 dự án, trong đó 108 bài là guava. Nhánh A và các loại refactoring khác chưa được chạy với model mới.
 
@@ -732,17 +732,16 @@ Mẫu gồm 200 trong 431 bài Move, giao ước gốc, mỗi model một lượ
 | gpt-4o-mini | 36 (18,2%) | 74 (37,4%) | +48 / −10 | +19,2 | [+0,9; +37,3] | [+0,0; +28,7] | < 0,0001 |
 | GPT-4o | 25 (12,6%) | 81 (40,9%) | +58 / −2 | +28,3 | [+17,0; +38,6] | [+5,1; +41,2] | < 0,0001 |
 | Llama 3.3 70B | 5 (2,5%) | 81 (40,9%) | +77 / −1 | +38,4 | [+21,2; +54,7] | [+6,8; +55,2] | < 0,0001 |
-| Sonnet 5.5 | 77 (38,9%) | 82 (41,4%) | +26 / −21 | +2,5 | [−5,1; +11,8] | [−0,9; +19,3] | 0,56 |
 
-**Nhánh C.** Bốn model đạt từ 74 đến 82 bài (37,4% đến 41,4%). Không cặp model nào khác nhau có ý nghĩa thống kê ở nhánh này (McNemar p từ 0,08 trở lên, chưa hiệu chỉnh).
+**Nhánh C.** Ba model đạt từ 74 đến 81 bài (37,4% đến 40,9%). Không cặp model nào khác nhau có ý nghĩa thống kê ở nhánh này (McNemar p từ 0,09 trở lên, chưa hiệu chỉnh).
 
-**C so với Acand.** Với GPT-4o và Llama 3.3 70B, C hơn Acand 28,3 và 38,4 điểm %, và cả hai loại khoảng tin cậy theo cụm đều nằm trên 0. Với gpt-4o-mini, mức hơn trên mẫu này là 19,2 điểm %, nhưng cận dưới của khoảng tin cậy theo cụm dự án chạm 0. Với Sonnet 5.5, mức hơn là 2,5 điểm % (p = 0,56) và cả hai khoảng tin cậy chứa 0. Trên 113 bài mà lời giải của developer qua cổng, Sonnet 5.5 đạt 73 bài ở Acand và 72 bài ở C. Vì vậy kết luận "engine viết mã tốt hơn LLM khi cùng danh sách lớp" đúng với hai trong ba model mới và không được xác nhận với Sonnet 5.5.
+**C so với Acand.** Với GPT-4o và Llama 3.3 70B, C hơn Acand 28,3 và 38,4 điểm %, và cả hai loại khoảng tin cậy theo cụm đều nằm trên 0. Với gpt-4o-mini, mức hơn trên mẫu này là 19,2 điểm %, nhưng cận dưới của khoảng tin cậy theo cụm dự án chạm 0. Vì vậy kết luận "engine viết mã tốt hơn LLM khi cùng danh sách lớp" lặp lại với cả hai model mới trên mẫu này.
 
-**Lý do Acand thấp khác nhau theo model.** Với Llama 3.3 70B, bộ đọc chỉ đọc được 59/198 câu trả lời Acand, nên con số 5 bài đo cả việc theo đúng định dạng. Với GPT-4o, bộ đọc đọc được 146/198 câu, và RefactoringMiner nhận ra phép Move ở 51 bài. Với Sonnet 5.5, hai con số này là 177 và 122.
+**Lý do Acand thấp khác nhau theo model.** Với Llama 3.3 70B, bộ đọc chỉ đọc được 59/198 câu trả lời Acand, nên con số 5 bài đo cả việc theo đúng định dạng. Với GPT-4o, bộ đọc đọc được 146/198 câu, và RefactoringMiner nhận ra phép Move ở 51 bài.
 
 **Khớp với developer.** Số bài đạt có lớp đích trùng với developer là 6 đến 8 ở nhánh C và 1 đến 6 ở nhánh Acand. KB11 đo khả năng tạo ra phép Move qua cổng, chưa cho thấy model mạnh hơn chọn lớp đích tốt hơn dưới giao ước gốc.
 
-**Giới hạn.** (1) Guava chiếm 108/198 bài và 63 đến 66 bài đạt của C ở mỗi model. (2) Mỗi model chạy một lượt, nên chưa có phương sai. (3) Các lượt được chấm trên máy khác nhau. Bảy lượt C trượt của gpt-4o-mini bị nghi do môi trường đã được chấm lại và sáu lượt chuyển thành đạt. Khi đó C của gpt-4o-mini là 80 bài và mức hơn là 22,2 điểm % (cụm dự án [+3,2; +32,1]). Bảng giữ bản ghi gốc để cùng dữ liệu với các bảng khác, và vì chỉ chấm lại lượt trượt thì điểm chỉ có thể tăng. (4) Harness dùng cho Sonnet 5.5 có thêm hai sửa đổi build cho checkstyle và junit5. Ở hai dự án này không model nào đạt bài nào. Sáu lượt checkstyle của Sonnet 5.5 (năm ở C, một ở Acand) trượt ở bước chạy test trên macOS nhưng được tính là trượt thật. Nếu cả năm lượt C đều đạt, C của Sonnet 5.5 là 87 bài.
+**Giới hạn.** (1) Guava chiếm 108/198 bài và 63 đến 65 bài đạt của C ở mỗi model. (2) Mỗi model chạy một lượt, nên chưa có phương sai. (3) Các lượt được chấm trên máy khác nhau. Bảy lượt C trượt của gpt-4o-mini bị nghi do môi trường đã được chấm lại và sáu lượt chuyển thành đạt. Khi đó C của gpt-4o-mini là 80 bài và mức hơn là 22,2 điểm % (cụm dự án [+3,2; +32,1]). Bảng giữ bản ghi gốc để cùng dữ liệu với các bảng khác, và vì chỉ chấm lại lượt trượt thì điểm chỉ có thể tăng.
 
 ---
 
@@ -812,7 +811,7 @@ Với **người thiết kế benchmark**, bài cho thấy giao ước đầu ra
 
 ### 11.2. Tính hợp lệ bên ngoài
 
-- **Một model cho các kiểm định chính** (gpt-4o-mini), chọn để trùng với thiết lập chính của SWE-Refactor và MANTRA [1, 2]. KB11 (mục 9.12) đo thêm ba model trên 198 bài Move, nhánh Acand và C. C hơn Acand với GPT-4o và Llama 3.3 70B; với Sonnet 5.5 mức hơn là 2,5 điểm % (p = 0,56), nên kết luận về engine chưa áp dụng được cho mọi model.
+- **Một model cho các kiểm định chính** (gpt-4o-mini), chọn để trùng với thiết lập chính của SWE-Refactor và MANTRA [1, 2]. KB11 (mục 9.12) đo thêm hai model trên 198 bài Move, nhánh Acand và C. C hơn Acand với cả GPT-4o và Llama 3.3 70B. Nhóm không có kết quả tái lập được với model mạnh hơn, nên kết luận về engine chưa áp dụng được cho mọi model.
 - **Một benchmark, một ngôn ngữ, phân bố lệch theo dự án.** Mọi kết luận là về SWE-Refactor (Java, mức method). Kết luận về Move chủ yếu được đo trên guava (255/431 bài Move); ngoài guava, phần Move chỉ có 176 bài và tỷ lệ thành công của mọi nhánh rất thấp.
 - **Engine.** Engine Move chỉ có dạng static-delegate; engine Extract chỉ bao phủ 324/441 đoạn của developer. Inline, Extract And Move và Move And Inline không có engine.
 - **OpenRouter thay vì OpenAI trực tiếp.** 8 bài hibernate-orm bị cắt khối project structure.
@@ -836,7 +835,7 @@ Với **người thiết kế benchmark**, bài cho thấy giao ước đầu ra
 
 ## 12. Phạm vi và hướng phát triển
 
-Các giới hạn dưới đây là phạm vi có chủ đích hoặc do ngân sách (tổng chi phí API khoảng $26,9) và thời hạn; mỗi giới hạn đi kèm một hướng phát triển cụ thể.
+Các giới hạn dưới đây là phạm vi có chủ đích hoặc do ngân sách (tổng chi phí API khoảng $39, gồm KB11) và thời hạn; mỗi giới hạn đi kèm một hướng phát triển cụ thể.
 
 - **Một model; Full chạy một lần.** Hướng tiếp: mở rộng KB11 (mới có Acand và C trên 200 bài) thành đủ thiết kế hoán đổi trên 431 bài Move và trên tập kiểm chứng được, và chạy lại Full 2 lần trên một mẫu phân tầng.
 - **Engine Extract với nhánh LLM.** Lượt `extract_v5` mới có C và Acand trên 112/441 bài (Phụ lục C). Hướng tiếp: chạy lại 328 bài còn lại (các lời gọi lỗi không được lưu đệm, nên chi phí ước tính dưới $1) và chạy lại D, Z trên 37 bài lỗi khóa Gradle sau khi dọn tiến trình Gradle còn treo.

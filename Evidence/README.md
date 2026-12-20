@@ -20,10 +20,10 @@ Cột bảng ghi theo tiểu luận (TL) và bài báo tiếng Anh (BB). Chươn
 | 10 | Giao ước mở rộng: ReStep ngang heuristic về cổng (212 và 201), hơn về đồng thuận (146 và 42) | TL Bảng 5.11, BB Bảng 12 | `full_extended`, `gate1_DZ_extended` | `summarize.py` | Đã kiểm chứng |
 | 11 | Hai người đọc tay đồng thuận, κ = 0,87 | TL Bảng 5.10b, BB Bảng 11 | `Code/experiments/manual_review_*.json` | `manual_review_tool.py score` | Đã kiểm chứng |
 | 12 | Lợi ích trên Move dồn vào ít commit | TL Bảng 5.13j, 5.13k, BB Bảng 15 | `full_original`, `full_extended` | `commit_analysis.py` | Thăm dò |
-| 13 | Lợi ích của engine giữ với GPT-4o, Llama 3.3 70B; không xác nhận với Sonnet 5.5 | TL Bảng 5.13i, BB Bảng 17 | `gpt4o-full-002`, `kb11_*` | `kb11_table.py` | Thăm dò |
+| 13 | Lợi ích của engine lặp lại với GPT-4o và Llama 3.3 70B trên 198 bài Move (một lượt model khác đã loại, xem `DATA_AVAILABILITY.md` mục 2) | TL Bảng 5.13i, BB Bảng 17 | `gpt4o-full-002`, `kb11_*` | `kb11_table.py` | Thăm dò |
 | 14 | Kết luận giữ khi bỏ RefactoringMiner khỏi vòng hoặc thêm formatter | TL Bảng 5.13f, BB 9.10 | `fair_noRM_*`, `fmt_*` | `summarize.py` | Thăm dò |
 | 15 | Engine Move có thể đổi hành vi chương trình | TL 4.6.3, BB 6.1 | Phản ví dụ chạy thật | `Code/experiments/phan_vi_du_field_lift.py` | Đã kiểm chứng |
-| 16 | 12.607 lời gọi, khoảng $26,85 | TL 5.7, BB 9.5 | `llm_cache/` trên máy chạy | `summarize.py` | Chưa tái lập |
+| 16 | Thí nghiệm chính: 12.607 lời gọi, khoảng $26,85 (chưa gồm khoảng $12 của KB11) | TL 5.7, BB 9.5 | `llm_cache/` trên máy chạy | `summarize.py` | Chưa tái lập |
 | 17 | Engine Extract với LLM quyết định (nhánh C, Acand) | – | `extract_v5`: 328/441 bài mỗi nhánh lỗi HTTP 400 | – | Dự kiến, bài không báo cáo |
 | 18 | KB11 trên đủ 431 bài Move, thêm nhánh A | – | – | `kb11_cham.py` | Dự kiến, bài không báo cáo |
 

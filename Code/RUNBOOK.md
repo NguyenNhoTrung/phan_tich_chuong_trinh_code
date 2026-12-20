@@ -76,7 +76,7 @@ $PY -m restep_pilot report --name pilot_original --contract original --metric of
 Như Cổng 2 với `--ids-file restep_work/ids_full1099.txt`, nhánh `A,Acand,C,CFL` (+`BoN` nếu ngân sách cho phép), `--rep 0`,
 thêm `--total-usd 20 --since $RESTEP_T0`. Xong thì chạy `gate-check` (mục Tiêu chí dừng).
 
-## 6. KB11: đổi model (GPT-4o, Llama 3.3 70B, Sonnet 5.5)
+## 6. KB11: đổi model (GPT-4o, Llama 3.3 70B)
 
 Mục đích: xem engine viết mã có còn hơn LLM tự viết khi đổi model không. Mẫu 200 bài Move, nhánh Acand và C, cùng giao thức với
 `full_original`: giao ước gốc, k = 5, `--budget 3 --max-verify 3`, rep 0.
@@ -93,7 +93,7 @@ $PY restep_work/kb11_cham.py cham     --goi <GOI> --ten <model>
 python3 restep_work/kb11_table.py > restep_work/reports/KB11_models.md
 ```
 
-Hướng dẫn đầy đủ: `restep_work/HUONG_DAN_CHAY.md`. Câu trả lời của Sonnet 5.5 lấy ngoài pipeline và chấm bằng
+Hướng dẫn đầy đủ: `restep_work/HUONG_DAN_CHAY.md`. Câu trả lời lấy ngoài pipeline thì chấm bằng
 `restep_work/score_external.py`. Thư mục từng lượt chạy: `../Evidence/DATA_AVAILABILITY.md` mục 2.
 
 ## 7. Sinh mọi bảng của bài báo và đối chiếu số
