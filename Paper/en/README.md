@@ -16,7 +16,7 @@ Output: `main.pdf`.
 
 ## Status / to finish before submission
 
-- [ ] Fill advisor name and the 7 student IDs on the title page.
+- [x] Title page: the advisor and student IDs are listed only on the essay cover, not in the paper (20/12).
 - [ ] Verify every entry in `refs.bib` against its source; add the advisor-suggested 2026 works only after checking the originals (see `../../Reference/README.md`).
 - [ ] Add figures (engine pipeline, PRISMA flow) — see `../../final/ReStep_Engine_Pipeline.png`.
 - [x] KB11 (other models) was run on 200 Move items, arms Acand and C; numbers come from `restep_work/kb11_table.py` (see `../../final/DATA_AVAILABILITY.md`).

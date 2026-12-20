@@ -16,8 +16,8 @@ and attribution quantities.}
 \toprule
  & A: LLM--LLM & Acand & B: Dev--LLM & \textbf{C: LLM--Engine} & D: Dev--Engine & Z: Heur.--Engine \\
 \midrule
-Original contract & 0.047 & 0.181 & 0.044 & \textbf{0.415} & 0.063 & 0.459 \\
-Extended contract & 0.171 & 0.381 & 0.316 & \textbf{0.495} & 0.500 & 0.469 \\
+Original contract & 0.046 & 0.181 & 0.044 & \textbf{0.415} & 0.063 & 0.458 \\
+Extended contract & 0.170 & 0.381 & 0.316 & \textbf{0.495} & 0.500 & 0.469 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -30,9 +30,9 @@ Quantity & Original & Extended & Reading \\
 \midrule
 Candidate information, $S(\mathrm{Acand}) - S(\mathrm{A})$ & $+0.135$ & $+0.212$ & the filtered list cures most invented targets \\
 Engine at equal information, $S(\mathrm{C}) - S(\mathrm{Acand})$ & $\mathbf{+0.233}$ & $\mathbf{+0.112}$ & execution is a bottleneck under both contracts \\
-Perfect decision, LLM writes, $S(\mathrm{B}) - S(\mathrm{A})$ & $-0.002$ & $\mathbf{+0.148}$ & knowing the answer helps only if it is expressible \\
+Perfect decision, LLM writes, $S(\mathrm{B}) - S(\mathrm{A})$ & $-0.002$ & $\mathbf{+0.147}$ & knowing the answer helps only if it is expressible \\
 Pure LLM execution error, $1 - S(\mathrm{B})$ & 0.956 & 0.684 & \\
-LLM decision cost, $S(\mathrm{D}) - S(\mathrm{C})$ & $-0.352$ & $+0.005$ & extended: the LLM chooses almost as well as the developer \\
+LLM decision cost, $S(\mathrm{D}) - S(\mathrm{C})$ & $-0.352$ & $+0.007$ & extended: the LLM chooses almost as well as the developer \\
 LLM over heuristic, $S(\mathrm{C}) - S(\mathrm{Z})$ & $-0.044$ (\pval{0.013}) & $+0.026$ (\pval{0.24}) & by the official metric the LLM does not beat the heuristic \\
 \bottomrule
 \end{tabular}
@@ -91,7 +91,7 @@ Extract is left to future work.
 On Move, at equal information, replacing the writer by the engine raises success under both
 contracts ($+23.3$ and $+11.2$\pp), but most of the A$\to$C gap under the original contract
 comes from grounding and from the contract. Once the contract can express the right decision,
-knowing it already closes almost half of the A$\to$C gap ($+0.148$ against $+0.324$). On
+knowing it already closes almost half of the A$\to$C gap ($+0.147$ against $+0.324$). On
 Extract, the decision is the bottleneck. Only the combination of both contracts and the Acand
 control lets us state ``execution is the bottleneck on Move'' at the right strength; comparing
 C with A under the original contract alone would blame execution for everything.
@@ -323,7 +323,7 @@ where the developer moved the method to another file.
 \subsection{RQ3: cost}
 \label{sec:cost}
 
-LLM calls per item and per success are A 1.00 and 9.5, CFL 1.96 and 13.6, BoN 1.99 and 13.1,
+LLM calls per item and per success are A 1.00 and 9.5, CFL 1.96 and 13.7, BoN 1.99 and 13.1,
 and \textbf{C 1.04 and 4.1}; D and Z use no LLM. The whole study cost about \$26.9 in API fees
 (12{,}607 real calls at gpt-4o-mini prices); the dominant cost is build and test time, 3 to 25
 minutes per grading depending on the project. Outside guava the ranking of solved items
@@ -395,7 +395,7 @@ comparison points in the same direction as on the full set.
  & A & C & CFL & BoN \\
 \midrule
 guava (300) & 25 & \textbf{170} & 63 & 26 \\
-Other projects ($\approx$795) & 91 & 106 & 95 & \textbf{140} \\
+Other projects (799) & 91 & 106 & 95 & \textbf{140} \\
 \midrule
 C vs A, guava & \multicolumn{4}{l}{$+151/{-}6$ ($+48.3$\pp)} \\
 C vs A, other & \multicolumn{4}{l}{$+18/{-}3$ ($+1.9$\pp, \pval{0.0015})} \\
@@ -492,10 +492,10 @@ derived from the $k = 3$ logs without new calls: exact for Z and CFL, and an int
 (whose fallback output does not exist when the engine would have needed more tries).\ifLONG C hardly
 uses a second try: 165 of its 167 engine-path successes pass on the first check, and moving
 from $k = 3$ to $k = 1$ changes C by $-2$ to $+6$ items. CFL gains most from the second round
-(115, 150 and 157 on the full set; 20, 52 and 57 on Move), in line with the diminishing returns
-of self-repair at small budgets~\cite{ref32}; at $k = 1$ CFL equals A (115 against 116), a
+(116, 151 and 158 on the full set; 20, 52 and 57 on Move), in line with the diminishing returns
+of self-repair at small budgets~\cite{ref32}; at $k = 1$ CFL equals A (116 each), a
 sanity check. \fi
-C beats CFL at every $k$ (net $+159$, $+125$, $+119$). The verdict on H5,
+C beats CFL at every $k$ (net $+158$, $+124$, $+118$). The verdict on H5,
 however, depends on the budget: at $k = 1$ and 2, C and Z tie under the original contract
 ($+17/{-}17$) and C beats Z under the extended one ($+42/{-}12$, \pval{0.0001}); only at $k = 3$
 does Z win (original) or tie (extended). The ``heuristic wins or ties the LLM'' result thus
@@ -601,7 +601,7 @@ SWE-Refactor yields the 271-item subset.
 MM-assist reports that up to 80\% of raw Move suggestions are hallucinated~\cite{ref6}; we see
 the same (89/431 invented targets) and find that a filtered list alone adds $+13.5$\pp; after
 filtering, the LLM decides almost as well as the developer under the extended contract
-($S(\mathrm{D}) - S(\mathrm{C}) = +0.005$) and execution is what remains. RefactoringMirror
+($S(\mathrm{D}) - S(\mathrm{C}) = +0.007$) and execution is what remains. RefactoringMirror
 shows that the LLM's \emph{intent} can be recovered even when its edit is unsafe~\cite{ref3}; our
 C $\gg$ Acand (41.5\% against 18.1\% with the same list) is a controlled measurement of the
 same phenomenon on Move. Evidence from general coding agents agrees: edit interfaces cost

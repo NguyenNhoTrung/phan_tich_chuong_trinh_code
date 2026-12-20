@@ -4,7 +4,7 @@
 
 Nguyễn Nho Trung · Nguyễn Nho Dũng · Lê Đình Quân · Dương Tiến Đạt · Nguyễn Thu Tươi · Nguyễn Phúc Nguyên · Phạm Duy Khánh · Nhóm **KHMT01** · Báo cáo cuối kỳ học phần **IT5440**, kỳ 2026.1 · Bản cuối, ngày 25/11/2026
 
-*Giảng viên hướng dẫn: **[Họ tên giảng viên — nhóm điền]**. Mã số học viên (MSHV) của 7 thành viên: xem trang bìa bản tiểu luận (nhóm điền trước khi nộp).*
+*Giảng viên hướng dẫn và mã số học viên (MSHV) của 7 thành viên: xem trang bìa bản tiểu luận (`Paper/TieuLuan_ReStep_KHMT01_IT5440.pdf`).*
 
 Mã nguồn, dữ liệu chạy và kế hoạch đăng ký trước: `restep_pilot/`, `restep_work/`, `PREREGISTRATION.md` (xem Phụ lục A, B).
 
@@ -355,16 +355,16 @@ KB1 lặp lại thí nghiệm simple prompt của SWE-Refactor [1] ở những �
 
 | | A: LLM–LLM | Acand | B: Dev–LLM | **C: LLM–Engine** | D: Dev–Engine | Z: Heuristic–Engine |
 |---|---|---|---|---|---|---|
-| S(·), giao ước gốc | 0,047 | 0,181 | 0,044 | **0,415** | 0,063 | 0,459 |
-| S(·), giao ước mở rộng | 0,171 | 0,381 | 0,316 | **0,495** | 0,500 | 0,469 |
+| S(·), giao ước gốc | 0,046 | 0,181 | 0,044 | **0,415** | 0,063 | 0,458 |
+| S(·), giao ước mở rộng | 0,170 | 0,381 | 0,316 | **0,495** | 0,500 | 0,469 |
 
 | Đại lượng | Gốc | Mở rộng | Diễn giải |
 |---|---|---|---|
 | Lợi ích thông tin ứng viên, S(Acand) − S(A) | +0,135 | +0,212 | Danh sách ứng viên đã lọc chữa phần lớn lỗi bịa file đích |
 | Lợi ích engine khi cùng thông tin, S(C) − S(Acand) | **+0,233** | **+0,112** | Thực thi là nút thắt ở cả hai giao ước, nhỏ hơn một nửa khi giao ước cho phép làm đúng |
-| Lợi ích quyết định hoàn hảo khi LLM tự viết mã, S(B) − S(A) | −0,002 | **+0,148** | Ở giao ước gốc, biết đáp án không giúp vì đáp án không biểu diễn được |
+| Lợi ích quyết định hoàn hảo khi LLM tự viết mã, S(B) − S(A) | −0,002 | **+0,147** | Ở giao ước gốc, biết đáp án không giúp vì đáp án không biểu diễn được |
 | Lỗi thực thi thuần của LLM, 1 − S(B) | 0,956 | 0,684 | |
-| Chi phí quyết định của LLM, S(D) − S(C) | −0,352 | +0,005 | Gốc: âm vì giao ước không biểu diễn được quyết định của developer. Mở rộng: LLM chọn gần bằng developer |
+| Chi phí quyết định của LLM, S(D) − S(C) | −0,352 | +0,007 | Gốc: âm vì giao ước không biểu diễn được quyết định của developer. Mở rộng: LLM chọn gần bằng developer |
 | Giá trị LLM so với heuristic, S(C) − S(Z) | −0,044 (p = 0,013) | +0,026 (p = 0,24) | Theo metric chính thức, LLM không hơn heuristic |
 
 **Simple prompt thất bại ở đâu trên Move.** Trong 431 bài Move dưới giao ước gốc, A trượt ở tầng cấu trúc 278 lần: 189 lần vì chọn chính file nguồn làm đích (giao ước cấm) và 89 lần vì file đích không tồn tại (LLM bịa lớp đích). Phần còn lại: trượt build 53, trượt RefactoringMiner 47, trượt parse 33, qua 20. Như vậy phần lớn thất bại của A không phải lỗi *viết mã* mà là lỗi *grounding* và lỗi *giao ước*. Chúng tôi vì thế tách khoảng cách A → C thành hai bước: A → Acand (+13,5 điểm %, chủ yếu là grounding: LLM được đưa danh sách lớp có thật) và Acand → C (+23,3 điểm %, phép đo sạch của thực thi: cùng danh sách, khác người viết mã). Acand trượt chủ yếu ở RefactoringMiner và build, tức đúng ở những tầng phản ánh chất lượng mã.
@@ -513,14 +513,14 @@ Dưới giao ước mở rộng:
 | Nhánh | Lời gọi LLM / instance | Thành công | Lời gọi / thành công |
 |---|---|---|---|
 | A | 1,00 | 116 | 9,5 |
-| CFL | 1,96 | 158 | 13,6 |
+| CFL | 1,96 | 158 | 13,7 |
 | BoN | 1,99 | 166 | 13,1 |
 | **C** | **1,04** | **276** | **4,1** |
 | Z, D | 0 | – | 0 |
 
 Toàn bộ thực nghiệm tốn khoảng **$26,9** API: 8 nhánh × 1.099 bài ở giao ước gốc (gồm BoN), 7 nhánh × 431 bài ở giao ước mở rộng, các lượt chẩn đoán, pilot 200 bài × 3 lần × 2 giao ước, và các lượt kiểm tra độ vững. Chi phí chính là thời gian build + test (3–25 phút mỗi lần chấm, tùy dự án).
 
-**Trả lời RQ3 (chi phí).** Tính theo lời gọi LLM trên mỗi lời giải thành công, ReStep rẻ nhất trong các nhánh dùng LLM (4,1 so với 9,5–13,6). Hai baseline "cứu" mã do LLM viết tốn gần gấp đôi số lời gọi của A nhưng chỉ thêm 42–50 lời giải. Ngoài guava, thứ tự đổi lại: BoN đạt 140/792 với 1,99 lời gọi mỗi bài, C đạt 106/795 với khoảng 1 lời gọi (mục 9.8), tức C vẫn rẻ hơn tính theo lời gọi trên mỗi lời giải (khoảng 7,8 so với 11), nhưng BoN giải được nhiều hơn.
+**Trả lời RQ3 (chi phí).** Tính theo lời gọi LLM trên mỗi lời giải thành công, ReStep rẻ nhất trong các nhánh dùng LLM (4,1 so với 9,5–13,7). Hai baseline "cứu" mã do LLM viết tốn gần gấp đôi số lời gọi của A nhưng chỉ thêm 42–50 lời giải. Ngoài guava, thứ tự đổi lại: BoN đạt 140/792 với 1,99 lời gọi mỗi bài, C đạt 106/795 với khoảng 1 lời gọi (mục 9.8), tức C vẫn rẻ hơn tính theo lời gọi trên mỗi lời giải (khoảng 7,8 so với 11), nhưng BoN giải được nhiều hơn.
 
 ### 9.6. Đối chiếu với giả thuyết đã đăng ký và mục tiêu đề xuất
 
@@ -585,7 +585,7 @@ Số pilot thấp hơn Full vì pilot phân tầng đều theo loại, gồm nhi
 | | A | C (ReStep) | CFL | BoN |
 |---|---|---|---|---|
 | guava (300) | 25 | **170** | 63 | 26 |
-| Không guava (~795) | 91 | 106 | 95 | **140** |
+| Không guava (799) | 91 | 106 | 95 | **140** |
 | Toàn bộ | 116 | 276 | 158 | 166 |
 
 | So sánh ghép cặp | guava | Không guava |
@@ -660,7 +660,7 @@ Cách tính. Mọi vòng lặp dừng ở lần đầu tiên qua kiểm tra tron
 - CFL: bài dùng r vòng có kết quả như ở k = 3 nếu r ≤ k. Nếu r > k, đầu ra cuối là của vòng thứ k, vốn đã trượt tầng RefactoringMiner; tầng này thuộc cổng chính thức nên bài tính là trượt.
 - C: khi engine qua ở lần j ≤ k, kết quả không đổi. Khi j > k, C rơi về đường dự phòng (LLM tự viết mã), và lượt chạy không có đầu ra đó; chúng tôi báo cáo cận dưới (dự phòng trượt) và cận trên (dự phòng qua). Bài đã đi đường dự phòng hoặc không có engine cũng có kết quả không đổi, vì prompt, ứng viên đầu bảng và nhiệt độ 0 không đổi.
 
-Số của Z và CFL vì thế là chính xác, còn số của C là một khoảng. Kiểm tra hợp lý: CFL ở k = 1 gửi đúng prompt của A với nhiệt độ 0 và đạt 115/1.098, so với 116 của A.
+Số của Z và CFL vì thế là chính xác, còn số của C là một khoảng. Kiểm tra hợp lý: CFL ở k = 1 gửi đúng prompt của A với nhiệt độ 0 và đạt 116/1.098, bằng A.
 
 Bảng 9.11a. Số bài thành công chính thức theo ngân sách k, giao ước gốc.
 
@@ -670,23 +670,23 @@ Bảng 9.11a. Số bài thành công chính thức theo ngân sách k, giao ư�
 | Z | 431 Move | 430 | 176 | 176 | 197 |
 | CFL | 431 Move | 431 | 20 | 52 | 57 |
 | C | 1.099 bài | 1.095 | 274 đến 282 | 274 đến 278 | 276 |
-| CFL | 1.099 bài | 1.098 | 115 | 150 | 157 |
+| CFL | 1.099 bài | 1.098 | 116 | 151 | 158 |
 
 Bảng 9.11b. So sánh ghép cặp ở từng k (thắng / thua của C). Bài mà kết quả của C không xác định ở k đó bị loại khỏi cặp. Z ở giao ước mở rộng lấy từ lượt `gate1_DZ_extended` (418 bài dùng được), nên số cặp khác mục 9.4.
 
 | k | C vs CFL, 1.099 bài | C vs Z, Move, giao ước gốc | C vs Z, Move, giao ước mở rộng |
 |---|---|---|---|
-| 1 | +167 / −8 (n = 1.087, p < 1e-4) | +17 / −17 (n = 421, p = 1,0) | +42 / −12 (n = 408, p = 0,0001) |
-| 2 | +139 / −14 (n = 1.091, p < 1e-4) | +17 / −17 (n = 425, p = 1,0) | +42 / −12 (n = 413, p = 0,0001) |
-| 3 | +136 / −17 (n = 1.095, p < 1e-4) | +17 / −36 (n = 429, p = 0,013) | +42 / −31 (n = 417, p = 0,24) |
+| 1 | +166 / −8 (n = 1.087, p < 1e-4) | +17 / −17 (n = 421, p = 1,0) | +42 / −12 (n = 408, p = 0,0001) |
+| 2 | +138 / −14 (n = 1.091, p < 1e-4) | +17 / −17 (n = 425, p = 1,0) | +42 / −12 (n = 413, p = 0,0001) |
+| 3 | +135 / −17 (n = 1.095, p < 1e-4) | +17 / −36 (n = 429, p = 0,013) | +42 / −31 (n = 417, p = 0,24) |
 
 Có bốn kết quả.
 
 C gần như không dùng tới lần thử thứ hai. Trong 167 bài C đạt qua đường engine ở giao ước gốc, 165 bài qua ngay lần kiểm tra đầu, 2 bài qua ở lần thứ ba. Giảm k từ 3 xuống 1 làm số thành công của C đổi trong khoảng từ −2 đến +6 bài. Ở giao ước mở rộng, 198/200 bài qua ở lần đầu, và k = 1 cho 210 đến 219 so với 212 ở k = 3. Kết quả này khớp với mục 9.10, nơi bỏ RefactoringMiner khỏi vòng lặp chỉ làm C mất 5 đến 8 bài.
 
-CFL được lợi nhiều nhất ở vòng thứ hai: trên 1.099 bài, từ 115 lên 150 (+35), vòng thứ ba thêm 7. Ở Move là 20, 52 rồi 57. Phần tăng thêm giảm dần sau vòng hai, giống nhận xét của Olausson và cộng sự về vòng sửa ở ngân sách nhỏ [32]. Với k = 1, CFL trùng với A, nên k = 3 là mức không làm thiệt baseline vòng sửa trong phạm vi chúng tôi đo.
+CFL được lợi nhiều nhất ở vòng thứ hai: trên 1.099 bài, từ 116 lên 151 (+35), vòng thứ ba thêm 7. Ở Move là 20, 52 rồi 57. Phần tăng thêm giảm dần sau vòng hai, giống nhận xét của Olausson và cộng sự về vòng sửa ở ngân sách nhỏ [32]. Với k = 1, CFL trùng với A, nên k = 3 là mức không làm thiệt baseline vòng sửa trong phạm vi chúng tôi đo.
 
-Lợi thế của C so với CFL giảm khi k tăng (chênh ròng +159 ở k = 1, +125 ở k = 2, +119 ở k = 3) nhưng có ý nghĩa ở cả ba mức. Kết luận về H4 với CFL không phụ thuộc vào con số 3.
+Lợi thế của C so với CFL giảm khi k tăng (chênh ròng +158 ở k = 1, +124 ở k = 2, +118 ở k = 3) nhưng có ý nghĩa ở cả ba mức. Kết luận về H4 với CFL không phụ thuộc vào con số 3.
 
 Kết luận về H5 phụ thuộc vào ngân sách. Heuristic Z được lợi từ vòng lặp: 21 bài qua ở lần kiểm tra thứ ba (giao ước gốc 176 lên 197, mở rộng 180 lên 201). Ở k = 1 và k = 2, C và Z hòa ở giao ước gốc (+17 / −17), còn ở giao ước mở rộng C hơn Z (+42 / −12, p = 0,0001). Chỉ ở k = 3, Z hơn C ở giao ước gốc (p = 0,013) và hai bên hòa ở giao ước mở rộng (p = 0,24). Vậy kết quả "heuristic thắng hoặc hòa LLM theo metric chính thức" ở mục 9.1 và 9.4 đến từ việc heuristic được thử thêm ứng viên. Aligned Success không đổi theo k: ở giao ước mở rộng, C có 146 và Z có 42 ở cả k = 1 lẫn k = 3.
 
@@ -737,7 +737,7 @@ Mẫu gồm 200 trong 431 bài Move, giao ước gốc, mỗi model một lượ
 
 ### 10.1. Metric chính thức phản ánh mức độ khớp giao ước nhưng chưa trực tiếp đo sự đồng thuận với quyết định của developer
 
-Với Move dưới giao ước gốc, khoảng cách lớn giữa simple prompt và ReStep có ba nguồn. Một phần là grounding (LLM bịa lớp đích; danh sách ứng viên chữa được, +13,5 điểm %). Một phần là thực thi (cùng danh sách, engine hơn LLM tự viết mã, +23,3 điểm %, và vẫn +22,1 khi bỏ vòng kiểm tra). Phần còn lại là giao ước: LLM thường muốn làm đúng như developer (chọn đích cùng file ở 173/317 bài), bị từ chối, còn engine thì được thiết kế để luôn chọn một file khác. Khi giao ước cho phép biểu diễn quyết định của developer, quyết định đúng mới bắt đầu có giá trị (B − A = +14,8 điểm %), và lợi ích engine khi cùng thông tin giảm còn +11,2.
+Với Move dưới giao ước gốc, khoảng cách lớn giữa simple prompt và ReStep có ba nguồn. Một phần là grounding (LLM bịa lớp đích; danh sách ứng viên chữa được, +13,5 điểm %). Một phần là thực thi (cùng danh sách, engine hơn LLM tự viết mã, +23,3 điểm %, và vẫn +22,1 khi bỏ vòng kiểm tra). Phần còn lại là giao ước: LLM thường muốn làm đúng như developer (chọn đích cùng file ở 173/317 bài), bị từ chối, còn engine thì được thiết kế để luôn chọn một file khác. Khi giao ước cho phép biểu diễn quyết định của developer, quyết định đúng mới bắt đầu có giá trị (B − A = +14,7 điểm %), và lợi ích engine khi cùng thông tin giảm còn +11,2.
 
 Kết quả này có hai hệ quả cho người xây công cụ. Với các refactoring có cơ chế được định nghĩa rõ như Move Method, phần *cơ khí* nên giao cho engine, và LLM nên được dùng ở chỗ nó thật sự có lợi thế, tức chọn lớp đích đúng ý developer (C hơn Z về AS: 146 so với 42 ở giao ước mở rộng). Với Extract Method thì ngược lại: engine của chúng tôi không thực thi tốt hơn LLM khi đã biết đoạn cần tách, còn biết đúng đoạn thì gần như nhân đôi thành công. Một kiến trúc "LLM quyết định, engine thực thi" chỉ có lợi khi engine bao phủ được không gian lời giải của developer, và ở Extract, engine của chúng tôi chỉ bao phủ 324/441 đoạn của developer.
 
@@ -760,7 +760,7 @@ Khuyến nghị (i) tương tự việc chạy lại bản vá chuẩn trong cá
 
 ### 10.4. Đối chiếu với các công trình liên quan
 
-**MM-assist coi quyết định là phần khó; chúng tôi thấy thực thi là nút thắt ở Move, quyết định là nút thắt ở Extract.** MM-assist ghi nhận tới 80% gợi ý Move Method thô của LLM là ảo giác [6], tức quyết định không được lọc là không đáng tin; vì thế họ lọc bằng precondition của IDE rồi giao thực thi cho IDE. Dữ liệu của chúng tôi khớp với nhận định đó: 89/431 lần simple prompt thất bại trên Move là do bịa file đích, và chỉ đưa danh sách ứng viên đã lọc (Acand) đã tăng thành công +13,5 điểm %. Khi đã lọc, quyết định của LLM gần bằng developer ở giao ước mở rộng (S(D) − S(C) = +0,005), còn thực thi trở thành phần còn lại của khoảng cách. Phép lọc của MM-assist giải quyết phần lớn vấn đề quyết định, và thiết kế hoán đổi cho thấy phần còn lại nằm ở thực thi.
+**MM-assist coi quyết định là phần khó; chúng tôi thấy thực thi là nút thắt ở Move, quyết định là nút thắt ở Extract.** MM-assist ghi nhận tới 80% gợi ý Move Method thô của LLM là ảo giác [6], tức quyết định không được lọc là không đáng tin; vì thế họ lọc bằng precondition của IDE rồi giao thực thi cho IDE. Dữ liệu của chúng tôi khớp với nhận định đó: 89/431 lần simple prompt thất bại trên Move là do bịa file đích, và chỉ đưa danh sách ứng viên đã lọc (Acand) đã tăng thành công +13,5 điểm %. Khi đã lọc, quyết định của LLM gần bằng developer ở giao ước mở rộng (S(D) − S(C) = +0,007), còn thực thi trở thành phần còn lại của khoảng cách. Phép lọc của MM-assist giải quyết phần lớn vấn đề quyết định, và thiết kế hoán đổi cho thấy phần còn lại nằm ở thực thi.
 
 **RefactoringMirror ủng hộ việc để engine thực thi.** RefactoringMirror áp lại được 94,3% refactoring mà LLM định làm bằng engine IntelliJ và tránh được mọi lời giải lỗi [3]: *ý định* của LLM thường khôi phục được kể cả khi *bản chỉnh sửa* của nó không an toàn. Kết quả C ≫ Acand của chúng tôi (cùng danh sách ứng viên, engine đạt 41,5% so với 18,1% khi LLM tự viết mã, và 40,3% khi bỏ vòng kiểm tra) là một phép đo có đối chứng của cùng hiện tượng ở Move. Ở Extract, chúng tôi không thấy hiện tượng này với engine tự viết; EM-Assist [4] dùng engine của IDE, có thể bao phủ nhiều dạng extract hơn.
 
