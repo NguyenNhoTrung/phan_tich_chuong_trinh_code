@@ -1,0 +1,16 @@
+*/preamble.tex
+*/abstract.tex
+*/body1.tex
+*/body2.tex
+*/appendix.tex
+*/fig_pipeline.tex
+*/refs.bib
+*/main.pdf
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.spl
+*.fls
+*.fdb_latexmk

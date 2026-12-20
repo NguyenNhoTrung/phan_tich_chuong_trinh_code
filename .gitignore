@@ -21,23 +21,22 @@ SWE-Refactor.zip
 data/
 
 # ---- Workspace nặng của restep (repo clone, JDK, build, cache)
-restep_work/repos/
-restep_work/repos_blobless_old/
-restep_work/jdks/
-restep_work/tools/
-restep_work/build_logs/
-restep_work/build_cache/
-restep_work/llm_cache/
-restep_work/*.bak_*
+Code/restep_work/repos/
+Code/restep_work/repos_blobless_old/
+Code/restep_work/jdks/
+Code/restep_work/tools/
+Code/restep_work/build_logs/
+Code/restep_work/build_cache/
+Code/restep_work/llm_cache/
+Code/restep_work/*.bak_*
 
 # ---- Kịch bản thuyết trình, slide (giữ ở máy, không đưa lên repo)
 *.pptx
 *.ppt
 !Presentation/*.pptx
-slides_src/
 
-# ---- Tiểu luận: tệp ghép tự động từ tieuluan_src/phan/ (python3 tieuluan_src/ghep.py)
-tieuluan_src/tieuluan.html
+# ---- Tiểu luận: tệp ghép tự động từ Report/src/phan/ (python3 Report/src/ghep.py)
+Report/src/tieuluan.html
 TieuLuan_ReStep_slides.html
 ReStep_PhuongPhapLuan_slides.html
 ReStep_Script_*.html

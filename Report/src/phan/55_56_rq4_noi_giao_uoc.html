@@ -1,0 +1,67 @@
+<h2 id="s55">5.5. RQ4 – Lách oracle và Aligned Success</h2>
+<h3>5.5.1. Move cùng file và khác file</h3>
+<p>Bảng 5.9 và Hình 5.3 tách kết quả Move theo vị trí đích của developer. <b>142/169 bài ReStep thắng simple prompt thuộc nhóm “Move cùng file”</b>, nơi AS = 0 với mọi phương pháp: oracle chấp nhận việc chuyển method sang một lớp ở file khác, dù developer giữ method trong cùng file.</p>
+<p class="tcap" id="t511">Bảng 5.9. Tách Move theo vị trí đích của developer (giao ước gốc, cổng strict, AS v2)</p>
+<table style="width:100%">
+<tr><th>Nhánh</th><th class="n">Không phải Move (668)</th><th class="n">Move cùng file (317)</th><th class="n">Move khác file (114)</th></tr>
+<tr><td>A</td><td class="n">96 (AS 42)</td><td class="n">12 (AS 0)</td><td class="n">8 (AS 3)</td></tr>
+<tr><td>CFL</td><td class="n">101 (AS 45)</td><td class="n">47 (AS 0)</td><td class="n">10 (AS 4)</td></tr>
+<tr><td>BoN</td><td class="n">141 (AS 53)</td><td class="n">13 (AS 0)</td><td class="n">12 (AS 5)</td></tr>
+<tr><td>Acand</td><td class="n">–</td><td class="n">62 (AS 0)</td><td class="n">16 (AS 9)</td></tr>
+<tr><td>Z</td><td class="n">–</td><td class="n">153 (AS 0)</td><td class="n">44 (AS 5)</td></tr>
+<tr><td><b>C: ReStep</b></td><td class="n">98 (AS 42)</td><td class="n"><b>152 (AS 0)</b></td><td class="n"><b>26 (AS 12)</b></td></tr>
+<tr><td>D</td><td class="n">–</td><td class="n">0</td><td class="n">27 (AS 26)</td></tr>
+<tr><td>B</td><td class="n">156 (AS 84)</td><td class="n">0</td><td class="n">19 (AS 18)</td></tr>
+</table>
+<figure id="h54"><img src="fig/samefile.svg"><p class="fcap"><b>Hình 5.3.</b> Thành công Move tách theo vị trí đích của developer: phần lớn mức tăng nằm ở nhóm cùng file, nơi không lời giải nào khớp developer</p></figure>
+<p>Trên nhóm <b>Move khác file</b>, nơi so sánh có ý nghĩa thực sự, ReStep hơn simple prompt +15,9 điểm % (+24/−6, p = 0,0014; Holm 0,010) với AS <b>12 so với 3</b>, hơn Acand +8,8 điểm % (+14/−4, p = 0,031) và hơn CFL +14,2 điểm % (+22/−6, p = 0,004). Heuristic Z qua nhiều hơn ReStep (44 so với 26) nhưng AS chỉ 5 so với 12: <b>heuristic thắng metric chính thức, LLM thắng về độ khớp với developer.</b> Trên 429 cặp Move, AS của C hơn Z +8/−1 (p = 0,039, chưa hiệu chỉnh).</p>
+<h3>5.5.2. Aligned Success trên 1.099 bài (cổng strict)</h3>
+<p>Bảng 5.10 báo cáo Aligned Success (AS v2) cho toàn bộ các nhánh tự chạy trên 1.099 bài dưới cổng strict. Trong bốn nhánh dùng LLM, tỷ lệ AS trên thành công chỉ nằm trong khoảng <b>20–39%</b>: simple prompt cao nhất (38,8%), BoN đạt AS tuyệt đối cao nhất (58), còn ReStep có tỷ lệ AS trên thành công <b>thấp nhất (54/276 = 19,6%)</b>. So sánh ghép cặp AS cho thấy C hơn A ở 12 bài và thua ở 3 (p = 0,035, không còn ý nghĩa nếu hiệu chỉnh đa kiểm định), không khác CFL (+12/−7, p = 0,36) và không khác BoN (+20/−24, p = 0,65) — tức gần như toàn bộ 160 thành công ReStep thêm được so với A là lời giải khác developer. Extract And Move có AS = 0 ở mọi nhánh trừ B (1 bài).</p>
+<p class="tcap" id="t512">Bảng 5.10. Aligned Success (AS v2) trên 1.099 bài, cổng strict</p>
+<table>
+<tr><th>Phương pháp</th><th class="n">Thành công</th><th class="n">AS</th><th class="n">AS / thành công</th></tr>
+<tr><td>A: simple prompt (tái lập)</td><td class="n">116</td><td class="n">45</td><td class="n">38,8%</td></tr>
+<tr><td>CFL</td><td class="n">158</td><td class="n">49</td><td class="n">31,0%</td></tr>
+<tr><td>BoN</td><td class="n">166</td><td class="n">58</td><td class="n">34,9%</td></tr>
+<tr><td><b>C: ReStep</b></td><td class="n"><b>276</b></td><td class="n">54</td><td class="n"><b>19,6%</b></td></tr>
+<tr><td><i>B: Dev–LLM (chẩn đoán)</i></td><td class="n"><i>175</i></td><td class="n"><i>102</i></td><td class="n"><i>58,3%</i></td></tr>
+</table>
+<h3>5.5.3. Đọc tay hai người</h3>
+<p>Hai thành viên nhóm chấm độc lập 47 ca trong <code>Evidence/MANUAL_REVIEW.md</code> (6 tầng, mỗi tầng 10 ca, tầng nhỏ hơn thì lấy hết; 4 ca nằm ở hai tầng nên có 51 mục). Mỗi ca nhận một trong ba nhãn HỢP_LÝ, KHÔNG_HỢP_LÝ, KHÔNG_RÕ và một lớp lỗi. Hai người gán cùng nhãn ở 43/47 ca (91,5%). Đồng thuận ngẫu nhiên tính từ phân bố nhãn của hai người là 0,362, nên Cohen’s κ [59] = 0,87 (CI 95% bootstrap theo ca: 0,72–0,97). Tính theo 51 mục thì κ = 0,88; bỏ 15 ca có nhãn KHÔNG_RÕ ở ít nhất một người thì κ = 0,86 trên 32 ca. Lớp lỗi khớp ở 40/47 ca (κ = 0,80). Các số đồng thuận này tính trên lượt chấm độc lập; Bảng 5.10b và phân tích bên dưới dùng nhãn cuối cùng của hai người. Lượt chấm độc lập còn 2 ca bất đồng, đều lệch giữa HỢP_LÝ và KHÔNG_RÕ: một ca disagree_ok (javaparser) và một ca A_fail_move (guava). Nhóm phân xử cả hai theo nhãn của người 2 (ca javaparser thành HỢP_LÝ, ca guava thành KHÔNG_RÕ), nên với nhãn cuối cùng hai người không còn ca nào khác nhau. Cả hai ca inline_mis (toàn bộ tầng) được hai người gán HỢP_LÝ: LLM inline ở mọi chỗ gọi, lời giải qua build, test và RefactoringMiner, chỉ khác tập chỗ gọi của developer. SiteMatch tính AS = 0 cho cả hai ca, nên ở tầng này AS của Inline bỏ sót 2/2 lời giải hợp lý.</p>
+<p class="tcap" id="t512b">Bảng 5.10b. Đọc tay hai người theo tầng (nhãn cuối cùng)</p>
+<table>
+<tr><th>Tầng</th><th>Nội dung</th><th class="n">Số ca đọc / tổng</th><th class="n">HỢP_LÝ (người 1 / người 2)</th><th class="n">Cả hai HỢP_LÝ</th></tr>
+<tr><td>disagree_ok</td><td>C qua cổng, lớp đích khác developer (Move khác file)</td><td class="n">10/14</td><td class="n">3 / 3</td><td class="n">3</td></tr>
+<tr><td>agree_fail</td><td>C chọn đúng lớp của developer nhưng trượt</td><td class="n">10/41</td><td class="n">7 / 7</td><td class="n">7</td></tr>
+<tr><td>C_win</td><td>C qua, A trượt (Move khác file)</td><td class="n">10/24</td><td class="n">4 / 4</td><td class="n">4</td></tr>
+<tr><td>C_loss</td><td>A qua, C trượt</td><td class="n">9/9</td><td class="n">7 / 7</td><td class="n">7</td></tr>
+<tr><td>A_fail_move</td><td>A trượt ở bài Move</td><td class="n">10/411</td><td class="n">0 / 0</td><td class="n">0</td></tr>
+<tr><td>inline_mis</td><td>Inline qua cổng nhưng SiteMatch không khớp</td><td class="n">2/2</td><td class="n">2 / 2</td><td class="n">2</td></tr>
+</table>
+<p>Tầng disagree_ok là 14 lời giải ReStep qua oracle ở Move khác file mà không khớp developer. Trên 10 ca được đọc, cả hai người gán KHÔNG_HỢP_LÝ cho 6 ca, trong đó 4 ca được cả hai xếp vào lớp <code>grounding_hallucination</code>: lớp đích không liên quan đến chức năng của method (ví dụ chuyển một test về <code>UncheckedIOException</code> sang <code>ByteOrderMarkTest</code>). Sau phân xử, cả hai người gán HỢP_LÝ cho 3/10 ca (Wilson 95%: 11–60%; ở lượt độc lập là 2/10 theo người 1 và 3/10 theo người 2). Đây là cận trên. Thẻ đọc tay hiển thị lớp LLM chọn, còn engine rơi sang ứng viên khác khi lựa chọn đầu trượt kiểm tra trong vòng; ở 2/10 ca hai lớp này khác nhau, trong đó có một ca cả hai người gán HỢP_LÝ (LLM chọn đúng <code>ConfigurableSimpleUndirectedGraphTest</code> của developer, lời giải qua cổng lại nằm ở <code>ConfigurableSimpleDirectedGraphTest</code>). Ca duy nhất có ghi chú rằng lớp đích khác developer của ReStep là hợp lý (javaparser, chuyển <code>getParamPos</code> sang <code>AstResolutionUtils</code>) là ca người 1 gán KHÔNG_RÕ ở lượt độc lập; sau phân xử ca này là HỢP_LÝ. Nhóm đọc thêm 4 ca còn lại của tầng (<code>Evidence/MANUAL_REVIEW_DISAGREE_OK_BO_SUNG.md</code>). Hai ca cũng nằm trong mẫu C_win và đã được cả hai người gán KHÔNG_HỢP_LÝ; hai ca javaparser chỉ người 1 chấm, cả hai đều KHÔNG_HỢP_LÝ (<code>grounding_hallucination</code>). Trên đủ 14 ca, số ca HỢP_LÝ là 3/14 (CI Wilson 95%: 8–48%). Hai ca chỉ có một người chấm nên không tính vào κ.</p>
+<p>Ở tầng C_win (ReStep qua, simple prompt trượt, Move khác file), hai người khớp cả 10 ca: 4 ca thắng sạch, chọn đúng lớp của developer (cả 4 thuộc cùng một commit guava), và 5 ca qua cổng với lớp đích sai về chức năng. Ở agree_fail, 7/10 ca ReStep chọn đúng lớp của developer và trượt vì RefactoringMiner không nhận ra Move khi đích là lớp con; 7 ca này thuộc cùng một commit guava. Ở A_fail_move, hai người chỉ gán KHÔNG_HỢP_LÝ cho 2/10 ca; phần lớn simple prompt trượt vì môi trường junit5 (Spotless, test cần môi trường) hoặc vì giao ước cấm đích trùng file nguồn. Số liệu đầy đủ ở <code>Evidence/MANUAL_REVIEW_SCORE.md</code>.</p>
+<div class="box"><p><b>Trả lời RQ4.</b> Chỉ 20–39% số thành công của các nhánh dùng LLM khớp với quyết định của developer, và tỷ lệ này thấp nhất ở ReStep (54/276 = 19,6%, so với 38,8% ở simple prompt). Metric chính thức thưởng cho việc lách giao ước: phần lớn mức tăng của ReStep là chuyển method sang một lớp khác developer ở các bài mà giao ước không cho phép làm đúng. Đọc tay hai người (κ = 0,87) xác nhận điều này trên mẫu nhỏ: 6/10 lời giải ReStep qua oracle nhưng khác developer và 5/10 ca ReStep thắng simple prompt ở Move khác file chuyển method vào lớp không liên quan.</p></div>
+
+<h2 id="s56">5.6. Nới giao ước: khi oracle cho phép làm đúng</h2>
+<p>Để kiểm tra trực tiếp giả thuyết rằng giao ước gốc – chứ không phải độ khó của bài – chặn lời giải đúng, nhóm chạy lại bảy nhánh trên 431 bài Move dưới giao ước mở rộng (mục 4.4.4). Kết quả ở Bảng 5.11 và Hình 5.4.</p>
+<p class="tcap" id="t513">Bảng 5.11. Giao ước gốc so với giao ước mở rộng (431 bài Move)</p>
+<table style="width:100%">
+<tr><th>Nhánh</th><th class="n">Gốc: thành công</th><th class="n">Gốc: AS</th><th class="n">Mở rộng: thành công</th><th class="n">Mở rộng: AS</th></tr>
+<tr><td>D: Dev–Engine</td><td class="n">27 (6,3%)</td><td class="n">26</td><td class="n"><b>215 (50,0%)</b></td><td class="n"><b>215</b></td></tr>
+<tr><td>Z: Heuristic–Engine</td><td class="n">197</td><td class="n">5</td><td class="n">201 (46,9%)</td><td class="n">42</td></tr>
+<tr><td><b>C: ReStep</b></td><td class="n">178</td><td class="n">12</td><td class="n"><b>212 (49,5%)</b></td><td class="n"><b>146</b></td></tr>
+<tr><td>Acand: LLM có ứng viên, tự viết mã</td><td class="n">78</td><td class="n">9</td><td class="n">164 (38,1%)</td><td class="n">110</td></tr>
+<tr><td>B: Dev–LLM</td><td class="n">19</td><td class="n">18</td><td class="n">136 (31,6%)</td><td class="n">128</td></tr>
+<tr><td>CFL</td><td class="n">57</td><td class="n">4</td><td class="n">136 (31,8%)</td><td class="n">65</td></tr>
+<tr><td>A: simple prompt</td><td class="n">20</td><td class="n">3</td><td class="n">73 (17,0%)</td><td class="n">46</td></tr>
+</table>
+<p class="ni" style="font-size:11pt">Mẫu số giao ước mở rộng sau khi loại lỗi hạ tầng: D 430, Z 429, C 428, Acand 430, B 430, CFL 428, A 429. BoN không chạy ở giao ước mở rộng trên Full.</p>
+<figure id="h55"><img src="fig/extended.svg"><p class="fcap"><b>Hình 5.4.</b> Giao ước gốc so với giao ước mở rộng: thành công chính thức (trái) và Aligned Success (phải)</p></figure>
+<p>Khi giao ước biểu diễn được quyết định của developer, việc thực thi chính quyết định đó (D) tăng gấp 8 lần, từ 6,3% lên 50,0%. Bộ xếp hạng ứng viên có Recall@1 tăng từ 0,10 lên 0,20 và Recall@5 từ 0,17 lên 0,66. Dưới giao ước mở rộng:</p>
+<ul>
+<li><b>Thành công chính thức:</b> ReStep và heuristic ngang nhau (212/428 so với 201/429; ghép cặp n = 428, +42/−31, p = 0,24). Khoảng cách −4,4 điểm % ở giao ước gốc biến mất.</li>
+<li><b>Aligned Success:</b> ReStep hơn heuristic rất rõ: 146 so với 42 (ghép cặp +117/−13, p ≈ 4·10⁻²²). Đây là bằng chứng mạnh nhất trong tiểu luận rằng LLM chọn lớp đích <i>đúng ý developer</i> tốt hơn heuristic – điều metric chính thức không thấy được.</li>
+<li><b>ReStep so với simple prompt:</b> +152/−13 về thành công (Δ = +32,6 điểm %), +118/−18 về AS (Δ = +23,4 điểm %), cả hai p &lt; 10⁻⁴.</li>
+<li><b>ReStep so với Acand (H1 mở rộng) và CFL:</b> C hơn Acand +74/−26 (Δ = +11,2 điểm %, p &lt; 10⁻⁴; AS +78/−42, p = 0,0013) và hơn CFL +97/−21 (Δ = +17,8 điểm %, p &lt; 10⁻⁴).</li>
+</ul>
+

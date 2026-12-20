@@ -1,0 +1,11 @@
+# Tệp tạm của LaTeX. Bản PDF chính thức nằm ở ../BaiBao_ReStep_arXiv.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.spl
+main.pdf

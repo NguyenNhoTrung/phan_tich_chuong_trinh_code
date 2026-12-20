@@ -1,8 +1,14 @@
-# Code — mã nguồn ReStep
+# Code: mã nguồn, công cụ và gói tái lập
 
-Toàn bộ mã nằm trong `research_reasoning/`; thư mục này là **bản đồ** để người đọc định vị
-nhanh, không nhân bản mã (tránh hai phiên bản lệch nhau). Cách chạy đầy đủ: [`../RUNBOOK.md`](../RUNBOOK.md).
-Đối chiếu mô tả phương pháp ↔ mã: [`../final/DAC_TA_THEO_CODE.md`](../final/DAC_TA_THEO_CODE.md).
+| Cần | Đọc |
+|---|---|
+| Cài đặt | [`INSTALL.md`](INSTALL.md) |
+| Tái lập: ví dụ nhỏ, phát lại từ dữ liệu đã lưu, chạy trực tiếp | [`REPRODUCE.md`](REPRODUCE.md) |
+| Lệnh chi tiết của từng cổng thí nghiệm | [`RUNBOOK.md`](RUNBOOK.md) |
+| Đối chiếu mô tả phương pháp với mã (`file:dòng`) | [`DAC_TA_THEO_CODE.md`](DAC_TA_THEO_CODE.md) |
+| Pipeline engine | [`ReStep_Engine_Pipeline.md`](ReStep_Engine_Pipeline.md) |
+
+Mọi lệnh chạy từ thư mục `Code/`.
 
 ## 1. Gói chính: `restep_pilot/` (harness, engine, thống kê)
 
@@ -23,9 +29,11 @@ nhanh, không nhân bản mã (tránh hai phiên bản lệch nhau). Cách chạ
 
 ## 2. Thực nghiệm và phân tích: `restep_work/`
 
-- `runs/<tên lượt>/results.jsonl` — bản ghi từng-instance (xem [`../final/DATA_AVAILABILITY.md`](../final/DATA_AVAILABILITY.md)).
-- `summarize.py` — sinh mọi bảng tỷ lệ/so sánh (→ `../final/SUMMARY.md`).
+- `runs/<tên lượt>/results.jsonl` — bản ghi từng-instance (xem [`../Evidence/DATA_AVAILABILITY.md`](../Evidence/DATA_AVAILABILITY.md)).
+- `summarize.py` — sinh mọi bảng tỷ lệ/so sánh (→ `../Evidence/SUMMARY.md`).
 - `cluster_bootstrap.py` — khoảng tin cậy theo cụm dự án (mục 9.8/11.4). **Chỉ dùng thư viện chuẩn.**
+- `commit_analysis.py`: ảnh hưởng của guava và của từng commit (tiểu luận 5.8.9), chỉ dùng thư viện chuẩn.
+- `make_tables.py`: sinh mọi bảng và đối chiếu từng ô với bài tiếng Việt.
 - `kb11_table.py`: bảng đo được của thí nghiệm đa model (mục 9.12), chỉ dùng thư viện chuẩn.
 - `kb7_table.py`, `run_kb7_models.sh`: mã chạy đa model trên đủ 431 và 1.099 bài, chưa chạy.
 - `budget_ablation.py` — ngân sách vòng lặp k = 1, 2, 3 (mục 9.11).
@@ -33,22 +41,10 @@ nhanh, không nhân bản mã (tránh hai phiên bản lệch nhau). Cách chạ
 - `run_*.sh` — kịch bản chạy từng cổng; `setup_linux.sh` — cài JDK/Maven + clone 18 repo.
 - `ids_*.txt` — danh sách instance của từng cổng/mẫu.
 
-## 3. Dữ liệu benchmark: `data/SWE-Refactor_paper/`
+## 3. Khác
 
-Bản sao mã + kết quả công bố của SWE-Refactor (để đối chiếu, không chạy lại). *Lưu ý:* thư mục
-`data/` nằm trong `.gitignore` (dữ liệu nặng, tải lại từ nguồn Zenodo của benchmark — xem
-tài liệu [1] trong danh mục).
-
-## 4. Chạy nhanh
-
-```bash
-# từ research_reasoning/
-bash restep_work/setup_linux.sh          # JDK 8/11/17/21 + Maven + clone 18 repo (một lần)
-uv venv .venv-linux && uv pip install -p .venv-linux scipy pytest
-.venv-linux/bin/python -m pytest -q restep_pilot/tests   # 20 test offline
-
-# tái tạo thống kê theo cụm mà không cần build Java / gọi LLM:
-python3 restep_work/cluster_bootstrap.py
-```
-
-Chi tiết các cổng (prewarm → Cổng 0–3 → KB7 đa model) và biến môi trường: [`../RUNBOOK.md`](../RUNBOOK.md).
+- `replay.sh`: tính lại bốn báo cáo thống kê và so với bản trong repo.
+- `experiments/phan_vi_du_field_lift.py`: phản ví dụ của engine Move (tiểu luận 4.6.3).
+- `experiments/manual_review_*`: công cụ, nhãn và điểm đọc tay.
+- `de_bai_200_bai.zip`: 400 đề gửi cho model khác trong KB11.
+- Baseline: CFL và BoN do nhóm tự cài, nằm trong `restep_pilot/arms.py`. Simple prompt lấy từ SWE-Refactor (Zenodo v4).

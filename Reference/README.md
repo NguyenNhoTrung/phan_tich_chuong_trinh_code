@@ -1,9 +1,7 @@
 # Reference — tài liệu tham khảo và quy trình tìm kiếm
 
 Thư mục này gom (1) **quy trình tìm kiếm tài liệu** có hệ thống và (2) **danh mục tham khảo**
-của tiểu luận ReStep. Mục tiêu là đáp ứng Tiêu chí 1 của giảng viên: ghi rõ *từ khóa, chuỗi
-truy vấn, cơ sở dữ liệu, ngày tìm, tiêu chí chọn/loại* để người đọc biết 61 tài liệu được
-chọn ra sao.
+của tiểu luận ReStep. Bảng so sánh và đối chiếu tính mới nằm ở [`MATRIX_OF_NOVELTY.md`](MATRIX_OF_NOVELTY.md).
 
 > **TLTK dạng PDF.** Theo thông báo, các file PDF đã lấy về đặt tại [`pdf/`](pdf/): 32 tài liệu có
 > giấy phép CC BY hoặc CC BY-SA trên arXiv (danh sách và giấy phép từng bài ở `pdf/README.md`).
@@ -12,8 +10,8 @@ chọn ra sao.
 ## 1. Danh mục chính thức
 
 Danh mục 61 tài liệu (54 tài liệu ban đầu và 7 công trình bổ sung ở mục 7; có DOI/arXiv, đã kiểm từng liên kết) nằm trong bài báo bản cuối:
-[`../final/PAPER_ReStep_final.md`](../final/PAPER_ReStep_final.md) → mục **Tài liệu tham khảo**.
-Bốn ghi chú tổng quan theo chủ đề: [`../final/tham_khao/`](../final/tham_khao/).
+[`../Paper/ban_tieng_viet/PAPER_ReStep_final.md`](../Paper/ban_tieng_viet/PAPER_ReStep_final.md) → mục **Tài liệu tham khảo**.
+Bốn ghi chú tổng quan theo chủ đề: [`tham_khao/`](tham_khao/).
 
 ## 2. Cơ sở dữ liệu và thời điểm tìm
 
@@ -26,7 +24,7 @@ Bốn ghi chú tổng quan theo chủ đề: [`../final/tham_khao/`](../final/th
 | Semantic Scholar / Google Scholar | tìm xuôi–ngược trích dẫn (snowballing) |
 
 Cửa sổ thời gian: 2009–2026 cho nền tảng (RefactoringMiner, JMove…), tập trung 2023–2026 cho
-refactoring bằng LLM. *Ngày tìm chính: nhóm điền từ nhật ký tìm kiếm.*
+refactoring bằng LLM. Ngày tìm cụ thể không được ghi lại; đợt bổ sung ở mục 7 hoàn thành ngày 14/12/2026.
 
 ## 3. Bộ từ khóa (4 nhóm)
 
@@ -93,8 +91,8 @@ Khớp mục 3 của bài báo:
 Mỗi công trình dưới đây đã được đối chiếu với bản gốc: tên, tác giả và ngày nộp lấy từ API arXiv,
 nơi đăng lấy từ trang hội nghị hoặc trang proceedings. Nội dung trích dẫn trong bài lấy từ tóm tắt
 gốc; riêng chi tiết test ẩn và bộ thăm dò vi sai của FrontierRefactor được đối chiếu thêm với
-toàn văn (arxiv.org/html/2610.25834v1, mục 3). Số thứ tự là số trong `final/PAPER_ReStep_final.md` / `Paper/en/refs.bib`; tiểu luận
-`tieuluan.html` đánh số cộng thêm 5 (vì có 5 tài liệu nền [55]–[59]).
+toàn văn (arxiv.org/html/2610.25834v1, mục 3). Số thứ tự là số trong bản tiếng Việt và `Paper/latex/refs.bib`; tiểu luận
+đánh số cộng thêm 5 (vì có 5 tài liệu nền [55]–[59]).
 
 | # (bài báo / tiểu luận) | Công trình | Nguồn đã kiểm | Trích ở |
 |---|---|---|---|
