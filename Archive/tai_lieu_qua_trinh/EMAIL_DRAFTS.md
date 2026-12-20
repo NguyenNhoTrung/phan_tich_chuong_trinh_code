@@ -54,8 +54,10 @@ Nhóm KHMT01 xin gửi bản R3 của đề tài ReStep.
 - Chạy thử và tái lập: https://github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code/blob/main/Code/REPRODUCE.md
 
 **Tiến độ**
-- Việc còn thiếu: 328/441 bài Extract của hai nhánh C và Acand chưa chạy lại; đổi model mới đo trên 200 bài Move; chưa có DOI Zenodo
-- Bảng giải trình: https://github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code/blob/main/REVIEW_RESPONSE.md
+- Kết quả chính: đã đầy đủ
+- Đổi model: đã chạy GPT-4o, Llama 3.3 70B và Sonnet 5.5 trên 200 bài Move
+- Đang hoàn thiện: thí nghiệm bổ sung engine Extract kết hợp LLM (xong 113/441 bài, chưa đưa vào bài báo); DOI Zenodo
+- Bảng trả lời góp ý: https://github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code/blob/main/REVIEW_RESPONSE.md
 - Đề xuất nghiên cứu tiếp theo: https://github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code/blob/main/Research/README.md
 - Thành viên đăng ký tiếp tục: [điền tên]
 

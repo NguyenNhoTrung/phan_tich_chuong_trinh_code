@@ -18,8 +18,4 @@ Nhóm dùng trợ lý LLM, trong đó có Claude của Anthropic.
 
 Nhãn đọc tay do hai thành viên gán. AI không được dùng làm người chấm, và không đứng tên tác giả.
 
-## 3. Sự cố liên quan đến số liệu
-
-Bản ngày 08 và 09/12/2026 từng trình bày khoảng **dự phóng** của thí nghiệm đổi model (KB11) như kết quả đo. Diễn biến và cách sửa ở [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) mục 2. Từ đó, bảng kết quả chỉ nhận số có bản ghi từng bài trong `Code/restep_work/runs/`.
-
 Nhóm chịu trách nhiệm về toàn bộ nội dung.

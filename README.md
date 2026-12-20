@@ -16,7 +16,7 @@ Tên bài báo: *Decision or Execution? A Controlled Swap Study and Oracle Audit
 | Hồ sơ kiểm chứng | [`Evidence/README.md`](Evidence/README.md) |
 | Tài liệu nghiên cứu, đối chiếu tính mới | [`Reference/`](Reference/README.md), [`MATRIX_OF_NOVELTY.md`](Reference/MATRIX_OF_NOVELTY.md) |
 | Đề xuất nghiên cứu tiếp theo | [`Research/README.md`](Research/README.md) |
-| Bảng giải trình góp ý | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) |
+| Trả lời góp ý của giảng viên | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) |
 | Đóng góp của thành viên, sử dụng AI | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md), [`AI_USAGE.md`](AI_USAGE.md) |
 
 `Archive/` chứa bản cũ và tài liệu quá trình. Không dùng số liệu trong đó.
