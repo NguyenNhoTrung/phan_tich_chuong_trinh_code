@@ -5,18 +5,19 @@
 <p class="tcap" id="t56">Bảng 5.6. Các đại lượng quy kết trên bài Move (giao ước gốc và giao ước mở rộng)</p>
 <table style="width:100%">
 <tr><th>Nhánh / S(·)</th><th class="n">A: LLM–LLM</th><th class="n">Acand</th><th class="n">B: Dev–LLM</th><th class="n"><b>C: LLM–Eng</b></th><th class="n">D: Dev–Eng</th><th class="n">Z: Heur–Eng</th></tr>
-<tr><td>Giao ước gốc</td><td class="n">0,046</td><td class="n">0,181</td><td class="n">0,044</td><td class="n"><b>0,415</b></td><td class="n">0,063</td><td class="n">0,458</td></tr>
-<tr><td>Giao ước mở rộng</td><td class="n">0,170</td><td class="n">0,381</td><td class="n">0,316</td><td class="n"><b>0,495</b></td><td class="n">0,500</td><td class="n">0,469</td></tr>
+<tr><td>Giao ước gốc (n = 429)</td><td class="n">0,047</td><td class="n">0,182</td><td class="n">0,044</td><td class="n"><b>0,415</b></td><td class="n">0,063</td><td class="n">0,459</td></tr>
+<tr><td>Giao ước mở rộng (n = 427)</td><td class="n">0,171</td><td class="n">0,384</td><td class="n">0,319</td><td class="n"><b>0,496</b></td><td class="n">0,504</td><td class="n">0,471</td></tr>
 </table>
 <table style="width:100%">
 <tr><th>Đại lượng</th><th class="n">Gốc</th><th class="n">Mở rộng</th><th>Diễn giải</th></tr>
-<tr><td>Δ<sub>cand</sub> = S(Acand) − S(A) (3.3a)</td><td class="n">+0,135</td><td class="n">+0,212</td><td>Lợi ích thông tin ứng viên (chữa phần lớn lỗi bịa file đích)</td></tr>
+<tr><td>Δ<sub>cand</sub> = S(Acand) − S(A) (3.3a)</td><td class="n">+0,135</td><td class="n">+0,213</td><td>Lợi ích thông tin ứng viên (chữa phần lớn lỗi bịa file đích)</td></tr>
 <tr><td><b>Δ<sub>exec</sub> = S(C) − S(Acand) (3.3)</b></td><td class="n"><b>+0,233</b></td><td class="n"><b>+0,112</b></td><td>Thực thi là nút thắt khi cùng thông tin; giảm hơn một nửa khi giao ước cho phép làm đúng</td></tr>
-<tr><td>Δ<sub>dec</sub> = S(B) − S(A) (3.4)</td><td class="n">−0,002</td><td class="n"><b>+0,147</b></td><td>Ở giao ước gốc biết đáp án không giúp vì đáp án không biểu diễn được</td></tr>
-<tr><td>E<sub>LLM</sub> = 1 − S(B) (3.5)</td><td class="n">0,956</td><td class="n">0,684</td><td>Lỗi thực thi thuần của LLM</td></tr>
-<tr><td>S(D) − S(C)</td><td class="n">−0,352</td><td class="n">+0,007</td><td>Gốc: âm do giao ước chặn quyết định developer; mở rộng: LLM chọn gần bằng developer</td></tr>
+<tr><td>Δ<sub>dec</sub> = S(B) − S(A) (3.4)</td><td class="n">−0,002</td><td class="n"><b>+0,148</b></td><td>Ở giao ước gốc biết đáp án không giúp vì đáp án không biểu diễn được</td></tr>
+<tr><td>E<sub>LLM</sub> = 1 − S(B) (3.5)</td><td class="n">0,956</td><td class="n">0,681</td><td>Cận trên của lỗi thực thi. Ở giao ước gốc phần lớn do giao ước chặn: engine với cùng quyết định cũng trượt 0,937 (mở rộng: 0,496)</td></tr>
+<tr><td>Δ<sub>dev</sub> = S(D) − S(C) (3.6a)</td><td class="n">−0,352</td><td class="n">+0,007</td><td>Gốc: âm do giao ước chặn quyết định developer; mở rộng: LLM chọn gần bằng developer</td></tr>
 <tr><td>V<sub>LLM</sub> = S(C) − S(Z) (3.6)</td><td class="n">−0,044 (p = 0,013)</td><td class="n">+0,026 (p = 0,24)</td><td>Theo metric chính thức, LLM không hơn heuristic</td></tr>
 </table>
+<p class="ni">Mọi S(·) trong bảng tính trên cùng tập bài mà cả sáu nhánh đều có kết quả (429 và 427 bài); hiệu số tính trước khi làm tròn. Ở các phần khác, mỗi so sánh dùng mọi cặp có kết quả ở hai nhánh liên quan, nên có thể lệch 0,1 điểm %: Acand đạt 18,1% trên 430 bài, và Δ<sub>cand</sub> ở giao ước mở rộng là +21,2 điểm % trên 429 cặp.</p>
 <p>Phân tích lỗi của simple prompt trên 431 bài Move dưới giao ước gốc cho thấy A trượt ở tầng cấu trúc 278 lần: <b>189 lần chọn chính file nguồn làm đích</b> (đúng như developer nhưng giao ước cấm) và <b>89 lần bịa file đích không tồn tại</b> (lỗi grounding); phần còn lại trượt build 53, trượt RefactoringMiner 47, trượt parse 33, qua 20. Vì vậy khoảng cách A → C gồm hai phần tách biệt: <b>Δ<sub>cand</sub> = S(Acand) − S(A) = +13,5 điểm %</b> (lợi ích grounding và danh sách ứng viên) và <b>Δ<sub>exec</sub> = S(C) − S(Acand) = +23,3 điểm %</b> (phép đo sạch của engine khi cùng thông tin). Khi giao ước mở rộng cho phép biểu diễn quyết định của developer, lợi ích thông tin ứng viên (+21,2 điểm %) thậm chí lớn hơn lợi ích engine (+11,2 điểm %).</p>
 <h3>5.3.2. Extract Method</h3>
 <p>Với Extract Method, kết quả ngược lại hoàn toàn. Nhánh B đạt <b>146/441 = 33,1%</b>, so với A <b>84/440 = 19,1%</b> trên cùng các bài (McNemar ghép cặp +79/−17, Δ = +14,1 điểm %, p &lt; 10⁻¹⁰). AS (v2) của B trên Extract là <b>79</b> so với <b>37</b> của A. Ngoài ra, kết quả phía không dùng LLM của engine Extract (441 bài; D xác định 418 bài, Z xác định 427 bài) ở Bảng 5.6b cho thấy khi cùng quyết định (gần đúng) của developer, engine Extract lại <b>kém LLM tự viết mã</b> (D = 111 so với B = 136 trên 418 cặp, p = 0,005), còn heuristic Z thắng A về thành công chính thức nhưng thua xa về AS (11 so với 37, p = 0,0002).</p>
@@ -29,7 +30,7 @@
 <tr><td>D vs Z (developer vs heuristic, cùng engine)</td><td class="n">409</td><td class="n">108 vs 124</td><td class="n">+17 / −33</td><td class="n">0,033</td><td class="n">73 vs 11 (p &lt; 10⁻¹⁶)</td></tr>
 <tr><td>Z vs BoN</td><td class="n">425</td><td class="n">128 vs 122</td><td class="n">+42 / −36</td><td class="n">0,57</td><td class="n">11 vs 48</td></tr>
 </table>
-<div class="box"><p><b>Trả lời RQ2.</b> Trên Move, khi giữ nguyên thông tin, thay người viết mã bằng engine giúp rõ rệt ở cả hai giao ước (Δ<sub>exec</sub> = +23,3 điểm % ở giao ước gốc và +11,2 điểm % ở giao ước mở rộng), nhưng phần lớn khoảng cách A → C dưới giao ước gốc đến từ grounding và giao ước. Trên Extract Method, quyết định là nút thắt: biết đúng đoạn cần extract gần như nhân đôi thành công của LLM (B − A = +14,1 điểm %), còn engine không hơn LLM khi cùng quyết định (D &lt; B).</p></div>
+<p>Đặt hai loại refactoring cạnh nhau, nút thắt của LLM nằm ở hai khâu khác nhau. Với Move, nút thắt là thực thi: khi cùng danh sách ứng viên, thay người viết mã bằng engine tăng 23,3 điểm % ở giao ước gốc và 11,2 điểm % ở giao ước mở rộng. Phần còn lại của khoảng cách A → C ở giao ước gốc, 13,5 điểm %, đến từ việc cung cấp danh sách ứng viên. Với Extract Method, nút thắt là quyết định: khi biết đúng đoạn cần tách, LLM tăng từ 19,1% lên 33,1%, trong khi engine nhận cùng quyết định lại kém LLM (111 so với 136 trên 418 bài). Vì vậy, câu trả lời cho RQ2 phụ thuộc vào loại refactoring, và lợi ích của engine trên Move không suy rộng được sang Extract Method.</p>
 
 <h2 id="s54">5.4. RQ3 – Hiệu quả của ReStep</h2>
 <h3>5.4.1. Kết quả dưới cổng strict</h3>
@@ -56,6 +57,8 @@
 <tr><td>C vs Acand (Move)</td><td class="n">429</td><td class="n">+116 / −16</td><td class="n"><b>+23,3</b></td><td class="n">&lt; 10⁻⁴</td></tr>
 <tr><td>Acand vs A (Move)</td><td class="n">430</td><td class="n">+70 / −12</td><td class="n">+13,5</td><td class="n">&lt; 10⁻⁴</td></tr>
 <tr><td>C vs Z (Move)</td><td class="n">429</td><td class="n">+17 / −36</td><td class="n">−4,4</td><td class="n">0,013</td></tr>
+<tr><td>B vs A (chẩn đoán)</td><td class="n">1.097</td><td class="n">+94 / −35</td><td class="n">+5,4</td><td class="n">&lt; 10⁻⁴</td></tr>
+<tr><td>C vs D (chẩn đoán, Move)</td><td class="n">429</td><td class="n">+157 / −6</td><td class="n">+35,2</td><td class="n">&lt; 10⁻⁴</td></tr>
 <tr><td>BoN vs A (ngoài đăng ký)</td><td class="n">1.092</td><td class="n">+79 / −29</td><td class="n">+4,6</td><td class="n">&lt; 10⁻⁴</td></tr>
 <tr><td>CFL vs A (ngoài đăng ký)</td><td class="n">1.098</td><td class="n">+44 / −2</td><td class="n">+3,8</td><td class="n">&lt; 10⁻⁴</td></tr>
 </table>
@@ -64,5 +67,5 @@
 <p>Hình 5.2 cho thấy cơ chế của cải thiện: ReStep chuyển phần lớn thất bại từ bậc <i>cấu trúc</i> (mã không ghép được) sang bậc <i>build + test</i>. Với CFL, phản hồi compiler chỉ giảm một phần lỗi cấu trúc, vì vòng lặp vẫn để LLM tự viết lại toàn bộ mã.</p>
 <h3>5.4.2. Vì sao không so trực tiếp với số đã công bố</h3>
 <p>Theo nguyên tắc số liệu (bảng kết quả chỉ giữ các lượt do nhóm tự sinh và tự chấm trọn vẹn trên đủ tập dữ liệu), tiểu luận <b>không</b> so trực tiếp với các số tự báo cáo của bài báo gốc (438, 451, 579/1.099) và không đưa các phép quy đổi ước lượng hay kết quả chấm lại chưa đủ tập (P4b) vào bảng kết quả chính. Như đã phân tích ở mục 5.2, mã chấm công bố build Gradle với <code>-x test</code>, trong khi cổng strict của nhóm chạy đầy đủ <code>compileCommand</code> gồm cả test; đồng thời 8/18 dự án (402 bài) không có dữ liệu multi-agent trên Zenodo. Vì vậy mọi kết luận trong báo cáo đều dựa trên so sánh ghép cặp, cùng cổng, cùng model giữa các nhánh tự chạy (Bảng 5.8).</p>
-<div class="box"><p><b>Trả lời RQ3 (hiệu quả).</b> Cùng model và cùng cổng, trên toàn bộ 1.099 bài, ReStep gấp 2,4 lần simple prompt (+14,6 điểm %), 1,7 lần vòng phản hồi lỗi (+10,8 điểm %) và 1,7 lần Best-of-N (+10,2 điểm %; cả ba p &lt; 10⁻⁴), với chi phí LLM thấp nhất. Tuy nhiên, lợi thế này đến gần như hoàn toàn từ Move trong guava, nơi cổng không chạy test và phần lớn là Move cùng file (mục 5.5 và 5.8). Ngoài guava, Best-of-N tốt hơn ReStep.</p></div>
+<p>Trong phạm vi so sánh đó, ReStep hơn cả ba baseline dùng LLM trên toàn tập: hơn simple prompt 14,6 điểm %, hơn CFL 10,8 điểm % và hơn BoN 10,2 điểm % (cả ba p &lt; 10⁻⁴). Mức hơn này không trải đều trên benchmark. Trong 169 bài ReStep thắng simple prompt, 151 bài thuộc guava, nơi cổng không chạy test, và 142 bài là Move cùng file, nơi không lời giải nào khớp được với developer (mục 5.5.1). Ngoài guava, BoN hơn ReStep 4,2 điểm % (mục 5.8.2). Kết quả về hiệu quả của RQ3 vì vậy ủng hộ ReStep cho Move dưới cổng hiện có, chưa đủ để kết luận ReStep tốt hơn BoN trên mọi dự án.</p>
 

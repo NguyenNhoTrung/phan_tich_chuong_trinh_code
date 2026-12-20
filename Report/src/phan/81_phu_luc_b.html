@@ -1,25 +1,16 @@
 
 <section>
-<h1 id="appC">Phụ lục B. Đối chiếu với yêu cầu của học phần</h1>
-<p>Tiểu luận theo hướng nghiên cứu khoa học. Bảng B.1 chỉ vị trí đáp ứng từng yêu cầu trong thông báo về việc hoàn thiện kết quả nghiên cứu đối với các nhóm Khoa học (tháng 12/2026).</p>
-<p class="tcap" id="tC1">Bảng B.1. Vị trí đáp ứng các yêu cầu của thông báo</p>
-<table style="width:100%; page-break-inside:auto">
-<tr><th style="width:42%">Yêu cầu (số mục trong thông báo)</th><th>Vị trí trong báo cáo và kho GitHub</th></tr>
-<tr><td>2.1. Tài liệu nghiên cứu: danh mục, từ khóa, tiêu chí, bảng so sánh, đối chiếu tính mới</td><td>Mục 2.1 (từ khóa, chuỗi truy vấn, tiêu chí), mục 2.2–2.9, Bảng 2.2; thư mục <code>Reference/</code>, tệp <code>Reference/MATRIX_OF_NOVELTY.md</code></td></tr>
-<tr><td>2.2. Một bài báo tiếng Anh, PDF và LaTeX</td><td><code>Paper/BaiBao_ReStep_arXiv.pdf</code>, nguồn ở <code>Paper/latex/</code></td></tr>
-<tr><td>2.3. Quá trình hình thành ý tưởng và lựa chọn phương pháp</td><td>Mục 1.1, 1.4, 4.1</td></tr>
-<tr><td>2.3. Cơ sở lý thuyết, định nghĩa, mô hình toán học, thuật toán</td><td>Chương 3; mục 4.5 và 4.6.1</td></tr>
-<tr><td>2.3. Tính đúng, độ phức tạp, phản ví dụ, giới hạn áp dụng</td><td>Mục 4.6.2–4.6.4; mục 5.11</td></tr>
-<tr><td>2.3. Xây dựng công cụ và tổ chức thực nghiệm</td><td>Mục 4.2–4.4, 5.1</td></tr>
-<tr><td>2.3. Kết quả âm, giả thuyết bị bác bỏ, việc chưa giải quyết</td><td>Mục 5.8, 5.9 (H2, H3, H4), 5.8.8 (Sonnet 5.5), 6.2</td></tr>
-<tr><td>2.3. Đóng góp của từng thành viên; sử dụng công cụ AI</td><td>Phụ lục C; <code>CONTRIBUTIONS.md</code>, <code>AI_USAGE.md</code></td></tr>
-<tr><td>2.4. Mã nguồn, công cụ, gói tái lập</td><td>Phụ lục A; thư mục <code>Code/</code> (<code>INSTALL.md</code>, <code>REPRODUCE.md</code>)</td></tr>
-<tr><td>2.5. Hồ sơ kiểm chứng</td><td>Thư mục <code>Evidence/</code></td></tr>
-<tr><td>2.6. Slide bảo vệ</td><td>Thư mục <code>Presentation/</code></td></tr>
-<tr><td>2.7. Đề xuất nghiên cứu tiếp theo</td><td>Mục 6.2; thư mục <code>Research/</code></td></tr>
-<tr><td>3. Trọng tâm nhóm 04KH: đồng bộ tài liệu</td><td>Mọi ô bảng được đối chiếu bằng <code>make_tables.py --strict</code>; mỗi sản phẩm chỉ còn một bản chính thức, bản cũ chuyển vào <code>Archive/</code></td></tr>
-<tr><td>3. Trọng tâm: nội dung thực nghiệm chưa thực hiện</td><td>Mục 5.8.8 (KB11, số chạy thật), mục 6.2</td></tr>
-<tr><td>3. Trọng tâm: ảnh hưởng của guava và các commit</td><td>Mục 5.8.2, 5.8.3 và 5.8.9</td></tr>
-<tr><td>3. Trọng tâm: tính hợp lệ của cơ chế đánh giá</td><td>Mục 5.2, 5.5, 5.6, 4.6.3</td></tr>
+<h1 id="appC">Phụ lục B. Đối chiếu với yêu cầu của Thông báo lần 2 (IT5440, kỳ 2026.1)</h1>
+<p>Tiểu luận theo <b>hướng nghiên cứu khoa học</b>. Với hướng này, môi trường triển khai thực nghiệm (“công ty Z” trong thông báo) là benchmark công khai SWE-Refactor gồm 1.099 refactoring thật lấy từ 18 dự án Java mã nguồn mở; toàn bộ thực nghiệm được chạy lại trên mã nguồn thật của các dự án này. Bảng B.1 chỉ vị trí đáp ứng từng nội dung của thông báo.</p>
+<p class="tcap" id="tC1">Bảng B.1. Vị trí đáp ứng các nội dung của Thông báo lần 2</p>
+<table style="width:100%">
+<tr><th style="width:34%">Nội dung yêu cầu</th><th>Vị trí trong báo cáo và kho GitHub</th></tr>
+<tr><td>(1) Nghiên cứu tài liệu, xác định từ khóa chính; tìm thêm tài liệu liên quan</td><td>Mục 2.1 (cơ sở dữ liệu, bốn nhóm từ khóa ở Bảng 2.0, chuỗi truy vấn, tiêu chí chọn/loại); mục 2.2–2.8 (61 tài liệu chuyên ngành theo sáu chủ đề, gồm các công trình năm 2026); danh mục 66 tài liệu; thư mục <code>Reference/</code></td></tr>
+<tr><td>(2) Ít nhất 03 RQ; khảo sát hiện trạng; quy trình thực hiện</td><td>Mục 1.2 (bốn câu hỏi RQ1–RQ4, RQ1 gồm RQ1a và RQ1b); mục 2.2 và 5.2 (hiện trạng benchmark, kiểm toán oracle); Chương 4 (quy trình bốn đóng góp C0–C3, pipeline ReStep); Phụ lục A (quy trình tái lập)</td></tr>
+<tr><td>(3) Trình bày mục tiêu theo cấu trúc của các RQ; thử nghiệm với công cụ nhóm thông thạo</td><td>Chương 5 tổ chức theo RQ1–RQ4 (mục 5.2–5.7), kết quả của từng RQ được tổng hợp thành đoạn văn trong mục tương ứng; công cụ: Python, Java/JavaParser, Gradle/Maven, RefactoringMiner, gpt-4o-mini qua OpenRouter (mục 5.1)</td></tr>
+<tr><td>(4) Đóng góp khoa học; triết lý khoa học; phương pháp đo lường/đánh giá</td><td>Mục 1.3 và Chương 4 (đóng góp C0–C3; mục 4.4 phân tích đóng góp); mục 1.4 (lập trường hậu thực chứng, lý do chọn thực nghiệm có can thiệp, ba nguyên tắc và giới hạn); mục 3.4, 4.3, 5.1.2, 5.5.3 (McNemar chính xác, Holm, Wilson, khoảng tin cậy theo cụm dự án, Aligned Success, Cohen’s κ)</td></tr>
+<tr><td>(5) Báo cáo thực nghiệm đủ thấy hiệu quả; đủ công bố trên arXiv</td><td>Chương 5 (kết quả, độ vững, đối chiếu giả thuyết, đe dọa tính hợp lệ); bản bài báo tiếng Anh theo khuôn arXiv cs.SE trong <code>reports/bai_bao_3_noi_2026-12-09/arxiv/</code> (kèm bản khuôn ICSME 2027 và JSS)</td></tr>
+<tr><td>I.2. Kho GitHub có các thư mục Reference, Code, Paper, Presentation</td><td><code>github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code</code>: <code>Reference/</code> (quy trình tìm tài liệu, danh mục), <code>Code/</code> (chỉ dẫn tới mã <code>restep_pilot/</code>, <code>restep_work/</code>), <code>Paper/</code> (báo cáo tiểu luận, bài báo), <code>Presentation/</code> (slide tiến độ lần 1–4)</td></tr>
+<tr><td>II.1. Mức độ đóng góp của từng học viên</td><td>Phụ lục C; lịch sử commit trên kho GitHub</td></tr>
 </table>
 </section>
