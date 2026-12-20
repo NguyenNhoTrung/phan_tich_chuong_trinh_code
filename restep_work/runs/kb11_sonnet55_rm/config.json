@@ -1,0 +1,17 @@
+{
+ "cmd": "score_external",
+ "model": "claude-sonnet-5-5-20260514",
+ "contract": "original",
+ "name": "kb11_sonnet55_rm",
+ "arms": "Acand,C",
+ "level": "rm",
+ "inner_level": "rm",
+ "k": 5,
+ "budget": 3,
+ "max_verify": 3,
+ "rep": 0,
+ "n": 200,
+ "ids_file": "restep_work/de_bai_llm/mau200.txt",
+ "answers": "tra_loi_sonnet55.zip",
+ "note": "KB11 cross-model: Claude Sonnet 5.5 answers scored at RM level only."
+}
