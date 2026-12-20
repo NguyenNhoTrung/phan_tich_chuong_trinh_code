@@ -1,0 +1,19 @@
+<h2 id="s59">5.9. Đối chiếu giả thuyết đã đăng ký</h2>
+<p class="tcap" id="t516">Bảng 5.14. Đối chiếu giả thuyết H1–H5 (PREREGISTRATION, mục 1; 1.099 bài, metric official)</p>
+<table style="width:100%">
+<tr><th>Mã</th><th>Phép so sánh</th><th>Kết quả</th><th>Kết luận</th></tr>
+<tr><td>H1</td><td>C vs Acand (Move)</td><td>Gốc: +23,3 điểm %; mở rộng: +11,2 điểm % (cả hai p &lt; 10⁻⁴). Không RM trong vòng: +22,1 và +9,3. Ngoài guava: +5,2 (p = 0,035). Pilot: 3/3 ở gốc, 0/3 ở mở rộng</td><td>Ủng hộ, kể cả khi bỏ vòng kiểm tra; hiệu ứng nhỏ hơn nhiều ngoài guava và ở giao ước mở rộng</td></tr>
+<tr><td>H2</td><td>Acand − A so với C − Acand (Move)</td><td>Gốc: +13,5 &lt; +23,3. Mở rộng: +21,2 &gt; +11,2</td><td>Ủng hộ ở giao ước gốc; <b>đảo chiều</b> ở giao ước mở rộng</td></tr>
+<tr><td>H3</td><td>B − A so với C − Acand</td><td>Move: −0,2 &lt; +23,3. Extract: B − A = +14,1 (p &lt; 10⁻¹⁰), và D &lt; B</td><td>Không bác bỏ ở Move; <b>bác bỏ ở Extract</b> (quyết định là nút thắt, engine không giúp)</td></tr>
+<tr><td>H4</td><td>C vs CFL, C vs BoN</td><td>Toàn tập: +10,8 và +10,2 (cả hai p &lt; 10⁻⁴). Ngoài guava: C hơn CFL +1,4 (p = 0,035), <b>thua BoN −4,2 (p = 0,0007)</b></td><td>Ủng hộ trên toàn tập, <b>không đứng khi bỏ guava</b></td></tr>
+<tr><td>H5</td><td>C vs Z, official và AS (Move)</td><td>Official gốc: −4,4 (p = 0,013). AS gốc: +8/−1 (p = 0,039). AS mở rộng: +117/−13 (p &lt; 10⁻²⁰)</td><td>Không bác bỏ theo tiêu chí đã chốt; giá trị của LLM chỉ thấy ở AS</td></tr>
+</table>
+<p class="tcap" id="t517">Bảng 5.15. Mục tiêu đặt ra trong đề cương (trước khi kiểm toán oracle)</p>
+<table style="width:100%">
+<tr><th>Mục tiêu</th><th>Kết quả</th><th>Đạt?</th></tr>
+<tr><td>ReStep + GPT-4o-mini ≥ 620/1.099</td><td>276</td><td><b>Không</b></td></tr>
+<tr><td>ReStep riêng Move ≥ 218/410</td><td>174 (giao ước mở rộng 212/428)</td><td><b>Không</b></td></tr>
+<tr><td>Z (0 LLM) trên Move ≥ 109/410</td><td>197</td><td>Đạt về số, nhưng 153 bài thuộc nhóm Move cùng file (AS = 0)</td></tr>
+</table>
+<p>Các mục tiêu này được đặt khi giả định số công bố (438, 579) tái lập được dưới cổng build + test. Mục 5.2 cho thấy giả định đó sai: dưới cổng strict, chính simple prompt chỉ đạt 116 và lời giải developer chỉ qua 49,2% (535/1.088). Vì vậy so sánh có ý nghĩa là so sánh ghép cặp dưới cùng cổng (Bảng 5.8), không phải so với 579.</p>
+

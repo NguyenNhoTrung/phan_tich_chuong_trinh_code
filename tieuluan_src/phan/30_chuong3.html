@@ -1,0 +1,43 @@
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<section>
+<h1 id="c3">Chương 3. Cơ sở lý thuyết</h1>
+<h2 id="s31">3.1. Refactoring mức method</h2>
+<h3>3.1.1. Các loại refactoring trong benchmark</h3>
+<p><b>Extract Method</b> tách một đoạn câu lệnh liên tiếp thành method mới và thay đoạn đó bằng lời gọi. Quyết định cốt lõi là <i>chọn đoạn</i> và <i>đặt tên</i>. <b>Move Method</b> chuyển một method sang lớp khác; quyết định cốt lõi là <i>chọn lớp đích</i>. <b>Inline Method</b> thay lời gọi bằng thân method. Ba loại tổ hợp (Extract And Move, Move And Rename, Move And Inline) kết hợp các quyết định trên.</p>
+<h3>3.1.2. Precondition và giao ước static-delegate</h3>
+<p>Một Move Method chỉ hợp lệ khi thỏa precondition: method không dùng <code>super</code>, không ghi vào field <code>private</code> không truy cập được từ lớp đích, không trùng chữ ký với method có sẵn ở lớp đích, v.v. Dưới giao ước static-delegate, method được sao chép sang lớp đích thành <code>public static</code>; mọi truy cập thành viên instance của lớp nguồn phải được chuyển thành tham số tường minh, và method gốc chỉ còn một lời gọi ủy quyền. Giao ước này cấm file đích trùng file nguồn, nên các refactoring mà developer chuyển method vào lớp lồng hoặc lớp bao ngoài trong <i>cùng file</i> là không biểu diễn được.</p>
+
+<h2 id="s32">3.2. Oracle cho refactoring</h2>
+<h3>3.2.1. Thang kiểm tra bốn bậc</h3>
+<p>Một đầu ra được chấm qua bốn bậc theo thứ tự: (1) <i>parse</i> – đầu ra có đúng định dạng ba khối và mã Java phân tích cú pháp được; (2) <i>cấu trúc</i> – đầu ra ghép được vào repository (đường dẫn hợp lệ, method tồn tại); (3) <i>RefactoringMiner</i> – công cụ RM [8] phát hiện đúng loại refactoring trên diff; (4) <i>build + test</i> – lệnh <code>compileCommand</code> của benchmark chạy thành công với đúng JDK. Thành công chính thức được định nghĩa:</p>
+<div class="eq"><span>Official(o) = RM(o) ∧ Build(o) ∧ Test(o)</span><span class="no">(3.1)</span></div>
+<p class="ni">trong đó <i>o</i> là đầu ra; RM, Build, Test là các vị từ Boolean của bậc tương ứng.</p>
+<h3>3.2.2. Cổng strict và cổng lenient</h3>
+<p>Cổng <b>strict</b> chạy đúng (3.1). Cổng <b>lenient</b> bỏ Test và, nếu build đỏ, lần lượt tắt checkstyle, spotless, enforceRules – đúng chuỗi lệnh trong hàm <code>compile_project</code> của mã nguồn benchmark đã công bố:</p>
+<div class="eq"><span>Lenient(o) = RM(o) ∧ Build<sub>−test, −style</sub>(o)</span><span class="no">(3.2)</span></div>
+<p class="ni">Khoảng cách giữa (3.1) và (3.2) đo mức độ phụ thuộc của kết quả vào cổng chấm.</p>
+
+<h2 id="s33">3.3. Quy kết lỗi bằng hoán đổi phản thực tế</h2>
+<h3>3.3.1. Mô hình hai yếu tố</h3>
+<p>Mỗi lời giải refactoring được xem là kết quả của hai yếu tố: bên quyết định <i>d</i> ∈ {LLM, Dev, Heur} và bên thực thi <i>e</i> ∈ {LLM, Eng}. Gọi S(<i>d</i>, <i>e</i>) là tỷ lệ thành công chính thức trên <b>cùng một tập instance</b>. Vì chỉ một yếu tố đổi giữa hai nhánh so sánh, hiệu số giữa chúng là hiệu can thiệp trung bình của yếu tố đó (trong phạm vi benchmark và model đã chọn) (theo khung phản thực tế, mỗi instance đóng vai trò đối chứng của chính nó).</p>
+<h3>3.3.2. Các đại lượng quy kết</h3>
+<p>Ký hiệu A = (LLM, LLM), Acand = (LLM+ứng viên, LLM), B = (Dev, LLM), C = (LLM, Eng), D = (Dev, Eng), Z = (Heur, Eng). Các đại lượng:</p>
+<div class="eq"><span>Δ<sub>cand</sub> = S(Acand) − S(A)  — lợi ích thông tin ứng viên (grounding)</span><span class="no">(3.3a)</span></div>
+<div class="eq"><span>Δ<sub>exec</sub> = S(C) − S(Acand)  — lợi ích khi thay bên thực thi (cùng thông tin)</span><span class="no">(3.3)</span></div>
+<div class="eq"><span>Δ<sub>dec</sub> = S(B) − S(A)  — lợi ích của quyết định hoàn hảo khi LLM tự viết mã</span><span class="no">(3.4)</span></div>
+<div class="eq"><span>E<sub>LLM</sub> = 1 − S(B)  — lỗi thực thi thuần của LLM</span><span class="no">(3.5)</span></div>
+<div class="eq"><span>V<sub>LLM</sub> = S(C) − S(Z)  — giá trị quyết định của LLM so với heuristic</span><span class="no">(3.6)</span></div>
+<p class="ni">Tách A → C thành Δ<sub>cand</sub> và Δ<sub>exec</sub> giúp phân biệt lỗi grounding/giao ước với lỗi thực thi thuần. Nếu Δ<sub>exec</sub> ≫ 0 và Δ<sub>dec</sub> ≈ 0 thì nút thắt nằm ở thực thi; nếu ngược lại thì nằm ở quyết định.</p>
+
+<h2 id="s34">3.4. Công cụ thống kê</h2>
+<h3>3.4.1. Kiểm định McNemar chính xác</h3>
+<p>Vì hai phương pháp được chạy trên cùng instance, kết quả là dữ liệu ghép cặp nhị phân, và nhóm dùng kiểm định McNemar [56]. Gọi <i>b</i> là số bài phương pháp mới thắng và phương pháp cũ thua, <i>c</i> là số bài ngược lại. Dưới giả thuyết không, <i>b</i> ~ Binomial(<i>b</i>+<i>c</i>, 0,5); giá trị p hai phía:</p>
+<div class="eq"><span>p = min(1, 2 · Σ<sub>i=0..min(b,c)</sub> C(b+c, i) · 0,5<sup>b+c</sup>)</span><span class="no">(3.7)</span></div>
+<p class="ni">Các họ so sánh được hiệu chỉnh đa kiểm định bằng phương pháp Holm [58].</p>
+<h3>3.4.2. Khoảng tin cậy Wilson và hệ số Jaccard</h3>
+<p>Với tỷ lệ quan sát p̂ = k/n và z = 1,96, khoảng tin cậy Wilson 95% [57] là:</p>
+<div class="eq"><span>[ p̂ + z²/2n ± z·√( p̂(1−p̂)/n + z²/4n² ) ] / (1 + z²/n)</span><span class="no">(3.8)</span></div>
+<p class="ni">Để so khớp đoạn extract, gọi E<sub>LLM</sub> và E<sub>dev</sub> là tập câu lệnh bị extract; hệ số Jaccard:</p>
+<div class="eq"><span>J = |E<sub>LLM</sub> ∩ E<sub>dev</sub>| / |E<sub>LLM</sub> ∪ E<sub>dev</sub>|</span><span class="no">(3.9)</span></div>
+</section>

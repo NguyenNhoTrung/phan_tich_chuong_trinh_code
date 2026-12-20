@@ -2,6 +2,8 @@
 
 Nguồn: bản đánh giá của thầy (`DanhGia_NhomKHMT01_ReStep.docx`, điểm hiện tại ≈ 7,9) và thông báo lần 2 (IT5440 kỳ 2026.1).
 
+Phân công review và sửa tiểu luận theo từng tệp: [`PHAN_CONG_REVIEW_TIEU_LUAN.md`](PHAN_CONG_REVIEW_TIEU_LUAN.md).
+
 ## Mốc thời gian
 
 | Khi nào | Việc |

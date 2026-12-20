@@ -1,0 +1,16 @@
+<h2 id="s511">5.11. Các mối đe dọa đến tính hợp lệ</h2>
+<p>Bảng 5.16 liệt kê các yếu tố có thể làm sai lệch kết luận và cách nhóm xử lý.</p>
+<p class="tcap" id="t518">Bảng 5.16. Các mối đe dọa và cách xử lý</p>
+<table style="width:100%">
+<tr><th>Mối đe dọa</th><th>Cách xử lý / mức độ</th></tr>
+<tr><td>Một model cho kiểm định chính; Full chạy một lần</td><td>KB11 đo thêm ba model trên 198 bài Move, nhánh Acand và C (mục 5.8.8): lợi ích của engine không được xác nhận với Sonnet 5.5. Temperature 0, seed 7; phương sai đã đo trên pilot 200 bài × 3 lần (hướng mọi so sánh trùng với Full)</td></tr>
+<tr><td>Engine “khai thác” metric</td><td>Báo cáo AS v2 cạnh success; nhánh Z; tách cùng file/khác file; giao ước mở rộng; kiểm tra bỏ RM trong vòng</td></tr>
+<tr><td>Nhánh B, D dùng đáp án</td><td>Chỉ dùng chẩn đoán, tách khỏi bảng so sánh phương pháp</td></tr>
+<tr><td>Test phụ thuộc môi trường và lỗi hạ tầng còn sót</td><td>P1 đủ 1.099 bài × 3 lần đo trần; tách lỗi hạ tầng &lt; 1%/nhánh; báo cáo tập kiểm chứng được 271 bài</td></tr>
+<tr><td>Mất cân bằng dự án (guava 27%, tương quan theo dự án)</td><td>Tách guava / bỏ guava (Bảng 5.13) và bổ sung khoảng tin cậy 95% bootstrap theo cụm 18 dự án</td></tr>
+<tr><td>Engine chưa phủ đủ mọi loại</td><td>Engine Move dạng static-delegate; engine Extract bao phủ 324/441 đoạn của developer; Inline chưa có engine</td></tr>
+<tr><td>Đọc tay: mẫu nhỏ, người đọc trong nhóm, thẻ hiển thị lớp LLM chọn thay vì lớp engine nộp</td><td>Hai người chấm độc lập, κ = 0,87; báo cáo 3/10 HỢP_LÝ ở disagree_ok (sau phân xử) như cận trên</td></tr>
+<tr><td>AS v2 là cận dưới, đo đồng thuận</td><td>SiteMatch cho Inline khớp 63/63 bài xác định được (8/71 tính AS = 0); không gọi AS là “độ đúng” tuyệt đối</td></tr>
+<tr><td>BoN chưa chạy ở giao ước mở rộng trên Full</td><td>Ghi nhận trong phạm vi nghiên cứu; ở giao ước gốc đã chạy đủ 8 nhánh trên toàn bộ 1.099 bài</td></tr>
+</table>
+</section>

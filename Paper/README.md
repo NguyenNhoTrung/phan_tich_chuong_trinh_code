@@ -29,7 +29,8 @@ oracle cho refactoring bằng LLM trên SWE-Refactor.*
   `TieuLuan_ReStep_IT5440.pdf` (bản 16/11) **đã bị xóa** khỏi thư mục gốc vì lỗi thời so với bản cuối 25/11
   (khác số AS, xếp hạng AS của ReStep, BoN, tỷ lệ P1). Muốn xem lại: `git show 4dcea3b:<tên file>`.
   Chỉ dùng bản trong `final/`. Các slide tiến độ cũ trong `Presentation/` cũng dùng số cũ.
-- Bản tiểu luận PDF chính thức sẽ được **dựng lại** từ `../tieuluan_src/tieuluan.html` (WeasyPrint)
+- Nội dung tiểu luận nằm trong `../tieuluan_src/phan/`, mỗi phần một tệp, phân công ở [`PHAN_CONG_REVIEW_TIEU_LUAN.md`](PHAN_CONG_REVIEW_TIEU_LUAN.md).
+- Bản tiểu luận PDF chính thức được **dựng lại** từ `../tieuluan_src/tieuluan.html`, tệp ghép từ các phần (WeasyPrint)
   sau khi cập nhật số 25/11 và điền trang bìa; xem phần dưới.
 
 ## Việc còn phải làm trước khi nộp

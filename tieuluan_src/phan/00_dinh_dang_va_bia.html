@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tiểu luận IT5440 – ReStep</title>
+<style>
+@font-face { font-family: "Tinos"; src: url(fonts/Tinos-Regular.ttf); font-weight: normal; font-style: normal; }
+@font-face { font-family: "Tinos"; src: url(fonts/Tinos-Bold.ttf); font-weight: bold; font-style: normal; }
+@font-face { font-family: "Tinos"; src: url(fonts/Tinos-Italic.ttf); font-weight: normal; font-style: italic; }
+@font-face { font-family: "Tinos"; src: url(fonts/Tinos-BoldItalic.ttf); font-weight: bold; font-style: italic; }
+@page { size: A4; margin: 3.5cm 2.5cm 3cm 2.5cm;
+  @bottom-center { content: counter(page); font-family: "Times New Roman","Tinos","Liberation Serif",serif; font-size: 12pt; } }
+@page cover { margin: 2.5cm 2.5cm 2.5cm 2.5cm; @bottom-center { content: none; } }
+
+html { font-family: "Times New Roman","Tinos","Liberation Serif",serif; font-size: 13pt; color: #000; }
+body { margin: 0; line-height: 1.5; text-align: justify; hyphens: auto; }
+p { margin: 6pt 0 0 0; text-indent: 1cm; }
+p.ni, li p, td p { text-indent: 0; }
+.cover { page: cover; text-align: center; line-height: 1.4; border: 3px double #000; padding: 1.2cm 1cm; height: 24.6cm; box-sizing: border-box; display: flex; flex-direction: column; }
+.cover > * { flex-shrink: 0; }
+.cover p { text-indent: 0; text-align: center; margin: 0; }
+.front { page: front; }
+
+
+h1 { font-size: 16pt; font-weight: bold; text-align: center; text-transform: uppercase; margin: 0 0 18pt 0; page-break-before: always; line-height: 1.3; }
+h2 { font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 14pt 0 4pt 0; page-break-after: avoid; line-height: 1.3; }
+h3 { font-size: 14pt; font-weight: bold; margin: 10pt 0 2pt 0; page-break-after: avoid; }
+h4 { font-size: 14pt; font-weight: normal; font-style: italic; margin: 8pt 0 2pt 0; page-break-after: avoid; }
+table { border-collapse: collapse; margin: 4pt auto 10pt auto; font-size: 11pt; line-height: 1.3; page-break-inside: avoid; }
+th, td { border: 0.6pt solid #444; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #eeeeea; font-weight: bold; }
+td.n, th.n { text-align: right; }
+.tcap { text-align: center; font-weight: bold; font-size: 12pt; margin: 10pt 0 2pt 0; text-indent: 0; page-break-after: avoid; }
+.fcap { text-align: center; font-size: 12pt; margin: 2pt 0 10pt 0; text-indent: 0; font-style: italic; }
+.fcap b { font-style: normal; }
+figure { margin: 8pt 0 0 0; text-align: center; page-break-inside: avoid; }
+figure img { width: 15.2cm; }
+.eq { display: flex; justify-content: space-between; align-items: center; margin: 6pt 0 6pt 1cm; font-style: italic; text-indent: 0; }
+.eq span.no { font-style: normal; }
+ul, ol { margin: 4pt 0 0 0; padding-left: 1.2cm; }
+li { margin: 2pt 0; }
+.toc a, .lot a { color: #000; text-decoration: none; }
+.toc a::after, .lot a::after { content: leader('.') target-counter(attr(href), page); }
+.toc ul, .lot ul { list-style: none; padding-left: 0; margin: 0; }
+.toc li { margin: 1pt 0; }
+.toc .l1 { font-weight: bold; margin-top: 5pt; }
+.toc .l2 { padding-left: 0.8cm; }
+.toc .l3 { padding-left: 1.6cm; font-size: 12pt; }
+.lot li { margin: 2pt 0; font-size: 12.5pt; }
+.box { border: 0.8pt solid #444; padding: 4pt 10pt 8pt 10pt; margin: 8pt 0; background: #f6f6f3; page-break-inside: avoid; }
+.box p { text-indent: 0; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 10pt; }
+.ref p .url, p .url { overflow-wrap: anywhere; font-size: 10.5pt; }
+.ref p { text-indent: -1cm; padding-left: 1cm; margin-top: 3pt; }
+.abbr td:first-child { font-weight: bold; white-space: nowrap; }
+.sig { margin-top: 30pt; text-align: right; text-indent: 0; }
+</style>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<section class="cover">
+  <p style="font-size:14pt"><b>BỘ GIÁO DỤC VÀ ĐÀO TẠO</b></p>
+  <p style="font-size:15pt"><b>ĐẠI HỌC BÁCH KHOA HÀ NỘI</b></p>
+  <p>———————————————</p>
+  <div style="height:1.0cm"></div>
+  <p style="font-size:16pt"><b>TIỂU LUẬN MÔN HỌC</b></p>
+  <p style="font-size:13pt">IT5440 – NGUYÊN LÝ VÀ KỸ THUẬT PHÂN TÍCH CHƯƠNG TRÌNH</p>
+  <p style="font-size:13pt; margin-top:6pt">Đề tài 4KH – Chương 12. Sửa lỗi chương trình, tái cấu trúc và kiểm chứng bản vá<br>(Hướng nghiên cứu khoa học)</p>
+  <div style="height:0.8cm"></div>
+  <p style="font-size:15pt; line-height:1.35"><b>QUYẾT ĐỊNH HAY THỰC THI?<br>THÍ NGHIỆM HOÁN ĐỔI CÓ ĐỐI CHỨNG<br>VÀ KIỂM TOÁN ORACLE CHO REFACTORING<br>BẰNG LLM TRÊN <span style="white-space:nowrap">SWE-REFACTOR</span></b></p>
+  <p style="font-size:13pt; margin-top:10pt"><i>Decision or Execution? A Controlled Swap Study and Oracle Audit<br>of LLM-Based Refactoring on SWE-Refactor</i></p>
+  <div style="flex:1"></div>
+  <table style="margin:0 auto; font-size:13pt; border:none; line-height:1.45">
+    <tr><td style="border:none; text-align:left; white-space:nowrap">Giảng viên hướng dẫn:</td><td style="border:none">PGS.TS. Huỳnh Quyết Thắng</td></tr>
+    <tr><td style="border:none; text-align:left; white-space:nowrap">Nhóm thực hiện:</td><td style="border:none">Nhóm KHMT01 – Lớp cao học IT5440, kỳ 2026.1</td></tr>
+    <tr><td style="border:none; text-align:left; vertical-align:top">Thành viên (7):</td><td style="border:none; text-align:left">Nguyễn Nho Trung &nbsp;–&nbsp; MSHV: 20261235M<br>Nguyễn Nho Dũng &nbsp;–&nbsp; MSHV: 20261236M<br>Lê Đình Quân &nbsp;–&nbsp; MSHV: 20261225M<br>Dương Tiến Đạt &nbsp;–&nbsp; MSHV: 20261265M<br>Nguyễn Thu Tươi &nbsp;–&nbsp; MSHV: 20261230M<br>Nguyễn Phúc Nguyên &nbsp;–&nbsp; MSHV: 20261222M<br>Phạm Duy Khánh &nbsp;–&nbsp; MSHV: 20261087M</td></tr>
+  </table>
+  <div style="height:0.6cm"></div>
+  <p style="font-size:14pt"><b>HÀ NỘI – 12/2026</b></p>
+</section>
+
+<!-- ================= CAM KẾT ================= -->
+<section class="front front-first">
+<h1>Lời cam kết</h1>
+<p>Nhóm học viên thực hiện tiểu luận cam kết rằng toàn bộ nội dung trình bày trong báo cáo này là kết quả làm việc của nhóm. Mọi số liệu thực nghiệm trong báo cáo đều được tạo ra từ các lần chạy thực tế của hệ thống do nhóm xây dựng, được lưu lại ở mức từng instance (thư mục <code>restep_work/runs/*/results.jsonl</code>) và có thể tái lập bằng các script đi kèm. Các kết quả không đạt mục tiêu ban đầu cũng được báo cáo đầy đủ (mục 5.9).</p>
+<p>Mọi ý tưởng, số liệu, bảng biểu của tác giả khác đều được trích dẫn nguồn trong danh mục Tài liệu tham khảo. Theo hướng dẫn của môn học, nhóm có sử dụng công cụ trí tuệ nhân tạo để hỗ trợ tìm kiếm tài liệu, viết mã thực nghiệm và biên tập văn bản; toàn bộ kết luận khoa học được nhóm kiểm tra lại trên dữ liệu gốc.</p>
+<p class="sig">Hà Nội, ngày 09 tháng 12 năm 2026<br><b>Đại diện nhóm thực hiện</b><br><br><br>Nguyễn Nho Trung (nhóm trưởng)</p>
+</section>

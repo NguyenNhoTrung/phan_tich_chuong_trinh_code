@@ -35,6 +35,9 @@ restep_work/*.bak_*
 *.ppt
 !Presentation/*.pptx
 slides_src/
+
+# ---- Tiểu luận: tệp ghép tự động từ tieuluan_src/phan/ (python3 tieuluan_src/ghep.py)
+tieuluan_src/tieuluan.html
 TieuLuan_ReStep_slides.html
 ReStep_PhuongPhapLuan_slides.html
 ReStep_Script_*.html

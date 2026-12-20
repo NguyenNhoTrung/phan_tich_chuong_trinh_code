@@ -1,0 +1,123 @@
+
+<!-- ================= MỤC LỤC ================= -->
+<section class="front toc">
+<h1>Mục lục</h1>
+<ul>
+<li class="l1"><a href="#lot">Danh mục bảng</a></li>
+<li class="l1"><a href="#lof">Danh mục hình vẽ</a></li>
+<li class="l1"><a href="#abbr">Danh mục từ viết tắt</a></li>
+<li class="l1"><a href="#c1">Chương 1. Giới thiệu</a></li>
+<li class="l2"><a href="#s11">1.1. Đặt vấn đề</a></li>
+<li class="l2"><a href="#s12">1.2. Câu hỏi nghiên cứu</a></li>
+<li class="l2"><a href="#s13">1.3. Đóng góp khoa học</a></li>
+<li class="l2"><a href="#s14">1.4. Triết lý khoa học và phương pháp luận</a></li>
+<li class="l2"><a href="#s15">1.5. Cấu trúc báo cáo</a></li>
+<li class="l1"><a href="#c2">Chương 2. Tổng quan nghiên cứu liên quan</a></li>
+<li class="l2"><a href="#s21">2.1. Quy trình tìm kiếm tài liệu và bộ từ khóa</a></li>
+<li class="l2"><a href="#s22">2.2. Benchmark SWE-Refactor và các số đã công bố</a></li>
+<li class="l2"><a href="#s23">2.3. Benchmark refactoring và tính hợp lệ của oracle</a></li>
+<li class="l2"><a href="#s24">2.4. Phương pháp refactoring bằng LLM</a></li>
+<li class="l2"><a href="#s25">2.5. LLM đề xuất, công cụ thực thi</a></li>
+<li class="l2"><a href="#s26">2.6. Quy kết lỗi và thay thế oracle</a></li>
+<li class="l2"><a href="#s27">2.7. Bảo toàn hành vi và metric đồng thuận với developer</a></li>
+<li class="l2"><a href="#s28">2.8. Khuyến nghị Move Method</a></li>
+<li class="l2"><a href="#s29">2.9. Khoảng trống nghiên cứu và định hướng giải pháp</a></li>
+<li class="l1"><a href="#c3">Chương 3. Cơ sở lý thuyết</a></li>
+<li class="l2"><a href="#s31">3.1. Refactoring mức method</a></li>
+<li class="l2"><a href="#s32">3.2. Oracle cho refactoring</a></li>
+<li class="l2"><a href="#s33">3.3. Quy kết lỗi bằng hoán đổi phản thực tế</a></li>
+<li class="l2"><a href="#s34">3.4. Công cụ thống kê</a></li>
+<li class="l1"><a href="#c4">Chương 4. Giải pháp đề xuất</a></li>
+<li class="l2"><a href="#s41">4.1. Tổng quan bốn đóng góp</a></li>
+<li class="l2"><a href="#s42">4.2. C0 – Kiểm toán oracle</a></li>
+<li class="l2"><a href="#s43">4.3. C1 – Thiết kế hoán đổi năm nhánh</a></li>
+<li class="l2"><a href="#s44">4.4. C2 – Hệ thống ReStep</a></li>
+<li class="l2"><a href="#s45">4.5. C3 – Metric Aligned Success</a></li>
+<li class="l1"><a href="#c5">Chương 5. Cài đặt, thực nghiệm và đánh giá</a></li>
+<li class="l2"><a href="#s51">5.1. Thiết lập thực nghiệm</a></li>
+<li class="l2"><a href="#s52">5.2. RQ1 – Kiểm toán oracle</a></li>
+<li class="l2"><a href="#s53">5.3. RQ2 – Quy kết lỗi bằng hoán đổi</a></li>
+<li class="l2"><a href="#s54">5.4. RQ3 – Hiệu quả của ReStep</a></li>
+<li class="l2"><a href="#s55">5.5. RQ4 – Lách oracle và Aligned Success</a></li>
+<li class="l2"><a href="#s56">5.6. Nới giao ước: khi oracle cho phép làm đúng</a></li>
+<li class="l2"><a href="#s57">5.7. RQ3 – Chi phí</a></li>
+<li class="l2"><a href="#s58">5.8. Phân tích độ vững</a></li>
+<li class="l2"><a href="#s59">5.9. Đối chiếu giả thuyết đã đăng ký</a></li>
+<li class="l2"><a href="#s510">5.10. Thảo luận</a></li>
+<li class="l2"><a href="#s511">5.11. Các mối đe dọa đến tính hợp lệ</a></li>
+<li class="l1"><a href="#c6">Chương 6. Kết luận và hướng phát triển</a></li>
+<li class="l2"><a href="#s61">6.1. Kết luận</a></li>
+<li class="l2"><a href="#s62">6.2. Hướng phát triển</a></li>
+<li class="l1"><a href="#refs">Tài liệu tham khảo</a></li>
+<li class="l1"><a href="#appB">Phụ lục A. Tái lập kết quả</a></li>
+<li class="l1"><a href="#appC">Phụ lục B. Đối chiếu với yêu cầu của Thông báo lần 2</a></li>
+<li class="l1"><a href="#appD">Phụ lục C. Phân công và đóng góp của thành viên</a></li>
+</ul>
+</section>
+
+<section class="front lot">
+<h1 id="lot">Danh mục bảng</h1>
+<ul>
+<li><a href="#t20">Bảng 2.0. Bộ từ khóa tìm kiếm theo bốn nhóm</a></li>
+<li><a href="#t21">Bảng 2.1. Kết quả GPT-4o-mini công bố trên SWE-Refactor</a></li>
+<li><a href="#t22">Bảng 2.2. So sánh với các công trình tách quyết định – thực thi</a></li>
+<li><a href="#t41">Bảng 4.1. Năm nhánh của thí nghiệm hoán đổi và ba baseline</a></li>
+<li><a href="#t42">Bảng 4.2. Điều kiện “khớp developer” theo loại refactoring (AS v2)</a></li>
+<li><a href="#t51">Bảng 5.1. Phân bố instance của SWE-Refactor</a></li>
+<li><a href="#t52">Bảng 5.2. Không tái lập được số công bố của simple prompt</a></li>
+<li><a href="#t53">Bảng 5.3. Nguyên nhân trượt của 322 bài paper ghi thành công</a></li>
+<li><a href="#t54">Bảng 5.4. Dữ liệu multi-agent trên Zenodo theo từng tiêu chí</a></li>
+<li><a href="#t55">Bảng 5.5. Dữ liệu rebuttal của tác giả benchmark</a></li>
+<li><a href="#t55b">Bảng 5.5b. Lời giải của developer qua cổng strict theo loại (P1, 1.088 bài)</a></li>
+<li><a href="#t56">Bảng 5.6. Các đại lượng quy kết trên 429 bài Move (giao ước gốc và mở rộng)</a></li>
+<li><a href="#t56b">Bảng 5.6b. Kết quả engine Extract (nhánh không dùng LLM D, Z)</a></li>
+<li><a href="#t57">Bảng 5.7. Kết quả trên 1.099 bài, cổng strict (AS v2)</a></li>
+<li><a href="#t58">Bảng 5.8. So sánh ghép cặp (McNemar, hiệu chỉnh Holm)</a></li>
+<li><a href="#t511">Bảng 5.9. Tách Move theo vị trí đích của developer (AS v2)</a></li>
+<li><a href="#t512">Bảng 5.10. Aligned Success (AS v2) trên 1.099 bài, cổng strict</a></li>
+<li><a href="#t512b">Bảng 5.10b. Đọc tay hai người theo tầng (nhãn cuối cùng)</a></li>
+<li><a href="#t513">Bảng 5.11. Giao ước gốc so với giao ước mở rộng (431 Move)</a></li>
+<li><a href="#t514">Bảng 5.12. Chi phí theo nhánh</a></li>
+<li><a href="#t515">Bảng 5.13. Độ vững: tách guava, bỏ guava và trung bình vĩ mô theo dự án</a></li>
+<li><a href="#t515b">Bảng 5.13b. Khoảng tin cậy 95% theo cụm dự án cho các so sánh chính</a></li>
+<li><a href="#t515c">Bảng 5.13c. Kết quả trên 535 bài developer qua cổng và tập kiểm chứng được (271 bài)</a></li>
+<li><a href="#t515d">Bảng 5.13d. Phương sai qua 3 lần chạy (pilot 200 × 3)</a></li>
+<li><a href="#t515e">Bảng 5.13e. Số lần so sánh ghép cặp có p &lt; 0,05 trên pilot 200 × 3</a></li>
+<li><a href="#t515f">Bảng 5.13f. Độ vững khi bỏ RefactoringMiner khỏi vòng lặp (431 Move)</a></li>
+<li><a href="#t515g">Bảng 5.13g. Thành công chính thức theo ngân sách vòng lặp k = 1, 2, 3</a></li>
+<li><a href="#t515h">Bảng 5.13h. So sánh ghép cặp theo ngân sách vòng lặp k = 1, 2, 3</a></li>
+<li><a href="#t515i">Bảng 5.13i. Số bài đạt theo model trên 198 bài Move (KB11)</a></li>
+<li><a href="#t516">Bảng 5.14. Đối chiếu giả thuyết H1–H5</a></li>
+<li><a href="#t517">Bảng 5.15. Mục tiêu đặt ra trong đề cương</a></li>
+<li><a href="#t518">Bảng 5.16. Các mối đe dọa và cách xử lý</a></li>
+<li><a href="#tC1">Bảng B.1. Vị trí đáp ứng các nội dung của Thông báo lần 2</a></li>
+<li><a href="#tD1">Bảng C.1. Phân công và đóng góp của các thành viên</a></li>
+</ul>
+<h2 id="lof" style="text-align:center; margin-top:24pt">Danh mục hình vẽ</h2>
+<ul>
+<li><a href="#h41">Hình 4.1. Kiến trúc ReStep</a></li>
+<li><a href="#h51">Hình 5.1. Tỷ lệ thành công của năm nhánh hoán đổi trên Move</a></li>
+<li><a href="#h53">Hình 5.2. Bước trượt của từng phương pháp</a></li>
+<li><a href="#h54">Hình 5.3. Thành công Move tách theo vị trí đích của developer</a></li>
+<li><a href="#h55">Hình 5.4. Giao ước gốc so với giao ước mở rộng</a></li>
+<li><a href="#h56">Hình 5.5. Tỷ lệ thành công theo dự án</a></li>
+</ul>
+</section>
+
+<section class="front">
+<h1 id="abbr">Danh mục từ viết tắt</h1>
+<table class="abbr" style="width:100%">
+<tr><th>Viết tắt</th><th>Tiếng Anh</th><th>Nghĩa tiếng Việt</th></tr>
+<tr><td>Acand</td><td>Arm A with candidates</td><td>Nhánh LLM tự viết mã, có danh sách ứng viên giống ReStep</td></tr>
+<tr><td>AS</td><td>Aligned Success</td><td>Thành công chính thức và khớp quyết định developer</td></tr>
+<tr><td>BoN</td><td>Best-of-N</td><td>Nhánh lấy mẫu độc lập (≤ 3 mẫu, T = 0,8) chọn mẫu đầu qua kiểm tra</td></tr>
+<tr><td>CFL</td><td>Compiler Feedback Loop</td><td>Vòng phản hồi lỗi biên dịch</td></tr>
+<tr><td>CI</td><td>Confidence Interval</td><td>Khoảng tin cậy</td></tr>
+<tr><td>EM / MM / IM</td><td>Extract / Move / Inline Method</td><td>Trích method / Chuyển method / Gộp method</td></tr>
+<tr><td>JDK</td><td>Java Development Kit</td><td>Bộ công cụ phát triển Java</td></tr>
+<tr><td>LLM</td><td>Large Language Model</td><td>Mô hình ngôn ngữ lớn</td></tr>
+<tr><td>RAG</td><td>Retrieval-Augmented Generation</td><td>Sinh có tăng cường truy xuất</td></tr>
+<tr><td>RM</td><td>RefactoringMiner</td><td>Công cụ phát hiện refactoring</td></tr>
+<tr><td>RQ</td><td>Research Question</td><td>Câu hỏi nghiên cứu</td></tr>
+</table>
+</section>

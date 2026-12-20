@@ -1,0 +1,117 @@
+<h2 id="s57">5.7. RQ3 – Chi phí</h2>
+<p>Bảng 5.12 so số lời gọi LLM của từng nhánh với số bài thành công.</p>
+<p class="tcap" id="t514">Bảng 5.12. Chi phí theo nhánh (1.099 bài, cổng strict)</p>
+<table>
+<tr><th>Nhánh</th><th class="n">Lời gọi LLM / instance</th><th class="n">Thành công</th><th class="n">Lời gọi / thành công</th></tr>
+<tr><td>A</td><td class="n">1,00</td><td class="n">116</td><td class="n">9,5</td></tr>
+<tr><td>CFL</td><td class="n">1,96</td><td class="n">158</td><td class="n">13,6</td></tr>
+<tr><td>BoN</td><td class="n">1,99</td><td class="n">166</td><td class="n">13,1</td></tr>
+<tr><td><b>C: ReStep</b></td><td class="n"><b>1,04</b></td><td class="n"><b>276</b></td><td class="n"><b>4,1</b></td></tr>
+<tr><td>Z, D</td><td class="n">0</td><td class="n">–</td><td class="n">0</td></tr>
+</table>
+<div class="box"><p><b>Trả lời RQ3 (chi phí).</b> ReStep cần 4,1 lời gọi LLM cho mỗi lời giải thành công, rẻ nhất trong các nhánh dùng LLM (so với 9,5 của A, 13,6 của CFL và 13,1 của BoN). Tuy nhiên, ngoài guava thì thứ tự giải được đảo lại: BoN đạt 140/792 với 1,99 lời gọi/bài, còn C đạt 106/795 với khoảng 1 lời gọi/bài (C vẫn rẻ hơn theo lời gọi/thành công ≈ 7,8 so với 11, nhưng BoN giải được nhiều hơn). Toàn bộ thực nghiệm (8 nhánh gồm BoN, giao ước mở rộng, pilot 200 × 3 và các lượt kiểm tra độ vững) tốn khoảng 26,9 USD (12.607 lời gọi API thật); nút thắt chi phí là thời gian build + test chứ không phải LLM. Tỷ lệ đường đi của ReStep: engine 346, dự phòng 85, không có engine 668.</p></div>
+
+<h2 id="s58">5.8. Phân tích độ vững</h2>
+<h3>5.8.1. Phân tích theo dự án</h3>
+<p>Hình 5.5 trình bày tỷ lệ thành công theo dự án (các dự án có ít nhất một nhánh thành công). Tám dự án (pmd, junit5, checkstyle, commons-lang, shenyu, hertzbeat, shardingsphere-elasticjob, shiro) có 0 thành công ở mọi nhánh dưới cổng strict, phần lớn do test phụ thuộc môi trường (ví dụ <code>CommitValidationTest</code> của checkstyle cần lịch sử git). Riêng guava chiếm 300/1.099 bài và 250/410 bài Move; lệnh build do chính benchmark cung cấp cho guava đã có <code>-DskipTests</code>.</p>
+<figure id="h56"><img src="fig/projects.svg"><p class="fcap"><b>Hình 5.5.</b> Tỷ lệ thành công theo dự án (cổng strict, các dự án có ít nhất một thành công)</p></figure>
+<h3>5.8.2. Loại bỏ guava và trung bình vĩ mô</h3>
+<p>Vì guava chiếm tỷ trọng lớn (300/1.099 bài, gồm 250/410 Move Method và 220/317 Move cùng file) và có cổng thực chất lỏng hơn (<code>-DskipTests</code>), nhóm tách riêng guava và phần còn lại (Bảng 5.13).</p>
+<p class="tcap" id="t515">Bảng 5.13. Độ vững: tách guava, bỏ guava và trung bình vĩ mô theo dự án (cổng strict)</p>
+<table style="width:100%">
+<tr><th>Phân tích</th><th class="n">A</th><th class="n">CFL</th><th class="n">BoN</th><th class="n">C: ReStep</th><th>So sánh ghép cặp (McNemar)</th></tr>
+<tr><td>Toàn bộ (1.099)</td><td class="n">116</td><td class="n">158</td><td class="n">166*</td><td class="n">276</td><td>C vs A +169/−9 (+14,6); C vs CFL +135/−17 (+10,8); C vs BoN +178/−67 (+10,2)</td></tr>
+<tr><td>Riêng guava (300, <code>-DskipTests</code>)</td><td class="n">25</td><td class="n">63</td><td class="n">26</td><td class="n"><b>170</b></td><td>C vs A +151/−6 (+48,3); C vs CFL +118/−11 (+35,7); C vs BoN +149/−5 (+48,0)</td></tr>
+<tr><td>Bỏ guava (799)</td><td class="n">91</td><td class="n">95</td><td class="n"><b>140*</b></td><td class="n">106</td><td>C vs A +18/−3 (+1,9, p = 0,0015); C vs CFL +17/−6 (+1,4, p = 0,035); <b>BoN vs C +62/−29 (+4,2, p = 0,0007)</b></td></tr>
+<tr><td>Move, bỏ guava (176)</td><td class="n">3</td><td class="n">3</td><td class="n">10</td><td class="n">17</td><td>Acand: 8; Z: 14; C vs Acand +12/−3 (p = 0,035)</td></tr>
+<tr><td>Trung bình vĩ mô theo 18 dự án</td><td class="n">13,4%</td><td class="n">14,3%</td><td class="n">–</td><td class="n">17,7%</td><td>–</td></tr>
+</table>
+<p class="ni" style="font-size:11pt">* Tổng không ghép cặp của BoN là 166/1.092 (toàn bộ) và 140/792 (bỏ guava); trên cặp ghép với C (sau khi loại lỗi hạ tầng ở một trong hai nhánh) là 165 so với 276 (n = 1.090) và 139 so với 106 (n = 790).</p>
+<p><b>151/169 bài C thắng A thuộc guava</b> và <b>142/169 là Move cùng file</b> (220/317 bài Move cùng file nằm ở guava, nơi lệnh build của benchmark có <code>-DskipTests</code>). Ngoài guava, phần Move chỉ còn 176 bài với tỷ lệ rất thấp ở mọi nhánh; ReStep chỉ hơn simple prompt +1,9 điểm % (+18/−3, p = 0,0015), còn <b>Best-of-N hơn ReStep +4,2 điểm % (+62/−29, p = 0,0007)</b>. Mệnh đề “ReStep là phương pháp tốt nhất trên SWE-Refactor” chỉ đúng trên toàn tập vì cấu trúc benchmark và sai ngoài guava.</p>
+
+<h3 id="s583">5.8.3. Khoảng tin cậy theo cụm dự án</h3>
+<p>Vì các instance trong cùng một dự án dùng chung lệnh build, bộ test và cấu trúc mã nên không độc lập — đặc biệt khi guava một mình chi phối phần Move — nhóm bổ sung bootstrap theo cụm dự án (lấy mẫu lại 18 dự án có hoàn lại, 5.000 lần, seed <code>20261208</code>, script <code>restep_work/cluster_bootstrap.py</code>) để tính khoảng tin cậy 95% cho hiệu tỷ lệ thành công chính thức, đặt cạnh giá trị p McNemar (vốn coi từng instance là độc lập). Khoảng tin cậy chứa 0 nghĩa là kết luận không còn đứng khi tính đến tương quan theo dự án (Bảng 5.13b).</p>
+<p class="tcap" id="t515b">Bảng 5.13b. Khoảng tin cậy 95% theo cụm dự án cho các so sánh chính (official)</p>
+<table style="width:100%">
+<tr><th>So sánh</th><th class="n">Δ (điểm %)</th><th class="n">p McNemar</th><th class="n">CI 95% theo cụm</th><th class="n">Số dự án: tăng / giảm</th><th>Còn đứng?</th></tr>
+<tr><td>C − A, toàn tập</td><td class="n">+14,6</td><td class="n">2e-39</td><td class="n">[+0,9; +30,9]</td><td class="n">6 / 0 (trên 18)</td><td>Có</td></tr>
+<tr><td>C − CFL, toàn tập</td><td class="n">+10,8</td><td class="n">6e-24</td><td class="n">[+0,6; +22,8]</td><td class="n">5 / 0</td><td>Có</td></tr>
+<tr><td>C − BoN, toàn tập</td><td class="n">+10,2</td><td class="n">9e-13</td><td class="n">[−7,2; +27,7]</td><td class="n">2 / 7</td><td><b>Không</b></td></tr>
+<tr><td>C − A, bỏ guava</td><td class="n">+1,9</td><td class="n">0,0015</td><td class="n">[+0,5; +3,6]</td><td class="n">5 / 0 (trên 17)</td><td>Có</td></tr>
+<tr><td>C − CFL, bỏ guava</td><td class="n">+1,4</td><td class="n">0,035</td><td class="n">[+0,3; +2,8]</td><td class="n">4 / 0</td><td>Có</td></tr>
+<tr><td>BoN − C, bỏ guava</td><td class="n">+4,2</td><td class="n">0,0007</td><td class="n">[+1,0; +8,8]</td><td class="n">7 / 1</td><td>Có</td></tr>
+<tr><td>C − Acand, Move (Δ<sub>exec</sub>, gốc)</td><td class="n">+23,3</td><td class="n">7e-20</td><td class="n">[+1,6; +33,2]</td><td class="n">5 / 0 (trên 11)</td><td>Có</td></tr>
+<tr><td>Acand − A, Move</td><td class="n">+13,5</td><td class="n">4e-11</td><td class="n">[0,0; +19,3]</td><td class="n">3 / 0</td><td><b>Không</b></td></tr>
+<tr><td>C − Z, Move (gốc)</td><td class="n">−4,4</td><td class="n">0,013</td><td class="n">[−7,5; +5,9]</td><td class="n">2 / 2</td><td><b>Không</b></td></tr>
+<tr><td>B − A, Extract</td><td class="n">+14,1</td><td class="n">1e-10</td><td class="n">[+6,3; +22,2]</td><td class="n">12 / 0 (trên 18)</td><td>Có</td></tr>
+<tr><td>C − Acand, Move (mở rộng)</td><td class="n">+11,2</td><td class="n">2e-6</td><td class="n">[+1,3; +15,6]</td><td class="n">4 / 0 (trên 11)</td><td>Có</td></tr>
+<tr><td>C − Z, Move (mở rộng)</td><td class="n">+2,6</td><td class="n">0,24</td><td class="n">[−1,4; +4,0]</td><td class="n">2 / 1</td><td><b>Không</b></td></tr>
+</table>
+<p>Hướng của mọi so sánh không đổi, nhưng ba kết luận mất ý nghĩa khi tính theo cụm: (1) “ReStep hơn Best-of-N trên toàn tập” — lợi thế đó đến gần như hoàn toàn từ guava; (2) lợi ích của riêng danh sách ứng viên (Acand − A) trên Move; (3) LLM so với heuristic trên Move ở cả hai giao ước (C − Z, vốn đã p ≥ 0,013). Các kết luận cốt lõi của báo cáo — kiểm toán oracle, C − Acand (engine giúp khi cùng thông tin), B − A ở Extract (quyết định là nút thắt), C − A và C − CFL (kể cả ngoài guava), và BoN hơn ReStep ngoài guava — vẫn đứng vững theo cả hai cách tính.</p>
+
+<h3 id="s584">5.8.4. Tập kiểm chứng được (271 bài)</h3>
+<p>Bảng 5.13c giới hạn kết quả giao ước gốc trên 535 bài mà lời giải developer qua cổng (P1) và trên <b>271 bài kiểm chứng được</b> (535 bài trừ guava). Trên 535 bài, ReStep vẫn hơn mọi baseline (C vs A +151/−5, C vs BoN +160/−54, cả hai p &lt; 10⁻¹²) do phần lớn Move cùng file của guava nằm trong tập này. Trên tập kiểm chứng được 271 bài, C không khác có ý nghĩa với A (+9/−2, p = 0,065) hay CFL (+8/−6, p = 0,79), còn <b>BoN hơn C rõ rệt (+51/−20, p = 0,0003)</b>.</p>
+<p class="tcap" id="t515c">Bảng 5.13c. Kết quả trên 535 bài developer qua cổng và tập kiểm chứng được (271 bài)</p>
+<table style="width:100%">
+<tr><th>Tập con</th><th class="n">A</th><th class="n">B (chẩn đoán)</th><th class="n">C: ReStep</th><th class="n">CFL</th><th class="n">BoN</th></tr>
+<tr><td>Developer qua cổng (535)</td><td class="n">102</td><td class="n">150</td><td class="n"><b>248</b></td><td class="n">143</td><td class="n">143</td></tr>
+<tr><td>Tập kiểm chứng được (271, bỏ guava)</td><td class="n">82</td><td class="n">141</td><td class="n">89</td><td class="n">87</td><td class="n"><b>121</b></td></tr>
+</table>
+
+<h3 id="s585">5.8.5. Phương sai qua các lần chạy (pilot 200 × 3)</h3>
+<p>Để đo phương sai qua các lần chạy LLM, nhóm chạy pilot phân tầng 200 bài (giao ước gốc, 8 nhánh) và 85 bài Move (giao ước mở rộng) lặp 3 lần (rep 0–2). Bảng 5.13d và Bảng 5.13e cho thấy phương sai giữa các lần chạy nhỏ so với hiệu ứng chính: ở giao ước gốc, ReStep đạt trung bình <b>17,0% (16,1–17,6%)</b>, thắng A 3/3 lần, thắng CFL 3/3 lần và thắng Acand 3/3 lần; hướng của mọi so sánh trùng với tập Full.</p>
+<p class="tcap" id="t515d">Bảng 5.13d. Tỷ lệ thành công chính thức trung bình (min–max) qua 3 lần chạy pilot</p>
+<table style="width:100%">
+<tr><th>Nhánh</th><th class="n">Gốc, 200 bài</th><th class="n">Mở rộng, 85 bài Move</th><th class="n">AS mở rộng (số bài)</th></tr>
+<tr><td>A</td><td class="n">7,2% (6,5–8,5)</td><td class="n">11,0% (8,2–14,1)</td><td class="n">4 / 2 / 5</td></tr>
+<tr><td>Acand (Move)</td><td class="n">12,6% (10,7–15,3)</td><td class="n">27,5% (26,2–28,2)</td><td class="n">16 / 12 / 14</td></tr>
+<tr><td>B</td><td class="n">10,9% (10,6–11,1)</td><td class="n">24,6% (22,6–26,2)</td><td class="n">19 / 19 / 21</td></tr>
+<tr><td>CFL</td><td class="n">9,6% (7,6–11,1)</td><td class="n">22,6% (20,2–25,0)</td><td class="n">7 / 5 / 10</td></tr>
+<tr><td>BoN</td><td class="n">11,5% (9,1–13,2)</td><td class="n">23,4% (22,4–24,1)</td><td class="n">11 / 14 / 12</td></tr>
+<tr><td><b>C: ReStep</b></td><td class="n"><b>17,0% (16,1–17,6)</b></td><td class="n"><b>29,9% (28,6–31,0)</b></td><td class="n"><b>12 / 13 / 14</b></td></tr>
+<tr><td>Z (0-LLM)</td><td class="n">37,6% (85 Move)</td><td class="n">38,8%</td><td class="n">6</td></tr>
+<tr><td>D (chẩn đoán)</td><td class="n">11,9% (84 Move)</td><td class="n">34,5%</td><td class="n">29</td></tr>
+</table>
+<p class="tcap" id="t515e">Bảng 5.13e. Số lần (trên 3) mà so sánh ghép cặp có p &lt; 0,05 (McNemar, chưa hiệu chỉnh)</p>
+<table style="width:100%">
+<tr><th>So sánh</th><th class="n">Gốc, official</th><th class="n">Mở rộng, official</th><th class="n">Mở rộng, AS</th></tr>
+<tr><td>C &gt; A</td><td class="n"><b>3/3</b> (p ≤ 0,0014)</td><td class="n"><b>3/3</b></td><td class="n"><b>3/3</b></td></tr>
+<tr><td>C &gt; CFL</td><td class="n"><b>3/3</b></td><td class="n">0/3</td><td class="n">1/3</td></tr>
+<tr><td>C &gt; BoN</td><td class="n">1/3</td><td class="n">0/3</td><td class="n">0/3</td></tr>
+<tr><td>C &gt; Acand</td><td class="n"><b>3/3</b></td><td class="n">0/3 (Δ 0 đến +3,6)</td><td class="n">0/3</td></tr>
+<tr><td>C vs Z</td><td class="n">Z hơn 1/3 (3/3 Z &gt; C)</td><td class="n">Z hơn 2/3</td><td class="n">C hơn 1/3 (3/3 C &gt; Z)</td></tr>
+</table>
+
+<h3 id="s586">5.8.6. Độ vững: bỏ RefactoringMiner trong vòng và chuẩn hóa định dạng</h3>
+<p>C và Z dùng RefactoringMiner trong vòng kiểm tra, còn A và Acand không dùng. Để đo ảnh hưởng của khác biệt này, nhóm chạy C và Z trên 431 bài Move với kiểm tra trong vòng chỉ tới tầng cấu trúc và chỉ 1 lần thử (<code>fair_noRM</code>, Bảng 5.13f). Bỏ RM khỏi vòng chỉ làm C giảm 5 bài ở giao ước gốc (178 → 173) và 8 bài ở mở rộng (212 → 204), lợi thế engine so với Acand gần như giữ nguyên (<b>+22,1 điểm %</b> ở gốc, +9,3 ở mở rộng). Trong khi đó Z mất 21 bài, nên ở giao ước mở rộng không vòng, <b>C hơn Z cả về thành công chính thức (+37/−13, Δ = +5,6 điểm %, p = 0,0009)</b> lẫn AS (141 so với 42).</p>
+<p class="tcap" id="t515f">Bảng 5.13f. Độ vững khi bỏ RefactoringMiner khỏi vòng lặp (431 bài Move)</p>
+<table style="width:100%">
+<tr><th>Điều kiện / So sánh</th><th class="n">Gốc: C</th><th class="n">Gốc: Z</th><th class="n">Mở rộng: C</th><th class="n">Mở rộng: Z</th></tr>
+<tr><td>Có RefactoringMiner trong vòng</td><td class="n">178</td><td class="n">197</td><td class="n">212</td><td class="n">201</td></tr>
+<tr><td><b>Không RM trong vòng, 1 lần thử</b></td><td class="n"><b>173</b></td><td class="n">176</td><td class="n"><b>204</b></td><td class="n">180</td></tr>
+<tr><td>C không vòng vs A</td><td colspan="2" class="n">+162 / −9 (Δ +35,7, p &lt; 10⁻³⁰)</td><td colspan="2" class="n">+147 / −16 (Δ +30,7, p &lt; 10⁻²⁶)</td></tr>
+<tr><td>C không vòng vs Acand</td><td colspan="2" class="n">+113 / −18 (Δ <b>+22,1</b>, p &lt; 10⁻¹⁷)</td><td colspan="2" class="n">+70 / −30 (Δ +9,3, p &lt; 10⁻⁴)</td></tr>
+<tr><td>C không vòng vs Z không vòng</td><td colspan="2" class="n">+14 / −17 (p = 0,72)</td><td colspan="2" class="n"><b>+37 / −13 (Δ +5,6, p = 0,0009)</b></td></tr>
+<tr><td>AS, C không vòng vs Z không vòng</td><td colspan="2" class="n">12 so với 5</td><td colspan="2" class="n"><b>141 so với 42</b> (p &lt; 10⁻²⁰)</td></tr>
+</table>
+<p>Về chuẩn hóa định dạng (<code>fmt</code>): trên 88 bài (73 junit5) từng trượt build vì Spotless, chạy formatter trước build cho mọi nhánh nâng mỗi nhánh LLM lên khoảng 5 bài (A 0 → 5, C 0 → 5, CFL 0 → 5, BoN 5 → 5; B 4 → 6) và không đổi D, Z (0). Hiệu ứng đồng đều giữa các nhánh nên không làm thay đổi bất kỳ kết luận nào.</p>
+
+<h3 id="s587">5.8.7. Ngân sách vòng lặp k = 1, 2, 3</h3>
+<p>Để kiểm tra xem kết luận có phụ thuộc vào trần 3 lần kiểm tra hay không, nhóm tính lại kết quả ở k = 1 và k = 2 từ log lượt chạy k = 3 (Bảng 5.13g và Bảng 5.13h). ReStep gần như không cần vòng 2–3: trong 167 bài C qua đường engine ở giao ước gốc, <b>165/167 bài qua ngay lần thử đầu</b> (mở rộng: 198/200). CFL được lợi nhiều nhất ở vòng 2 (115 → 150) và chững ở vòng 3 (157), trong khi lợi thế C &gt; CFL giữ ý nghĩa ở cả ba mức k. Ngược lại, heuristic Z phụ thuộc mạnh vào vòng 3 (+21 bài): ở k = 1 và k = 2, C hòa Z ở giao ước gốc (+17/−17, p = 1,0) và <b>C hơn Z ở giao ước mở rộng (+42/−12, p = 0,0001)</b>.</p>
+<p class="tcap" id="t515g">Bảng 5.13g. Số bài thành công chính thức theo ngân sách k (giao ước gốc)</p>
+<table style="width:100%">
+<tr><th>Nhánh</th><th>Tập</th><th class="n">n</th><th class="n">k = 1</th><th class="n">k = 2</th><th class="n">k = 3</th></tr>
+<tr><td>C: ReStep</td><td>431 Move</td><td class="n">429</td><td class="n">176–184</td><td class="n">176–180</td><td class="n">178</td></tr>
+<tr><td>Z</td><td>431 Move</td><td class="n">430</td><td class="n">176</td><td class="n">176</td><td class="n">197</td></tr>
+<tr><td>CFL</td><td>431 Move</td><td class="n">431</td><td class="n">20</td><td class="n">52</td><td class="n">57</td></tr>
+<tr><td>C: ReStep</td><td>1.099 bài</td><td class="n">1.095</td><td class="n">274–282</td><td class="n">274–278</td><td class="n">276</td></tr>
+<tr><td>CFL</td><td>1.099 bài</td><td class="n">1.098</td><td class="n">115</td><td class="n">150</td><td class="n">157</td></tr>
+</table>
+<p class="tcap" id="t515h">Bảng 5.13h. So sánh ghép cặp theo ngân sách vòng lặp k (thắng / thua của C)</p>
+<table style="width:100%">
+<tr><th class="n">k</th><th>C vs CFL (1.099 bài)</th><th>C vs Z (Move, gốc)</th><th>C vs Z (Move, mở rộng)</th></tr>
+<tr><td class="n">1</td><td>+167 / −8 (n = 1.087, p &lt; 10⁻⁴)</td><td>+17 / −17 (n = 421, p = 1,0)</td><td><b>+42 / −12 (n = 408, p = 0,0001)</b></td></tr>
+<tr><td class="n">2</td><td>+139 / −14 (n = 1.091, p &lt; 10⁻⁴)</td><td>+17 / −17 (n = 425, p = 1,0)</td><td><b>+42 / −12 (n = 413, p = 0,0001)</b></td></tr>
+<tr><td class="n">3</td><td>+136 / −17 (n = 1.095, p &lt; 10⁻⁴)</td><td>+17 / −36 (n = 429, p = 0,013)</td><td>+42 / −31 (n = 417, p = 0,24)</td></tr>
+</table>
+
