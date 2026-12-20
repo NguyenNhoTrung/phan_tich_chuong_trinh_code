@@ -5,13 +5,12 @@
 - Harness chấm SWE-Refactor có phân loại lỗi hạ tầng, và kết quả chạy lời giải developer trên 1.099 bài.
 - Tập 271 bài vừa có lời giải developer qua cổng, vừa thực sự chạy test.
 - Thiết kế hoán đổi với đối chứng cùng thông tin (Acand) và cùng ngân sách (CFL, BoN).
-- Bản ghi từng bài của mọi nhánh, gồm bốn model trên 200 bài Move.
+- Bản ghi từng bài của mọi nhánh, gồm ba model trên 200 bài Move.
 
 ## 2. Giới hạn cần giải quyết
 
 - Cổng chấm không đo hành vi: guava không chạy test, và engine có phản ví dụ (tiểu luận 4.6.3).
 - Lợi ích của engine dồn vào ít commit của guava.
-- Với Sonnet 5.5, lợi ích của engine không được xác nhận.
 - Nhánh C và Acand với engine Extract thiếu 328/441 bài.
 
 ## 3. Bài toán và câu hỏi tiếp theo
@@ -41,7 +40,7 @@ Thời gian từng giai đoạn: nhóm chốt sau buổi bảo vệ, khi biết 
 
 ## 6. Nơi công bố dự kiến
 
-ICSME 2027 (Research Track) hoặc Journal of Systems and Software. Đây là định hướng của nhóm, chưa thống nhất với giảng viên. Khuôn bài của hai nơi nằm ở [`../Archive/khuon_hoi_nghi/`](../Archive/khuon_hoi_nghi/).
+ICSME 2027 (Research Track) hoặc Journal of Systems and Software. Đây là định hướng của nhóm, chưa thống nhất với giảng viên. Bản theo khuôn của hai nơi nằm ở [`../Paper/icsme2027/`](../Paper/icsme2027/) và [`../Paper/jss/`](../Paper/jss/).
 
 ## 7. Thành viên
 

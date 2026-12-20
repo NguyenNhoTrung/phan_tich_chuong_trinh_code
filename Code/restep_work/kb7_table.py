@@ -11,7 +11,7 @@ Nguồn của từng ô:
 Ô chỉ có số khi lượt chạy tồn tại ở `restep_work/runs/`. Lượt chưa chạy in "chưa chạy"; lượt chạy dở in kèm số bài
 đã có kết quả hợp lệ trên tổng số bài của tập.
 
-KB11 đã chạy trên 200 bài Move với ba model khác; bảng đó do kb11_table.py sinh.
+KB11 đã chạy trên 200 bài Move với hai model khác; bảng đó do kb11_table.py sinh.
 """
 from __future__ import annotations
 

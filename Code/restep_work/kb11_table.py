@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cluster_bootstrap import RUNS, _latest_raw, latest, mcnemar_exact, official  # noqa: E402
 
 MODELS = [("gpt-4o-mini", "full_original"), ("GPT-4o", "gpt4o-full-002"),
-          ("Llama 3.3 70B", "kb11_llama70b"), ("Sonnet 5.5", "kb11_sonnet55")]
+          ("Llama 3.3 70B", "kb11_llama70b")]
 P1 = RUNS.parent / "p1_full3" / "results.jsonl"
 
 
@@ -99,7 +99,7 @@ def main(argv=None):
     head = ("| Model | A+ | C | C thắng / thua | C − A+ (điểm %) | CI 95% cụm commit | CI 95% cụm dự án | McNemar p |\n"
             "|---|---|---|---|---|---|---|---|")
     print("# KB11: đổi model (kết quả đo)\n\nSinh bằng `restep_work/kb11_table.py`. Không sửa tay.\n")
-    print(f"Mẫu {len(sample)} bài Move; {len(common)} bài có kết quả hợp lệ ở cả hai nhánh của cả bốn model, "
+    print(f"Mẫu {len(sample)} bài Move; {len(common)} bài có kết quả hợp lệ ở cả hai nhánh của cả ba model, "
           f"từ {len({commit(i) for i in common})} commit và {len({project(i) for i in common})} dự án.")
     print("Bị loại: " + ", ".join(sorted(sample - common)) + ".\n")
     for title, items in [(f"Tất cả ({len(common)} bài)", common), (f"Lời giải của developer đạt ({len(dev)} bài)", dev),

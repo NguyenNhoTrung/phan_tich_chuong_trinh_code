@@ -42,7 +42,7 @@ Giới hạn cần đọc kèm:
 
 - 151/169 bài ReStep thắng simple prompt thuộc guava, dự án có lệnh build bỏ qua test. Ngoài guava, Best-of-N hơn ReStep 4,2 điểm %.
 - Độ lớn của lợi ích trên Move dồn vào ít commit: +23,3 còn +2,2 điểm % khi bỏ năm commit góp nhiều nhất.
-- Với Sonnet 5.5, lợi ích của engine không được xác nhận (+2,5 điểm %, p = 0,56).
+- Lợi ích của engine mới đo với ba model (gpt-4o-mini, GPT-4o, Llama 3.3 70B), chưa kết luận được cho model mạnh hơn ([lượt đã loại](Evidence/DATA_AVAILABILITY.md)).
 - Engine Move có phản ví dụ làm đổi hành vi chương trình (tiểu luận mục 4.6.3).
 
 ## Chạy thử trong một phút

@@ -50,8 +50,6 @@ python3 restep_work/cluster_bootstrap.py        # tái tạo mục 9.8/11.4; kh�
 |---|---|---|---|
 | `gpt4o-full-002` | GPT-4o | 400 | OpenRouter, OpenAI phục vụ |
 | `kb11_llama70b` | Llama 3.3 70B | 400 | OpenRouter, CoreWeave fp16 phục vụ |
-| `kb11_sonnet55` | Sonnet 5.5 | 400 | Câu trả lời lấy ngoài pipeline, chấm bằng `score_external.py`; không ghi tham số sinh |
-| `kb11_sonnet55_rm` | Sonnet 5.5 | 400 | Chỉ chấm đến tầng RefactoringMiner, không dùng trong bài |
 | `kb11_gpt4omini_chamlai` | gpt-4o-mini | 8 | Chấm lại 7 lượt C bị nghi và 1 đối chứng, chỉ dùng cho độ nhạy |
 
 - Chưa chạy: nhánh A, 231 bài Move còn lại, các loại refactoring khác.
@@ -65,7 +63,6 @@ Các lượt độ vững (`extract_v5`, `fair_noRM_*`, `fmt_*`, `pilot_extended
 | Gói SWE-Refactor (đề bài, prompt, RefactoringMiner 3.0.10) | Dữ liệu của tác giả khác, 233 MB | Zenodo v4, DOI [10.5281/zenodo.23194601](https://doi.org/10.5281/zenodo.23194601), tệp `SWE-Refactor.zip`, MD5 `1490e8c840c52a26355d701831f32baf`; xem [`Code/INSTALL.md`](../Code/INSTALL.md) |
 | 18 kho mã Java | Lớn, có giấy phép riêng | `Code/restep_work/setup_linux.sh` clone từ GitHub, commit ghi trong từng bài |
 | `llm_cache/` (câu trả lời LLM thô và số token) | Chỉ có trên máy chạy | Không công bố. Mã LLM sinh ra và kết quả chấm vẫn có trong `results.jsonl`. Số lời gọi 12.607 và chi phí $26,85 đọc từ cache này, nên người ngoài không tính lại được |
-| Câu trả lời Sonnet 5.5 | Lấy ngoài pipeline | Không ghi tham số sinh; kết quả chấm có trong `runs/kb11_sonnet55` |
 
 ## 4. Việc chưa làm
 

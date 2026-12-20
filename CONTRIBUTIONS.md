@@ -8,7 +8,7 @@ Nguồn: bảng phân công ngày 08/12/2026 ([`Archive/tai_lieu_qua_trinh/PHAN_
 | Nguyễn Nho Dũng (20261236M) | Chương 2, danh mục tài liệu, `Reference/` | Xác minh và trích dẫn bảy công trình năm 2026; bổ sung tác giả, nơi đăng; quy trình tìm kiếm; 32 PDF có giấy phép mở |
 | Lê Đình Quân (20261225M) | Kiểm toán oracle (5.2), thảo luận (5.10) | Nội dung mục 5.2 và 5.10; thư nháp gửi tác giả SWE-Refactor; lượt chạy KB11 với GPT-4o |
 | Dương Tiến Đạt (20261265M) | Chương 4, thiết lập thực nghiệm (5.1) | `make_tables.py` sinh bảng và đối chiếu số; dọn bản báo cáo cũ; lượt chạy KB11 với Llama 3.3 70B |
-| Nguyễn Thu Tươi (20261230M) | Aligned Success, nới giao ước (5.5, 5.6); đọc tay | Tiêu chí dừng; engine Extract/Inline và metric Inline; công cụ đọc tay, nhãn của người chấm 1, Cohen's κ; bài báo theo khuôn arXiv, ICSME, JSS; KB11 với Sonnet 5.5 |
+| Nguyễn Thu Tươi (20261230M) | Aligned Success, nới giao ước (5.5, 5.6); đọc tay | Tiêu chí dừng; mã engine Extract/Inline (`engine_ei.py`, chưa dùng trong thực nghiệm) và metric Inline (SiteMatch); công cụ đọc tay, nhãn của người chấm 1, Cohen's κ; bài báo theo khuôn arXiv, ICSME, JSS |
 | Nguyễn Phúc Nguyên (20261222M) | Kết quả chính (5.3, 5.4, 5.7, 5.8) | Số liệu Chương 5 và Tóm tắt; bảng CI theo cụm dự án; nhãn của người chấm 2 |
 | Phạm Duy Khánh (20261087M) | Thiết kế KB11 (5.8.8), đe dọa tính hợp lệ | Mã chạy với model khác; sửa nhãn dự phóng của KB11; khôi phục sáu lượt chạy độ vững |
 
