@@ -1,0 +1,55 @@
+% ICSME 2027 Research Track -- full paper built from the current results.
+% Format (CFP, see Archive/ban_thao_cu/submission_2026-12-14/icsme2027/README.md):
+%   IEEEtran conference, <= 10 pages incl. figures/appendices + <= 2 pages of references only;
+%   double-anonymous (no names, own work in third person, title differs from arXiv,
+%   anonymized artifact link); PDF via EasyChair; abstract 19 Feb 2027, paper 26 Feb 2027 AoE.
+% Build:  ./Paper/dung_noi_nop.sh icsme2027   (body, abstract, refs come from Paper/latex/)
+\documentclass[conference]{IEEEtran}
+
+\input{preamble}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\LONGfalse
+
+\begin{document}
+
+% Must NOT match the arXiv title, and must not be used publicly during review.
+\title{What Does a Refactoring Benchmark Reward? Separating Decision from Execution
+in LLM Refactoring on SWE-Refactor}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Anonymous Institution}}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+automated refactoring, large language models, Move Method, oracle validity, counterfactual
+failure attribution, benchmark evaluation, pre-registration
+\end{IEEEkeywords}
+
+\input{body1}
+\input{body2}
+
+\section*{Data Availability}
+The replication package (harness, per-instance records, pre-registration and change log) is
+available for review at an anonymized link.
+\sevietsau{Link ẩn danh (anonymous.4open.science) trỏ tới bản sao repo đã bỏ tên nhóm và tên
+thành viên; không dùng link GitHub có tên tác giả. Đồng thời chọn một trong ba cách chia sẻ dữ
+liệu theo Open Science Policy của ICSME (khuyên dùng kho lưu trữ có DOI).}
+
+\section*{Use of AI-Generated Content}
+The authors used large language model assistants to help write and debug experiment
+scripts, to support the literature search, and to edit the English text. Every number in the
+paper comes from the authors' experiment runs, not from a language model; manual-review labels
+were assigned by two human raters. The authors checked all assisted output and take full
+responsibility for the content.
+
+\label{endofbody}% page where the body ends (refs-only pages follow)
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

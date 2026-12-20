@@ -40,7 +40,7 @@ Thời gian từng giai đoạn: nhóm chốt sau buổi bảo vệ, khi biết 
 
 ## 6. Nơi công bố dự kiến
 
-ICSME 2027 (Research Track) hoặc Journal of Systems and Software. Đây là định hướng của nhóm, chưa thống nhất với giảng viên. Khuôn bài của hai nơi nằm ở [`../Archive/khuon_hoi_nghi/`](../Archive/khuon_hoi_nghi/).
+ICSME 2027 (Research Track) hoặc Journal of Systems and Software. Đây là định hướng của nhóm, chưa thống nhất với giảng viên. Bản theo khuôn của hai nơi nằm ở [`../Paper/icsme2027/`](../Paper/icsme2027/) và [`../Paper/jss/`](../Paper/jss/).
 
 ## 7. Thành viên
 
