@@ -15,7 +15,7 @@ Nguồn góp ý: bản đánh giá lần 2 ngày 15/12/2026 và thông báo về
 | Tách RQ1 | RQ1a (số công bố) và RQ1b (oracle chấp nhận gì) | Tiểu luận 1.2 | Xong |
 | Đưa chi phí vào RQ3 | Số lời gọi mỗi bài và mỗi lời giải đạt | Tiểu luận 5.7 | Xong |
 | Mở rộng phần triết lý khoa học | Viết lại | Tiểu luận 1.4 | Xong |
-| Thêm ít nhất một model | Ba model, mỗi model một lượt, chỉ 200 bài Move | Tiểu luận 5.8.8 | Một phần |
+| Thêm ít nhất một model | Ba model: GPT-4o, Llama 3.3 70B, Sonnet 5.5. Mỗi model một lượt trên 200 bài Move | Tiểu luận 5.8.8 | Xong, phạm vi 200 bài Move |
 | Xóa đường dẫn máy cá nhân | Đã xóa trong tệp hiện tại. Lịch sử git cũ vẫn còn | `Evidence/DATA_AVAILABILITY.md` | Một phần |
 | Thời điểm tìm tài liệu, số bài từng bước lọc | Không có nhật ký, nên ghi rõ là không ghi nhận | `Reference/README.md`; tiểu luận 2.1 | Nêu là giới hạn |
 | Chạy lại 328/441 bài Extract lỗi API | Chưa chạy. Bài không báo cáo hai nhánh này | Mục 3 | Chưa |
@@ -38,7 +38,7 @@ Nguồn góp ý: bản đánh giá lần 2 ngày 15/12/2026 và thông báo về
 
 **Ảnh hưởng.** Số dự phóng chỉ nằm trong phần KB11. Các bảng khác tính từ lượt chạy gpt-4o-mini và không dùng chúng.
 
-**Số đo có ủng hộ dự phóng không.** Không hoàn toàn. Engine giúp GPT-4o (+28,3 điểm %) và Llama 3.3 70B (+38,4), nhưng không được xác nhận với Sonnet 5.5 (+2,5; p = 0,56). Qwen2.5-Coder-7B và o3-mini vẫn chưa chạy.
+**Số đo có ủng hộ dự phóng không.** Không hoàn toàn. Engine giúp GPT-4o (+28,3 điểm %) và Llama 3.3 70B (+38,4), nhưng không được xác nhận với Sonnet 5.5 (+2,5; p = 0,56). Nhóm giới hạn KB11 ở các model đã chạy thật. Hai model còn lại của bảng cũ không còn thuộc phạm vi của bài.
 
 **Cách ngăn lặp lại.** Bảng kết quả phải sinh từ `results.jsonl` bằng script. Script in "chưa chạy" khi thiếu bản ghi. Số dự phóng không được đặt trong phần kết quả.
 
@@ -50,6 +50,5 @@ Nhóm nhận đây là lỗi trình bày nghiêm trọng và chịu trách nhi�
 |---|---|---|---|
 | Engine Extract, nhánh C và Acand | 113/441 bài mỗi nhánh có kết quả | 328 bài mỗi nhánh | Chạy lại sau buổi bảo vệ, giai đoạn 1 trong `Research/README.md` |
 | KB11 đủ 431 bài Move, thêm nhánh A | 200 bài, nhánh Acand và C | 231 bài, nhánh A | Giai đoạn 2 |
-| Qwen2.5-Coder-7B, o3-mini | Chưa chạy | Toàn bộ | Giai đoạn 2, nếu đủ ngân sách |
 | BoN dưới giao ước mở rộng | Chưa chạy | 431 bài | Giai đoạn 2 |
 | Siết điều kiện nâng field của engine | Có phản ví dụ, chưa sửa | Sửa engine, chạy lại C, D, Z | Giai đoạn 1 |

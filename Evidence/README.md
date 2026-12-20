@@ -25,7 +25,7 @@ Cột bảng ghi theo tiểu luận (TL) và bài báo tiếng Anh (BB). Chươn
 | 15 | Engine Move có thể đổi hành vi chương trình | TL 4.6.3, BB 6.1 | Phản ví dụ chạy thật | `Code/experiments/phan_vi_du_field_lift.py` | Đã kiểm chứng |
 | 16 | 12.607 lời gọi, khoảng $26,85 | TL 5.7, BB 9.5 | `llm_cache/` trên máy chạy | `summarize.py` | Chưa tái lập |
 | 17 | Engine Extract với LLM quyết định (nhánh C, Acand) | – | `extract_v5`: 328/441 bài mỗi nhánh lỗi HTTP 400 | – | Dự kiến, bài không báo cáo |
-| 18 | KB11 trên đủ 431 bài Move; Qwen2.5-Coder-7B, o3-mini | – | – | `run_kb7_models.sh` | Dự kiến, bài không báo cáo |
+| 18 | KB11 trên đủ 431 bài Move, thêm nhánh A | – | – | `kb11_cham.py` | Dự kiến, bài không báo cáo |
 
 ## 2. Các điểm rà soát
 

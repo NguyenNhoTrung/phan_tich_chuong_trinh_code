@@ -33,7 +33,7 @@
 | Giai đoạn | Việc | Điều kiện hoàn thành |
 |---|---|---|
 | 1. Sửa nền | Siết điều kiện của engine; chạy lại C, D, Z trên 431 bài Move; chạy nốt 328 bài Extract của C và Acand | Phản ví dụ bị từ chối; đủ 441 bài mỗi nhánh |
-| 2. Mở rộng | KB11 đủ 431 bài Move, thêm nhánh A; BoN ở giao ước mở rộng; chạy lặp lại; thêm một model nhỏ và một model suy luận | CI theo cụm cho mọi so sánh |
+| 2. Mở rộng | KB11 đủ 431 bài Move, thêm nhánh A; BoN ở giao ước mở rộng; chạy lặp lại với các model đã dùng | CI theo cụm cho mọi so sánh |
 | 3. Oracle hành vi | Kiểm thử vi sai trên 271 bài và các bài guava; người chấm thứ ba ngoài nhóm | Tỷ lệ giữ hành vi theo nhánh |
 | 4. Công bố | DOI cho mã và dữ liệu; bài báo mới | Thống nhất với giảng viên |
 

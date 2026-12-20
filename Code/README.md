@@ -35,7 +35,7 @@ Mọi lệnh chạy từ thư mục `Code/`.
 - `commit_analysis.py`: ảnh hưởng của guava và của từng commit (tiểu luận 5.8.9), chỉ dùng thư viện chuẩn.
 - `make_tables.py`: sinh mọi bảng và đối chiếu từng ô với bài tiếng Việt.
 - `kb11_table.py`: bảng đo được của thí nghiệm đa model (mục 9.12), chỉ dùng thư viện chuẩn.
-- `kb7_table.py`, `run_kb7_models.sh`: mã chạy đa model trên đủ 431 và 1.099 bài, chưa chạy.
+- `kb7_table.py`, `run_kb7_models.sh`: mã chạy đa model qua pipeline, không dùng cho kết quả nào trong bài.
 - `budget_ablation.py` — ngân sách vòng lặp k = 1, 2, 3 (mục 9.11).
 - `replay_stops.py` — phát lại tiêu chí dừng trên log đã lưu.
 - `run_*.sh` — kịch bản chạy từng cổng; `setup_linux.sh` — cài JDK/Maven + clone 18 repo.
