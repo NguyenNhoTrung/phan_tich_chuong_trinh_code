@@ -11,7 +11,6 @@
 
 - Cổng chấm không đo hành vi: guava không chạy test, và engine có phản ví dụ (tiểu luận 4.6.3).
 - Lợi ích của engine dồn vào ít commit của guava.
-- Chưa có kết quả tái lập được với model mạnh hơn GPT-4o.
 - Nhánh C và Acand với engine Extract thiếu 328/441 bài.
 
 ## 3. Bài toán và câu hỏi tiếp theo
