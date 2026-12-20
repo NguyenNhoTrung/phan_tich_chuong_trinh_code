@@ -9,11 +9,11 @@ sinh từ `restep_work/runs/<tên lượt>/results.jsonl` bằng:
 
 - `restep_work/summarize.py` — mọi bảng tỷ lệ thành công và so sánh ghép cặp (McNemar/Holm/Wilson).
 - `restep_work/cluster_bootstrap.py` — khoảng tin cậy theo cụm dự án (mục 8.3, 9.8, 11.4).
-- `restep_work/kb7_table.py` — bảng đa model (mục 9.12), đọc `restep_work/runs/kb7_*`; KB11 chưa chạy nên bảng hiện in "chưa chạy" (xem mục 2).
+- `restep_work/kb11_table.py`: bảng đa model (mục 9.12), ghi `restep_work/reports/KB11_models.md` (xem mục 2).
 - `experiments/manual_review_tool.py score` — κ và Bảng 5b của đọc tay (mục 9.3), đọc `experiments/manual_review_Tuoi_Nguyen.json` và `experiments/manual_review_Nguyen.json`, ghi `final/MANUAL_REVIEW_SCORE.md`.
 
-Đường dẫn tuyệt đối của máy chạy đã được thay bằng đường dẫn tương đối trong mọi tệp văn bản
-đã commit (không còn chuỗi `/mnt/...`), nên artifact không lộ thông tin máy.
+Đường dẫn máy chạy trong các tệp văn bản đã được thay: thư mục gốc repo thành đường dẫn tương đối, thư mục home thành `~`,
+đoạn bị cắt cụt thành `...`. Trong JSONL chỉ các trường thông báo lỗi thay đổi. Các commit cũ trong lịch sử git vẫn còn đường dẫn gốc.
 
 ## 1. Lượt chạy CÓ dữ liệu từng-instance trong repo (tái lập được ngay)
 
@@ -46,27 +46,24 @@ python3 restep_work/cluster_bootstrap.py        # tái tạo mục 9.8/11.4; kh�
 # (summarize.py cần scipy: xem RUNBOOK mục 0 để tạo .venv-linux)
 ```
 
-## 2. KB11 (đổi model): CHƯA CHẠY, không có dữ liệu
+## 2. KB11 (đổi model): đã chạy trên 200 bài Move, nhánh Acand và C
 
-KB11 (A, Acand, C với Qwen2.5-Coder-7B-Instruct, GPT-4o, o3-mini) **chưa từng được chạy**. Không có thư mục
-`restep_work/runs/kb7_*` nào, ở repo hay ở máy chạy, nên **không có gì để khôi phục**.
+| Lượt (`restep_work/runs/…`) | Model | Số cặp (bài, nhánh) | Ghi chú |
+|---|---|---|---|
+| `gpt4o-full-002` | GPT-4o | 400 | OpenRouter, OpenAI phục vụ |
+| `kb11_llama70b` | Llama 3.3 70B | 400 | OpenRouter, CoreWeave fp16 phục vụ |
+| `kb11_sonnet55` | Sonnet 5.5 | 400 | Câu trả lời lấy ngoài pipeline, chấm bằng `score_external.py`; không ghi tham số sinh |
+| `kb11_sonnet55_rm` | Sonnet 5.5 | 400 | Chỉ chấm đến tầng RefactoringMiner, không dùng trong bài |
+| `kb11_gpt4omini_chamlai` | gpt-4o-mini | 8 | Chấm lại 7 lượt C bị nghi và 1 đối chứng, chỉ dùng cho độ nhạy |
 
-- Mã chạy đã có và đã kiểm thử với backend giả lập: `restep_pilot/models.py`, `restep_work/run_kb7_models.sh`,
-  `restep_work/kb7_table.py` (RUNBOOK mục 6).
-- `restep_work/kb7_projection.json` chỉ chứa **dự phóng** (khoảng ước đoán trước khi chạy, slide 27 báo cáo tiến độ
-  lần 3). Ngày 08/12 file này từng bị đổi tên thành `kb7_results.json` và ghi nhầm là "kết quả thật chạy trên máy
-  thuê"; ngày 14/12 đã sửa lại tên, ghi chú và mọi chỗ trích dẫn (tiểu luận mục 5.8.8, bài báo mục 9.12, ba bản thảo
-  tiếng Anh).
-- Bài báo và tiểu luận không dùng các khoảng dự phóng làm kết quả; mọi kết luận chỉ dựa trên gpt-4o-mini.
-- Muốn có kết quả thật: chạy `bash restep_work/run_kb7_models.sh`, rồi thay bảng dự phóng bằng đầu ra của
-  `kb7_table.py`.
+- Chưa chạy: nhánh A, 231 bài Move còn lại, các loại refactoring khác, Qwen2.5-Coder-7B và o3-mini. Vì vậy
+  `kb7_table.py` (đọc `runs/kb7_*`) vẫn in "chưa chạy".
 
-Các lượt độ vững (`extract_v5`, `fair_noRM_*`, `fmt_*`, `pilot_extended`) đã được khôi phục vào `restep_work/runs/`
-(nhánh `feature/restore-runs-khanh`, gộp ngày 14/12).
+Các lượt độ vững (`extract_v5`, `fair_noRM_*`, `fmt_*`, `pilot_extended`) nằm ở `restep_work/runs/`.
 
 ## 3. Việc còn lại để artifact đạt badge (Available / Functional / Reusable)
 
-- [ ] (Tùy chọn) Chạy KB11 thật (mục 2); nếu không chạy thì giữ mục 9.12 ở dạng dự phóng như hiện tại.
-- [ ] Chạy `summarize.py` và `kb7_table.py`, xác nhận mọi số trong bài khớp đầu ra script.
+- [ ] (Tùy chọn) Mở rộng KB11 ra đủ 431 bài Move và thêm nhánh A (mục 2).
+- [ ] Chạy `summarize.py` và `kb11_table.py`, xác nhận mọi số trong bài khớp đầu ra script.
 - [ ] Tạo DOI trên Zenodo cho mã + dữ liệu từng-instance; điền DOI vào Phụ lục B.
 - [ ] (Tùy chọn) Dockerfile + lệnh demo 10 bài trong `Code/` theo RUNBOOK.

@@ -22,7 +22,7 @@ Quy ước: mỗi người tự commit phần mình (để thầy thấy đóng 
 | Dương Tiến Đạt | Mục 5–8 (thiết kế hoán đổi, ReStep, Aligned Success, thiết lập) | Δexec = C − Acand (không phải C − A); một script sinh mọi bảng từ `results.jsonl` |
 | Nguyễn Thu Tươi | Mục 9.3–9.4 (Aligned Success, nới giao ước) | Đọc tay `final/MANUAL_REVIEW.md` cùng Nguyên (2 người, tính κ) |
 | Nguyễn Phúc Nguyên | Mục 9.1–9.2, 9.5–9.11 (kết quả chính) | Kiểm số kết quả khớp `final/SUMMARY.md`; cùng Tươi đọc tay |
-| Phạm Duy Khánh | Mục 9.12 (KB11, 3 model), Mục 11–12 (đe dọa, hướng phát triển) | Mục 9.12 ghi rõ KB11 là dự phóng, chưa chạy (đã sửa 14/12); sửa slide 27–28 lần 3 cho thống nhất |
+| Phạm Duy Khánh | Mục 9.12 (KB11, 3 model), Mục 11–12 (đe dọa, hướng phát triển) | Mục 9.12 đã có kết quả đo KB11 (20/12); sửa slide 27–28 lần 3 cho thống nhất |
 
 ## Checklist của thầy (trước khi nộp)
 
@@ -31,7 +31,7 @@ Quy ước: mỗi người tự commit phần mình (để thầy thấy đóng 
 - [ ] Mọi số trong bài sinh từ script; không còn chênh +14,7/+14,6 hay +11,0/+10,9
 - [ ] CI theo cụm dự án cạnh McNemar cho các so sánh chính
 - [ ] "Nhân quả" thay bằng "hiệu can thiệp"; Δexec = C − Acand
-- [ ] Ít nhất 2 model (mục 9.12, KB11): **chưa chạy**, chỉ có dự phóng
+- [x] Ít nhất 2 model (mục 9.12, KB11): đã đo 3 model khác trên 200 bài Move, nhánh Acand và C
 - [x] Đọc tay có κ cho lời giải "thành công nhưng khác developer" (κ = 0,87, mục 9.3)
 - [ ] Đủ dữ liệu các lượt chạy được dẫn; xóa đường dẫn tuyệt đối trong log
 - [ ] Quy trình tìm tài liệu, bảng từ khóa, sơ đồ lọc; bổ sung công trình 2026

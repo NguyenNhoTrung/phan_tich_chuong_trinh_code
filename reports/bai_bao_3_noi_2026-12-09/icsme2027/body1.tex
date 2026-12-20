@@ -57,27 +57,31 @@ While building the harness we found three properties that change how every numbe
 benchmark should be read: the Move contract cannot express most developer decisions, the
 developers' own solutions fail the gate about half of the time, and the largest project
 skips its tests. We therefore ask:
-\textbf{RQ1} What does the oracle accept and reject?
+\textbf{RQ1a} How does a rerun of the benchmark's simple prompt compare with the published result?
+\textbf{RQ1b} What does the oracle accept and reject?
 \textbf{RQ2} Do LLMs fail at deciding or at executing?
 \textbf{RQ3} How does an ``LLM decides, engine executes'' pipeline (ReStep) compare with
-baselines of equal budget?
+baselines of equal budget, and what does each success cost?
 \textbf{RQ4} How many successes match the developer's decision?
-\textbf{RQ5} What does each arm cost?
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item \textbf{C0, oracle audit (main contribution).} We measure contract
-representability, the developer pass rate on all 1{,}099 items, and the real scope of the
-test gate, and derive a 271-item verifiable subset (Section~\ref{sec:audit}).
-\item \textbf{C1, swap attribution.} A factorial design with arms A, Acand, B, C, D and Z on
-the same items, for both Move and Extract Method (Section~\ref{sec:swap}).
-\item \textbf{C2, ReStep as a measuring instrument.} The LLM only ranks precondition-checked
-candidates and a deterministic engine executes; fair baselines get the same candidates
-(Acand) or the same call and verification budget (compiler feedback, Best-of-N)
-(Section~\ref{sec:restep}).
-\item \textbf{C3, Aligned Success.} A metric that requires both the official gate and
-agreement with the developer's decision, validated on the developers' own solutions and
-applied to every arm (Section~\ref{sec:as}).
+\item \textbf{C0, oracle audit (main contribution).} The output contract forbids the developer's
+choice on 317 of 431 Move items (74\%). Only 535 of 1{,}088 developer solutions (49.2\%) pass the
+gate, and only 271 items form a verifiable subset (Section~\ref{sec:audit}).
+\item \textbf{C1, swap attribution.} The bottleneck depends on the refactoring type. On Move, with
+the same candidate list, replacing the LLM by an engine as executor adds 23.3\pp\ (original
+contract) and 11.2\pp\ (extended). On Extract Method, giving the LLM the developer's decision adds
+14.1\pp, and the engine does worse than the LLM on the same decision (111 against 136 of 418)
+(Section~\ref{sec:swap}).
+\item \textbf{C2, ReStep as a measuring instrument.} With the LLM deciding and the engine
+executing, 276 of 1{,}095 items succeed at 4.1 LLM calls per success, against 116 items at 9.5
+calls for simple prompting. Most of the gain is in guava (151 of 169 wins); outside guava,
+Best-of-N is ahead by 4.2\pp\ (\pval{0.0007}) (Section~\ref{sec:restep}).
+\item \textbf{C3, Aligned Success.} Only 20--39\% of the successes of LLM arms match the
+developer's decision, and ReStep has the lowest share (54 of 276, 19.6\%). Under the extended
+contract ReStep and the heuristic tie on official success (212 against 201), but ReStep has 3.5
+times the Aligned Success (146 against 42) (Section~\ref{sec:as}).
 \end{itemize}
 The study was pre-registered: hypotheses H1--H5, rejection criteria, metrics and exclusion
 rules were locked and sha256-hashed before any LLM arm was graded. Every later change is
@@ -288,7 +292,7 @@ Our replayed simple prompt scores 116/1{,}099, whereas the original paper report
 the same model~\cite{ref1}. We do not treat this as a like-for-like comparison: the published
 grading code builds Gradle projects with \texttt{-x test}, while our gate runs the stored
 command including tests; we call the model through OpenRouter; and we rebuild the prompt for
-about 28\% of items whose prompt was not stored. All comparisons in this paper are therefore
+the 415 items (37.8\%) whose prompt was not stored. All comparisons in this paper are therefore
 \emph{paired, same gate, same model}, between arms we run ourselves.
 
 We also did not rescore the published SWE-Refactor outputs under our gate on the full set: a
@@ -296,7 +300,11 @@ rescoring pass was run on a 300-item sample only, and, following our reporting r
 full-set runs are reported), we leave the full rescoring, which would explain the gap between
 438 and 116 item by item, to future work.
 
-\paragraph{Answer to RQ1.}
+\paragraph{Answer to RQ1a.}
+Our rerun solves 116 of 1{,}099 items against 438 published. Test execution, the model channel
+and the rebuilt prompt differ, so the two numbers are not directly comparable.
+
+\paragraph{Answer to RQ1b.}
 The oracle accepts solutions that differ from the developer's decision, the output contract
 blocks the developer's solution on 74\% of Move items, only 49.2\% of developer solutions
 pass the gate, and 27\% of the benchmark runs no tests. Only 271 items qualify for
@@ -459,15 +467,15 @@ and robustness runs; the 441 Extract Method items for the Extract engine. Varian
 200-item pilot stratified by type and 85 Move items under the extended contract. The model is
 \texttt{gpt-4o-mini-2024-07-18} via OpenRouter, temperature 0, seed 7, at most 4{,}096 output
 tokens; BoN uses temperature 0.8; C's decision step uses JSON mode. This is the model of the
-main experiments of SWE-Refactor and MANTRA~\cite{ref1,ref2}. Four hibernate-orm prompts exceed
-OpenRouter's 128k limit; for them we truncate the project-structure block, keeping the files
+main experiments of SWE-Refactor and MANTRA~\cite{ref1,ref2}. Eight hibernate-orm prompts are too long
+for OpenRouter's 128k limit; for them we truncate the project-structure block, keeping the files
 closest to the source file.
 
 \paragraph{Data principle.}
 Result tables contain only runs we executed end to end ourselves on the full intended data
 set. We do not use the original paper's self-reported numbers as results, nor the published
 outputs on Zenodo, nor unfinished runs. From the benchmark package we use only inputs: the
-items, the stored prompt text (about 72\% of items; the rest is rebuilt from the paper's
+items, the stored prompt text (62.2\% of items; the rest is rebuilt from the paper's
 template), the splicing code and RefactoringMiner. Model answers, success flags and other
 result fields in the published files are never read.
 
@@ -499,7 +507,7 @@ exploratory.
 \paragraph{Pre-registration and change log.}
 The plan was locked on 15 November 2026, before any LLM arm was graded, and hashed with
 sha256. Every later change is logged with date, change, reason and affected arms, including
-the \emph{direction of bias}. Examples: a prompt-rebuild fix for the 28\% of items without a
+the \emph{direction of bias}. Examples: a prompt-rebuild fix for the 37.8\% of items without a
 stored prompt (the old version made A fail all 19 rebuilt items it met; the bug weakened every
 arm using the original prompt but not the engine path, i.e.\ it was \emph{biased toward
 ReStep}; all LLM results were archived and re-run); a fix of the infrastructure classifier,
@@ -513,7 +521,7 @@ writing before its results existed.
 \paragraph{Experiment scenarios.}
 Table~\ref{tab:kb} maps the eleven scenarios to research questions and result sections.
 KB1--KB7 were in the registered plan; KB8 was planned before its results; KB9 and KB10 are
-exploratory; KB11 (other models) was added after the main results and has not been run
+exploratory; KB11 (other models) was added after the main results
 (Section~\ref{sec:models}).
 
 \begin{table*}[t]
@@ -535,7 +543,7 @@ KB7 & Cost and variance & 1{,}099; pilot 200 $\times$ 3 & all arms & \ref{sec:co
 KB8 & Robustness & 431 Move; 88 format failures & C, Z without in-loop RefactoringMiner; formatter & \ref{sec:robust} \\
 KB9 & Subgroups & guava 300; verifiable 271 & all arms & \ref{sec:guava}, \ref{sec:verifiable} \\
 KB10 & Loop budget & 1{,}099; 431 Move & C, Z, CFL at $k = 1, 2, 3$ & \ref{sec:budget} \\
-KB11 & Other models (not run) & 1{,}099; 431 Move & A, Acand, C with three more models & \ref{sec:models} \\
+KB11 & Other models & 200 Move & Acand, C with three more models & \ref{sec:models} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

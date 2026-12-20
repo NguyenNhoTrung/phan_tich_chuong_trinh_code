@@ -116,7 +116,7 @@
     <ul>
       <li>Khoảng tin cậy <b>bootstrap theo cụm dự án</b> cho mọi so sánh chính (script <code>restep_work/cluster_bootstrap.py</code>, báo cáo ở <code>restep_work/reports/CLUSTER_BOOTSTRAP.md</code>); hợp nhất vào bài báo bản cuối §8.3, §9.8 (Bảng 11b), §11.4, §12.</li>
       <li>Đổi tiêu đề bản cuối: bỏ "nhân quả" → "<b>hoán đổi có đối chứng</b>" (giảng viên yêu cầu ở Tiêu chí 3).</li>
-      <li>Xóa <b>đường dẫn tuyệt đối</b> <code>/mnt/scratch/...</code> khỏi 20 tệp đã commit (JSON vẫn hợp lệ, line-counts không đổi, stats tái lập trùng khớp).</li>
+      <li>Xóa <b>đường dẫn tuyệt đối</b> của máy chạy (đợt đầu 20 tệp, đợt 20/12 thêm 53 tệp) (JSON vẫn hợp lệ, line-counts không đổi, stats tái lập trùng khớp).</li>
       <li>Dựng cấu trúc kho theo thông báo: <code>Reference/</code> · <code>Code/</code> · <code>Paper/</code> (có <code>Paper/en/</code> bản tiếng Anh LaTeX) · <code>Presentation/</code>. Mỗi thư mục có README.</li>
       <li>Điền nhóm <b>KHMT01</b> + 7 thành viên vào bìa <code>tieuluan.html</code> và <code>Paper/en/main.tex</code> (còn ô MSHV + tên giảng viên — xem bảng dưới).</li>
       <li>Bản thảo tiếng Anh LaTeX cho arXiv/hội nghị ở <code>Paper/en/main.tex</code> + <code>refs.bib</code> (54 tài liệu) — build bằng <code>xelatex</code>.</li>
@@ -207,12 +207,12 @@
 
     <div class="card">
       <h3><span class="who">Phạm Duy Khánh</span></h3>
-      <div class="role">Chủ trì Chương 5 § 9.12 (KB11 — 3 model: thiết kế, mã, dự phóng; <b>chưa chạy</b>)</div>
+      <div class="role">Chủ trì Chương 5 § 9.12 (KB11, 3 model: thiết kế, mã)</div>
       <ul>
-        <li><span class="pri p1">P0</span> <b>KB11 chưa chạy, không có dữ liệu để khôi phục.</b> Ngày 14/12 đã sửa mục 9.12, tiểu luận 5.8.8 và ba bản thảo tiếng Anh về đúng trạng thái dự phóng; <code>kb7_results.json</code> đổi lại thành <code>kb7_projection.json</code>. Nếu nhóm muốn có số thật: chạy <code>bash restep_work/run_kb7_models.sh</code> rồi thay bảng dự phóng bằng đầu ra <code>kb7_table.py</code>.</li>
+        <li><span class="pri p1">P0</span> <b>KB11 đã có số đo (20/12)</b> trên 200 bài Move với GPT-4o, Llama 3.3 70B và Sonnet 5.5. Việc tiếp theo: chạy đủ 431 bài Move và thêm nhánh A.</li>
         <li>✅ Đã khôi phục các lượt độ vững (14/12): <code>runs/extract_v5</code>, <code>runs/fair_noRM_*</code>, <code>runs/fmt_*</code>, <code>runs/pilot_extended</code>. Chạy lại <code>summarize.py</code> xác nhận trùng <code>final/SUMMARY.md</code>.</li>
         <li><span class="pri p2">P1</span> Tạo <b>DOI Zenodo</b> cho mã + dữ liệu (dùng chính account GitHub cá nhân, link vào Zenodo). Điền DOI vào Phụ lục B của bài báo.</li>
-        <li><span class="pri p2">P1</span> Slide tiến độ lần 3 (slide 27–28): ghi rõ các cột model mới là dự phóng, chưa chạy.</li>
+        <li><span class="pri p2">P1</span> Slide tiến độ lần 3 (slide 26–28) và lần 4 đã thay bằng số đo (20/12).</li>
       </ul>
       <div class="files">File liên quan: <code>final/DATA_AVAILABILITY.md</code> · <code>restep_work/kb7_table.py</code> · <code>restep_work/run_kb7_models.sh</code> · <code>final/PAPER_ReStep_final.md</code> § 9.12</div>
     </div>
@@ -263,7 +263,7 @@
     <li><span class="pri p1">P0</span> Mọi số sinh từ script: <b>chờ Đạt</b>.</li>
     <li>✅ CI theo cụm dự án cạnh McNemar — <b>đã xong trong phiên 08/12</b>.</li>
     <li>✅ "Nhân quả" → "hiệu can thiệp"; Δexec = C − Acand — <b>đã xong</b> trong bài báo bản cuối (Đạt rà lại trong <code>tieuluan.html</code>).</li>
-    <li><span class="pri p2">P1</span> ≥ 2 model (KB11): <b>chưa đạt — KB11 chưa chạy</b>, chỉ có mã và bảng dự phóng (đã ghi rõ trong bài, 14/12).</li>
+    <li><span class="pri p2">P1</span> ≥ 2 model (KB11): <b>đạt một phần (20/12)</b>: KB11 đã đo GPT-4o, Llama 3.3 70B và Sonnet 5.5 trên 200 bài Move, nhánh Acand và C.</li>
     <li>✅ Đọc tay κ — <b>đã xong</b>: κ = 0,87, đồng thuận 43/47 (Mục 9.3, Bảng 5b); còn phân xử 2 ca bất đồng.</li>
     <li>✅ Xóa đường dẫn tuyệt đối — <b>đã xong</b>.</li>
     <li><span class="pri p1">P0</span> Quy trình tìm tài liệu + bổ sung công trình 2026: <b>chờ Dũng</b>.</li>

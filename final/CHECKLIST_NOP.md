@@ -11,9 +11,9 @@ Cập nhật: phiên làm việc 08/12/2026. Ký hiệu: ✅ xong · ◻ cần n
 | 3 | Mọi số sinh từ script; hết chênh +14,7/+14,6 | ✅ trong `final/` (summarize.py, cluster_bootstrap.py); ⚠ `tieuluan.html` (mục C) |
 | 4 | CI theo cụm dự án (GLMM/bootstrap) cạnh McNemar | ✅ **Đã làm và kiểm chứng.** `cluster_bootstrap.py` → `reports/CLUSTER_BOOTSTRAP.md`; đưa vào paper §8.3, §9.8 (Bảng 11b), §11.4, §12 |
 | 5 | "Nhân quả" → "hiệu can thiệp"; Δexec = C − Acand | ✅ Tiêu đề đã bỏ "nhân quả"; `final/` dùng Δexec = C − Acand (+23,3); `tieuluan.html` đã softening thuật ngữ |
-| 6 | ≥ 2 model, có lặp lại | ◻ **Chưa đạt.** KB11 (3 model) **chưa chạy**: chỉ có mã và bảng dự phóng; tiểu luận và bài báo đã ghi rõ (14/12). Muốn đạt: chạy `run_kb7_models.sh` |
+| 6 | ≥ 2 model, có lặp lại | ⚠ **Đạt một phần (20/12).** KB11 đã chạy với GPT-4o, Llama 3.3 70B và Sonnet 5.5 trên 200 bài Move, nhánh Acand và C (`reports/KB11_models.md`). Mỗi model một lượt, chưa có lặp lại |
 | 7 | Đọc tay có κ cho lời giải "thành công nhưng khác developer" | ✅ Tươi + Nguyên chấm độc lập 47 ca: đồng thuận 43/47 (91,5%), **κ = 0,87** (CI 0,72–0,97); `MANUAL_REVIEW_SCORE.md`; đưa vào paper §9.3 (Bảng 5b), §11.3, §12, tóm tắt, kết luận; `tieuluan.html` §5.5.3; `Paper/en/main.tex`. ✅ phân xử 2 ca bất đồng (14/12, lấy nhãn của Nguyên; disagree_ok sau phân xử 3/10 HỢP_LÝ, κ không đổi vì tính trên nhãn độc lập); ✅ đọc nốt 4/14 ca disagree_ok (14/12): 2 ca trùng tầng C_win đã có nhãn hai người (cùng KHÔNG_HỢP_LÝ), 2 ca javaparser Tươi chấm KHÔNG_HỢP_LÝ; đủ tầng 3/14 HỢP_LÝ, xem `MANUAL_REVIEW_DISAGREE_OK_BO_SUNG.md`; ◻ (không bắt buộc) Nguyên chấm 2 ca javaparser; ◻ dựng lại PDF tiểu luận (cần WeasyPrint) |
-| 8 | Đủ dữ liệu các lượt chạy; DOI Zenodo; xóa đường dẫn tuyệt đối | ✅ **Đường dẫn tuyệt đối đã xóa** (20 tệp); ✅ lượt độ vững đã khôi phục; ◻ tạo DOI (KB11 chưa chạy, không có dữ liệu) |
+| 8 | Đủ dữ liệu các lượt chạy; DOI Zenodo; xóa đường dẫn tuyệt đối | ✅ **Đường dẫn máy chạy đã xóa** (đợt đầu 20 tệp, đợt 20/12 thêm 53 tệp); ✅ lượt độ vững đã khôi phục; ✅ dữ liệu KB11 có trong repo (20/12); ◻ tạo DOI |
 | 9 | Quy trình tìm tài liệu, bảng từ khóa, sơ đồ lọc; bổ sung 2026 | ✅ `Reference/README.md` (từ khóa, chuỗi truy vấn, PRISMA); ✅ 7 công trình 2026 thầy gợi ý đã xác minh trên arXiv và trích dẫn (bài báo [55]–[61], tiểu luận [60]–[66]), bổ sung đủ tác giả cho các mục thiếu (14/12, Dũng); N1–N5 ghi "không ghi nhận" (nhóm không lưu nhật ký, đã nêu là giới hạn ở mục 2.1); PDF CC BY của 32 tài liệu ở `Reference/pdf/` |
 | 10 | Liên hệ tác giả SWE-Refactor; giọng xây dựng | ◻ Việc ngoài (nhóm gửi email cho tác giả) |
 | + | Khai báo công cụ AI; giảng viên đồng ý đứng tên | ✅ có khai báo AI trong lời cam kết; ◻ xác nhận giảng viên |
@@ -25,7 +25,7 @@ Cập nhật: phiên làm việc 08/12/2026. Ký hiệu: ✅ xong · ◻ cần n
   Kết luận quan trọng: *"ReStep hơn Best-of-N trên toàn tập" không còn đứng* khi tính theo cụm
   (CI [−7,2; +27,7]).
 - Hợp nhất kết luận này vào bài báo bản cuối (§8.3, §9.8 Bảng 11b, §11.4, §12).
-- Xóa toàn bộ đường dẫn tuyệt đối `/mnt/...` khỏi các tệp đã commit (JSON vẫn hợp lệ, thống kê không đổi).
+- Xóa đường dẫn máy chạy (thư mục gốc repo và thư mục home) khỏi các tệp văn bản. Đợt 20/12 sửa 53 tệp; trong JSONL chỉ các trường thông báo lỗi `message` và `msg` thay đổi. Lịch sử git vẫn còn đường dẫn cũ.
 - Dựng cấu trúc kho theo thông báo: `Reference/`, `Code/`, `Paper/` (có `Paper/en/` bản tiếng Anh LaTeX), `Presentation/`.
 - `final/DATA_AVAILABILITY.md`: kê khai minh bạch lượt chạy nào trong repo, lượt nào còn ngoài.
 - `tieuluan.html`: điền bìa (nhóm + 7 thành viên + ô MSHV), đổi tiêu đề sang tên bản cuối, softening "nhân quả".
@@ -52,7 +52,7 @@ Cập nhật: phiên làm việc 08/12/2026. Ký hiệu: ✅ xong · ◻ cần n
 ## D. Việc chỉ nhóm làm được
 
 - Điền **MSHV** của 7 thành viên và **họ tên giảng viên** (bìa + `Paper/en/main.tex`).
-- ~~Khôi phục các thư mục `runs/` còn ngoài repo~~: fair_noRM, fmt, extract_v5, pilot_extended đã khôi phục (14/12). KB11 **không có dữ liệu để khôi phục** vì chưa chạy (`DATA_AVAILABILITY.md` mục 2).
+- ~~Khôi phục các thư mục `runs/` còn ngoài repo~~: fair_noRM, fmt, extract_v5, pilot_extended đã khôi phục (14/12). KB11 đã chạy trên 200 bài Move (`DATA_AVAILABILITY.md` mục 2).
 - Phân xử 2 ca bất đồng của **đọc tay** (xem `MANUAL_REVIEW_SCORE.md`, mục 5).
 - Tạo **DOI Zenodo**; **liên hệ tác giả** SWE-Refactor.
 - Tạo repo/chia sẻ cho giảng viên và **gửi email** (nhóm trưởng), **push** mã lên GitHub.

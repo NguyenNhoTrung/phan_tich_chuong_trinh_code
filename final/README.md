@@ -17,7 +17,7 @@ Thư mục này gom các file markdown bản cuối. Các file gốc ở thư m�
 
 ## Nguồn gốc số liệu
 
-Không con số kết quả nào lấy từ kết quả chạy của paper SWE-Refactor. Mọi đầu ra LLM do nhóm tự gọi (`gpt-4o-mini-2024-07-18` qua OpenRouter), mọi bước chấm (RefactoringMiner + build + test, P1, AS, thống kê) do harness của nhóm chạy. Từ gói của paper chỉ lấy **đầu vào**: 1.099 instance, văn bản prompt (khoảng 72% đọc từ file kết quả simple prompt đã công bố, chỉ lấy trường `prompt`), mã ghép đầu ra và RefactoringMiner. Số tự báo cáo của paper (438/1.099…) chỉ được nhắc để giải thích vì sao không so sánh trực tiếp. Chi tiết: paper, mục 8.1, bảng "Nguồn gốc dữ liệu". Mục "số đã công bố" ở cuối `SUMMARY.md` đã được bỏ khỏi bản trong thư mục này.
+Không con số kết quả nào lấy từ kết quả chạy của paper SWE-Refactor. Mọi đầu ra LLM do nhóm tự gọi (`gpt-4o-mini-2024-07-18` qua OpenRouter), mọi bước chấm (RefactoringMiner + build + test, P1, AS, thống kê) do harness của nhóm chạy. Từ gói của paper chỉ lấy **đầu vào**: 1.099 instance, văn bản prompt (62,2% đọc từ file kết quả simple prompt đã công bố, chỉ lấy trường `prompt`), mã ghép đầu ra và RefactoringMiner. Số tự báo cáo của paper (438/1.099…) chỉ được nhắc để giải thích vì sao không so sánh trực tiếp. Chi tiết: paper, mục 8.1, bảng "Nguồn gốc dữ liệu". Mục "số đã công bố" ở cuối `SUMMARY.md` đã được bỏ khỏi bản trong thư mục này.
 
 ## Làm báo cáo cần những file gì
 
