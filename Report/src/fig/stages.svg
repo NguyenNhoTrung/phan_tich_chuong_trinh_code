@@ -119,8 +119,8 @@ z
    </g>
    <g id="patch_13">
     <path d="M 245.670155 99.954129 
-L 418.857143 99.954129 
-L 418.857143 127.277314 
+L 418.492539 99.954129 
+L 418.492539 127.277314 
 L 245.670155 127.277314 
 z
 " clip-path="url(#p811a716476)" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
@@ -142,10 +142,10 @@ z
 " clip-path="url(#p811a716476)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
-    <path d="M 418.857143 99.954129 
+    <path d="M 418.492539 99.954129 
 L 476.1 99.954129 
 L 476.1 127.277314 
-L 418.857143 127.277314 
+L 418.492539 127.277314 
 z
 " clip-path="url(#p811a716476)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
@@ -302,7 +302,7 @@ L 476.1 183.289844
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #0b0b0b" x="357.60364" y="66.324899" transform="rotate(-0 357.60364 66.324899)">418</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #0b0b0b" x="332.263649" y="116.003417" transform="rotate(-0 332.263649 116.003417)">475</text>
+    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #0b0b0b" x="332.081347" y="116.003417" transform="rotate(-0 332.081347 116.003417)">474</text>
    </g>
    <g id="text_21">
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #0b0b0b" x="273.197771" y="165.681935" transform="rotate(-0 273.197771 165.681935)">561</text>
@@ -311,7 +311,7 @@ L 476.1 183.289844
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #0b0b0b" x="454.952957" y="66.324899" transform="rotate(-0 454.952957 66.324899)">116</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #0b0b0b" x="447.478571" y="116.003417" transform="rotate(-0 447.478571 116.003417)">157</text>
+    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #0b0b0b" x="447.296269" y="116.003417" transform="rotate(-0 447.296269 116.003417)">158</text>
    </g>
    <g id="text_24">
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle; fill: #0b0b0b" x="425.784622" y="165.681935" transform="rotate(-0 425.784622 165.681935)">276</text>

@@ -184,8 +184,8 @@ z
    <g id="patch_4">
     <path d="M 120.232535 213.212188 
 L 139.822521 213.212188 
-L 139.822521 69.394952 
-L 120.232535 69.394952 
+L 139.822521 68.661191 
+L 120.232535 68.661191 
 z
 " clip-path="url(#p4cadc078c7)" style="fill: #b9b8b2"/>
    </g>
@@ -208,8 +208,8 @@ z
    <g id="patch_7">
     <path d="M 86.494227 213.212188 
 L 106.084212 213.212188 
-L 106.084212 56.187247 
-L 86.494227 56.187247 
+L 106.084212 55.453486 
+L 86.494227 55.453486 
 z
 " clip-path="url(#p4cadc078c7)" style="fill: #2a78d6"/>
    </g>
@@ -251,7 +251,7 @@ L 279.51 213.212188
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="75.610902" y="191.199345" transform="rotate(-0 75.610902 191.199345)">27</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="130.027528" y="67.193668" transform="rotate(-0 130.027528 67.193668)">196</text>
+    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="130.027528" y="66.459907" transform="rotate(-0 130.027528 66.459907)">197</text>
    </g>
    <g id="text_13">
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="184.444154" y="80.401373" transform="rotate(-0 184.444154 80.401373)">178</text>
@@ -260,7 +260,7 @@ L 279.51 213.212188
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="238.86078" y="196.335675" transform="rotate(-0 238.86078 196.335675)">20</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="96.28922" y="53.985963" transform="rotate(-0 96.28922 53.985963)">214</text>
+    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="96.28922" y="53.252202" transform="rotate(-0 96.28922 53.252202)">215</text>
    </g>
    <g id="text_16">
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="150.705846" y="63.524861" transform="rotate(-0 150.705846 63.524861)">201</text>
@@ -427,8 +427,8 @@ z
    <g id="patch_18">
     <path d="M 326.824227 213.212188 
 L 346.414212 213.212188 
-L 346.414212 56.187247 
-L 326.824227 56.187247 
+L 346.414212 55.453486 
+L 326.824227 55.453486 
 z
 " clip-path="url(#p74e36b1601)" style="fill: #2a78d6"/>
    </g>
@@ -479,7 +479,7 @@ L 519.84 213.212188
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="479.19078" y="208.809619" transform="rotate(-0 479.19078 208.809619)">3</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="336.61922" y="53.985963" transform="rotate(-0 336.61922 53.985963)">214</text>
+    <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="336.61922" y="53.252202" transform="rotate(-0 336.61922 53.252202)">215</text>
    </g>
    <g id="text_29">
     <text style="font-size: 10px; font-family: 'Liberation Serif'; text-anchor: middle" x="391.035846" y="180.192924" transform="rotate(-0 391.035846 180.192924)">42</text>

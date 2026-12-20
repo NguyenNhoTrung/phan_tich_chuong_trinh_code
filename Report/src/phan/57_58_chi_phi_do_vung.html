@@ -9,7 +9,8 @@
 <tr><td><b>C: ReStep</b></td><td class="n"><b>1,04</b></td><td class="n"><b>276</b></td><td class="n"><b>4,1</b></td></tr>
 <tr><td>Z, D</td><td class="n">0</td><td class="n">–</td><td class="n">0</td></tr>
 </table>
-<div class="box"><p><b>Trả lời RQ3 (chi phí).</b> ReStep cần 4,1 lời gọi LLM cho mỗi lời giải thành công, rẻ nhất trong các nhánh dùng LLM (so với 9,5 của A, 13,7 của CFL và 13,1 của BoN). Tuy nhiên, ngoài guava thì thứ tự giải được đảo lại: BoN đạt 140/792 với 1,99 lời gọi/bài, còn C đạt 106/795 với khoảng 1 lời gọi/bài (C vẫn rẻ hơn theo lời gọi/thành công ≈ 7,8 so với 11, nhưng BoN giải được nhiều hơn). Toàn bộ thực nghiệm (8 nhánh gồm BoN, giao ước mở rộng, pilot 200 × 3 và các lượt kiểm tra độ vững) tốn khoảng 26,9 USD (12.607 lời gọi API thật); nút thắt chi phí là thời gian build + test chứ không phải LLM. Tỷ lệ đường đi của ReStep: engine 346, dự phòng 85, không có engine 668.</p></div>
+<p>Theo Bảng 5.12, ReStep cần 4,1 lời gọi LLM cho mỗi lời giải thành công, thấp nhất trong các nhánh dùng LLM. ReStep đạt mức này vì số lời gọi mỗi bài gần bằng simple prompt (1,04 so với 1,00) mà số bài thành công gấp 2,4 lần. CFL và BoN gọi LLM gần gấp đôi nhưng số bài thành công tăng ít hơn. Ngoài guava, lợi thế chi phí vẫn còn nhưng nhỏ hơn: ReStep cần khoảng 7,7 lời gọi cho mỗi thành công, BoN cần khoảng 9,5. Đổi lại, BoN giải được nhiều bài hơn ở phần này (140/792 so với 106/795), nên lựa chọn giữa hai phương pháp phụ thuộc vào việc ưu tiên số lời gọi hay số bài giải được. Chi phí LLM cũng không phải phần tốn nhất của thực nghiệm: tổng chi phí API ghi nhận được khoảng 39 USD (mục 5.1.2), còn mỗi lần build và test mất 3–25 phút.</p>
+<p>Số lời gọi của ReStep thấp còn do cách hệ thống phân đường. Trong 1.099 bài, 346 bài đi qua engine, 85 bài đi đường dự phòng và 668 bài thuộc loại không dùng engine. Ở nhóm cuối, ReStep dùng LLM viết mã như nhánh A, nên lợi thế về chi phí chỉ đến từ 431 bài Move.</p>
 
 <h2 id="s58">5.8. Phân tích độ vững</h2>
 <h3>5.8.1. Phân tích theo dự án</h3>
@@ -24,18 +25,18 @@
 <tr><td>Riêng guava (300, <code>-DskipTests</code>)</td><td class="n">25</td><td class="n">63</td><td class="n">26</td><td class="n"><b>170</b></td><td>C vs A +151/−6 (+48,3); C vs CFL +118/−11 (+35,7); C vs BoN +149/−5 (+48,0)</td></tr>
 <tr><td>Bỏ guava (799)</td><td class="n">91</td><td class="n">95</td><td class="n"><b>140*</b></td><td class="n">106</td><td>C vs A +18/−3 (+1,9, p = 0,0015); C vs CFL +17/−6 (+1,4, p = 0,035); <b>BoN vs C +62/−29 (+4,2, p = 0,0007)</b></td></tr>
 <tr><td>Move, bỏ guava (176)</td><td class="n">3</td><td class="n">3</td><td class="n">10</td><td class="n">17</td><td>Acand: 8; Z: 14; C vs Acand +12/−3 (p = 0,035)</td></tr>
-<tr><td>Trung bình vĩ mô theo 18 dự án</td><td class="n">13,4%</td><td class="n">14,3%</td><td class="n">–</td><td class="n">17,7%</td><td>–</td></tr>
+<tr><td>Trung bình vĩ mô theo 18 dự án</td><td class="n">13,4%</td><td class="n">14,4%</td><td class="n"><b>24,9%</b></td><td class="n">17,7%</td><td>–</td></tr>
 </table>
 <p class="ni" style="font-size:11pt">* Tổng không ghép cặp của BoN là 166/1.092 (toàn bộ) và 140/792 (bỏ guava); trên cặp ghép với C (sau khi loại lỗi hạ tầng ở một trong hai nhánh) là 165 so với 276 (n = 1.090) và 139 so với 106 (n = 790).</p>
-<p><b>151/169 bài C thắng A thuộc guava</b> và <b>142/169 là Move cùng file</b> (220/317 bài Move cùng file nằm ở guava, nơi lệnh build của benchmark có <code>-DskipTests</code>). Ngoài guava, phần Move chỉ còn 176 bài với tỷ lệ rất thấp ở mọi nhánh; ReStep chỉ hơn simple prompt +1,9 điểm % (+18/−3, p = 0,0015), còn <b>Best-of-N hơn ReStep +4,2 điểm % (+62/−29, p = 0,0007)</b>. Mệnh đề “ReStep là phương pháp tốt nhất trên SWE-Refactor” chỉ đúng trên toàn tập vì cấu trúc benchmark và sai ngoài guava.</p>
+<p><b>151/169 bài C thắng A thuộc guava</b> và <b>142/169 là Move cùng file</b> (220/317 bài Move cùng file nằm ở guava, nơi lệnh build của benchmark có <code>-DskipTests</code>). Ngoài guava, phần Move chỉ còn 176 bài với tỷ lệ rất thấp ở mọi nhánh; ReStep chỉ hơn simple prompt +1,9 điểm % (+18/−3, p = 0,0015), còn <b>Best-of-N hơn ReStep +4,2 điểm % (+62/−29, p = 0,0007)</b>. Khi mỗi dự án có trọng số bằng nhau, thứ tự cũng như vậy: trung bình vĩ mô của Best-of-N là 24,9%, của ReStep là 17,7%. Mệnh đề “ReStep là phương pháp tốt nhất trên SWE-Refactor” chỉ đúng trên toàn tập vì cấu trúc benchmark và sai ngoài guava.</p>
 
 <h3 id="s583">5.8.3. Khoảng tin cậy theo cụm dự án</h3>
-<p>Vì các instance trong cùng một dự án dùng chung lệnh build, bộ test và cấu trúc mã nên không độc lập — đặc biệt khi guava một mình chi phối phần Move — nhóm bổ sung bootstrap theo cụm dự án (lấy mẫu lại 18 dự án có hoàn lại, 5.000 lần, seed <code>20261208</code>, script <code>Code/restep_work/cluster_bootstrap.py</code>) để tính khoảng tin cậy 95% cho hiệu tỷ lệ thành công chính thức, đặt cạnh giá trị p McNemar (vốn coi từng instance là độc lập). Khoảng tin cậy chứa 0 nghĩa là kết luận không còn đứng khi tính đến tương quan theo dự án (Bảng 5.13b).</p>
+<p>Vì các instance trong cùng một dự án dùng chung lệnh build, bộ test và cấu trúc mã nên không độc lập — đặc biệt khi guava một mình chi phối phần Move — nhóm bổ sung bootstrap theo cụm dự án (3.10) (lấy mẫu lại 18 dự án có hoàn lại, 5.000 lần, seed <code>20261208</code>, script <code>Code/restep_work/cluster_bootstrap.py</code>) để tính khoảng tin cậy 95% cho hiệu tỷ lệ thành công chính thức, đặt cạnh giá trị p McNemar (vốn coi từng instance là độc lập). Khoảng tin cậy chứa 0 nghĩa là kết luận không còn đứng khi tính đến tương quan theo dự án (Bảng 5.13b).</p>
 <p class="tcap" id="t515b">Bảng 5.13b. Khoảng tin cậy 95% theo cụm dự án cho các so sánh chính (official)</p>
 <table style="width:100%">
 <tr><th>So sánh</th><th class="n">Δ (điểm %)</th><th class="n">p McNemar</th><th class="n">CI 95% theo cụm</th><th class="n">Số dự án: tăng / giảm</th><th>Còn đứng?</th></tr>
 <tr><td>C − A, toàn tập</td><td class="n">+14,6</td><td class="n">2e-39</td><td class="n">[+0,9; +30,9]</td><td class="n">6 / 0 (trên 18)</td><td>Có</td></tr>
-<tr><td>C − CFL, toàn tập</td><td class="n">+10,8</td><td class="n">6e-24</td><td class="n">[+0,6; +22,8]</td><td class="n">5 / 0</td><td>Có</td></tr>
+<tr><td>C − CFL, toàn tập</td><td class="n">+10,8</td><td class="n">5e-24</td><td class="n">[+0,6; +22,8]</td><td class="n">5 / 0</td><td>Có</td></tr>
 <tr><td>C − BoN, toàn tập</td><td class="n">+10,2</td><td class="n">9e-13</td><td class="n">[−7,2; +27,7]</td><td class="n">2 / 7</td><td><b>Không</b></td></tr>
 <tr><td>C − A, bỏ guava</td><td class="n">+1,9</td><td class="n">0,0015</td><td class="n">[+0,5; +3,6]</td><td class="n">5 / 0 (trên 17)</td><td>Có</td></tr>
 <tr><td>C − CFL, bỏ guava</td><td class="n">+1,4</td><td class="n">0,035</td><td class="n">[+0,3; +2,8]</td><td class="n">4 / 0</td><td>Có</td></tr>
@@ -82,7 +83,7 @@
 <tr><td>C vs Z</td><td class="n">Z hơn 1/3 (3/3 Z &gt; C)</td><td class="n">Z hơn 2/3</td><td class="n">C hơn 1/3 (3/3 C &gt; Z)</td></tr>
 </table>
 
-<h3 id="s586">5.8.6. Độ vững: bỏ RefactoringMiner trong vòng và chuẩn hóa định dạng</h3>
+<h3 id="s586">5.8.6. Độ vững khi bỏ RefactoringMiner trong vòng và chuẩn hóa định dạng</h3>
 <p>C và Z dùng RefactoringMiner trong vòng kiểm tra, còn A và Acand không dùng. Để đo ảnh hưởng của khác biệt này, nhóm chạy C và Z trên 431 bài Move với kiểm tra trong vòng chỉ tới tầng cấu trúc và chỉ 1 lần thử (<code>fair_noRM</code>, Bảng 5.13f). Bỏ RM khỏi vòng chỉ làm C giảm 5 bài ở giao ước gốc (178 → 173) và 8 bài ở mở rộng (212 → 204), lợi thế engine so với Acand gần như giữ nguyên (<b>+22,1 điểm %</b> ở gốc, +9,3 ở mở rộng). Trong khi đó Z mất 21 bài, nên ở giao ước mở rộng không vòng, <b>C hơn Z cả về thành công chính thức (+37/−13, Δ = +5,6 điểm %, p = 0,0009)</b> lẫn AS (141 so với 42).</p>
 <p class="tcap" id="t515f">Bảng 5.13f. Độ vững khi bỏ RefactoringMiner khỏi vòng lặp (431 bài Move)</p>
 <table style="width:100%">
