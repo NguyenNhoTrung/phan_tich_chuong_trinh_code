@@ -28,12 +28,6 @@
 % Long version (arXiv, JSS) or short version (ICSME, 10 pages). Each main.tex sets it.
 \newif\ifLONG
 
-% Visible placeholder for parts that cannot be written yet with the current results.
-% Remove every \sevietsau before submission: grep -n sevietsau *.tex
-\newcommand{\sevietsau}[1]{\par\smallskip\noindent
-  \fcolorbox{red!70!black}{yellow!12}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
-  \small\textbf{[SẼ VIẾT SAU]} #1}}\par\smallskip}
-
 % Avoid "Appendix Appendix A" under elsarticle, which prepends "Appendix" to \ref.
 \makeatletter
 \@ifclassloaded{elsarticle}%

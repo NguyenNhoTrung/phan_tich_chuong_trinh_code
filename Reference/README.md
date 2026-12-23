@@ -64,7 +64,7 @@ MM-assist [6], CodeTaste [11], PatchDiff/SWE-ABS [14, 15].
 > vấn và snowballing), không phải tổng quan hệ thống, và nhóm không lưu số bản ghi ở từng bước
 > sàng lọc. Nhóm không điền số ước lượng hay số dựng lại sau. Đây là một giới hạn của phần tổng
 > quan, đã nêu ở tiểu luận mục 2.1, bài báo mục 3 và phụ lục quy trình tìm kiếm của bản tiếng Anh;
-> nó không ảnh hưởng đến các thực nghiệm. `N6 = 61` là danh mục cuối đã trích dẫn.
+> nó không ảnh hưởng đến các thực nghiệm. `N6 = 63` là danh mục cuối đã trích dẫn.
 > Riêng 7 công trình ở mục 7 có nguồn gốc rõ: do giảng viên gợi ý, nhóm xác minh từng bài.
 
 ## 5. Tiêu chí chọn / loại
@@ -75,11 +75,11 @@ ablation; (d) khuyến nghị Move/Extract Method cổ điển làm nền.
 **Loại:** không liên quan refactoring/đánh giá; trùng bản (giữ bản mới nhất, ghi cả hội nghị
 lẫn arXiv); blog/chưa bình duyệt chỉ giữ làm tài liệu phụ và ghi rõ.
 
-## 6. Tổ chức 61 tài liệu theo 6 chủ đề
+## 6. Tổ chức 63 tài liệu theo 6 chủ đề
 
 Khớp mục 3 của bài báo:
 
-1. Benchmark refactoring và tính hợp lệ của oracle — SWE-bench Verified, SWE-Bench+, UTBoost, SWE-ABS, PatchDiff; bổ sung 2026: SWE-Bench ProMax, FrontierRefactor, Foundation Models as Oracles, BetterBench, ABC.
+1. Benchmark refactoring và tính hợp lệ của oracle — SWE-bench Verified, SWE-Bench+, UTBoost, SWE-ABS, PatchDiff; bổ sung 2026: SWE-Bench ProMax, FrontierRefactor, Foundation Models as Oracles, BetterBench, ABC; bổ sung 23/12: thiên lệch định dạng và kiểm toán bộ chấm (Macedo và cộng sự, Hasan & Lwowski).
 2. Refactoring bằng LLM — MANTRA, RefactoringMirror, RefAgent, iSMELL, CodeTaste, RefactorBench; bổ sung 2026: RefactorAssist, REFINE.
 3. LLM đề xuất + công cụ thực thi — EM-Assist, MM-assist, CoRenameAgent, AutoClean, MELT/PyCraft.
 4. Quy kết lỗi và thay thế oracle — Who&When, AgenTracer, oracle-retrieval SWE-bench.

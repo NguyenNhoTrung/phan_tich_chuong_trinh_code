@@ -1,7 +1,7 @@
 <h2 id="s511">5.11. Các mối đe dọa đến tính hợp lệ</h2>
 <p>Bảng 5.16 liệt kê các yếu tố có thể làm sai lệch kết luận và cách nhóm xử lý.</p>
 <p class="tcap" id="t518">Bảng 5.16. Các mối đe dọa và cách xử lý</p>
-<table style="width:100%">
+<table class="compact-tbl" style="width:100%">
 <tr><th>Mối đe dọa</th><th>Cách xử lý / mức độ</th></tr>
 <tr><td>Một model cho kiểm định chính; Full chạy một lần</td><td>KB11 đo thêm ba model trên 198 bài Move, nhánh Acand và C (mục 5.8.8): GPT-4o và Llama 3.3 70B trong pipeline, cùng lượt thăm dò Sonnet 5.5 ngoài pipeline (không lưu tham số). Ở Llama, 139/198 câu Acand không đọc được (64/77 bài C thắng nằm ở đó); ở Sonnet 5.5, C và Acand gần ngang nhau (+2,5 điểm %, p = 0,56). Temperature 0, seed 7; phương sai đã đo trên pilot 200 bài × 3 lần (hướng mọi so sánh trùng với Full)</td></tr>
 <tr><td>Engine “khai thác” metric</td><td>Báo cáo AS v2 cạnh success; nhánh Z; tách cùng file/khác file; giao ước mở rộng; kiểm tra bỏ RM trong vòng</td></tr>

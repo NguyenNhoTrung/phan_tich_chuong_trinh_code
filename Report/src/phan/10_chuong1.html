@@ -26,6 +26,16 @@
 <li><b>C2 – Hệ thống ReStep</b> (RQ3): Khi LLM chỉ quyết định và engine tất định thực thi, hệ thống giải được 276/1.095 bài, tốn 4,1 lời gọi LLM cho mỗi bài thành công; simple prompt giải được 116 bài và tốn 9,5 lời gọi. Lợi thế này tập trung ở guava (151/169 bài ReStep thắng simple prompt). Ngoài guava, Best-of-N hơn ReStep 4,2 điểm % (p = 0,0007). Hệ thống được so với ba baseline tự chạy: Acand, CFL và BoN.</li>
 <li><b>C3 – Metric Aligned Success</b> (RQ4): Chỉ 20–39% số thành công của các nhánh dùng LLM khớp với developer; ReStep thấp nhất (54/276 = 19,6%), simple prompt cao nhất (45/116 = 38,8%). Khi giao ước được nới, ReStep và heuristic ngang nhau về thành công chính thức (212 so với 201, p = 0,24), nhưng ReStep có Aligned Success cao gấp 3,5 lần (146 so với 42). Tính metric này không cần gọi LLM.</li>
 </ul>
+<p>Bảng 1.1 tóm tắt mạch truy vết từ khoảng trống nghiên cứu đến câu hỏi nghiên cứu, đóng góp và bằng chứng tương ứng trong tiểu luận.</p>
+<p class="tcap" id="t11">Bảng 1.1. Mạch truy vết từ khoảng trống nghiên cứu đến đóng góp và bằng chứng</p>
+<table class="compact-tbl" style="width:100%">
+<tr><th style="width:26%">Khoảng trống</th><th style="width:14%">RQ</th><th style="width:7%">Đóng góp</th><th>Kết quả và bằng chứng chính</th></tr>
+<tr><td>Số công bố trên SWE-Refactor chưa được tái lập dưới cổng build + test</td><td>RQ1a (Tái lập)</td><td>C0</td><td>116/1.099 (10,6%) so với 39,9%; mã công bố dùng <code>-x test</code> (mục 5.2.1–5.2.2; Bảng 5.2–5.5)</td></tr>
+<tr><td>Chưa kiểm định âm tính giả, tính biểu diễn của giao ước và bộ đọc đầu ra</td><td>RQ1b (Tính hợp lệ)</td><td>C0</td><td>535/1.088 developer qua cổng; 317/431 Move bị chặn; lỗi bộ đọc <code>#{26}</code>; tập 271 bài (mục 5.2.3, 5.8.8; Bảng 5.5b, 5.13c; <code>Evidence/VERIFIABLE_271.txt</code>)</td></tr>
+<tr><td>Quy kết lỗi quyết định/thực thi trước đây chỉ dựa trên phân loại thủ công</td><td>RQ2 (Quy kết lỗi)</td><td>C1</td><td>Hoán đổi 5 nhánh: Move Δ<sub>exec</sub> = +23,3/+11,2 điểm %; Extract B − A = +14,1; KB11 4 model (mục 5.3, 5.8.8; Bảng 5.6, 5.6b, 5.13i–5.13k)</td></tr>
+<tr><td>Thiếu đánh giá đầu-cuối có tính chi phí và kiểm tra độ nhạy theo cụm</td><td>RQ3 (Hiệu quả &amp; chi phí)</td><td>C2</td><td>ReStep 276/1.095 (4,1 lời gọi/bài), nhưng ngoài guava thua BoN −4,2 (p = 0,0007); hai phản ví dụ engine (mục 4.6.3, 5.4, 5.7–5.8; Bảng 5.7–5.8, 5.12–5.13m)</td></tr>
+<tr><td>Metric chính thức không tách lời giải đúng ý developer với lời giải lách giao ước</td><td>RQ4 (Chất lượng quyết định)</td><td>C3</td><td>AS v2 chỉ 20–39% (ReStep 19,6%); đọc tay κ = 0,87; nới giao ước AS 146 so với 42 (mục 5.5–5.6; Bảng 5.9–5.11)</td></tr>
+</table>
 
 <h2 id="s14">1.4. Triết lý khoa học và phương pháp luận</h2>
 <p><b>Lập trường.</b> Tiểu luận theo lập trường hậu thực chứng (post-positivism): câu hỏi LLM sai ở khâu nào có một câu trả lời khách quan, nhưng nhóm chỉ tiếp cận được nó qua những công cụ đo có thể sai. Điều này kéo theo hai hệ quả cho thiết kế. Thứ nhất, công cụ đo phải được kiểm tra trước khi dùng, nên RQ1 đứng trước các câu hỏi khác. Thứ hai, mọi kết luận đều là tạm thời và phải nêu rõ điều kiện khiến nó sai, nên mỗi giả thuyết đi kèm một tiêu chí bác bỏ.</p>
