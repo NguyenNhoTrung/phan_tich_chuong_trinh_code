@@ -9,6 +9,8 @@ cluster_bootstrap.py.
 Bảng chính dùng bản ghi gốc của gpt-4o-mini, cùng dữ liệu với mọi bảng khác của bài. Bảy lượt C của gpt-4o-mini được
 chấm lại ngày 20/12 (runs/kb11_gpt4omini_chamlai) chỉ dùng ở phần độ nhạy, vì chỉ các lượt trượt bị nghi mới được
 chấm lại nên việc sửa chỉ có thể làm tăng điểm.
+
+Sonnet 5.5 là kết quả thăm dò: câu trả lời tạo ngoài pipeline, không lưu tham số sinh (runs/kb11_sonnet55/config.json).
 """
 from __future__ import annotations
 
@@ -23,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cluster_bootstrap import RUNS, _latest_raw, latest, mcnemar_exact, official  # noqa: E402
 
 MODELS = [("gpt-4o-mini", "full_original"), ("GPT-4o", "gpt4o-full-002"),
-          ("Llama 3.3 70B", "kb11_llama70b")]
+          ("Llama 3.3 70B", "kb11_llama70b"), ("Sonnet 5.5", "kb11_sonnet55")]
 P1 = RUNS.parent / "p1_full3" / "results.jsonl"
 
 
@@ -99,9 +101,10 @@ def main(argv=None):
     head = ("| Model | A+ | C | C thắng / thua | C − A+ (điểm %) | CI 95% cụm commit | CI 95% cụm dự án | McNemar p |\n"
             "|---|---|---|---|---|---|---|---|")
     print("# KB11: đổi model (kết quả đo)\n\nSinh bằng `restep_work/kb11_table.py`. Không sửa tay.\n")
-    print(f"Mẫu {len(sample)} bài Move; {len(common)} bài có kết quả hợp lệ ở cả hai nhánh của cả ba model, "
+    print(f"Mẫu {len(sample)} bài Move; {len(common)} bài có kết quả hợp lệ ở cả hai nhánh của cả bốn model, "
           f"từ {len({commit(i) for i in common})} commit và {len({project(i) for i in common})} dự án.")
     print("Bị loại: " + ", ".join(sorted(sample - common)) + ".\n")
+    print("Sonnet 5.5 là kết quả thăm dò: câu trả lời tạo ngoài pipeline, không lưu tham số sinh.\n")
     for title, items in [(f"Tất cả ({len(common)} bài)", common), (f"Lời giải của developer đạt ({len(dev)} bài)", dev),
                          (f"guava ({sum(project(i)=='guava' for i in common)} bài)", {i for i in common if project(i) == "guava"}),
                          (f"Ngoài guava ({sum(project(i)!='guava' for i in common)} bài)", {i for i in common if project(i) != "guava"})]:
@@ -109,6 +112,19 @@ def main(argv=None):
         for m, _ in MODELS:
             print(row(m, ok[m], items))
         print()
+
+    # Bộ đọc của benchmark lấy ba khối cuối khi tách theo dấu ####, nên câu trả lời A+ sai định dạng bị tính là trượt.
+    doc = {m: {i for i in common if (recs[m][(i, "Acand")].get("passed") or {}).get("parse") is True} for m, _ in MODELS}
+    print("## Chỉ các bài mà bộ đọc đọc được câu trả lời A+\n\n"
+          "Mỗi model có một tập bài riêng, chọn theo đầu ra của chính nhánh A+, nên không so trực tiếp giữa các model.\n\n"
+          + head.replace("| Model |", "| Model (số bài) |"))
+    for m, _ in MODELS:
+        print(row(f"{m} ({len(doc[m])})", ok[m], doc[m]))
+    print("\n| Model | A+ không đọc được | C đạt trong số đó | Bài C thắng A+ | Trong đó A+ không đọc được |\n|---|---|---|---|---|")
+    for m, _ in MODELS:
+        kd, thang = common - doc[m], {i for i in common if ok[m][(i, "C")] and not ok[m][(i, "Acand")]}
+        print(f"| {m} | {len(kd)}/{len(common)} | {sum(ok[m][(i, 'C')] for i in kd)} | {len(thang)} | {len(thang & kd)} |")
+    print()
 
     print("## Độ nhạy: gpt-4o-mini sau khi chấm lại 7 lượt C\n\n" + head)
     print(row("gpt-4o-mini, chấm lại", {**ok["gpt-4o-mini"], **rescored}, common) + "\n")

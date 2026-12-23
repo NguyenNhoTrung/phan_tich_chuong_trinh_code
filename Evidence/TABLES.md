@@ -1,6 +1,6 @@
 # Bảng số liệu của bài báo, sinh từ dữ liệu từng bài
 
-Tạo bởi `restep_work/make_tables.py` lúc 2026-12-20 07:39 UTC. Không sửa tay file này: sửa dữ liệu hoặc script rồi chạy lại.
+Tạo bởi `restep_work/make_tables.py` lúc 2026-12-23 15:46 UTC. Không sửa tay file này: sửa dữ liệu hoặc script rồi chạy lại.
 
 Metric `official` = RefactoringMiner đúng loại ∧ build + test của benchmark; AS = official ∧ khớp quyết định của developer. Định nghĩa đếm lấy từ `summarize.py` (cùng nguồn với `Evidence/SUMMARY.md`).
 
@@ -252,8 +252,10 @@ _Nguồn: kb11_table.main_
 
 Sinh bằng `restep_work/kb11_table.py`. Không sửa tay.
 
-Mẫu 200 bài Move; 198 bài có kết quả hợp lệ ở cả hai nhánh của cả ba model, từ 46 commit và 10 dự án.
+Mẫu 200 bài Move; 198 bài có kết quả hợp lệ ở cả hai nhánh của cả bốn model, từ 46 commit và 10 dự án.
 Bị loại: hibernate-search::4c0595551f48dcca939fc3f7d3ea5bcf86dcbe7d_263_274__57_68, junit5::9f6ad01b6d4753a0cb8f6c366371b277d49d035b_93_95__32_34.
+
+Sonnet 5.5 là kết quả thăm dò: câu trả lời tạo ngoài pipeline, không lưu tham số sinh.
 
 #### Tất cả (198 bài)
 
@@ -262,6 +264,7 @@ Bị loại: hibernate-search::4c0595551f48dcca939fc3f7d3ea5bcf86dcbe7d_263_274_
 | gpt-4o-mini | 36 (18,2%) | 74 (37,4%) | +48 / −10 | +19,2 | [+0,9; +37,3] | [+0,0; +28,7] | < 0,0001 |
 | GPT-4o | 25 (12,6%) | 81 (40,9%) | +58 / −2 | +28,3 | [+17,0; +38,6] | [+5,1; +41,2] | < 0,0001 |
 | Llama 3.3 70B | 5 (2,5%) | 81 (40,9%) | +77 / −1 | +38,4 | [+21,2; +54,7] | [+6,8; +55,2] | < 0,0001 |
+| Sonnet 5.5 | 77 (38,9%) | 82 (41,4%) | +26 / −21 | +2,5 | [−5,1; +11,8] | [−0,9; +19,3] | 0,56 |
 
 #### Lời giải của developer đạt (113 bài)
 
@@ -270,6 +273,7 @@ Bị loại: hibernate-search::4c0595551f48dcca939fc3f7d3ea5bcf86dcbe7d_263_274_
 | gpt-4o-mini | 31 (27,4%) | 64 (56,6%) | +42 / −9 | +29,2 | [−3,9; +56,4] | [−25,0; +33,3] | < 0,0001 |
 | GPT-4o | 25 (22,1%) | 67 (59,3%) | +44 / −2 | +37,2 | [+25,6; +46,6] | [+25,0; +50,0] | < 0,0001 |
 | Llama 3.3 70B | 3 (2,7%) | 69 (61,1%) | +67 / −1 | +58,4 | [+43,5; +76,8] | [+40,0; +66,7] | < 0,0001 |
+| Sonnet 5.5 | 73 (64,6%) | 72 (63,7%) | +19 / −20 | −0,9 | [−12,6; +13,3] | [−4,9; +42,9] | 1,00 |
 
 #### guava (108 bài)
 
@@ -278,6 +282,7 @@ Bị loại: hibernate-search::4c0595551f48dcca939fc3f7d3ea5bcf86dcbe7d_263_274_
 | gpt-4o-mini | 29 (26,9%) | 63 (58,3%) | +41 / −7 | +31,5 | [−1,2; +59,8] | – | < 0,0001 |
 | GPT-4o | 22 (20,4%) | 65 (60,2%) | +45 / −2 | +39,8 | [+28,7; +51,0] | – | < 0,0001 |
 | Llama 3.3 70B | 4 (3,7%) | 63 (58,3%) | +60 / −1 | +54,6 | [+34,9; +75,0] | – | < 0,0001 |
+| Sonnet 5.5 | 68 (63,0%) | 66 (61,1%) | +18 / −20 | −1,9 | [−14,0; +12,2] | – | 0,87 |
 
 #### Ngoài guava (90 bài)
 
@@ -286,6 +291,25 @@ Bị loại: hibernate-search::4c0595551f48dcca939fc3f7d3ea5bcf86dcbe7d_263_274_
 | gpt-4o-mini | 7 (7,8%) | 11 (12,2%) | +7 / −3 | +4,4 | [+0,0; +11,7] | [+0,0; +16,2] | 0,34 |
 | GPT-4o | 3 (3,3%) | 16 (17,8%) | +13 / −0 | +14,4 | [+5,3; +30,5] | [+2,6; +45,0] | 0,0002 |
 | Llama 3.3 70B | 1 (1,1%) | 18 (20,0%) | +17 / −0 | +18,9 | [+7,6; +37,7] | [+3,7; +56,2] | < 0,0001 |
+| Sonnet 5.5 | 9 (10,0%) | 16 (17,8%) | +8 / −1 | +7,8 | [+1,0; +18,3] | [+0,0; +26,7] | 0,04 |
+
+#### Chỉ các bài mà bộ đọc đọc được câu trả lời A+
+
+Mỗi model có một tập bài riêng, chọn theo đầu ra của chính nhánh A+, nên không so trực tiếp giữa các model.
+
+| Model (số bài) | A+ | C | C thắng / thua | C − A+ (điểm %) | CI 95% cụm commit | CI 95% cụm dự án | McNemar p |
+|---|---|---|---|---|---|---|---|
+| gpt-4o-mini (183) | 36 (19,7%) | 70 (38,3%) | +44 / −10 | +18,6 | [+0,0; +37,9] | [−1,4; +28,5] | < 0,0001 |
+| GPT-4o (146) | 25 (17,1%) | 65 (44,5%) | +42 / −2 | +27,4 | [+14,3; +37,1] | [+0,0; +36,4] | < 0,0001 |
+| Llama 3.3 70B (59) | 5 (8,5%) | 17 (28,8%) | +13 / −1 | +20,3 | [+8,5; +38,0] | [+4,2; +61,3] | 0,0018 |
+| Sonnet 5.5 (177) | 77 (43,5%) | 78 (44,1%) | +22 / −21 | +0,6 | [−7,3; +9,3] | [−1,5; +11,1] | 1,00 |
+
+| Model | A+ không đọc được | C đạt trong số đó | Bài C thắng A+ | Trong đó A+ không đọc được |
+|---|---|---|---|---|
+| gpt-4o-mini | 15/198 | 4 | 48 | 4 |
+| GPT-4o | 52/198 | 16 | 58 | 16 |
+| Llama 3.3 70B | 139/198 | 64 | 77 | 64 |
+| Sonnet 5.5 | 21/198 | 4 | 26 | 4 |
 
 #### Độ nhạy: gpt-4o-mini sau khi chấm lại 7 lượt C
 
@@ -299,7 +323,10 @@ Bị loại: hibernate-search::4c0595551f48dcca939fc3f7d3ea5bcf86dcbe7d_263_274_
 |---|---|---|
 | GPT-4o so với gpt-4o-mini | +16 / −27, p 0,13 | +12 / −5, p 0,14 |
 | Llama 3.3 70B so với gpt-4o-mini | +1 / −32, p < 0,0001 | +10 / −3, p 0,09 |
+| Sonnet 5.5 so với gpt-4o-mini | +52 / −11, p < 0,0001 | +12 / −4, p 0,08 |
 | Llama 3.3 70B so với GPT-4o | +5 / −25, p 0,0003 | +4 / −4, p 1,00 |
+| Sonnet 5.5 so với GPT-4o | +57 / −5, p < 0,0001 | +5 / −4, p 1,00 |
+| Sonnet 5.5 so với Llama 3.3 70B | +74 / −2, p < 0,0001 | +5 / −4, p 1,00 |
 
 #### Số bài qua từng tầng và Aligned Success (198 bài)
 
@@ -311,6 +338,8 @@ Bị loại: hibernate-search::4c0595551f48dcca939fc3f7d3ea5bcf86dcbe7d_263_274_
 | GPT-4o | C | 192 | 192 | 173 | 81 | 8 |
 | Llama 3.3 70B | A+ | 59 | 54 | 34 | 5 | 1 |
 | Llama 3.3 70B | C | 183 | 182 | 166 | 81 | 8 |
+| Sonnet 5.5 | A+ | 177 | 175 | 122 | 77 | 5 |
+| Sonnet 5.5 | C | 197 | 179 | 170 | 82 | 8 |
 
 > Không đối chiếu tự động.
 

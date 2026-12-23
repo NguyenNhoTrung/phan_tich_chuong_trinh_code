@@ -10,7 +10,7 @@ Cột bảng ghi theo tiểu luận (TL) và bài báo tiếng Anh (BB). Chươn
 |---|---|---|---|---|---|
 | 1 | Giao ước đầu ra không biểu diễn được lựa chọn của developer ở 317/431 bài Move | TL 5.2, BB 4.2 | Gói SWE-Refactor | `make_tables.py` | Đã kiểm chứng |
 | 2 | Lời giải của developer qua cổng ở 535/1.088 bài (49,2%) | TL Bảng 5.5b, BB Bảng 1 | `Code/restep_work/p1_full3/` | `make_tables.py` | Đã kiểm chứng |
-| 3 | 300 bài guava không chạy test; chỉ 271 bài vừa qua cổng vừa có test | TL 5.2, BB 4.4 | Gói SWE-Refactor, `p1_full3/` | `make_tables.py` | Đã kiểm chứng |
+| 3 | 300 bài guava không chạy test; chỉ 271 bài vừa qua cổng vừa có test | TL 5.2, BB 4.4 | Gói SWE-Refactor, `p1_full3/`; mã bài ở `VERIFIABLE_271.txt` | `make_tables.py`, `verifiable_subset.py` | Đã kiểm chứng |
 | 4 | Move, cùng ứng viên: engine hơn LLM viết mã +23,3 điểm % (giao ước gốc), +11,2 (mở rộng) | TL Bảng 5.6, BB Bảng 5 | `full_original`, `full_extended` | `summarize.py`, `cluster_bootstrap.py` | Đã kiểm chứng |
 | 5 | Extract: biết trước quyết định đúng giúp LLM +14,1 điểm % | TL 5.3, BB 9.1 | `full_original`, `full_original_Bfix` | `summarize.py`, `cluster_bootstrap.py` | Đã kiểm chứng |
 | 6 | ReStep đạt 276, simple prompt 116, CFL 158, BoN 166 bài | TL Bảng 5.7, BB Bảng 7 | `full_original` | `summarize.py`, `replay.sh` | Đã kiểm chứng |
@@ -47,6 +47,7 @@ Cột bảng ghi theo tiểu luận (TL) và bài báo tiếng Anh (BB). Chươn
 | [`SUMMARY.md`](SUMMARY.md) | Mọi tỷ lệ và so sánh, sinh bằng `summarize.py` |
 | [`TABLES.md`](TABLES.md) | Các bảng của bài, sinh bằng `make_tables.py` |
 | [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md) | Lượt chạy nào có trong repo, dữ liệu nào ở ngoài |
+| [`VERIFIABLE_271.txt`](VERIFIABLE_271.txt) | Mã của 271 bài kiểm chứng được (developer qua cổng, dự án có chạy test), sinh bằng `Code/restep_work/verifiable_subset.py` |
 | [`PREREGISTRATION.md`](PREREGISTRATION.md) | Kế hoạch chốt ngày 15/11/2026 và nhật ký thay đổi |
 | [`MANUAL_REVIEW.md`](MANUAL_REVIEW.md), [`MANUAL_REVIEW_SCORE.md`](MANUAL_REVIEW_SCORE.md), [`MANUAL_REVIEW_DISAGREE_OK_BO_SUNG.md`](MANUAL_REVIEW_DISAGREE_OK_BO_SUNG.md) | Mẫu, điểm và phần bổ sung của đọc tay |
 | [`../Code/restep_work/reports/`](../Code/restep_work/reports/) | Báo cáo của từng script thống kê |

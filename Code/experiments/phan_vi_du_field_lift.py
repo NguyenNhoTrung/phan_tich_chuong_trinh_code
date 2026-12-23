@@ -1,9 +1,11 @@
-"""Phản ví dụ cho tính bảo toàn hành vi của engine Move, và số lời giải thật có thể gặp tình huống đó.
+"""Hai phản ví dụ cho tính bảo toàn hành vi của engine Move, và số lời giải thật có thể gặp tình huống thứ nhất.
 
-Engine nâng field không truy cập được mà method chỉ đọc thành tham số; giá trị được đọc ở lời gọi delegate,
+1. Nâng field, vi phạm điều kiện (ii) của Mệnh đề 3. Engine nâng field không truy cập được mà method chỉ đọc thành tham số; giá trị được đọc ở lời gọi delegate,
 tức TRƯỚC khi thân method chạy. Nếu thân gọi một method khác làm đổi field đó rồi mới đọc, kết quả khác bản gốc.
+2. Khởi tạo tĩnh, vi phạm điều kiện (v). Delegate gọi method static của lớp đích nên JVM khởi tạo lớp đó. Nếu khối
+static của lớp đích có hiệu ứng phụ và lớp chưa được khởi tạo, chương trình có thêm hiệu ứng mà bản gốc không có.
 
-  python experiments/phan_vi_du_field_lift.py            chạy phản ví dụ bằng javac/java (cần JDK >= 8 trong PATH)
+  python experiments/phan_vi_du_field_lift.py            chạy hai phản ví dụ bằng javac/java (cần JDK >= 8 trong PATH)
   python experiments/phan_vi_du_field_lift.py --dem      đếm trên runs/ (cần dữ liệu SWE-Refactor, biến SWEREF_PAPER)
 """
 import collections
@@ -38,11 +40,29 @@ public class Target {
 }
 """
 
+METHOD_TINH = """public int twice(int x) {
+        return 2 * x;
+    }"""
+SRC_TINH = """package com.a;
 
-def phan_vi_du() -> tuple[str, str]:
+public class Counter {
+    %s
+
+    public static void main(String[] a) { System.out.println(new Counter().twice(21)); }
+}
+""" % METHOD_TINH
+TARGET_TINH = """package com.b;
+
+public class Target {
+    static { System.out.println("Target init"); }
+}
+"""
+
+
+def phan_vi_du(ten: str = "bump", METHOD: str = METHOD, SRC: str = SRC, TARGET: str = TARGET) -> tuple[str, str]:
     """Trả về (đầu ra trước refactoring, đầu ra sau refactoring)."""
     x = {"type": "Move Method", "sourceCodeBeforeForWhole": SRC, "sourceCodeBeforeRefactoring": METHOD,
-         "classNameBefore": "com.a.Counter", "methodNameBefore": "com.a.Counter#bump",
+         "classNameBefore": "com.a.Counter", "methodNameBefore": f"com.a.Counter#{ten}",
          "filePathBefore": "src/main/java/com/a/Counter.java", "filePathAfter": "src/main/java/com/b/Target.java",
          "description": "", "invokedMethodSet": [], "projectName": "p", "uniqueId": "u"}
     r = engine.sd_move(x, "src/main/java/com/b/Target.java", TARGET)
@@ -97,6 +117,11 @@ if __name__ == "__main__":
     if "--dem" in sys.argv:
         dem()
     else:
-        a, b = phan_vi_du()
-        print(f"Trước refactoring in ra {a}; sau refactoring in ra {b}.")
-        print("Hành vi ĐỔI" if a != b else "Hành vi giữ nguyên")
+        for tieu_de, ts, dung in (
+                ("1. Nâng field", ("bump", METHOD, SRC, TARGET), ("1", "0")),
+                ("2. Khởi tạo tĩnh của lớp đích", ("twice", METHOD_TINH, SRC_TINH, TARGET_TINH), ("42", "Target init\n42"))):
+            print(f"\n== {tieu_de} ==")
+            a, b = phan_vi_du(*ts)
+            print(f"Trước refactoring in ra {' / '.join(a.splitlines())}; sau refactoring in ra {' / '.join(b.splitlines())}.")
+            print("Hành vi ĐỔI" if a != b else "Hành vi giữ nguyên")
+            assert (a, b) == dung, "kết quả khác với phản ví dụ mô tả trong bài"
