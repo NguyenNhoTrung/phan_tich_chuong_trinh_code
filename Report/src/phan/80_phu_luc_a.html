@@ -4,8 +4,8 @@
 <h1 id="appB">Phụ lục A. Tái lập kết quả</h1>
 <p>Kho mã: <code>github.com/NguyenNhoTrung/phan_tich_chuong_trinh_code</code>. Cách cài đặt nằm ở <code>Code/INSTALL.md</code>, cách tái lập ở <code>Code/REPRODUCE.md</code>. Có thể tái lập ở ba mức:</p>
 <ul>
-<li><b>Ví dụ nhỏ</b> (dưới một phút, không cần API): chạy phản ví dụ ở mục 4.6.3 bằng <code>Code/experiments/phan_vi_du_field_lift.py</code>.</li>
-<li><b>Phát lại</b> (Replay, vài phút, không gọi LLM, không build): tính lại mọi bảng từ bản ghi từng bài trong <code>Code/restep_work/runs/*/results.jsonl</code> bằng <code>summarize.py</code>, <code>cluster_bootstrap.py</code>, <code>commit_analysis.py</code>, <code>budget_ablation.py</code> và <code>kb11_table.py</code>. Script <code>make_tables.py --strict</code> đối chiếu từng ô bảng của bản tiếng Việt với dữ liệu và báo lỗi nếu lệch.</li>
+<li><b>Ví dụ nhỏ</b> (dưới một phút, không cần API): chạy cả hai phản ví dụ ở mục 4.6.3 (nâng field và khởi tạo tĩnh lớp đích) bằng <code>Code/experiments/phan_vi_du_field_lift.py</code>.</li>
+<li><b>Phát lại</b> (Replay, vài phút, không gọi LLM, không build): tính lại mọi bảng từ bản ghi từng bài trong <code>Code/restep_work/runs/*/results.jsonl</code> bằng <code>summarize.py</code>, <code>cluster_bootstrap.py</code>, <code>commit_analysis.py</code>, <code>budget_ablation.py</code>, <code>kb11_table.py</code> và <code>verifiable_subset.py</code> (sinh <code>Evidence/VERIFIABLE_271.txt</code>). Script <code>make_tables.py --strict</code> đối chiếu từng ô bảng của bản tiếng Việt với dữ liệu và báo lỗi nếu lệch.</li>
 <li><b>Chạy trực tiếp</b> (Live, cần khóa API, JDK 8/11/17/21 và 18 kho mã): các lệnh theo từng cổng ở <code>Code/RUNBOOK.md</code>.</li>
 </ul>
 <p>Bảng đối chiếu từng khẳng định với dữ liệu nguồn, chương trình tái lập và trạng thái kiểm chứng nằm ở <code>Evidence/README.md</code>. Kế hoạch và nhật ký thay đổi nằm ở <code>Evidence/PREREGISTRATION.md</code>.</p>

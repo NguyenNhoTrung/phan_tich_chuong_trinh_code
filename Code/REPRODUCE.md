@@ -4,13 +4,13 @@ Cài đặt trước theo [`INSTALL.md`](INSTALL.md). Mọi lệnh chạy từ `
 
 ## Mức 1. Ví dụ nhỏ
 
-Chạy engine Move trên một lớp Java nhỏ. Ví dụ này cũng là phản ví dụ của nhóm về bảo toàn hành vi.
+Chạy engine Move trên hai lớp Java nhỏ. Hai ví dụ này cũng là hai phản ví dụ của nhóm về bảo toàn hành vi.
 
 ```bash
 python experiments/phan_vi_du_field_lift.py      # cần javac/java trong PATH, khoảng 1 giây
 ```
 
-Kết quả mong đợi: `Trước refactoring in ra 1; sau refactoring in ra 0.` và `Hành vi ĐỔI`.
+Kết quả mong đợi: nâng field in ra 1 trước và 0 sau refactoring; khởi tạo tĩnh in ra `42` trước và `Target init / 42` sau. Cả hai đều kết thúc bằng `Hành vi ĐỔI`.
 
 ## Mức 2. Phát lại (Replay) từ dữ liệu đã lưu
 
@@ -39,6 +39,7 @@ So với `../Evidence/SUMMARY.md`, đầu ra của `summarize.py` chỉ khác �
 | Ảnh hưởng của guava và commit | `commit_analysis.py` (seed 20261220) | `restep_work/reports/COMMIT_ANALYSIS.md` |
 | Ngân sách vòng lặp | `budget_ablation.py` | `restep_work/reports/BUDGET_ABLATION.md` |
 | Đổi model (KB11) | `kb11_table.py` (seed 20261220) | `restep_work/reports/KB11_models.md` |
+| Danh sách 271 bài kiểm chứng được | `verifiable_subset.py` | `../Evidence/VERIFIABLE_271.txt` |
 | Cohen's κ | `experiments/manual_review_tool.py score --a1 experiments/manual_review_Tuoi_Nguyen.json --a2 experiments/manual_review_Nguyen.json` (seed 0) | `../Evidence/MANUAL_REVIEW_SCORE.md` |
 
 ## Mức 3. Chạy trực tiếp (Live)

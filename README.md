@@ -8,12 +8,12 @@ Tên bài báo: *Decision or Execution? A Controlled Swap Study and Oracle Audit
 
 | Sản phẩm | Đường dẫn |
 |---|---|
-| Bài báo tiếng Anh (PDF) | [`Paper/BaiBao_ReStep_arXiv.pdf`](Paper/BaiBao_ReStep_arXiv.pdf) |
+| Bài báo tiếng Anh (PDF) | [`Paper/BaiBao_ReStep_arXiv.pdf`](Paper/BaiBao_ReStep_arXiv.pdf) (bản chính thức; bản nháp theo khuôn chưa gửi ở [`Paper/icsme2027/`](Paper/icsme2027/) và [`Paper/jss/`](Paper/jss/)) |
 | Mã nguồn LaTeX | [`Paper/latex/`](Paper/latex/) |
 | Báo cáo tiểu luận (PDF) | [`Report/TieuLuan_ReStep_KHMT01_IT5440.pdf`](Report/TieuLuan_ReStep_KHMT01_IT5440.pdf) |
 | Slide bảo vệ | [`Presentation/ReStep_Bao_ve_KHMT01.pdf`](Presentation/ReStep_Bao_ve_KHMT01.pdf), [`.pptx`](Presentation/ReStep_Bao_ve_KHMT01.pptx) |
 | Mã nguồn và công cụ | [`Code/`](Code/), [cài đặt](Code/INSTALL.md), [tái lập](Code/REPRODUCE.md) |
-| Hồ sơ kiểm chứng | [`Evidence/README.md`](Evidence/README.md) |
+| Hồ sơ kiểm chứng & tập 271 bài | [`Evidence/README.md`](Evidence/README.md), [`Evidence/VERIFIABLE_271.txt`](Evidence/VERIFIABLE_271.txt) |
 | Tài liệu nghiên cứu, đối chiếu tính mới | [`Reference/`](Reference/README.md), [`MATRIX_OF_NOVELTY.md`](Reference/MATRIX_OF_NOVELTY.md) |
 | Đề xuất nghiên cứu tiếp theo | [`Research/README.md`](Research/README.md) |
 | Trả lời góp ý của giảng viên | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) |
@@ -42,8 +42,8 @@ Giới hạn cần đọc kèm:
 
 - 151/169 bài ReStep thắng simple prompt thuộc guava, dự án có lệnh build bỏ qua test. Ngoài guava, Best-of-N hơn ReStep 4,2 điểm %.
 - Độ lớn của lợi ích trên Move dồn vào ít commit: +23,3 còn +2,2 điểm % khi bỏ năm commit góp nhiều nhất.
-- Lợi ích của engine mới đo với ba model (gpt-4o-mini, GPT-4o, Llama 3.3 70B), chưa kết luận được cho model mạnh hơn ([lượt đã loại](Evidence/DATA_AVAILABILITY.md)).
-- Engine Move có phản ví dụ làm đổi hành vi chương trình (tiểu luận mục 4.6.3).
+- Lợi ích của engine được đo trên 198 bài Move với bốn model (`gpt-4o-mini`, `GPT-4o`, `Llama 3.3 70B` và lượt thăm dò `Sonnet 5.5` tạo ngoài pipeline; chi tiết tại [`Evidence/DATA_AVAILABILITY.md`](Evidence/DATA_AVAILABILITY.md) mục 2): với Llama phần lớn chênh lệch rơi vào câu bộ chấm không đọc được (64/77 bài C thắng), còn với Sonnet 5.5 chưa xác nhận được lợi ích (+2,5 điểm %, p = 0,56).
+- Engine Move có hai phản ví dụ làm đổi hành vi chương trình: nâng field không `final` và khởi tạo tĩnh của lớp đích (tiểu luận mục 4.6.3).
 
 ## Chạy thử trong một phút
 

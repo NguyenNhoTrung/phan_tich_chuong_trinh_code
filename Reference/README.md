@@ -9,7 +9,7 @@ của tiểu luận ReStep. Bảng so sánh và đối chiếu tính mới nằm
 
 ## 1. Danh mục chính thức
 
-Danh mục 61 tài liệu (54 tài liệu ban đầu và 7 công trình bổ sung ở mục 7; có DOI/arXiv, đã kiểm từng liên kết) nằm trong bài báo bản cuối:
+Danh mục 63 tài liệu (54 tài liệu ban đầu, 7 công trình bổ sung ngày 14/12 ở mục 7, và 2 công trình bổ sung ngày 23/12 ở mục 8; có DOI/arXiv, đã kiểm từng liên kết) nằm trong bài báo bản cuối:
 [`../Paper/ban_tieng_viet/PAPER_ReStep_final.md`](../Paper/ban_tieng_viet/PAPER_ReStep_final.md) → mục **Tài liệu tham khảo**.
 Bốn ghi chú tổng quan theo chủ đề: [`tham_khao/`](tham_khao/).
 
@@ -54,7 +54,7 @@ Tìm được (tất cả CSDL + snowballing)        N1 = không ghi nhận
   → sàng theo tiêu đề                        N3 = không ghi nhận
   → sàng theo tóm tắt                        N4 = không ghi nhận
   → đọc toàn văn                             N5 = không ghi nhận
-  → giữ lại và trích dẫn                     N6 = 61 (54 + 7 bổ sung ở mục 7)
+  → giữ lại và trích dẫn                     N6 = 63 (54 + 7 ngày 14/12 + 2 ngày 23/12)
 ```
 
 Tìm xuôi/ngược trích dẫn (snowballing) xuất phát từ: SWE-Refactor [1], MANTRA [2],
@@ -115,4 +115,13 @@ Cập nhật nơi đăng cho tài liệu đã có:
 
 Đồng thời đã bổ sung đủ tên tác giả cho các mục trước đây chỉ ghi họ hoặc "et al." ([5], [10],
 [14]–[17], [22]–[25], [27], [29]–[31], [35], [41]–[43], [46], [50], [52]–[54]), lấy từ arXiv
-hoặc Crossref. Còn [21] (blog, chỉ có họ Shayanfar, Gallaba) chưa tìm được tên đầy đủ.
+hoặc Crossref; mục [21] có tên đầy đủ là Radin Shayanfar và Keheliya Gallaba.
+
+## 8. Công trình bổ sung về bộ đọc và thiên lệch định dạng đầu ra (23/12/2026)
+
+Theo góp ý lần 3 (`GopY_NhomKHMT01_ReStep.docx`), nhóm đọc và bổ sung hai công trình về thiên lệch định dạng đầu ra và kiểm toán bộ chấm:
+
+| # (bài báo / tiểu luận) | Công trình | Nguồn đã kiểm | Trích ở |
+|---|---|---|---|
+| 62 / 67 | Marcos Macedo, Yuan Tian, Filipe R. Cogo, Bram Adams, *Output Format Biases in the Evaluation of Large Language Models for Code Translation*, IEEE/ACM FORGE 2024 (pp. 57–68) & Empirical Software Engineering | arXiv:2403.17214 | §3.1, §4, §9.12 / mục 2.3, 5.2, 5.8.8 |
+| 63 / 68 | Ahmad Jarjis Hasan, Jonathan Lwowski, *Same Outputs, Different Scores: Auditing the Unchecked Graders of Multimodal LLM Benchmarks* | arXiv:2611.03377 | §3.1, §4, §9.12 / mục 2.3, 5.2, 5.8.8 |

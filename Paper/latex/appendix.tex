@@ -28,7 +28,7 @@ kept only as secondary sources and marked as such.
 
 \paragraph{Screening counts.} We did not log per-stage counts (records found, after
 de-duplication, after title, abstract and full-text screening), so we cannot report a full
-PRISMA flow; the outcome of the process is the 61 works cited in this paper. This is a
+PRISMA flow; the outcome of the process is the 63 works cited in this paper. This is a
 limitation of the literature review, not of the experiments.
 
 \section{Reproduction}
@@ -40,15 +40,17 @@ stored as one \texttt{results.jsonl} file per run under \texttt{Code/restep\_wor
 \texttt{cluster\_bootstrap.py} (project-cluster intervals),
 \texttt{commit\_analysis.py} (commit concentration and sensitivity),
 \texttt{budget\_ablation.py} (loop budget),
-\texttt{kb11\_table.py} (other models) and
+\texttt{kb11\_table.py} (other models, incl.\ parsed-only subset),
+\texttt{verifiable\_subset.py} (generates \texttt{Evidence/VERIFIABLE\_271.txt}) and
 \texttt{manual\_review\_tool.py score} (Cohen's $\kappa$ and the manual-review table).
 The runs with per-instance records in the artifact are the full original-contract run (9{,}491
 records), the corrected arm B (453), the extended-contract run (3{,}065), the non-LLM gate runs
 for D and Z (955 and 966), the three-replicate pilot (4{,}825), the sequential/parallel check,
 the developer pass-rate run (1{,}099 items $\times$ 3 builds), and the other-model runs
-(Section~\ref{sec:models}; 200 Move items, arms Acand and C), the extended-contract pilot, and the robustness runs
-without RefactoringMiner in the loop and with the formatter. The counterexample of Section~\ref{sec:correct} is
-\texttt{Code/experiments/phan\_vi\_du\_field\_lift.py}. The plan, hypotheses and
+(Section~\ref{sec:models}; 200 Move items, arms Acand and C, including the exploratory
+\texttt{kb11\_sonnet55} run), the extended-contract pilot, and the robustness runs
+without RefactoringMiner in the loop and with the formatter. The two counterexamples of Section~\ref{sec:correct} are
+reproduced by \texttt{Code/experiments/phan\_vi\_du\_field\_lift.py}. The plan, hypotheses and
 change log are in \texttt{Evidence/PREREGISTRATION.md}.
 
 The Extract run with the Extract engine is complete for D and Z only: 328 of 441 calls for C and for Acand

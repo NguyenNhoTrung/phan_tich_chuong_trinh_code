@@ -328,7 +328,7 @@ and \textbf{C 1.04 and 4.1}; D and Z use no LLM. The main study cost about \$26.
 (12{,}607 real calls at gpt-4o-mini prices), and the other-model runs about \$12 more; the dominant cost is build and test time, 3 to 25
 minutes per grading depending on the project. Outside guava the ranking of solved items
 changes (BoN 140/792 at 1.99 calls per item, C 106/795 at about 1 call), but C remains cheaper
-per success (about 7.8 against 11 calls).
+per success (about 7.7 against 9.5 calls).
 
 \paragraph{Answer to RQ3 (cost).}
 Per successful solution, ReStep is the cheapest LLM arm. The two repair-style baselines use
@@ -549,17 +549,20 @@ not run budgets above $k = 3$. Both are left to future work.
 \label{sec:models}
 
 We ran Acand and C with GPT-4o and Llama~3.3~70B on 200 of the 431 Move items
-(original contract, one run per model), using the gpt-4o-mini settings. On the 198 items valid for
-all three models (46 commits, 10 projects, 108 guava items), C solves 74 items with gpt-4o-mini, 81
-with GPT-4o and 81 with Llama; no two models differ significantly (\pval{0.09} or
-higher, unadjusted). Acand solves 36, 25 and 5. C therefore beats Acand by $+28.3$\pp\ with GPT-4o and
-$+38.4$\pp\ with Llama, and both project-cluster intervals exclude 0.
+(original contract, one run per model), using the gpt-4o-mini settings. We also report an
+exploratory run with Claude Sonnet~5.5 (\texttt{kb11\_sonnet55}), whose answers were produced
+outside our pipeline with unrecorded sampling settings and graded by our harness. On the 198
+items valid for all four models (46 commits, 10 projects, 108 guava items), C solves 74 items
+with gpt-4o-mini, 81 with GPT-4o, 81 with Llama and 82 with Sonnet; no two models differ
+significantly (\pval{0.08} or higher, unadjusted). Acand solves 36, 25, 5 and 77\ifLONG\
+(Table~\ref{tab:models})\fi.
 
 \ifLONG
 \begin{table*}[t]
 \centering\small
-\caption{Official success on 198 Move items by model (original contract). Intervals are 95\% bootstrap
-intervals of C$-$Acand in percentage points, resampling commits or projects.}
+\caption{Official success on 198 Move items by model (original contract). Sonnet~5.5 is exploratory (generated
+outside our pipeline, unrecorded sampling settings). Intervals are 95\% bootstrap intervals of C$-$Acand in
+percentage points, resampling commits or projects.}
 \label{tab:models}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lccccccc@{}}
@@ -569,22 +572,61 @@ Model & Acand & C & Wins/losses of C & C$-$Acand & CI, commits & CI, projects & 
 gpt-4o-mini & 36 (18.2\%) & 74 (37.4\%) & $+48/-10$ & $+19.2$ & [$+0.9$, $+37.3$] & [$+0.0$, $+28.7$] & $<$0.0001 \\
 GPT-4o & 25 (12.6\%) & 81 (40.9\%) & $+58/-2$ & $+28.3$ & [$+17.0$, $+38.6$] & [$+5.1$, $+41.2$] & $<$0.0001 \\
 Llama 3.3 70B & 5 (2.5\%) & 81 (40.9\%) & $+77/-1$ & $+38.4$ & [$+21.2$, $+54.7$] & [$+6.8$, $+55.2$] & $<$0.0001 \\
+Sonnet 5.5 (expl.) & 77 (38.9\%) & 82 (41.4\%) & $+26/-21$ & $+2.5$ & [$-5.1$, $+11.8$] & [$-0.9$, $+19.3$] & 0.56 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
-
-Table~\ref{tab:models} gives the paired results. With gpt-4o-mini the gap on this sample is $+19.2$\pp, and the lower end of its project-cluster
-interval touches 0. Low Acand scores have different causes: the parser could read only 59 of 198 Llama
-answers, so its score of 5 also measures format compliance, against 146 for GPT-4o.
-Successes that match the developer's target number 6 to 8 per model in C and 1 to 6 in Acand, so these
-runs do not show that a stronger model chooses better targets under the original contract.
 \fi
 
-These runs have limits. Guava supplies 63 to 65 of C's successes per model, arm A and the other
-refactoring types were not run, and grading used different machines. Re-grading seven suspect gpt-4o-mini failures in C
-turned six into passes (80 items, gap $+22.2$\pp); we keep the original records because
-re-grading only failures can only raise the score.
+\paragraph{Parser failures confound the Llama gap.}
+Because SWE-Refactor's original parser splits on \texttt{\#\{26\}} and takes the last three blocks,
+valid three-part answers with trailing prose fail as ``invalid target path''; checking
+\texttt{llm\_refactoring.py} directly confirms the bug originates in the benchmark (it rejects
+147/200 Llama and 67/200 GPT-4o answers versus 140/200 and 53/200 in our port). On the 198 valid
+items, the parser reads only 183/198 gpt-4o-mini, 146/198 GPT-4o, \textbf{59/198 Llama}, and
+177/198 Sonnet~5.5 Acand answers~\cite{ref62,ref63}. Consequently, \textbf{64 of the 77 items
+where C beats Llama} are unparsed Acand answers (16/58 for GPT-4o, 4/48 for gpt-4o-mini, 4/26 for
+Sonnet~5.5). Restricting each model to its parsed Acand answers removes that artifact: C beats
+Acand by $+18.6$\pp\ on gpt-4o-mini (36 vs.\ 70 of 183, $p<0.0001$), $+27.4$\pp\ on GPT-4o
+(25 vs.\ 65 of 146, $p<0.0001$), $+20.3$\pp\ on Llama (5 vs.\ 17 of 59, \pval{0.0018}), and
+$+0.6$\pp\ on exploratory Sonnet~5.5 (77 vs.\ 78 of 177, \pval{1.00})\ifLONG\ (Table~\ref{tab:models_parsed})\fi.
+
+\ifLONG
+\begin{table*}[t]
+\centering\small
+\caption{KB11 restricted to items where the parser could read the Acand answer. Each model has its own subset,
+so rows are not directly comparable across models. Unparsed Acand counts (out of 198): gpt-4o-mini 15 (4 of
+C's 48 wins), GPT-4o 52 (16/58 wins), Llama 3.3 70B 139 (\textbf{64/77 wins}), Sonnet 5.5 21 (4/26 wins).}
+\label{tab:models_parsed}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Model ($n$ parsed) & Acand & C & Wins/losses of C & C$-$Acand & CI, commits & CI, projects & McNemar $p$ \\
+\midrule
+gpt-4o-mini (183) & 36 (19.7\%) & 70 (38.3\%) & $+44/-10$ & $+18.6$ & [$+0.0$, $+37.9$] & [$-1.4$, $+28.5$] & $<$0.0001 \\
+GPT-4o (146) & 25 (17.1\%) & 65 (44.5\%) & $+42/-2$ & $+27.4$ & [$+14.3$, $+37.1$] & [$+0.0$, $+36.4$] & $<$0.0001 \\
+Llama 3.3 70B (59) & 5 (8.5\%) & 17 (28.8\%) & $+13/-1$ & $+20.3$ & [$+8.5$, $+38.0$] & [$+4.2$, $+61.3$] & 0.0018 \\
+Sonnet 5.5, expl.\ (177) & 77 (43.5\%) & 78 (44.1\%) & $+22/-21$ & $+0.6$ & [$-7.3$, $+9.3$] & [$-1.5$, $+11.1$] & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+\fi
+
+The headline $+38.4$\pp\ gap for Llama therefore mixes formatting errors with code writing; on
+parsed answers alone, the engine still helps GPT-4o ($+27.4$\pp), gpt-4o-mini ($+18.6$\pp) and
+the 59 parsed Llama items ($+20.3$\pp), while the exploratory Sonnet~5.5 run shows no confirmed
+advantage ($+2.5$\pp\ overall, \pval{0.56}; $+0.6$\pp\ parsed, \pval{1.00}; 73 vs.\ 72 on the
+113 developer-pass items). We thus cannot generalize the engine benefit to stronger models.
+Successes matching the developer's target number 6 to 8 per model in C and 1 to 6 in Acand, so
+these runs do not show better target selection under the original contract.
+
+These runs have limits. Guava supplies 63 to 66 of C's successes per model, arm A and the other
+refactoring types were not run, Sonnet~5.5 was produced outside our pipeline without saved
+sampling parameters, and grading used different machines. Re-grading seven suspect gpt-4o-mini
+failures in C turned six into passes (80 items, gap $+22.2$\pp); we keep the original records
+because re-grading only failures can only raise the score.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -609,7 +651,9 @@ Any benchmark that forces a fixed answer format for splicing implicitly defines 
 allowed solutions; if the developer's solution is outside it, ``success'' measures something
 other than its name. Likewise, stored build commands must be checked for whether they run tests.
 Output formats are known to affect reasoning~\cite{ref23} and code editing~\cite{ref28}; we add
-\emph{representability of the reference answer} and \emph{the real scope of the test gate}.
+\emph{representability of the reference answer}, \emph{the real scope of the test gate}, and
+\emph{output-parser strictness}~\cite{ref62,ref63}, since SWE-Refactor's original parser discards
+valid three-part answers followed by prose (Section~\ref{sec:models}).
 
 \paragraph{Recommendations for benchmark builders.}
 (i) Run the developer's solution through the output gate and drop items that fail; this is
@@ -678,11 +722,14 @@ reuses A's cached answer on 618/668 items. On Move And Rename, C's fallback prom
 developer's new name when the LLM returns none; this touched 5 items under the original contract (one
 success) and 3 under the extended one (none). Engines can
 be wrong~\cite{ref45,ref46}; ours pass the same gate as every arm, but behavior changes that the
-tests miss affect engine and LLM alike, and Section~\ref{sec:correct} gives a counterexample for our engine.
+tests miss affect engine and LLM like, and Section~\ref{sec:correct} gives two counterexamples (field lifting and static
+initialization) for our engine.
 
 \paragraph{External validity.}
-The main tests use one model, chosen to match SWE-Refactor and MANTRA. Two more models were run on
-198 Move items only, and we have no reproducible result for a stronger model (Section~\ref{sec:models}). Conclusions are about one Java benchmark with a skewed project
+The main tests use one model, chosen to match SWE-Refactor and MANTRA. Three more models were run
+on 198 Move items only: GPT-4o and Llama~3.3~70B inside our pipeline, and an exploratory Sonnet~5.5
+run outside it without saved sampling settings (Section~\ref{sec:models}). Llama's raw gap mixes
+139/198 unparsed answers (64/77 wins of C), and Sonnet~5.5 shows no confirmed advantage. Conclusions are about one Java benchmark with a skewed project
 distribution: Move results rest mainly on guava (255/431 Move items, from only 12 commits), and the size of the engine
 effect depends on a few commits (Section~\ref{sec:guava}). The Move engine handles
 only static-delegate moves, the Extract engine covers 324/441 developer snippets, and Inline
@@ -710,13 +757,13 @@ pilot (85) are small.
 \ifLONG
 \section{Scope and Future Work}
 \label{sec:future}
-Budget (about \$39 in API fees) and time limited the study. Planned extensions: extend the
-other-model runs to the full swap on the 431 Move items and the verifiable subset, and repeat the full
+Budget (about \$39 in API fees) and time limited the study. Planned extensions: re-grade the 159 saved KB11 parse failures (Llama and GPT-4o) with a relaxed parser (RefactoringMiner first, build only passers), then extend the
+other-model runs to the full swap on the 431 Move items (with arm A and an in-pipeline Sonnet~5.5 run saving parameters and raw outputs) and the verifiable subset, and repeat the full
 run twice on a stratified sample; complete the Extract engine with LLM arms on all 441 items (328 calls per arm failed with an API error);
 re-grade the suspected infrastructure records with the build cache disabled and isolate each
 grading in its own container; fit a mixed-effects logistic model with random effects per
-project and commit; tighten the Move precondition to exclude the counterexample of
-Section~\ref{sec:correct} and re-run the engine arms; study AS sensitivity to the Jaccard threshold
+project and commit; tighten the Move precondition to exclude both counterexamples of
+Section~\ref{sec:correct} (non-final field lifting with calls, and warning/refusal on side-effecting static initializers) and re-run the engine arms; study AS sensitivity to the Jaccard threshold
 (0.6--0.9), read all 14 ``success but different'' cases with cards showing the engine's actual
 target, and run a small user study; add differential testing or fuzzing~\cite{ref10} for
 solutions that pass the gate, especially in guava; build an Inline engine and an IDE-based

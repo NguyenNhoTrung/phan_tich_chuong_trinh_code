@@ -137,7 +137,9 @@ criterion of SWE-bench Verified~\cite{ref18} and CodeTaste's remark that one hum
 does not cover all valid decisions~\cite{ref11}.
 \ifLONG Refactoring-specific scrutiny is recent: SWE-Bench ProMax hand-reviews tests to remove
 overly narrow ones before release~\cite{ref55}, whereas we measure the gate's false negatives on
-an already released benchmark; see also~\cite{ref56,ref57,ref58,ref59}.\else See also~\cite{ref55,ref56,ref57,ref58,ref59}.\fi
+an already released benchmark; see also~\cite{ref56,ref57,ref58,ref59}. Related work also shows
+that output-format parsing biases code benchmarks~\cite{ref62} and that unchecked grading rules
+can swing scores by up to 22 percentage points on identical model outputs~\cite{ref63}.\else See also~\cite{ref55,ref56,ref57,ref58,ref59,ref62,ref63}.\fi
 
 \paragraph{LLM-based refactoring.}
 Approaches range from single prompts with candidate filtering~\cite{ref36,ref37}, through
@@ -208,7 +210,7 @@ our heuristic baseline Z, which is not a contribution.
 \ifLONG
 Our survey relied on targeted searches rather than a systematic review, so every claim that
 something has not been done means ``to our knowledge''. The search protocol is in
-Appendix~\ref{app:search}.
+\appref{app:search}.
 \fi
 
 \section{Oracle Audit (RQ1)}
@@ -307,8 +309,20 @@ and the rebuilt prompt differ, so the two numbers are not directly comparable.
 \paragraph{Answer to RQ1b.}
 The oracle accepts solutions that differ from the developer's decision, the output contract
 blocks the developer's solution on 74\% of Move items, only 49.2\% of developer solutions
-pass the gate, and 27\% of the benchmark runs no tests. Only 271 items qualify for
-``success'' to mean ``the developer's refactoring, tested''.
+pass the gate, and 27\% of the benchmark runs no tests. Only 271 items (released in
+\texttt{Evidence/VERIFIABLE\_271.txt}) qualify for ``success'' to mean ``the developer's
+refactoring, tested''.
+\ifLONG\paragraph{A fourth defect: the output parser.}
+Our port inherits SWE-Refactor's parser (\texttt{llm\_refactoring.py}, lines 456--467 and
+534--563), which splits on \texttt{\#\{26\}} and keeps the last three blocks. When an LLM
+appends prose containing at least two Java keywords and a syntax character, \texttt{is\_java\_code}
+retains that trailing explanation and shifts the block indices, failing valid three-part answers
+as ``invalid target path''. Checking the original parser directly on our 200 saved Acand answers
+confirms the bug comes from SWE-Refactor itself: it rejects even more answers than our port
+(147/200 Llama and 67/200 GPT-4o versus 140/200 and 53/200). As noted for format biases and
+unchecked graders~\cite{ref62,ref63}, this conflates formatting compliance with refactoring
+ability (Section~\ref{sec:models}).
+\fi
 
 \section{Swap Design (RQ2)}
 \label{sec:swap}
@@ -419,13 +433,18 @@ $O(s + f\ell + f\log f)$ and filtering at most 15 dry runs linear in $s$; Refact
 \emph{Conditional behavior preservation.} No call site changes, so every call still reaches the original method, whose
 new body only delegates. The moved body performs the same operations if (i) names resolve to the same
 members, (ii) the value of every field lifted to a parameter does not change while the body runs, (iii) the
-method is not \texttt{synchronized}, and (iv) the body does not depend on stack traces or reflection.
+method is not \texttt{synchronized}, (iv) the body does not depend on stack traces or reflection, and (v) the
+target class is already initialized, or its static initializer has no side effects and throws no exception.
 
 Condition (ii) is not checked by our engine, which only rejects fields written by the moved method itself.
 Let \texttt{n} be a private field, \texttt{inc()} increment it, and the moved body be
 \texttt{inc();~return n;}. The delegate passes \texttt{n} before the body runs, so the program prints 1
 before the refactoring and 0 after it. The engine accepts this move and the code compiles; only a test that
-calls the method can detect the change, and guava runs none. The situation is rare in our data: at most
+calls the method can detect the change, and guava runs none. Condition (v) also fails when moving a pure
+method \texttt{twice(x)} into an uninitialized class \texttt{Target} with a side-effecting
+\texttt{static} block printing \texttt{"Target init"}: conditions (i)--(iv) all hold and the engine accepts,
+yet the output changes from \texttt{42} to \texttt{Target init / 42} (both counterexamples are in
+\texttt{phan\_vi\_du\_field\_lift.py}). The field-lifting case is rare in our data: at most
 4 of the 167 successful engine outputs under the original contract and 3 of 200 under the extended one lift a
 non-final field. We keep the engine unchanged so that all reported numbers refer to one version.
 
@@ -562,7 +581,7 @@ KB7 & Cost and variance & 1{,}099; pilot 200 $\times$ 3 & all arms & \ref{sec:co
 KB8 & Robustness & 431 Move; 88 format failures & C, Z without in-loop RefactoringMiner; formatter & \ref{sec:robust} \\
 KB9 & Subgroups & guava 300; verifiable 271 & all arms & \ref{sec:guava}, \ref{sec:verifiable} \\
 KB10 & Loop budget & 1{,}099; 431 Move & C, Z, CFL at $k = 1, 2, 3$ & \ref{sec:budget} \\
-KB11 & Other models & 200 Move & Acand, C with two more models & \ref{sec:models} \\
+KB11 & Other models & 200 Move & Acand, C with three more models (incl.\ exploratory Sonnet~5.5) & \ref{sec:models} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
