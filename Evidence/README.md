@@ -19,10 +19,10 @@ Cột bảng ghi theo tiểu luận (TL) và bài báo tiếng Anh (BB). Chươn
 | 9 | Chỉ 20–39% thành công của nhánh LLM khớp developer; ReStep 19,6% | TL Bảng 5.10, BB Bảng 10 | `full_original` | `summarize.py` | Đã kiểm chứng |
 | 10 | Giao ước mở rộng: ReStep ngang heuristic về cổng (212 và 201), hơn về đồng thuận (146 và 42) | TL Bảng 5.11, BB Bảng 12 | `full_extended`, `gate1_DZ_extended` | `summarize.py` | Đã kiểm chứng |
 | 11 | Hai người đọc tay đồng thuận, κ = 0,87 | TL Bảng 5.10b, BB Bảng 11 | `Code/experiments/manual_review_*.json` | `manual_review_tool.py score` | Đã kiểm chứng |
-| 12 | Lợi ích trên Move dồn vào ít commit | TL Bảng 5.13j, 5.13k, BB Bảng 15 | `full_original`, `full_extended` | `commit_analysis.py` | Thăm dò |
-| 13 | Lợi ích của engine lặp lại với GPT-4o và Llama 3.3 70B trên 198 bài Move (một lượt model khác đã loại, xem `DATA_AVAILABILITY.md` mục 2) | TL Bảng 5.13i, BB Bảng 17 | `gpt4o-full-002`, `kb11_*` | `kb11_table.py` | Thăm dò |
+| 12 | Lợi ích trên Move dồn vào ít commit | TL Bảng 5.13l, 5.13m, BB Bảng 15 | `full_original`, `full_extended` | `commit_analysis.py` | Thăm dò |
+| 13 | KB11 trên 198 bài Move với 4 model (gpt-4o-mini, GPT-4o, Llama 3.3 70B và lượt thăm dò Sonnet 5.5); có bảng chỉ gồm câu đọc được (`64/77` bài C thắng với Llama rơi vào câu không đọc được; xem `DATA_AVAILABILITY.md` mục 2) | TL Bảng 5.13i–5.13k, BB Bảng 17–18 | `gpt4o-full-002`, `kb11_*` | `kb11_table.py` | Thăm dò |
 | 14 | Kết luận giữ khi bỏ RefactoringMiner khỏi vòng hoặc thêm formatter | TL Bảng 5.13f, BB 9.10 | `fair_noRM_*`, `fmt_*` | `summarize.py` | Thăm dò |
-| 15 | Engine Move có thể đổi hành vi chương trình | TL 4.6.3, BB 6.1 | Phản ví dụ chạy thật | `Code/experiments/phan_vi_du_field_lift.py` | Đã kiểm chứng |
+| 15 | Engine Move có hai phản ví dụ đổi hành vi: nâng field không `final` và khởi tạo tĩnh lớp đích | TL 4.6.3, BB 6.1 | Hai phản ví dụ chạy thật | `Code/experiments/phan_vi_du_field_lift.py` | Đã kiểm chứng |
 | 16 | Thí nghiệm chính: 12.607 lời gọi, khoảng $26,85 (chưa gồm khoảng $12 của KB11) | TL 5.7, BB 9.5 | `llm_cache/` trên máy chạy | `summarize.py` | Chưa tái lập |
 | 17 | Engine Extract với LLM quyết định (nhánh C, Acand) | – | `extract_v5`: 328/441 bài mỗi nhánh lỗi HTTP 400 | – | Dự kiến, bài không báo cáo |
 | 18 | KB11 trên đủ 431 bài Move, thêm nhánh A | – | – | `kb11_cham.py` | Dự kiến, bài không báo cáo |
@@ -38,7 +38,7 @@ Cột bảng ghi theo tiểu luận (TL) và bài báo tiếng Anh (BB). Chươn
 | Thiếu dữ liệu, quá giờ, lỗi hạ tầng | Lỗi hạ tầng chạy lại tối đa 3 lần, còn lỗi thì loại: A 1, Acand 1, B 1, C 4, D 1, Z 1, CFL 1, BoN 7 bài. Lỗi biên dịch, lỗi test và quá giờ lặp lại tính là thất bại |
 | Khoảng tin cậy, kích thước ảnh hưởng | Wilson 95% cho tỷ lệ; chênh lệch tính bằng điểm % kèm số bài thắng/thua; bootstrap 5.000 lần |
 | So sánh nhiều lần | Holm trên 8 so sánh đã đăng ký. Phân tích nhóm con không hiệu chỉnh và ghi là thăm dò |
-| Nhất quán số liệu | Từng ô bảng của bản tiếng Việt đối chiếu bằng `make_tables.py --strict`. Tiểu luận và bản tiếng Anh được rà theo cùng đầu ra ngày 20/12/2026 |
+| Nhất quán số liệu | Từng ô bảng của bản tiếng Việt đối chiếu bằng `make_tables.py --strict`. Tiểu luận, ba bản tiếng Anh và slide bảo vệ được rà và dựng lại đồng bộ ngày 23/12/2026 |
 
 ## 3. Tệp trong thư mục
 

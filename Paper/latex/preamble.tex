@@ -34,5 +34,12 @@
   \fcolorbox{red!70!black}{yellow!12}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
   \small\textbf{[SẼ VIẾT SAU]} #1}}\par\smallskip}
 
+% Avoid "Appendix Appendix A" under elsarticle, which prepends "Appendix" to \ref.
+\makeatletter
+\@ifclassloaded{elsarticle}%
+  {\newcommand{\appref}[1]{\ref{#1}}}%
+  {\newcommand{\appref}[1]{Appendix~\ref{#1}}}
+\makeatother
+
 % Let long code names and paths break lines instead of overflowing the margin.
 \setlength{\emergencystretch}{3em}

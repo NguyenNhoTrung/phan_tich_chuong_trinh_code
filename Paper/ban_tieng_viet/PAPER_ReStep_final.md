@@ -721,27 +721,37 @@ Trong 404 cặp lỗi hạ tầng ở lần đầu, 377 cặp (93%) có kết qu
 
 ### 9.12. KB11: mở rộng sang model khác
 
-Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA [1, 2]. KB11 hỏi lợi ích của engine trên Move có còn khi đổi model hay không. Nhóm chạy nhánh Acand và C với hai model khác: **GPT-4o** (`openai/gpt-4o` qua OpenRouter) và **Llama 3.3 70B** (qua OpenRouter, CoreWeave phục vụ, fp16). Cả hai dùng temperature 0, seed 7 và tối đa 4.096 token đầu ra, giống gpt-4o-mini.
+Kết quả chính dùng gpt-4o-mini, đúng model của SWE-Refactor và MANTRA [1, 2]. KB11 (ngoài đăng ký trước) hỏi lợi ích của engine trên Move có còn khi đổi model hay không. Nhóm chạy nhánh Acand và C với hai model trong pipeline: **GPT-4o** (`openai/gpt-4o` qua OpenRouter) và **Llama 3.3 70B** (qua OpenRouter, CoreWeave phục vụ, fp16), cùng temperature 0, seed 7 và tối đa 4.096 token đầu ra giống gpt-4o-mini. Ngoài ra, nhóm báo cáo thêm một lượt **thăm dò** với **Claude Sonnet 5.5** (`kb11_sonnet55`): câu trả lời tạo ngoài pipeline, không lưu tham số sinh (temperature/seed), chấm trên cùng harness bằng `score_external.py`.
 
 Mẫu gồm 200 trong 431 bài Move, giao ước gốc, mỗi model một lượt. Hai bài bị loại vì gpt-4o-mini không có kết quả hợp lệ ở ít nhất một nhánh. Còn 198 bài từ 46 commit và 10 dự án, trong đó 108 bài là guava. Nhánh A và các loại refactoring khác chưa được chạy với model mới.
 
-**Bảng 13.** Số bài đạt (official, giao ước gốc) theo model trên 198 bài Move. Nguồn: `Code/restep_work/kb11_table.py`.
+**Bảng 13.** Số bài đạt (official, giao ước gốc) theo model trên 198 bài Move. Sonnet 5.5 là kết quả thăm dò. Nguồn: `Code/restep_work/kb11_table.py`.
 
 | Model | Acand (A+) | C: ReStep | C thắng / thua Acand | C − Acand (điểm %) | CI 95% cụm commit | CI 95% cụm dự án | McNemar p |
 |---|---|---|---|---|---|---|---|
 | gpt-4o-mini | 36 (18,2%) | 74 (37,4%) | +48 / −10 | +19,2 | [+0,9; +37,3] | [+0,0; +28,7] | < 0,0001 |
 | GPT-4o | 25 (12,6%) | 81 (40,9%) | +58 / −2 | +28,3 | [+17,0; +38,6] | [+5,1; +41,2] | < 0,0001 |
 | Llama 3.3 70B | 5 (2,5%) | 81 (40,9%) | +77 / −1 | +38,4 | [+21,2; +54,7] | [+6,8; +55,2] | < 0,0001 |
+| Sonnet 5.5 (thăm dò) | 77 (38,9%) | 82 (41,4%) | +26 / −21 | +2,5 | [−5,1; +11,8] | [−0,9; +19,3] | 0,56 |
 
-**Nhánh C.** Ba model đạt từ 74 đến 81 bài (37,4% đến 40,9%). Không cặp model nào khác nhau có ý nghĩa thống kê ở nhánh này (McNemar p từ 0,09 trở lên, chưa hiệu chỉnh).
+**Nhánh C.** Bốn model đạt từ 74 đến 82 bài (37,4% đến 41,4%). Không cặp model nào khác nhau có ý nghĩa thống kê ở nhánh này (McNemar p từ 0,08 trở lên, chưa hiệu chỉnh). Trên 113 bài mà lời giải developer đạt, Sonnet 5.5 đạt 73 (64,6%) ở Acand và 72 (63,7%) ở C (−0,9, p = 1,00); trên 108 bài guava là 68 so với 66 (−1,9, p = 0,87); trên 90 bài ngoài guava là 9 so với 16 (+7,8, p = 0,04).
 
-**C so với Acand.** Với GPT-4o và Llama 3.3 70B, C hơn Acand 28,3 và 38,4 điểm %, và cả hai loại khoảng tin cậy theo cụm đều nằm trên 0. Với gpt-4o-mini, mức hơn trên mẫu này là 19,2 điểm %, nhưng cận dưới của khoảng tin cậy theo cụm dự án chạm 0. Vì vậy kết luận "engine viết mã tốt hơn LLM khi cùng danh sách lớp" lặp lại với cả hai model mới trên mẫu này.
+**Lỗi đọc đầu ra (khiếm khuyết thứ tư của oracle).** Bộ đọc gốc của SWE-Refactor (`llm_refactoring.py`, dòng 456–467 và 534–563) tách theo `#{26}` và lấy ba khối cuối; khi LLM viết thêm lời giải thích phía sau có chứa ≥ 2 từ khóa Java và ký tự cú pháp, khối giải thích bị giữ lại khiến câu trả lời đúng bị báo “invalid target path”. Kiểm tra trực tiếp trên 200 câu Acand đã lưu cho thấy lỗi nằm ngay trong mã gốc (mã gốc loại 147/200 câu Llama và 67/200 câu GPT-4o, nhiều hơn `harness.py` với 140/200 và 53/200). Hiện tượng tương ứng với thiên lệch định dạng và bộ chấm chưa kiểm toán [62, 63]. Trong 198 bài hợp lệ, bộ đọc chỉ đọc được **59/198** câu Acand của Llama (139 câu không đọc được), **146/198** câu GPT-4o (52), **183/198** câu gpt-4o-mini (15) và **177/198** câu Sonnet 5.5 (21). Có **64/77** bài C thắng Acand với Llama nằm ở câu không đọc được (GPT-4o: 16/58; gpt-4o-mini: 4/48; Sonnet 5.5: 4/26).
 
-**Lý do Acand thấp khác nhau theo model.** Với Llama 3.3 70B, bộ đọc chỉ đọc được 59/198 câu trả lời Acand, nên con số 5 bài đo cả việc theo đúng định dạng. Với GPT-4o, bộ đọc đọc được 146/198 câu, và RefactoringMiner nhận ra phép Move ở 51 bài.
+**Chỉ các bài mà bộ đọc đọc được câu trả lời A+** (mỗi model có tập bài riêng, không so trực tiếp giữa các model):
 
-**Khớp với developer.** Số bài đạt có lớp đích trùng với developer là 6 đến 8 ở nhánh C và 1 đến 6 ở nhánh Acand. KB11 đo khả năng tạo ra phép Move qua cổng, chưa cho thấy model mạnh hơn chọn lớp đích tốt hơn dưới giao ước gốc.
+| Model (số bài) | Acand (A+) | C: ReStep | C thắng / thua Acand | C − Acand (điểm %) | CI 95% cụm commit | CI 95% cụm dự án | McNemar p |
+|---|---|---|---|---|---|---|---|
+| gpt-4o-mini (183) | 36 (19,7%) | 70 (38,3%) | +44 / −10 | +18,6 | [+0,0; +37,9] | [−1,4; +28,5] | < 0,0001 |
+| GPT-4o (146) | 25 (17,1%) | 65 (44,5%) | +42 / −2 | +27,4 | [+14,3; +37,1] | [+0,0; +36,4] | < 0,0001 |
+| Llama 3.3 70B (59) | 5 (8,5%) | 17 (28,8%) | +13 / −1 | +20,3 | [+8,5; +38,0] | [+4,2; +61,3] | 0,0018 |
+| Sonnet 5.5, thăm dò (177) | 77 (43,5%) | 78 (44,1%) | +22 / −21 | +0,6 | [−7,3; +9,3] | [−1,5; +11,1] | 1,00 |
 
-**Giới hạn.** (1) Guava chiếm 108/198 bài và 63 đến 65 bài đạt của C ở mỗi model. (2) Mỗi model chạy một lượt, nên chưa có phương sai. (3) Các lượt được chấm trên máy khác nhau. Bảy lượt C trượt của gpt-4o-mini bị nghi do môi trường đã được chấm lại và sáu lượt chuyển thành đạt. Khi đó C của gpt-4o-mini là 80 bài và mức hơn là 22,2 điểm % (cụm dự án [+3,2; +32,1]). Bảng giữ bản ghi gốc để cùng dữ liệu với các bảng khác, và vì chỉ chấm lại lượt trượt thì điểm chỉ có thể tăng.
+**C so với Acand.** Trên tập câu đọc được, C hơn Acand ở GPT-4o (+27,4 điểm %, p < 0,0001), gpt-4o-mini (+18,6, p < 0,0001) và mẫu nhỏ 59 câu của Llama (+20,3, p = 0,0018), nhưng với lượt thăm dò Sonnet 5.5 chênh lệch gần bằng 0 (+2,5 điểm % trên 198 bài, p = 0,56; +0,6 trên 177 câu đọc được, p = 1,00). Vì vậy chưa thể khái quát lợi ích của engine cho các model mạnh hơn.
+
+**Khớp với developer.** Số bài đạt có lớp đích trùng với developer là 6 đến 8 ở nhánh C (gpt-4o-mini 6, GPT-4o 8, Llama 8, Sonnet 5.5 8) và 1 đến 6 ở nhánh Acand (6, 1, 1, 5). KB11 đo khả năng tạo ra phép Move qua cổng, chưa cho thấy model mạnh hơn chọn lớp đích tốt hơn dưới giao ước gốc.
+
+**Giới hạn.** (1) Guava chiếm 108/198 bài và 63 đến 66 bài đạt của C ở mỗi model. (2) Mỗi model chạy một lượt, nên chưa có phương sai. (3) Lượt Sonnet 5.5 tạo ngoài pipeline không lưu tham số sinh nên chỉ có giá trị thăm dò. (4) Các lượt được chấm trên máy khác nhau. Bảy lượt C trượt của gpt-4o-mini bị nghi do môi trường đã được chấm lại và sáu lượt chuyển thành đạt. Khi đó C của gpt-4o-mini là 80 bài và mức hơn là 22,2 điểm % (cụm dự án [+3,2; +32,1]). Bảng giữ bản ghi gốc để cùng dữ liệu với các bảng khác, và vì chỉ chấm lại lượt trượt thì điểm chỉ có thể tăng.
 
 ---
 
@@ -811,7 +821,7 @@ Với **người thiết kế benchmark**, bài cho thấy giao ước đầu ra
 
 ### 11.2. Tính hợp lệ bên ngoài
 
-- **Một model cho các kiểm định chính** (gpt-4o-mini), chọn để trùng với thiết lập chính của SWE-Refactor và MANTRA [1, 2]. KB11 (mục 9.12) đo thêm hai model trên 198 bài Move, nhánh Acand và C. C hơn Acand với cả GPT-4o và Llama 3.3 70B. Nhóm không có kết quả tái lập được với model mạnh hơn, nên kết luận về engine chưa áp dụng được cho mọi model.
+- **Một model cho các kiểm định chính** (gpt-4o-mini), chọn để trùng với thiết lập chính của SWE-Refactor và MANTRA [1, 2]. KB11 (mục 9.12) đo thêm ba model trên 198 bài Move, nhánh Acand và C: GPT-4o và Llama 3.3 70B trong pipeline, cùng lượt thăm dò Sonnet 5.5 tạo ngoài pipeline (không lưu tham số). Ở Llama, 139/198 câu Acand không đọc được (64/77 bài C thắng nằm ở đó); ở Sonnet 5.5, chênh lệch gần bằng 0 (+2,5 điểm %, p = 0,56). Vì vậy kết luận về engine chưa áp dụng được cho mọi model.
 - **Một benchmark, một ngôn ngữ, phân bố lệch theo dự án.** Mọi kết luận là về SWE-Refactor (Java, mức method). Kết luận về Move chủ yếu được đo trên guava (255/431 bài Move); ngoài guava, phần Move chỉ có 176 bài và tỷ lệ thành công của mọi nhánh rất thấp.
 - **Engine.** Engine Move chỉ có dạng static-delegate; engine Extract chỉ bao phủ 324/441 đoạn của developer. Inline, Extract And Move và Move And Inline không có engine.
 - **OpenRouter thay vì OpenAI trực tiếp.** 8 bài hibernate-orm bị cắt khối project structure.
@@ -837,7 +847,8 @@ Với **người thiết kế benchmark**, bài cho thấy giao ước đầu ra
 
 Các giới hạn dưới đây là phạm vi có chủ đích hoặc do ngân sách (tổng chi phí API khoảng $39, gồm KB11) và thời hạn; mỗi giới hạn đi kèm một hướng phát triển cụ thể.
 
-- **Một model; Full chạy một lần.** Hướng tiếp: mở rộng KB11 (mới có Acand và C trên 200 bài) thành đủ thiết kế hoán đổi trên 431 bài Move và trên tập kiểm chứng được, và chạy lại Full 2 lần trên một mẫu phân tầng.
+- **Một model; Full chạy một lần.** Hướng tiếp: chấm lại 159 câu KB11 đã lưu bằng bộ đọc đã sửa, mở rộng KB11 thành đủ thiết kế hoán đổi trên 431 bài Move (thêm nhánh A và chạy lại Sonnet 5.5 trong cùng pipeline, lưu tham số và đầu ra thô) và trên tập kiểm chứng được (`Evidence/VERIFIABLE_271.txt`), và chạy lại Full 2 lần trên một mẫu phân tầng.
+- **Siết điều kiện engine Move.** Bổ sung kiểm tra cả hai phản ví dụ (nâng field không `final` có lời gọi trong thân method, và khởi tạo tĩnh của lớp đích có hiệu ứng phụ) trong `Code/experiments/phan_vi_du_field_lift.py`, rồi chạy lại C, D, Z.
 - **Engine Extract với nhánh LLM.** Lượt `extract_v5` mới có C và Acand trên 112/441 bài (Phụ lục C). Hướng tiếp: chạy lại 328 bài còn lại (các lời gọi lỗi không được lưu đệm, nên chi phí ước tính dưới $1) và chạy lại D, Z trên 37 bài lỗi khóa Gradle sau khi dọn tiến trình Gradle còn treo.
 - **Nhiễu môi trường và lỗi hạ tầng còn sót.** Hướng tiếp: chấm lại 69 bản ghi nghi lỗi hạ tầng với bộ nhớ đệm build tắt (`RESTEP_NO_BUILD_CACHE=1`), cô lập build trong container riêng cho mỗi lần chấm, và chỉ giữ instance tất định [21].
 - **Chưa chấm lại đầu ra đã công bố dưới cùng cổng (P4b).** Hướng tiếp: hoàn tất P4b ở hai cổng (strict và lenient) để đặt các số công bố cạnh số của chúng tôi một cách công bằng.
@@ -922,6 +933,8 @@ Bài học rộng hơn là một con số "thành công" trên benchmark refacto
 59. Yuxuan Zhu, Tengjun Jin, Yada Pruksachatkun, Andy Zhang, Shu Liu, Sasha Cui, Sayash Kapoor, Shayne Longpre, Kevin Meng, Rebecca Weiss, Fazl Barez, Rahul Gupta, Jwala Dhamala, Jacob Merizian, Mario Giulianelli, Harry Coppock, Cozmin Ududec, Jasjeet Sekhon, Jacob Steinhardt, Antony Kellermann, Sarah Schwettmann, Matei Zaharia, Ion Stoica, Percy Liang, Daniel Kang. *Establishing Best Practices for Building Rigorous Agentic Benchmarks* (checklist ABC). NeurIPS 2025 (Datasets and Benchmarks Track); arXiv:2507.02825. https://arxiv.org/abs/2507.02825
 60. Jonathan Cordeiro, Shayan Noei, Ying Zou. *RefactorAssist: Agentic Refinement for Reliable Code Refactoring.* arXiv:2608.00924, 2026. https://arxiv.org/abs/2608.00924
 61. Muhammad Waseem, Aakash Ahmad, Pekka Abrahamsson. *REFINE: A Multi-Agent LLM Approach for Evidence-Guided Code Refactoring.* arXiv:2608.23611, 2026. https://arxiv.org/abs/2608.23611
+62. Marcos Macedo, Yuan Tian, Filipe R. Cogo, Bram Adams. *Output Format Biases in the Evaluation of Large Language Models for Code Translation.* IEEE/ACM FORGE 2024 (pp. 57–68) & Empirical Software Engineering; arXiv:2403.17214, 2024. https://arxiv.org/abs/2403.17214
+63. Ahmad Jarjis Hasan, Jonathan Lwowski. *Same Outputs, Different Scores: Auditing the Unchecked Graders of Multimodal LLM Benchmarks.* arXiv:2611.03377, 2026. https://arxiv.org/abs/2611.03377
 
 ---
 

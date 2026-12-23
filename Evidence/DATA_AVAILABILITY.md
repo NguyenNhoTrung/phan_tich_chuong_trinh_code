@@ -35,7 +35,8 @@ Kiểm tra 10/12: chạy lại `summarize.py` trên các lượt trên cho ra đ
 thư mục không nằm trong repo; số $26,85 / 12.607 lời gọi lấy từ máy chạy.
 
 Ngoài `runs/`: `Code/restep_work/p1_full3/results.jsonl` (P1 — lời giải developer qua cổng, đủ
-1.099 bài × 3 lần build, mục 4.3) và `Code/restep_work/prewarm.jsonl` (build trước).
+1.099 bài × 3 lần build, mục 4.3), `Code/restep_work/prewarm.jsonl` (build trước) và
+`Evidence/VERIFIABLE_271.txt` (mã của 271 bài kiểm chứng được, sinh bởi `Code/restep_work/verifiable_subset.py`).
 
 Kiểm tra nhanh (chạy từ `Code/`):
 
@@ -48,11 +49,15 @@ python3 restep_work/cluster_bootstrap.py        # tái tạo mục 9.8/11.4; kh�
 
 | Lượt (`Code/restep_work/runs/…`) | Model | Số cặp (bài, nhánh) | Ghi chú |
 |---|---|---|---|
-| `gpt4o-full-002` | GPT-4o | 400 | OpenRouter, OpenAI phục vụ |
-| `kb11_llama70b` | Llama 3.3 70B | 400 | OpenRouter, CoreWeave fp16 phục vụ |
+| `gpt4o-full-002` | GPT-4o | 400 | OpenRouter, OpenAI phục vụ (temperature 0, seed 7) |
+| `kb11_llama70b` | Llama 3.3 70B | 400 | OpenRouter, CoreWeave fp16 phục vụ (temperature 0, seed 7) |
+| `kb11_sonnet55` | Claude Sonnet 5.5 | 400 | **Thăm dò:** câu trả lời tạo ngoài pipeline (`tra_loi_sonnet55.zip`), không lưu tham số sinh (temperature/seed), chấm trên harness của nhóm bằng `score_external.py` |
+| `kb11_sonnet55_rm` | Claude Sonnet 5.5 | 400 | Bản chấm tới bậc RefactoringMiner của lượt `kb11_sonnet55` |
 | `kb11_gpt4omini_chamlai` | gpt-4o-mini | 8 | Chấm lại 7 lượt C bị nghi và 1 đối chứng, chỉ dùng cho độ nhạy |
 
-- Chưa chạy: nhánh A, 231 bài Move còn lại, các loại refactoring khác.
+Lượt `kb11_sonnet55` từng bị tạm loại ở commit `c27d7c5` (20/12/2026) vì câu trả lời được tạo ngoài pipeline và không lưu tham số sinh (khi đó bài báo PDF bản arXiv và slide PDF vẫn còn số này). Ngày 23/12/2026 (commit `b196e99`), nhóm khôi phục lượt này vào `runs/` và báo cáo thống nhất trong mọi bản kèm nhãn **thăm dò** để đảm bảo minh bạch. Số quan sát được trên 198 bài Move hợp lệ ở cả 4 model: Acand 77/198 (38,9%) so với C 82/198 (41,4%), +2,5 điểm %, p = 0,56 (chỉ câu đọc được, 177 bài: 77 vs 78, +0,6 điểm %, p = 1,00).
+
+- Chưa chạy: nhánh A, 231 bài Move còn lại, các loại refactoring khác; chạy lại Sonnet 5.5 trong cùng pipeline với tham số và log thô đầy đủ.
 
 Các lượt độ vững (`extract_v5`, `fair_noRM_*`, `fmt_*`, `pilot_extended`) nằm ở `Code/restep_work/runs/`.
 
@@ -66,5 +71,5 @@ Các lượt độ vững (`extract_v5`, `fair_noRM_*`, `fmt_*`, `pilot_extended
 
 ## 4. Việc chưa làm
 
-- `extract_v5`: 328/441 bài của C và của Acand lỗi HTTP 400, chưa chạy lại. Bài không báo cáo hai nhánh này.
+- `extract_v5`: 112/441 bài hợp lệ, 1 lỗi hạ tầng, 328/441 bài của C và của Acand lỗi HTTP 400, chưa chạy lại. Bài không báo cáo hai nhánh này.
 - Chưa có DOI Zenodo cho mã và dữ liệu của nhóm.
