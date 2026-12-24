@@ -7,7 +7,7 @@ Cài đặt trước theo [`INSTALL.md`](INSTALL.md). Mọi lệnh chạy từ `
 Chạy engine Move trên hai lớp Java nhỏ. Hai ví dụ này cũng là hai phản ví dụ của nhóm về bảo toàn hành vi.
 
 ```bash
-python experiments/phan_vi_du_field_lift.py      # cần javac/java trong PATH, khoảng 1 giây
+python experiments/phan_vi_du_field_lift.py      # cần JDK (tự tìm ở JAVA_HOME, PATH, Homebrew), vài giây
 ```
 
 Kết quả mong đợi: nâng field in ra 1 trước và 0 sau refactoring; khởi tạo tĩnh in ra `42` trước và `Target init / 42` sau. Cả hai đều kết thúc bằng `Hành vi ĐỔI`.

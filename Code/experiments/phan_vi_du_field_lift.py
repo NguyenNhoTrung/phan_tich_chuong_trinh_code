@@ -5,11 +5,13 @@ tức TRƯỚC khi thân method chạy. Nếu thân gọi một method khác là
 2. Khởi tạo tĩnh, vi phạm điều kiện (v). Delegate gọi method static của lớp đích nên JVM khởi tạo lớp đó. Nếu khối
 static của lớp đích có hiệu ứng phụ và lớp chưa được khởi tạo, chương trình có thêm hiệu ứng mà bản gốc không có.
 
-  python experiments/phan_vi_du_field_lift.py            chạy hai phản ví dụ bằng javac/java (cần JDK >= 8 trong PATH)
+  python experiments/phan_vi_du_field_lift.py            chạy hai phản ví dụ bằng javac/java (cần JDK >= 8; tự tìm ở JAVA_HOME, PATH, Homebrew)
   python experiments/phan_vi_du_field_lift.py --dem      đếm trên runs/ (cần dữ liệu SWE-Refactor, biến SWEREF_PAPER)
 """
 import collections
+import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -59,6 +61,23 @@ public class Target {
 """
 
 
+def tim_jdk() -> tuple[str, str]:
+    """Đường dẫn (javac, java) chạy được. Trên macOS, /usr/bin/javac có thể chỉ là lệnh giữ chỗ nên phải chạy thử."""
+    thu_muc = [pathlib.Path(os.environ["JAVA_HOME"]) / "bin"] if os.environ.get("JAVA_HOME") else []
+    if shutil.which("javac"):
+        thu_muc.append(pathlib.Path(shutil.which("javac")).parent)
+    for goc in ("/opt/homebrew/opt", "/usr/local/opt"):
+        thu_muc += [p / "bin" for p in sorted(pathlib.Path(goc).glob("openjdk*"))]
+    for d in thu_muc:
+        lenh = str(d / "javac"), str(d / "java")
+        try:
+            if all(subprocess.run([x, "-version"], capture_output=True).returncode == 0 for x in lenh):
+                return lenh
+        except OSError:
+            continue
+    sys.exit("Không tìm thấy JDK (>= 8). Cài JDK rồi đặt JAVA_HOME hoặc thêm javac/java vào PATH; xem Code/INSTALL.md.")
+
+
 def phan_vi_du(ten: str = "bump", METHOD: str = METHOD, SRC: str = SRC, TARGET: str = TARGET) -> tuple[str, str]:
     """Trả về (đầu ra trước refactoring, đầu ra sau refactoring)."""
     x = {"type": "Move Method", "sourceCodeBeforeForWhole": SRC, "sourceCodeBeforeRefactoring": METHOD,
@@ -69,6 +88,7 @@ def phan_vi_du(ten: str = "bump", METHOD: str = METHOD, SRC: str = SRC, TARGET: 
     assert r.ok, r.reason
     print("Engine chấp nhận. Method ở lớp đích:\n" + r.fields.moved_code)
     print("Method gốc sau refactoring:\n" + r.fields.refactored_code)
+    javac, java = tim_jdk()
     out = []
     for src, tgt in ((SRC, TARGET),
                      (SRC.replace(METHOD, r.fields.refactored_code),
@@ -77,8 +97,8 @@ def phan_vi_du(ten: str = "bump", METHOD: str = METHOD, SRC: str = SRC, TARGET: 
             d = pathlib.Path(t)
             (d / "Counter.java").write_text(src, encoding="utf-8")
             (d / "Target.java").write_text(tgt, encoding="utf-8")
-            subprocess.run(["javac", "-d", str(d), str(d / "Counter.java"), str(d / "Target.java")], check=True)
-            out.append(subprocess.run(["java", "-cp", str(d), "com.a.Counter"], check=True,
+            subprocess.run([javac, "-d", str(d), str(d / "Counter.java"), str(d / "Target.java")], check=True)
+            out.append(subprocess.run([java, "-cp", str(d), "com.a.Counter"], check=True,
                                       capture_output=True, text=True).stdout.strip())
     return out[0], out[1]
 

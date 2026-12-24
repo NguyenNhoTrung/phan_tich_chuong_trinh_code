@@ -55,3 +55,15 @@ Nguồn góp ý: bản đánh giá lần 2 ngày 15/12/2026, thông báo hoàn t
 | 8 | Dựng lại toàn bộ PDF/PPTX trong một lần + gắn tag | Đã dựng lại cả 5 PDF và cập nhật PPTX trong một lượt, kiểm chứng tự động và gắn tag `IT5440-FINAL-20261223` |
 | 4.x | Đối chiếu bộ đọc đầu ra với mã gốc SWE-Refactor + 2 trích dẫn mới | Đối chiếu `SWE-Refactor/code/llm_refactoring.py` (dòng 456–467, 534–563): lỗi tách `#{26}` lấy 3 khối cuối nằm ngay trong mã gốc (loại 147/200 Llama, 67/200 GPT-4o, nhiều hơn `harness.py`). Đã đọc và trích Macedo et al. (`arXiv:2403.17214`) và Hasan & Lwowski (`arXiv:2611.03377`) |
 | 3.x | Các câu chữ, số liệu lẻ (`7.7/9.5`, `112/441`, `tms-linhnguyen`, `Presentation/README`, `README`) | Đã sửa đủ 10/10 mục; `tms-linhnguyen` là tài khoản GitHub công việc của Nguyễn Thu Tươi (20261230M) |
+
+## 5. Chỉnh sửa sau bản nộp (25/12/2026)
+
+Bản nộp ngày 23/12/2026 là commit `486c89b`. Ngày 25/12/2026, tag `IT5440-FINAL-20261223` được dời sang commit chứa các sửa đổi dưới đây. Không số liệu nào thay đổi, và ba bản PDF bài báo giữ nguyên.
+
+| Chỗ sửa | Nội dung |
+|---|---|
+| `Code/experiments/phan_vi_du_field_lift.py` | Tự tìm JDK ở `JAVA_HOME`, `PATH` và Homebrew; báo rõ khi thiếu JDK thay vì dừng với lỗi khó hiểu |
+| Slide bảo vệ, trang 14 và 15 (PPTX, PDF) | Tiêu đề bị hiển thị màu đen trên nền đỏ, đổi về màu trắng như các trang khác |
+| Tiểu luận 5.8.8 | Nêu tỷ lệ đọc được 59/198 của Llama trước Bảng 5.13i, tức trước con số +38,4 |
+| Tiểu luận, Tóm tắt | Sửa câu về lỗi của bộ đọc đầu ra cho rõ nghĩa |
+| `AI_USAGE.md` | Sửa số test từ 50 thành 45 theo `pytest`; ghi lần rà soát này |
